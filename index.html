@@ -35,6 +35,7 @@
       <nav class="ansicht-tabs" aria-label="Ansicht wechseln">
         <button type="button" class="ansicht-tab is-aktiv" data-ansicht="karte" aria-pressed="true">Gebäude-Karte</button>
         <button type="button" class="ansicht-tab" data-ansicht="baum" aria-pressed="false">Kapitelbaum</button>
+        <button type="button" class="ansicht-tab" data-ansicht="cluster" aria-pressed="false">Cluster-Karte</button>
         <button type="button" class="ansicht-tab" data-ansicht="netz" aria-pressed="false">Norm-Netz</button>
       </nav>
       <div class="map-steuerung" id="map-steuerung">
@@ -46,6 +47,9 @@
     </div>
     <div id="karten-legende" class="karten-legende" aria-label="Farb-Codes der Verbindungen"></div>
     <div id="karte-container" class="karte-container" tabindex="0" role="application" aria-label="Gebäude-Karte: ziehen zum Verschieben, Mausrad oder Doppeltklick zum Zoomen, Pfeiltasten zum Navigieren"></div>
+    <div id="cluster-container" class="karte-container cluster-container" hidden>
+      <canvas id="cluster-canvas" aria-label="Räumliche Cluster-Karte: ziehen, zoomen, Dokument anklicken"></canvas>
+    </div>
     <div id="netz-container" class="karte-container netz-container" hidden></div>
     <div id="baum-container" class="baum-container" hidden></div>
   </section>
@@ -64,5 +68,6 @@
 <script src="js/app.js"></script>
 <script src="js/map.js"></script>
 <script src="js/detail.js"></script>
+<script src="js/cluster.js"></script>
 </body>
 </html>

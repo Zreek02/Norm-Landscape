@@ -67,6 +67,13 @@ Jeder Knoten verweist über `kapitelId` auf ein Kapitel; Landkarte und Texte
 bleiben so immer synchron. Das Beispiel `data/normen/iso14001.json` zeigt eine
 minimal gehaltene Beispiel-Norm mit drei Kapiteln als Vorlage.
 
+## Architektur der Ansichten
+
+- `js/map.js` – Gebäude-Karte (SVG-Grundriss mit Flügeln, Räumen, Korridorwegen, Routen-Laufweg)
+- `js/cluster.js` – Cluster-Karte (Canvas-Engine: Kamera, Pan/Zoom, semantischer Zoom, Hit-Testing, Tooltips)
+- `js/app.js` – Routing, Norm-Wechsler, Suche, Norm-Netz
+- `js/detail.js` – Detailpanel mit Accordions
+
 ## Deep-Links
 
 - `#9001/kapitel-7-2` – Kapitel 7.2 der ISO 9001 (ID des Kapitels)
@@ -84,6 +91,7 @@ minimal gehaltene Beispiel-Norm mit drei Kapiteln als Vorlage.
 - **KPI-Schicht**: Button „KPIs einblenden“ setzt Badges auf alle Knoten mit Messgrößen.
 - **Suche**: Taste `/` springt ins Suchfeld, `Escape` schließt die Treffer; Suche filtert über Titel, Kernaussage, KPIs und Auditfragen aller Normen.
 - **Einheitliches Farb-Schema**: UI-Akzent ist normübergreifend Indigo (#4f46e5); Flügel/Zonen folgen einer festen Bedeutungs-Palette (Leitung, Planung, Unterstützung, Betrieb, Bewertung, Verbesserung, Physisch, Technologie …) in allen Ansichten inklusive Kapitelbaum.
+- **Cluster-Karte**: Räumliche Dokument-Karte auf HTML5-Canvas – Kapitel liegen als Punkte in Zonen-Clustern (datengetrieben statt fixer Koordinaten). **Semantischer Zoom**: weiter heraus = nur farbige Cluster mit Zonennamen, mittlere Ebene = Kapitelnummern, nah heran = Titel und Kernaussage-Schnipsel. Kamera frei zieh- und zoombar (Maus, Mausrad, Doppeltklick, Touch/Pinch), Hover zeigt Nachbarn samt Kantentext im Tooltip, Klick öffnet das Detailpanel, die Suche dimmt Nicht-Treffer live. Keine externe Library nötig – Engine ist Vanilla JavaScript (js/cluster.js).
 - **Norm-Netz**: Der dritte Tab zeigt alle Normen als Kacheln mit farbcodierten Verbindungen (Art der Beziehung, z. B. „27701 erweitert das ISMS um Datenschutz“); Klick öffnet die jeweilige Landkarte. Daten: `data/normen/verbindungen.json`.
 - **Farbcodierte Verbindungen in den Landkarten**: Kantentypen (Risiko & Chancen, Ziele & Messung, Nachweise & Prüfungen, Schutz & Zugriff, Verbesserung & Menschen, Anforderungen & Verträge, Prozessfluss) haben feste Farben; die Legende unter der Werkzeugleiste erklärt sie.
 - **Karte in alle Richtungen**: Maus ziehen, ein Finger wischen (Touch), Pfeiltasten; Zoom per Mausrad, Zwei-Finger-Pinch oder +/−-Buttons.

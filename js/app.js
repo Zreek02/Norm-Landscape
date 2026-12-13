@@ -143,6 +143,7 @@
     document.getElementById("karte-container").hidden = ansicht !== "karte";
     document.getElementById("karten-legende").hidden = ansicht !== "karte";
     document.getElementById("map-steuerung").hidden = ansicht !== "karte";
+    document.getElementById("cluster-container").hidden = ansicht !== "cluster";
     document.getElementById("netz-container").hidden = ansicht !== "netz";
     document.getElementById("baum-container").hidden = ansicht !== "baum";
     var tabs = document.querySelectorAll(".ansicht-tab");
@@ -152,6 +153,8 @@
       tabs[i].setAttribute("aria-pressed", aktiv ? "true" : "false");
     }
     if (ansicht === "netz") App.renderNetz();
+    if (ansicht === "cluster") App.clusterStart();
+    else App.clusterStop();
   };
 
   var NETZ_POSITIONEN = {
@@ -371,8 +374,10 @@
 
   function sucheAusfuehren(text) {
     var q = text.trim().toLowerCase();
+    var filterEvent = q.length >= 2 ? q : null;
     var box = document.getElementById("suche-treffer");
     box.innerHTML = "";
+    window.dispatchEvent(new CustomEvent("suche-geaendert", { detail: { filter: q.length >= 2 ? q : null } }));
     if (q.length < 2) { box.hidden = true; return; }
     var treffer = [];
     Object.keys(App.normen).forEach(function (id) {
@@ -384,6 +389,7 @@
         }
       });
     });
+    window.dispatchEvent(new CustomEvent("suche-geaendert", { detail: { filter: filterEvent } }));
     if (!treffer.length) {
       box.hidden = false;
       var p = document.createElement("p");

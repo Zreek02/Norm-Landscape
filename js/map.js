@@ -46,6 +46,7 @@
     }
     return { farbe: "#64748b", name: "Prozessfluss" };
   }
+  App.kantenTyp = kantenTyp;
 
   function el(name, attrs, text) {
     var e = document.createElementNS(NS, name);
