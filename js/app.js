@@ -13,7 +13,7 @@
   };
   window.App = App;
 
-  App.VERSION = "2026-12-13 / Design-Pass: Blueprint-Raster, Flügel-Streifen, Toolbar-Ränge, Netz-Verläufe, gruppierte Suchtreffer";
+  App.VERSION = "2026-12-13 / Mobile-Pass: scrollbarer Norm-Tab, Touch-Ziele 44px, Detail-Scroll nach Raum-Tipp";
 
   App.toast = function (text) {
     var t = document.getElementById("toast");
@@ -92,6 +92,14 @@
     }));
     renderBaum(norm);
     setHash(norm.id, kapitelId, App.karte.route);
+    if (kapitel && window.innerWidth && window.innerWidth < 700) {
+      var pane = document.getElementById("detail");
+      if (pane && pane.scrollIntoView) {
+        var reduziert = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        try { pane.scrollIntoView({ behavior: reduziert ? "auto" : "smooth", block: "nearest" }); }
+        catch (e) { pane.scrollIntoView(); }
+      }
+    }
   };
 
   App.selectRoute = function (routeId) {

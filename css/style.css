@@ -576,3 +576,48 @@ details.baum-zone > .baum-liste { animation: baum-auf 180ms ease-out; }
   width: 1.1rem; height: 1.1rem;
   background: no-repeat center / contain url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 3l7 17 2.5-7.5L21 10z' fill='%234f46e5'/%3E%3C/svg%3E");
 }
+
+/* === Mobile-Pass: Smartphone-Navigation (<= 700px) === */
+@media (max-width: 700px) {
+  /* Kopf kompakt: Untertitel weg, engere Abstaende */
+  .site-header { padding: .55rem .75rem .5rem; gap: .6rem; }
+  .site-subtitle { display: none; }
+  .brand-marke { width: 34px; height: 34px; font-size: .9rem; }
+  .site-title { font-size: 1.05rem; }
+  .header-controls { flex: 1 1 100%; min-width: 0; }
+
+  /* Norm-Tabs als eine horizontale Scrollleiste statt Umbruch-Block */
+  .norm-tabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .norm-tabs::-webkit-scrollbar { display: none; }
+  .norm-tab { padding: .5rem .8rem; white-space: nowrap; flex: 0 0 auto; }
+
+  /* Suche ueber volle Breite */
+  .search-wrap { width: 100%; }
+  #suche { width: 100%; }
+
+  /* Ansicht-Tabs ebenfalls scrollbar, ohne Textabschneiden */
+  .ansicht-tabs { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; }
+  .ansicht-tab { white-space: nowrap; flex: 0 0 auto; padding: .5rem .75rem; }
+
+  /* Steuerung: Chips scrollbar, Ansichts-Cluster als eigene Zeile */
+  .map-steuerung { flex-wrap: wrap; gap: .45rem .5rem; }
+  .routen-chips, .ebenen-chips { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none; }
+  .routen-chips::-webkit-scrollbar, .ebenen-chips::-webkit-scrollbar { display: none; }
+  .steuerung-ansicht {
+    flex: 1 1 100%; margin-left: 0; padding-left: 0;
+    border-left: 0; border-top: 1px solid #e2e8f0; padding-top: .45rem;
+    justify-content: space-between;
+  }
+  .vergleich-select { flex: 1 1 auto; max-width: none; min-width: 0; }
+
+  /* Touch-Ziele: mindesthoehe 44px */
+  .ctrl-btn, .ebenen-btn, .routen-chip, .ansicht-tab { min-height: 44px; }
+
+  /* Karte kompakt, mehr Raum fuer Details darunter */
+  .karte-container { max-height: 52vh; }
+  .karten-legende-details { margin: 0 .5rem .5rem; }
+
+  /* Detailinhalt mit luftigeren Abstaenden */
+  .detail-kopf, .detail-abschnitt, .detail-gruppe-weiteres { padding-left: .9rem; padding-right: .9rem; }
+  .route-leiste { left: .5rem; right: .5rem; transform: none; width: auto; }
+}

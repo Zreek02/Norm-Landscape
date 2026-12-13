@@ -121,6 +121,8 @@ minimal gehaltene Beispiel-Norm mit drei Kapiteln als Vorlage.
 
 - **Design-Pass**: Blueprint-Raster hinter der Karte, Flügel mit Farbstreifen und farbigem Zonentitel statt Vollflächen-Balken, Toolbar in zwei Rängen (Routen/Ebenen links, Ansichts-Einstellungen rechts mit Trennlinie), einklappbare Legende, Kanten im Norm-Netz als Farbverläufe von Normfarbe zu Normfarbe, Route-Geher in der Farbe der aktuellen Zone mit Puls, nach Norm gruppierte Suchtreffer, kompakter Detailkopf (Breadcrumb statt Doppelzeile) und dunkler UI-Werkzeugton – das Norm-Indigo bleibt exklusiv für die Norm-Identität.
 
+- **Mobile-Pass (<= 700px)**: Norm-Tabs und Ansicht-Tabs als horizontale Scrollleisten statt Umbruch-Blöcken, Route-/Ebenen-Chips scrollbar, Ansichts-Einstellungen als eigene Zeile, Touch-Ziele mit 44 px Mindesthöhe, kompakte Karte (52 vh) – und nach dem Tippen auf einen Raum scrollt die Seite automatisch zum Detailpanel (respektiert `prefers-reduced-motion`).
+
 - **Norm-Netz mit Progressive Disclosure**: Standardmäßig ruhiges Bild – erst beim Überfahren (oder Fokussieren) einer Norm-Kachel werden deren Beziehungen scharf gestellt und beschriftet, alle anderen Linien dimmen.
 
 - **Touch-Zwei-Stufen**: Auf Touchgeräten (pointer: coarse) hebt der erste Tipp auf einen Raum/Punkt dessen Verbindungen hervor (mit Hinweis), der zweite Tipp öffnet die Details – kein „Hover-Stein des Anstoßes“ mehr auf Tablets.
