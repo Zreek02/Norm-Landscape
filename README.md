@@ -76,12 +76,14 @@ minimal gehaltene Beispiel-Norm mit drei Kapiteln als Vorlage.
 
 ## Bedienung & UI
 
-- **Pan & Zoom**: Karte mit der Maus ziehen, mit dem Mausrad zoomen, Buttons +/−/⟲ oben rechts.
+- **Gebäude-Karte statt abstrakter Landschaft**: Jede Norm wird als Gebäude der „Firma“ dargestellt – Zonen sind beschriftete Flügel (Leitung, Planung, Betrieb …), Kapitel sind Räume mit Tür zum Korridor. Verbindungen laufen als Wege durch die Korridore von Raum A nach Raum B; Routen werden zum animierten Laufweg mit wanderndem Punkt. Klick auf einen Raum öffnet die Infos im Seitenpanel.
+
+- **Pan & Zoom ohne Buttons**: Karte mit der Maus oder einem Finger ziehen, mit dem Mausrad, Doppeltklick (Shift+Doppeltklick verkleinert) oder Zwei-Finger-Pinch zoomen, Pfeiltasten navigieren.
 - **Hover-Vorschau**: Maus über einen Knoten zeigt sofort dessen Verbindungen und Kantentexte, ohne Klick.
 - **Routen-Autoplay**: Route wählen, dann „Route abspielen“ – die Schritte laufen automatisch mit animierten Wegkanten durch.
 - **KPI-Schicht**: Button „KPIs einblenden“ setzt Badges auf alle Knoten mit Messgrößen.
 - **Suche**: Taste `/` springt ins Suchfeld, `Escape` schließt die Treffer; Suche filtert über Titel, Kernaussage, KPIs und Auditfragen aller Normen.
-- **Normfarbe**: Kopfleiste, Markenzeichen und Akzente übernehmen die Farbe der aktiven Norm.
+- **Einheitliches Farb-Schema**: UI-Akzent ist normübergreifend Indigo (#4f46e5); Flügel/Zonen folgen einer festen Bedeutungs-Palette (Leitung, Planung, Unterstützung, Betrieb, Bewertung, Verbesserung, Physisch, Technologie …) in allen Ansichten inklusive Kapitelbaum.
 - **Norm-Netz**: Der dritte Tab zeigt alle Normen als Kacheln mit farbcodierten Verbindungen (Art der Beziehung, z. B. „27701 erweitert das ISMS um Datenschutz“); Klick öffnet die jeweilige Landkarte. Daten: `data/normen/verbindungen.json`.
 - **Farbcodierte Verbindungen in den Landkarten**: Kantentypen (Risiko & Chancen, Ziele & Messung, Nachweise & Prüfungen, Schutz & Zugriff, Verbesserung & Menschen, Anforderungen & Verträge, Prozessfluss) haben feste Farben; die Legende unter der Werkzeugleiste erklärt sie.
 - **Karte in alle Richtungen**: Maus ziehen, ein Finger wischen (Touch), Pfeiltasten; Zoom per Mausrad, Zwei-Finger-Pinch oder +/−-Buttons.
