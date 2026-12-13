@@ -299,3 +299,17 @@ details[open] > .detail-summary::after { content: "\2212"; }
 .detail-summary-gross:hover { color: #fff; background: #1e293b; }
 details.detail-gruppe-weiteres > .detail-abschnitt { border-left: 3px solid var(--farbe-linie); padding-left: 0.6rem; margin-bottom: 0.9rem; }
 details.detail-gruppe-weiteres[open] > .detail-abschnitt { border-left-color: var(--norm-farbe); }
+
+/* Legende der farbcodierten Verbindungen */
+.karten-legende {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 0.9rem; align-items: center;
+  padding: 0.45rem 0.9rem; border-bottom: 1px solid var(--farbe-linie); background: #fff;
+}
+.legende-titel { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--farbe-mild); }
+.legende-chip { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.8rem; }
+.legende-strich { display: inline-block; width: 24px; height: 0; border-top: 3px solid #64748b; }
+
+/* Norm-Netz */
+.netz-kachel { transition: stroke-width var(--transition); }
+.knoten:hover .netz-kachel, .knoten:focus .netz-kachel { stroke-width: 5; }
+.netz-name { font-size: 16px; font-weight: 800; paint-order: stroke; stroke: #0f172a; stroke-width: 0; pointer-events: none; }

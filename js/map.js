@@ -52,6 +52,46 @@
     return zeilen.filter(function (z) { return z !== ""; });
   }
 
+  var KANTEN_TYPEN = [
+    { test: /risiko|chancen|bedrohung|gefährd/i, farbe: "#ea580c", name: "Risiko & Chancen" },
+    { test: /ziel|kennzahl|mess/i, farbe: "#1d4ed8", name: "Ziele & Messung" },
+    { test: /nachweis|dokument|audit|kalibrier|protokoll|inventar|prüfung/i, farbe: "#0f766e", name: "Nachweise & Prüfungen" },
+    { test: /zugriff|berechtig|klassifizierung|schütz|verschlüssel|schutzbedarf/i, farbe: "#7c3aed", name: "Schutz & Zugriff" },
+    { test: /kvp|verbesser|review|politik|leitung|beteilig|schulung|unterweis|wissen|kompetenz/i, farbe: "#16a34a", name: "Verbesserung & Menschen" },
+    { test: /weisung|vertrag|lieferant|fremdfirmen|parteien|betroffene|auftrag/i, farbe: "#0891b2", name: "Anforderungen & Verträge" }
+  ];
+
+  function kantenTyp(label) {
+    for (var i = 0; i < KANTEN_TYPEN.length; i++) {
+      if (KANTEN_TYPEN[i].test.test(label || "")) return KANTEN_TYPEN[i];
+    }
+    return { farbe: "#64748b", name: "Prozessfluss" };
+  }
+
+  function renderLegende(kanten) {
+    var box = document.getElementById("karten-legende");
+    box.innerHTML = "";
+    var benutzt = {};
+    kanten.forEach(function (k) {
+      var typ = kantenTyp(k.label);
+      benutzt[typ.name] = typ.farbe;
+    });
+    var titel = document.createElement("span");
+    titel.className = "legende-titel";
+    titel.textContent = "Verbindungen:";
+    box.appendChild(titel);
+    Object.keys(benutzt).forEach(function (name) {
+      var chip = document.createElement("span");
+      chip.className = "legende-chip";
+      var strich = document.createElement("span");
+      strich.className = "legende-strich";
+      strich.style.background = benutzt[name];
+      chip.appendChild(strich);
+      chip.appendChild(document.createTextNode(name));
+      box.appendChild(chip);
+    });
+  }
+
   App.renderKarte = function (norm, aktivesKapitel, routeId, kpisAn) {
     var box = document.getElementById("karte-container");
     box.innerHTML = "";
@@ -106,6 +146,8 @@
       var a = knoten[k.von], b = knoten[k.zu];
       if (!a || !b) return;
       var kante = el("path", { d: "M" + a.x + " " + a.y + " L" + b.x + " " + b.y, class: "kante" });
+      var typ = kantenTyp(k.label);
+      kante.setAttribute("stroke", typ.farbe);
       kante.dataset.von = k.von;
       kante.dataset.zu = k.zu;
 
@@ -181,6 +223,7 @@
 
     box.appendChild(svg);
 
+    renderLegende(kanten);
     App.resetAnsicht(svg);
     initInteraktion(box, svg, kanten, knoten);
   };
@@ -244,6 +287,48 @@
       ev.preventDefault();
       zoome(ev.deltaY < 0 ? 1.15 : 1 / 1.15);
     }, { passive: false });
+
+    var touchStart = null;
+    box.addEventListener("touchstart", function (ev) {
+      if (ev.touches.length === 1) {
+        touchStart = { modus: "pan", x: ev.touches[0].clientX, y: ev.touches[0].clientY,
+          ax: ansicht.x, ay: ansicht.y, dist: 0, af: 1 };
+      } else if (ev.touches.length === 2) {
+        var dx = ev.touches[0].clientX - ev.touches[1].clientX;
+        var dy = ev.touches[0].clientY - ev.touches[1].clientY;
+        touchStart = { modus: "pinch", dist: Math.sqrt(dx * dx + dy * dy),
+          af: ansicht.f, x: 0, y: 0, ax: ansicht.x, ay: ansicht.y };
+      }
+    }, { passive: true });
+    box.addEventListener("touchmove", function (ev) {
+      if (!touchStart) return;
+      ev.preventDefault();
+      if (touchStart.modus === "pan" && ev.touches.length === 1) {
+        var skala = BREITE / ansicht.f / box.clientWidth;
+        ansicht.x = touchStart.ax - (ev.touches[0].clientX - touchStart.x) * skala;
+        ansicht.y = touchStart.ay - (ev.touches[0].clientY - touchStart.y) * skala;
+        wendeAnsichtAn(svg);
+      } else if (touchStart.modus === "pinch" && ev.touches.length === 2) {
+        var dx2 = ev.touches[0].clientX - ev.touches[1].clientX;
+        var dy2 = ev.touches[0].clientY - ev.touches[1].clientY;
+        var dist = Math.sqrt(dx2 * dx2 + dy2 * dy2);
+        if (dist > 0 && touchStart.dist > 0) {
+          ansicht.f = Math.min(4, Math.max(0.6, touchStart.af * (dist / touchStart.dist)));
+          wendeAnsichtAn(svg);
+        }
+      }
+    }, { passive: false });
+    box.addEventListener("touchend", function () { touchStart = null; }, { passive: true });
+
+    box.addEventListener("keydown", function (ev) {
+      var schritt = 60;
+      var neu = false;
+      if (ev.key === "ArrowLeft") { ansicht.x += schritt; neu = true; }
+      else if (ev.key === "ArrowRight") { ansicht.x -= schritt; neu = true; }
+      else if (ev.key === "ArrowUp") { ansicht.y += schritt; neu = true; }
+      else if (ev.key === "ArrowDown") { ansicht.y -= schritt; neu = true; }
+      if (neu) { ev.preventDefault(); wendeAnsichtAn(svg); }
+    });
 
     function zoome(faktor) {
       ansicht.f = Math.min(4, Math.max(0.6, ansicht.f * faktor));
