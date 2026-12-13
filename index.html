@@ -33,7 +33,7 @@
   <section class="map-pane" id="map-pane" aria-label="Landkarte">
     <div class="pane-toolbar">
       <nav class="ansicht-tabs" aria-label="Ansicht wechseln">
-        <button type="button" class="ansicht-tab is-aktiv" data-ansicht="karte" aria-pressed="true">Landkarte</button>
+        <button type="button" class="ansicht-tab is-aktiv" data-ansicht="karte" aria-pressed="true">Gebäude-Karte</button>
         <button type="button" class="ansicht-tab" data-ansicht="baum" aria-pressed="false">Kapitelbaum</button>
         <button type="button" class="ansicht-tab" data-ansicht="netz" aria-pressed="false">Norm-Netz</button>
       </nav>
@@ -41,15 +41,11 @@
         <div class="routen-chips" id="routen-chips" aria-label="Routen über die Landkarte"></div>
         <button type="button" id="route-autoplay" class="ctrl-btn" hidden>Route abspielen</button>
         <button type="button" id="kpi-btn" class="ctrl-btn" aria-pressed="false">KPIs einblenden</button>
-        <div class="zoom-steuerung" role="group" aria-label="Karte zoomen">
-          <button type="button" id="zoom-rein" class="ctrl-btn ctrl-klein" aria-label="Vergrößern">+</button>
-          <button type="button" id="zoom-raus" class="ctrl-klein ctrl-btn" aria-label="Verkleinern">−</button>
-          <button type="button" id="zoom-reset" class="ctrl-btn ctrl-klein" aria-label="Ansicht zurücksetzen">⟲</button>
-        </div>
+
       </div>
     </div>
     <div id="karten-legende" class="karten-legende" aria-label="Farb-Codes der Verbindungen"></div>
-    <div id="karte-container" class="karte-container" tabindex="0" role="application" aria-label="Landkarte: ziehen zum Verschieben, Mausrad zum Zoomen, Pfeiltasten zum Navigieren"></div>
+    <div id="karte-container" class="karte-container" tabindex="0" role="application" aria-label="Gebäude-Karte: ziehen zum Verschieben, Mausrad oder Doppeltklick zum Zoomen, Pfeiltasten zum Navigieren"></div>
     <div id="netz-container" class="karte-container netz-container" hidden></div>
     <div id="baum-container" class="baum-container" hidden></div>
   </section>

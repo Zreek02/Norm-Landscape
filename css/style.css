@@ -396,3 +396,30 @@ details[open] > .detail-summary::after { transform: rotate(0deg); }
     transition-duration: 0.01ms !important;
   }
 }
+
+/* === Gebäude-Karte: Firma mit Flügeln und Räumen === */
+.gebaeude-titel { font-size: 15px; font-weight: 800; fill: #0f172a; letter-spacing: 0.02em; }
+.eingang-punkt { fill: #16a34a; }
+.eingang-text { font-size: 11px; font-weight: 700; fill: #16a34a; }
+.fluegel-titel { font-size: 12px; font-weight: 800; letter-spacing: 0.08em; }
+
+.raum { cursor: pointer; }
+.raum-flaeche { transition: fill var(--transition), stroke-width var(--transition), transform var(--transition-weich); transform-box: fill-box; transform-origin: center; }
+.raum:hover .raum-flaeche, .raum:focus .raum-flaeche { transform: translateY(-3px); stroke-width: 3.5; fill: #f8fafc; box-shadow: 0 6px 12px rgba(15, 23, 42, 0.18); }
+.raum.is-aktiv .raum-flaeche { fill: #eef2ff; stroke-width: 4; }
+.raum.is-hover .raum-flaeche { fill: #fff7ed; stroke: var(--farbe-hervor); stroke-width: 3.5; }
+.raum.is-dim { opacity: 0.25; }
+.raum-ref { font-size: 13px; font-weight: 800; }
+.raum-titel { font-size: 10.5px; fill: #334155; }
+
+.route-laufweg {
+  fill: none; stroke: var(--farbe-route); stroke-width: 4;
+  stroke-dasharray: 10 8; animation: laufweg 1.1s linear infinite;
+}
+@keyframes laufweg { to { stroke-dashoffset: -18; } }
+.route-geher { fill: var(--farbe-route); }
+
+.netz-unterzeile { font-size: 12px; }
+.netz-knoten { cursor: pointer; }
+.netz-kachel { transition: transform var(--transition-weich); transform-box: fill-box; transform-origin: center; }
+.knoten:hover .netz-kachel, .knoten:focus .netz-kachel { transform: translateY(-3px); }

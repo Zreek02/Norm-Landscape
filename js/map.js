@@ -2,78 +2,34 @@
   "use strict";
 
   var NS = "http://www.w3.org/2000/svg";
-  var KNOTEN_R = 20;
-  var BREITE = 1000, HOEHE = 800;
+  var BREITE = 1000;
+
+  var RAUM_B = 168, RAUM_H = 64, SPALT = 14, ZEILE_SPALT = 14;
+  var RAND = 44, FLUEGEL_KOPF = 30, FLUEGEL_INNEN = 12, KORRIDOR = 34;
 
   var ansicht = { x: 0, y: 0, f: 1 };
   var zielF = 1, zoomRaf = null;
 
-  function kurvenStuetz(a, b) {
-    var mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
-    var dx = b.x - a.x, dy = b.y - a.y;
-    var len = Math.sqrt(dx * dx + dy * dy) || 1;
-    var biege = Math.min(34, len * 0.14);
-    return { x: mx + (-dy / len) * biege, y: my + (dx / len) * biege };
-  }
+  /* === Einheitliches, normübergreifendes Farb-Schema === */
+  var ZONEN_STILE = [
+    { test: /leitung/i, farbe: "#4f46e5", fuellung: "#eef2ff" },
+    { test: /planung|risiko|gefährd/i, farbe: "#2563eb", fuellung: "#dbeafe" },
+    { test: /unterstützung|menschen/i, farbe: "#b45309", fuellung: "#fef3c7" },
+    { test: /physisch/i, farbe: "#dc2626", fuellung: "#fee2e2" },
+    { test: /technologie/i, farbe: "#7c3aed", fuellung: "#ede9fe" },
+    { test: /betrieb/i, farbe: "#be123c", fuellung: "#ffe4e6" },
+    { test: /bewertung|überwachung/i, farbe: "#15803d", fuellung: "#dcfce7" },
+    { test: /verbesserung/i, farbe: "#a21caf", fuellung: "#fae8ff" },
+    { test: /kontext/i, farbe: "#0f766e", fuellung: "#ccfbf1" },
+    { test: /organisation/i, farbe: "#0e7490", fuellung: "#cffafe" }
+  ];
 
-  function kurve(a, b) {
-    var c = kurvenStuetz(a, b);
-    return "M" + a.x + " " + a.y + " Q" + c.x + " " + c.y + " " + b.x + " " + b.y;
-  }
-
-  function kurvenPunkt(a, b, t) {
-    var c = kurvenStuetz(a, b);
-    var u = 1 - t;
-    return {
-      x: u * u * a.x + 2 * u * t * c.x + t * t * b.x,
-      y: u * u * a.y + 2 * u * t * c.y + t * t * b.y
-    };
-  }
-
-  function el(name, attrs, text) {
-    var e = document.createElementNS(NS, name);
-    if (attrs) Object.keys(attrs).forEach(function (k) { e.setAttribute(k, attrs[k]); });
-    if (text !== undefined) e.textContent = text;
-    return e;
-  }
-
-  function knotenById(norm) {
-    var m = {};
-    (norm.karte.knoten || []).forEach(function (k) { m[k.id] = k; });
-    return m;
-  }
-
-  function kapitelById(norm) {
-    var m = {};
-    norm.kapitel.forEach(function (k) { m[k.id] = k; });
-    return m;
-  }
-
-  function wendeAnsichtAn(svg) {
-    svg.setAttribute("viewBox",
-      ansicht.x + " " + ansicht.y + " " + (BREITE / ansicht.f) + " " + (HOEHE / ansicht.f));
-  }
-
-  App.resetAnsicht = function (svg) {
-    ansicht = { x: 0, y: 0, f: 1 };
-    if (svg) wendeAnsichtAn(svg);
+  App.zonenStil = function (name) {
+    for (var i = 0; i < ZONEN_STILE.length; i++) {
+      if (ZONEN_STILE[i].test.test(name || "")) return ZONEN_STILE[i];
+    }
+    return { farbe: "#334155", fuellung: "#f1f5f9" };
   };
-
-  function titelZeilen(titel, maxZeichen) {
-    var worte = (titel || "").split(" ");
-    var zeilen = [""];
-    worte.forEach(function (w) {
-      var cur = zeilen[zeilen.length - 1];
-      if ((cur + " " + w).trim().length <= maxZeichen) {
-        zeilen[zeilen.length - 1] = (cur ? cur + " " : "") + w;
-      } else if (zeilen.length < 2) {
-        zeilen.push(w);
-      } else {
-        zeilen[1] = zeilen[1] + "…";
-      }
-    });
-    return zeilen.filter(function (z) { return z !== ""; });
-  }
 
   var KANTEN_TYPEN = [
     { test: /risiko|chancen|bedrohung|gefährd/i, farbe: "#ea580c", name: "Risiko & Chancen" },
@@ -91,6 +47,265 @@
     return { farbe: "#64748b", name: "Prozessfluss" };
   }
 
+  function el(name, attrs, text) {
+    var e = document.createElementNS(NS, name);
+    if (attrs) Object.keys(attrs).forEach(function (k) { e.setAttribute(k, attrs[k]); });
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+
+  function titelZeilen(titel, maxZeichen) {
+    var worte = (titel || "").split(" ");
+    var zeilen = [""];
+    worte.forEach(function (w) {
+      var cur = zeilen[zeilen.length - 1];
+      if ((cur + " " + w).trim().length <= maxZeichen) {
+        zeilen[zeilen.length - 1] = (cur ? cur + " " : "") + w;
+      } else if (zeilen.length < 2) {
+        zeilen.push(w);
+      } else {
+        zeilen[1] += "…";
+      }
+    });
+    return zeilesFilter(zeilen);
+  }
+  function zeilesFilter(z) { return z.filter(function (s) { return s !== ""; }); }
+
+  /* === Layout: Flügel (Zonen) mit Räumen (Kapiteln) === */
+  function berechneLayout(norm) {
+    var y = RAND;
+    var raumPos = {};
+    var fluegel = [];
+    var nutzbreite = BREITE - 2 * RAND;
+    var proZeile = Math.max(1, Math.floor(nutzbreite / (RAUM_B + SPALT)));
+
+    (norm.karte.zonen || []).forEach(function (zone) {
+      var kap = norm.kapitel.filter(function (k) { return k.zone === zone.id; });
+      if (!kap.length) return;
+      var zeilen = Math.ceil(kap.length / proZeile);
+      var fluegelH = FLUEGEL_KOPF + zeilen * RAUM_H + (zeilen - 1) * ZEILE_SPALT + 2 * FLUEGEL_INNEN + KORRIDOR;
+      fluegel.push({ zone: zone, y: y, h: fluegelH });
+
+      kap.forEach(function (k, i) {
+        var zeile = Math.floor(i / proZeile);
+        var spalte = i % proZeile;
+        var inZeile = Math.min(proZeile, kap.length - zeile * proZeile);
+        var reihenBreite = inZeile * RAUM_B + (inZeile - 1) * SPALT;
+        var x0 = (BREITE - reihenBreite) / 2;
+        var x = x0 + spalte * (RAUM_B + SPALT);
+        var yy = y + FLUEGEL_KOPF + FLUEGEL_INNEN + zeile * (RAUM_H + ZEILE_SPALT);
+        raumPos[k.id] = { x: x, y: yy, w: RAUM_B, h: RAUM_H, cx: x + RAUM_B / 2, cy: yy + RAUM_H / 2 };
+      });
+      y += fluegelH;
+    });
+    return { breite: BREITE, hoehe: y + RAND, fluegel: fluegel, raumPos: raumPos };
+  }
+
+  /* === Wege zwischen Räumen: Tür → Korridor → Tür === */
+  function tuer(raum) { return { x: raum.cx, y: raum.y + raum.h }; }
+
+  function wegPfad(a, b) {
+    var von = tuer(a), zu = tuer(b);
+    var ym;
+    if (Math.abs(a.y - b.y) < 4 && Math.abs(a.y + a.h - (b.y + b.h)) < 4) {
+      ym = Math.max(a.y + a.h, b.y + b.h) + KORRIDOR / 2 - 4;
+      zu = { x: b.cx, y: b.y + b.h };
+    } else if (b.y > a.y) {
+      ym = (a.y + a.h + b.y) / 2;
+      zu = { x: b.cx, y: b.y };
+    } else {
+      ym = (b.y + b.h + a.y) / 2;
+      zu = { x: b.cx, y: b.y + b.h };
+    }
+    return {
+      d: "M" + von.x + " " + von.y + " V" + ym + " H" + zu.x + " V" + zu.y,
+      labelX: (von.x + zu.x) / 2, labelY: ym - 6
+    };
+  }
+
+  function wendeAnsichtAn(svg, layout) {
+    var hoehe = layout ? layout.hoehe : 800;
+    svg.setAttribute("viewBox", ansicht.x + " " + ansicht.y + " " + (BREITE / ansicht.f) + " " + (hoehe / ansicht.f));
+  }
+
+  App.resetAnsicht = function () {
+    ansicht = { x: 0, y: 0, f: 1 };
+    zielF = 1;
+    window.dispatchEvent(new CustomEvent("karte-ansicht-reset"));
+  };
+
+  App.renderKarte = function (norm, aktivesKapitel, routeId, kpisAn) {
+    var box = document.getElementById("karte-container");
+    box.innerHTML = "";
+    if (!norm || !norm.karte) return;
+
+    var layout = berechneLayout(norm);
+    var knotenZuKapitel = {};
+    (norm.karte.knoten || []).forEach(function (kn) { knotenZuKapitel[kn.id] = kn.kapitelId; });
+    var kapitel = {};
+    norm.kapitel.forEach(function (k) { kapitel[k.id] = k; });
+    var kanten = norm.karte.kanten || [];
+    var routenDef = norm.karte.routen || [];
+    var route = null;
+    if (routeId) {
+      for (var i = 0; i < routenDef.length; i++) {
+        if (routenDef[i].id === routeId) route = routenDef[i];
+      }
+    }
+
+    var routeKapitel = {};
+    var routeNummer = {};
+    var routePaare = {};
+    if (route) {
+      (route.knoten || []).forEach(function (kid, idx) {
+        var kapId = knotenZuKapitel[kid];
+        if (kapId) { routeKapitel[kapId] = true; routeNummer[kapId] = idx + 1; }
+      });
+      (route.paare || []).forEach(function (p) {
+        var a = knotenZuKapitel[p[0]], b = knotenZuKapitel[p[1]];
+        if (a && b) routePaare[a + "|" + b] = true;
+      });
+    }
+
+    var nachbarn = {};
+    if (aktivesKapitel) {
+      kanten.forEach(function (k) {
+        var ka = knotenZuKapitel[k.von], kb = knotenZuKapitel[k.zu];
+        if (ka === aktivesKapitel || kb === aktivesKapitel) {
+          nachbarn[ka] = true; nachbarn[kb] = true;
+        }
+      });
+    }
+
+    var svg = el("svg", { viewBox: "0 0 " + BREITE + " " + layout.hoehe, role: "img",
+      "aria-label": "Gebäude-Karte der Norm " + norm.name });
+
+    /* Gebäude */
+    var stil = App.zonenStil;
+    svg.appendChild(el("rect", { x: 12, y: 12, width: BREITE - 24, height: layout.hoehe - 24,
+      fill: "#ffffff", stroke: "#0f172a", "stroke-width": 2.5, rx: 0 }));
+    svg.appendChild(el("text", { x: 26, y: 40, class: "gebaeude-titel" },
+      norm.name + " – " + norm.fassung));
+    svg.appendChild(el("circle", { cx: BREITE - 44, cy: 30, r: 7, class: "eingang-punkt" }));
+    svg.appendChild(el("text", { x: BREITE - 58, y: 34, class: "eingang-text", "text-anchor": "end" }, "Eingang"));
+
+    /* Flügel (Zonen) mit fixer Beschriftungsleiste */
+    layout.fluegel.forEach(function (f) {
+      var zst = stil(f.zone.name);
+      svg.appendChild(el("rect", { x: 28, y: f.y, width: BREITE - 56, height: f.h,
+        fill: zst.fuellung, stroke: zst.farbe, "stroke-width": 1.5, class: "zone-rect" }));
+      svg.appendChild(el("rect", { x: 28, y: f.y, width: BREITE - 56, height: FLUEGEL_KOPF,
+        fill: zst.farbe, stroke: "none" }));
+      svg.appendChild(el("text", { x: 42, y: f.y + 20, class: "fluegel-titel", fill: "#ffffff" },
+        f.zone.name.toUpperCase()));
+    });
+
+    /* Wege (Kanten) unter den Räumen zeichnen */
+    kanten.forEach(function (k) {
+      var ka = knotenZuKapitel[k.von], kb = knotenZuKapitel[k.zu];
+      var ra = layout.raumPos[ka], rb = layout.raumPos[kb];
+      if (!ra || !rb) return;
+      var weg = wegPfad(ra, rb);
+      var pfad = el("path", { d: weg.d, class: "kante" });
+      var typ = kantenTyp(k.label);
+      pfad.setAttribute("stroke", typ.farbe);
+      pfad.dataset.kapitelA = ka;
+      pfad.dataset.kapitelB = kb;
+
+      var istRoute = routePaare[ka + "|" + kb] || routePaare[kb + "|" + ka];
+      var istAktiv = aktivesKapitel && (ka === aktivesKapitel || kb === aktivesKapitel);
+      var istDim = (aktivesKapitel && !istAktiv) || (route && !istRoute);
+
+      if (istRoute && route) { pfad.classList.add("is-route"); if (App.routeLaueft) pfad.classList.add("is-route-stopp"); }
+      if (istAktiv && !route) pfad.classList.add("is-aktiv");
+      if (istDim) pfad.classList.add("is-dim");
+
+      var label = el("text", { x: weg.labelX, y: weg.labelY,
+        class: "kante-label" + (istRoute && route ? " is-route" : ""), hidden: "hidden" }, k.label || "");
+      label.dataset.kapitelA = ka;
+      label.dataset.kapitelB = kb;
+      if (istAktiv || istRoute) { label.removeAttribute("hidden"); label.classList.add("sichtbar"); }
+
+      svg.appendChild(pfad);
+      svg.appendChild(label);
+    });
+
+    /* Türstummel und Räume */
+    norm.kapitel.forEach(function (k) {
+      var r = layout.raumPos[k.id];
+      if (!r) return;
+      var zst = stil((norm.karte.zonen.filter(function (z) { return z.id === k.zone; })[0] || {}).name);
+      svg.appendChild(el("path", { d: "M" + r.cx + " " + (r.y + r.h) + " v8", stroke: zst.farbe, "stroke-width": 3, fill: "none" }));
+
+      var raum = el("g", { class: "knoten raum", tabindex: "0", role: "button",
+        "aria-label": k.ref + " " + k.titel });
+      raum.dataset.kapitelId = k.id;
+      var istDim = (aktivesKapitel && k.id !== aktivesKapitel && !nachbarn[k.id]) ||
+                   (route && !routeKapitel[k.id]);
+      if (istDim) raum.classList.add("is-dim");
+      if (k.id === aktivesKapitel) raum.classList.add("is-aktiv");
+
+      raum.appendChild(el("rect", { x: r.x, y: r.y, width: r.w, height: r.h,
+        fill: "#ffffff", stroke: zst.farbe, "stroke-width": 2, class: "raum-flaeche" }));
+      raum.appendChild(el("text", { x: r.x + 10, y: r.y + 21, class: "raum-ref", fill: zst.farbe }, k.ref));
+      var zeilen = titelZeilen(k.titel, 20);
+      zeilen.forEach(function (z, zi) {
+        raum.appendChild(el("text", { x: r.x + 10, y: r.y + 38 + zi * 13, class: "raum-titel" }, z));
+      });
+      if (routeNummer[k.id]) {
+        raum.appendChild(el("circle", { cx: r.x + r.w - 16, cy: r.y + 14, r: 9, class: "routen-nummer-kreis" }));
+        raum.appendChild(el("text", { x: r.x + r.w - 16, y: r.y + 15, class: "routen-nummer" }, String(routeNummer[k.id])));
+      }
+      if (kpisAn && k.kpis && k.kpis.length) {
+        raum.appendChild(el("rect", { x: r.x + r.w - 40, y: r.y + 4, width: 30, height: 14, class: "kpi-badge-bg" }));
+        raum.appendChild(el("text", { x: r.x + r.w - 25, y: r.y + 12, class: "kpi-badge" }, "KPI"));
+      }
+
+      function oeffnen() { App.selectKapitel(k.id); }
+      raum.addEventListener("click", oeffnen);
+      raum.addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); oeffnen(); }
+      });
+      svg.appendChild(raum);
+    });
+
+    /* Route als beschilderter Laufweg mit bewegtem Punkt */
+    if (route && route.knoten && route.knoten.length) {
+      var dGesamt = "";
+      (route.knoten || []).forEach(function (kid, idx) {
+        var kapId = knotenZuKapitel[kid];
+        var r = layout.raumPos[kapId];
+        if (!r) return;
+        if (idx === 0) dGesamt += "M" + r.cx + " " + (r.y + r.h);
+        else {
+          var prev = knotenZuKapitel[route.knoten[idx - 1]];
+          var rp = layout.raumPos[prev];
+          if (rp) {
+            var weg = wegPfad(rp, r);
+            dGesamt += " " + weg.d.substring(1);
+          }
+        }
+      });
+      if (dGesamt) {
+        var lauf = el("path", { d: dGesamt, class: "route-laufweg" });
+        svg.appendChild(lauf);
+        var punkt = el("circle", { r: 6, class: "route-geher" });
+        var motion = document.createElementNS(NS, "animateMotion");
+        motion.setAttribute("dur", Math.max(4, route.knoten.length * 1.4) + "s");
+        motion.setAttribute("repeatCount", "indefinite");
+        motion.setAttribute("path", dGesamt);
+        punkt.appendChild(motion);
+        svg.appendChild(punkt);
+      }
+    }
+
+    box.appendChild(svg);
+
+    renderLegende(kanten);
+    wendeAnsichtAn(svg, layout);
+    initInteraktion(box, svg, layout, kanten, knotenZuKapitel);
+  };
+
   function renderLegende(kanten) {
     var box = document.getElementById("karten-legende");
     box.innerHTML = "";
@@ -101,7 +316,7 @@
     });
     var titel = document.createElement("span");
     titel.className = "legende-titel";
-    titel.textContent = "Verbindungen:";
+    titel.textContent = "Wege:";
     box.appendChild(titel);
     Object.keys(benutzt).forEach(function (name) {
       var chip = document.createElement("span");
@@ -115,154 +330,18 @@
     });
   }
 
-  App.renderKarte = function (norm, aktivesKapitel, routeId, kpisAn) {
-    var box = document.getElementById("karte-container");
-    box.innerHTML = "";
-    if (!norm || !norm.karte) return;
-
-    var knoten = knotenById(norm);
-    var kapitel = kapitelById(norm);
-    var kanten = norm.karte.kanten || [];
-    var routenDef = norm.karte.routen || [];
-    var route = null;
-    if (routeId) {
-      for (var i = 0; i < routenDef.length; i++) {
-        if (routenDef[i].id === routeId) route = routenDef[i];
-      }
-    }
-
-    var aktivKnotenId = null;
-    if (aktivesKapitel) {
-      for (var j = 0; j < (norm.karte.knoten || []).length; j++) {
-        if (norm.karte.knoten[j].kapitelId === aktivesKapitel) aktivKnotenId = norm.karte.knoten[j].id;
-      }
-    }
-
-    var routeKnotenSet = {};
-    var routePaarSet = {};
-    var routeNummer = {};
-    if (route) {
-      (route.knoten || []).forEach(function (kid, idx) { routeKnotenSet[kid] = true; routeNummer[kid] = idx + 1; });
-      (route.paare || []).forEach(function (p) { routePaarSet[p[0] + "->" + p[1]] = true; });
-    }
-
-    var nachbarn = {};
-    if (aktivKnotenId) {
-      kanten.forEach(function (k) {
-        if (k.von === aktivKnotenId) { nachbarn[k.zu] = true; nachbarn[k.von] = true; }
-        if (k.zu === aktivKnotenId) { nachbarn[k.zu] = true; nachbarn[k.von] = true; }
-      });
-    }
-
-    var svg = el("svg", { viewBox: "0 0 " + BREITE + " " + HOEHE, role: "img",
-      "aria-label": "Landkarte der Norm " + norm.name });
-
-    (norm.karte.zonen || []).forEach(function (z) {
-      var r = z.rect;
-      svg.appendChild(el("rect", { x: r[0], y: r[1], width: r[2], height: r[3],
-        fill: z.fuellung, stroke: z.farbe, "stroke-width": 1.5, class: "zone-rect" }));
-      svg.appendChild(el("text", { x: r[0] + 10, y: r[1] + 20, class: "zone-label", fill: z.farbe }, z.name));
-    });
-
-    var labels = [];
-    kanten.forEach(function (k) {
-      var a = knoten[k.von], b = knoten[k.zu];
-      if (!a || !b) return;
-      var kante = el("path", { d: kurve(a, b), class: "kante" });
-      var typ = kantenTyp(k.label);
-      kante.setAttribute("stroke", typ.farbe);
-      kante.dataset.von = k.von;
-      kante.dataset.zu = k.zu;
-
-      var istRoute = routePaarSet[k.von + "->" + k.zu] || routePaarSet[k.zu + "->" + k.von];
-      var istAktiv = aktivKnotenId && (k.von === aktivKnotenId || k.zu === aktivKnotenId);
-      var istDim = (aktivKnotenId && !istAktiv) || (route && !istRoute);
-
-      if (istRoute && route) {
-        kante.classList.add("is-route");
-        if (App.routeLaueft) kante.classList.add("is-route-stopp");
-      }
-      if (istAktiv && !route) kante.classList.add("is-aktiv");
-      if (istDim) kante.classList.add("is-dim");
-
-      var idx = labels.length;
-      var anteil = 0.5 + ((idx % 3) - 1) * 0.16;
-      var punkt = kurvenPunkt(a, b, anteil);
-      var lx = punkt.x, ly = punkt.y - 7;
-      var label = el("text", { x: lx, y: ly,
-        class: "kante-label" + (istRoute && route ? " is-route" : "") }, k.label || "");
-      label.dataset.von = k.von;
-      label.dataset.zu = k.zu;
-      label.setAttribute("hidden", "hidden");
-      if (istAktiv || istRoute) {
-        label.removeAttribute("hidden");
-        label.classList.add("sichtbar");
-      }
-      labels.push({ label: label, kante: k });
-
-      svg.appendChild(kante);
-      svg.appendChild(label);
-    });
-
-    (norm.karte.knoten || []).forEach(function (kn) {
-      var kap = kapitel[kn.kapitelId];
-      if (!kap) return;
-      var gruppe = el("g", { class: "knoten", tabindex: "0", role: "button",
-        "aria-label": kap.ref + " " + kap.titel });
-      gruppe.dataset.knotenId = kn.id;
-      var istDim = (aktivKnotenId && kn.id !== aktivKnotenId && !nachbarn[kn.id]) ||
-                   (route && !routeKnotenSet[kn.id]);
-      if (istDim) gruppe.classList.add("is-dim");
-      if (kn.id === aktivKnotenId) gruppe.classList.add("is-aktiv");
-
-      gruppe.appendChild(el("circle", { cx: kn.x, cy: kn.y, r: KNOTEN_R,
-        class: "knoten-kreis", stroke: norm.farbe }));
-      gruppe.appendChild(el("text", { x: kn.x, y: kn.y, class: "knoten-ref" }, kap.ref));
-      var zeilen = titelZeilen(kap.titel, 18);
-      zeilen.forEach(function (z, zi) {
-        gruppe.appendChild(el("text", { x: kn.x, y: kn.y + KNOTEN_R + 12 + zi * 12,
-          class: "knoten-titel" }, z));
-      });
-
-      if (routeNummer[kn.id]) {
-        gruppe.appendChild(el("circle", { cx: kn.x + KNOTEN_R - 2, cy: kn.y - KNOTEN_R + 2, r: 9, class: "routen-nummer-kreis" }));
-        gruppe.appendChild(el("text", { x: kn.x + KNOTEN_R - 2, y: kn.y - KNOTEN_R + 2, class: "routen-nummer" }, String(routeNummer[kn.id])));
-      }
-
-      if (kpisAn && kap.kpis && kap.kpis.length) {
-        gruppe.appendChild(el("rect", { x: kn.x - KNOTEN_R - 4, y: kn.y - KNOTEN_R - 18,
-          width: 30, height: 14, class: "kpi-badge-bg" }));
-        gruppe.appendChild(el("text", { x: kn.x - KNOTEN_R + 11, y: kn.y - KNOTEN_R - 10,
-          class: "kpi-badge" }, "KPI"));
-      }
-
-      function oeffnen() { App.selectKapitel(kn.kapitelId); }
-      gruppe.addEventListener("click", oeffnen);
-      gruppe.addEventListener("keydown", function (ev) {
-        if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); oeffnen(); }
-      });
-      svg.appendChild(gruppe);
-    });
-
-    box.appendChild(svg);
-
-    renderLegende(kanten);
-    wendeAnsichtAn(svg);
-    initInteraktion(box, svg, kanten, knoten);
-  };
-
-  function initInteraktion(box, svg, kanten, knoten) {
+  function initInteraktion(box, svg, layout, kanten, knotenZuKapitel) {
     function zeige(hash) {
       svg.querySelectorAll(".kante").forEach(function (p) {
-        p.classList.toggle("is-hover", !!(hash[p.dataset.von] || hash[p.dataset.zu]));
+        p.classList.toggle("is-hover", !!(hash[p.dataset.kapitelA] || hash[p.dataset.kapitelB]));
       });
       svg.querySelectorAll(".kante-label").forEach(function (l) {
-        var ist = hash[l.dataset.von] || hash[l.dataset.zu];
+        var ist = hash[l.dataset.kapitelA] || hash[l.dataset.kapitelB];
         if (ist) l.removeAttribute("hidden");
         else if (!l.classList.contains("sichtbar")) l.setAttribute("hidden", "hidden");
       });
-      svg.querySelectorAll(".knoten").forEach(function (g) {
-        g.classList.toggle("is-hover", !!hash[g.dataset.knotenId]);
+      svg.querySelectorAll(".raum").forEach(function (g) {
+        g.classList.toggle("is-hover", !!hash[g.dataset.kapitelId]);
       });
     }
     function verstecke() {
@@ -272,13 +351,14 @@
       });
     }
 
-    svg.querySelectorAll(".knoten").forEach(function (g) {
+    svg.querySelectorAll(".raum").forEach(function (g) {
       g.addEventListener("mouseenter", function () {
         var hash = {};
-        hash[g.dataset.knotenId] = true;
+        hash[g.dataset.kapitelId] = true;
         kanten.forEach(function (k) {
-          if (k.von === g.dataset.knotenId || k.zu === g.dataset.knotenId) {
-            hash[k.von] = true; hash[k.zu] = true;
+          var ka = knotenZuKapitel[k.von], kb = knotenZuKapitel[k.zu];
+          if (ka === g.dataset.kapitelId || kb === g.dataset.kapitelId) {
+            hash[ka] = true; hash[kb] = true;
           }
         });
         zeige(hash);
@@ -286,9 +366,10 @@
       g.addEventListener("mouseleave", verstecke);
     });
 
+    /* Pan: Maus ziehen, Touch wischen; Zoom: Rad, Pinch, Doppelklick */
     var ziehen = false, start = null, startAnsicht = null;
     box.addEventListener("mousedown", function (ev) {
-      if (ev.target.closest && ev.target.closest(".knoten")) return;
+      if (ev.target.closest && ev.target.closest(".raum")) return;
       ziehen = true;
       box.classList.add("wird-gezogen");
       start = { x: ev.clientX, y: ev.clientY };
@@ -299,7 +380,7 @@
       var skala = BREITE / ansicht.f / box.clientWidth;
       ansicht.x = startAnsicht.x - (ev.clientX - start.x) * skala;
       ansicht.y = startAnsicht.y - (ev.clientY - start.y) * skala;
-      wendeAnsichtAn(svg);
+      wendeAnsichtAn(svg, layout);
     });
     window.addEventListener("mouseup", function () {
       ziehen = false;
@@ -311,16 +392,21 @@
       zoome(ev.deltaY < 0 ? 1.15 : 1 / 1.15);
     }, { passive: false });
 
+    box.addEventListener("dblclick", function (ev) {
+      if (ev.target.closest && ev.target.closest(".raum")) return;
+      zoome(ev.shiftKey ? 1 / 1.6 : 1.6);
+    });
+
     var touchStart = null;
     box.addEventListener("touchstart", function (ev) {
       if (ev.touches.length === 1) {
         touchStart = { modus: "pan", x: ev.touches[0].clientX, y: ev.touches[0].clientY,
-          ax: ansicht.x, ay: ansicht.y, dist: 0, af: 1 };
+          ax: ansicht.x, ay: ansicht.y, dist: 0, af: ansicht.f };
       } else if (ev.touches.length === 2) {
         var dx = ev.touches[0].clientX - ev.touches[1].clientX;
         var dy = ev.touches[0].clientY - ev.touches[1].clientY;
-        touchStart = { modus: "pinch", dist: Math.sqrt(dx * dx + dy * dy),
-          af: ansicht.f, x: 0, y: 0, ax: ansicht.x, ay: ansicht.y };
+        touchStart = { modus: "pinch", dist: Math.sqrt(dx * dx + dy * dy), af: ansicht.f,
+          x: 0, y: 0, ax: ansicht.x, ay: ansicht.y };
       }
     }, { passive: true });
     box.addEventListener("touchmove", function (ev) {
@@ -330,14 +416,15 @@
         var skala = BREITE / ansicht.f / box.clientWidth;
         ansicht.x = touchStart.ax - (ev.touches[0].clientX - touchStart.x) * skala;
         ansicht.y = touchStart.ay - (ev.touches[0].clientY - touchStart.y) * skala;
-        wendeAnsichtAn(svg);
+        wendeAnsichtAn(svg, layout);
       } else if (touchStart.modus === "pinch" && ev.touches.length === 2) {
         var dx2 = ev.touches[0].clientX - ev.touches[1].clientX;
         var dy2 = ev.touches[0].clientY - ev.touches[1].clientY;
         var dist = Math.sqrt(dx2 * dx2 + dy2 * dy2);
         if (dist > 0 && touchStart.dist > 0) {
           ansicht.f = Math.min(4, Math.max(0.6, touchStart.af * (dist / touchStart.dist)));
-          wendeAnsichtAn(svg);
+          zielF = ansicht.f;
+          wendeAnsichtAn(svg, layout);
         }
       }
     }, { passive: false });
@@ -350,7 +437,7 @@
       else if (ev.key === "ArrowRight") { ansicht.x -= schritt; neu = true; }
       else if (ev.key === "ArrowUp") { ansicht.y += schritt; neu = true; }
       else if (ev.key === "ArrowDown") { ansicht.y -= schritt; neu = true; }
-      if (neu) { ev.preventDefault(); wendeAnsichtAn(svg); }
+      if (neu) { ev.preventDefault(); wendeAnsichtAn(svg, layout); }
     });
 
     function zoome(faktor) {
@@ -364,18 +451,14 @@
           } else {
             zoomRaf = requestAnimationFrame(schritt);
           }
-          wendeAnsichtAn(svg);
+          wendeAnsichtAn(svg, layout);
         });
       }
     }
     App.zoomKarte = zoome;
 
-    document.getElementById("zoom-rein").addEventListener("click", function () { zoome(1.25); });
-    document.getElementById("zoom-raus").addEventListener("click", function () { zoome(0.8); });
-    document.getElementById("zoom-reset").addEventListener("click", function () {
-      zielF = 1;
-      App.resetAnsicht(svg);
-      if (typeof App.toast === "function") App.toast("Ansicht zurückgesetzt");
+    window.addEventListener("karte-ansicht-reset", function () {
+      wendeAnsichtAn(svg, layout);
     });
   }
 
@@ -383,7 +466,6 @@
     zielF = 1;
     ansicht = { x: 0, y: 0, f: 1 };
   });
-
   window.addEventListener("kapitel-gewaehlt", function (ev) {
     App.renderKarte(ev.detail.norm, ev.detail.kapitel ? ev.detail.kapitel.id : null,
       App.karte.route, App.karte.kpis);

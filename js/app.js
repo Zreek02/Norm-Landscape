@@ -51,8 +51,8 @@
 
   App.getNorm = function (id) { return App.normen[id] || null; };
 
-  function normFarbeSetzen(norm) {
-    document.documentElement.style.setProperty("--norm-farbe", norm.farbe || "#1d4ed8");
+  function normFarbeSetzen() {
+    document.documentElement.style.setProperty("--norm-farbe", "#4f46e5");
   }
 
   App.showNorm = function (normId, kapitelId, routeId) {
@@ -67,7 +67,7 @@
     App.aktiveNorm = norm;
     App.karte.route = routeId || null;
     App.kpisAn(App.karte.kpis);
-    normFarbeSetzen(norm);
+    normFarbeSetzen();
 
     document.getElementById("norm-einleitung").textContent = norm.einleitung;
     document.title = "Normen-Atlas – " + norm.name;
@@ -155,11 +155,11 @@
   };
 
   var NETZ_POSITIONEN = {
-    iso9001: [400, 300],
-    iso27001: [720, 180],
-    iso27701: [830, 470],
-    iso14001: [160, 560],
-    iso45001: [460, 650]
+    iso9001: [330, 300],
+    iso27001: [680, 170],
+    iso27701: [760, 500],
+    iso14001: [180, 580],
+    iso45001: [470, 660]
   };
 
   App.renderNetz = function () {
@@ -178,35 +178,45 @@
     (App.verbindungen.kanten || []).forEach(function (k) {
       var a = NETZ_POSITIONEN[k.von], b = NETZ_POSITIONEN[k.zu];
       if (!a || !b) return;
-      var mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2 - 10;
-      svg.appendChild(el("path", { d: "M" + a[0] + " " + a[1] + " L" + b[0] + " " + b[1],
+      var mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+      var biege = Math.min(70, Math.abs(b[0] - a[0]) * 0.18) * (mx > 500 ? 1 : -1);
+      var cy = my + biege;
+      svg.appendChild(el("path", {
+        d: "M" + a[0] + " " + a[1] + " Q" + mx + " " + cy + " " + b[0] + " " + b[1],
         stroke: k.farbe, "stroke-width": 3, fill: "none" }));
-      var label = el("text", { x: mx, y: my, class: "kante-label", fill: k.farbe }, k.label);
-      var words = k.label.split(" ");
+
+      var words = (k.label || "").split(" ");
       var zeilen = [], cur = "";
       words.forEach(function (w) {
-        if ((cur + " " + w).trim().length <= 28) cur = (cur ? cur + " " : "") + w;
+        if ((cur + " " + w).trim().length <= 30) cur = (cur ? cur + " " : "") + w;
         else { zeilen.push(cur); cur = w; }
       });
       zeilen.push(cur);
-      zeilen.slice(0, 3).forEach(function (z, i) {
-        var t = el("text", { x: mx, y: my + i * 12 - (zeilen.length - 1) * 6, class: "kante-label", fill: k.farbe }, z);
-        svg.appendChild(t);
+      var nZeilen = Math.min(3, zeilen.length);
+      zeilen.slice(0, nZeilen).forEach(function (z, i) {
+        var y = cy + (i - (nZeilen - 1) / 2) * 13 + 22;
+        svg.appendChild(el("text", { x: mx, y: y, class: "kante-label", fill: k.farbe,
+          "text-anchor": "middle" }, z));
       });
-      void label;
     });
 
     Object.keys(App.normen).forEach(function (id) {
       var norm = App.normen[id];
       var pos = NETZ_POSITIONEN[id] || [500, 400];
       var x = pos[0], y = pos[1];
-      var g = el("g", { class: "knoten", tabindex: "0", role: "button",
+      var g = el("g", { class: "knoten netz-knoten", tabindex: "0", role: "button",
         "aria-label": norm.name + " öffnen" });
-      g.appendChild(el("rect", { x: x - 90, y: y - 26, width: 180, height: 52,
-        fill: norm.farbe, stroke: "#0f172a", "stroke-width": 1.5, class: "netz-kachel" }));
-      g.appendChild(el("text", { x: x, y: y + 6, class: "netz-name",
-        "text-anchor": "middle", fill: "#ffffff" }, norm.name));
-      function oeffnen() { App.showNorm(id, null, null); }
+      g.appendChild(el("rect", { x: x - 105, y: y - 30, width: 210, height: 60,
+        fill: "#0f172a", stroke: norm.farbe, "stroke-width": 4, class: "netz-kachel" }));
+      g.appendChild(el("rect", { x: x - 105, y: y - 30, width: 8, height: 60,
+        fill: norm.farbe }));
+      g.appendChild(el("text", { x: x + 8, y: y - 6, class: "netz-name", fill: "#ffffff" }, norm.name));
+      g.appendChild(el("text", { x: x + 8, y: y + 14, class: "netz-unterzeile", fill: "#94a3b8" },
+        norm.kapitel.length + " Kapitel"));
+      function oeffnen() {
+        App.showNorm(id, null, null);
+        App.ansichtWechseln("karte");
+      }
       g.addEventListener("click", oeffnen);
       g.addEventListener("keydown", function (ev) {
         if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); oeffnen(); }
@@ -214,141 +224,10 @@
       svg.appendChild(g);
     });
 
-    svg.appendChild(el("text", { x: 30, y: 760, class: "zone-label", fill: "#475569" },
-      "Klick auf eine Norm-Kachel öffnet deren Landkarte – die Farben der Linien kennzeichnen die Art der Verbindung."));
+    svg.appendChild(el("text", { x: 30, y: 770, class: "zone-label", fill: "#475569" },
+      "Klick auf eine Norm-Kachel öffnet deren Gebäude-Karte – die Linienfarben kennzeichnen die Art der Verbindung."));
     box.appendChild(svg);
   };
-
-  App.kpisAn = function (an) {
-    App.karte.kpis = !!an;
-    var btn = document.getElementById("kpi-btn");
-    if (btn) btn.setAttribute("aria-pressed", an ? "true" : "false");
-    window.dispatchEvent(new CustomEvent("kpis-geaendert", { detail: { an: !!an } }));
-  };
-
-  App.deepLinkKopieren = function () {
-    var text = location.href;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () {
-        App.toast("Deep-Link kopiert: " + (location.hash || "#"));
-      }, function () { App.toast("Kopieren nicht möglich"); });
-    } else {
-      App.toast("Deep-Link: " + text);
-    }
-  };
-
-  function findKapitel(norm, kapitelId) {
-    if (!norm) return null;
-    for (var i = 0; i < norm.kapitel.length; i++) {
-      if (norm.kapitel[i].id === kapitelId) return norm.kapitel[i];
-    }
-    return null;
-  }
-
-  function findRoute(norm, routeId) {
-    if (!norm || !norm.karte.routen) return null;
-    for (var i = 0; i < norm.karte.routen.length; i++) {
-      if (norm.karte.routen[i].id === routeId) return norm.karte.routen[i];
-    }
-    return null;
-  }
-  App.findKapitel = findKapitel;
-  App.findRoute = findRoute;
-
-  function setHash(normId, kapitelId, routeId) {
-    var parts = [normId];
-    if (routeId) parts.push("route", routeId);
-    else if (kapitelId) parts.push(kapitelId);
-    var neu = "#" + parts.join("/");
-    if (location.hash !== neu) {
-      App.hashStill = true;
-      history.replaceState(null, "", neu);
-    }
-  }
-
-  function parseHash() {
-    var h = location.hash.replace(/^#/, "");
-    if (!h) return null;
-    var parts = h.split("/");
-    if (parts.length >= 3 && parts[1] === "route") {
-      return { norm: parts[0], route: parts[2], kapitel: null };
-    }
-    return { norm: parts[0], kapitel: parts[1] || null, route: null };
-  }
-
-  function renderTabs(aktiveId) {
-    var nav = document.getElementById("norm-tabs");
-    nav.innerHTML = "";
-    Object.keys(App.normen).forEach(function (id) {
-      var norm = App.normen[id];
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "norm-tab" + (id === aktiveId ? " is-aktiv" : "");
-      b.textContent = norm.name;
-      b.setAttribute("aria-pressed", id === aktiveId ? "true" : "false");
-      b.addEventListener("click", function () {
-        App.showNorm(id, null, null);
-      });
-      nav.appendChild(b);
-    });
-  }
-
-  function renderRouten(norm) {
-    var box = document.getElementById("routen-chips");
-    box.innerHTML = "";
-    var autoplayBtn = document.getElementById("route-autoplay");
-    var routen = norm.karte.routen || [];
-    autoplayBtn.hidden = !App.karte.route || !routen.length;
-    routen.forEach(function (r) {
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "routen-chip" + (App.karte.route === r.id ? " is-aktiv" : "");
-      b.textContent = r.name;
-      b.setAttribute("aria-pressed", App.karte.route === r.id ? "true" : "false");
-      b.addEventListener("click", function () {
-        App.selectRoute(App.karte.route === r.id ? null : r.id);
-      });
-      box.appendChild(b);
-    });
-  }
-
-  function renderBaum(norm) {
-    var box = document.getElementById("baum-container");
-    box.innerHTML = "";
-    if (!norm) return;
-    (norm.karte.zonen || []).forEach(function (zone) {
-      var kap = norm.kapitel.filter(function (k) { return k.zone === zone.id; });
-      if (!kap.length) return;
-      var sec = document.createElement("section");
-      sec.className = "baum-zone";
-      var h = document.createElement("h3");
-      h.className = "baum-zone-titel";
-      h.textContent = zone.name;
-      sec.appendChild(h);
-      var ul = document.createElement("ul");
-      ul.className = "baum-liste";
-      kap.forEach(function (k) {
-        var li = document.createElement("li");
-        li.className = "baum-eintrag" + (App.aktivesKapitel === k.id ? " is-aktiv" : "");
-        var b = document.createElement("button");
-        b.type = "button";
-        var ref = document.createElement("span");
-        ref.className = "baum-ref";
-        ref.textContent = k.ref;
-        var titel = document.createElement("span");
-        titel.textContent = k.titel;
-        b.appendChild(ref);
-        b.appendChild(titel);
-        b.addEventListener("click", function () {
-          App.selectKapitel(k.id);
-        });
-        li.appendChild(b);
-        ul.appendChild(li);
-      });
-      sec.appendChild(ul);
-      box.appendChild(sec);
-    });
-  }
 
   var sucheTimer = null;
   function suche(text) {
