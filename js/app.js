@@ -229,6 +229,24 @@
     box.appendChild(svg);
   };
 
+  App.kpisAn = function (an) {
+    App.karte.kpis = !!an;
+    var btn = document.getElementById("kpi-btn");
+    if (btn) btn.setAttribute("aria-pressed", an ? "true" : "false");
+    window.dispatchEvent(new CustomEvent("kpis-geaendert", { detail: { an: !!an } }));
+  };
+
+  App.deepLinkKopieren = function () {
+    var text = location.href;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        App.toast("Deep-Link kopiert: " + (location.hash || "#"));
+      }, function () { App.toast("Kopieren nicht möglich"); });
+    } else {
+      App.toast("Deep-Link: " + text);
+    }
+  };
+
   function findKapitel(norm, kapitelId) {
     if (!norm) return null;
     for (var i = 0; i < norm.kapitel.length; i++) {
