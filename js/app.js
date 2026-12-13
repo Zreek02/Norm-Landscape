@@ -229,6 +229,122 @@
     box.appendChild(svg);
   };
 
+  function findKapitel(norm, kapitelId) {
+    if (!norm) return null;
+    for (var i = 0; i < norm.kapitel.length; i++) {
+      if (norm.kapitel[i].id === kapitelId) return norm.kapitel[i];
+    }
+    return null;
+  }
+
+  function findRoute(norm, routeId) {
+    if (!norm || !norm.karte.routen) return null;
+    for (var i = 0; i < norm.karte.routen.length; i++) {
+      if (norm.karte.routen[i].id === routeId) return norm.karte.routen[i];
+    }
+    return null;
+  }
+  App.findKapitel = findKapitel;
+  App.findRoute = findRoute;
+
+  function setHash(normId, kapitelId, routeId) {
+    var parts = [normId];
+    if (routeId) parts.push("route", routeId);
+    else if (kapitelId) parts.push(kapitelId);
+    var neu = "#" + parts.join("/");
+    if (location.hash !== neu) {
+      App.hashStill = true;
+      history.replaceState(null, "", neu);
+    }
+  }
+
+  function parseHash() {
+    var h = location.hash.replace(/^#/, "");
+    if (!h) return null;
+    var parts = h.split("/");
+    if (parts.length >= 3 && parts[1] === "route") {
+      return { norm: parts[0], route: parts[2], kapitel: null };
+    }
+    return { norm: parts[0], kapitel: parts[1] || null, route: null };
+  }
+
+  function renderTabs(aktiveId) {
+    var nav = document.getElementById("norm-tabs");
+    nav.innerHTML = "";
+    Object.keys(App.normen).forEach(function (id) {
+      var norm = App.normen[id];
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "norm-tab" + (id === aktiveId ? " is-aktiv" : "");
+      b.textContent = norm.name;
+      b.setAttribute("aria-pressed", id === aktiveId ? "true" : "false");
+      b.addEventListener("click", function () {
+        App.showNorm(id, null, null);
+      });
+      nav.appendChild(b);
+    });
+  }
+
+  function renderRouten(norm) {
+    var box = document.getElementById("routen-chips");
+    box.innerHTML = "";
+    var autoplayBtn = document.getElementById("route-autoplay");
+    var routen = norm.karte.routen || [];
+    autoplayBtn.hidden = !App.karte.route || !routen.length;
+    routen.forEach(function (r) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "routen-chip" + (App.karte.route === r.id ? " is-aktiv" : "");
+      b.textContent = r.name;
+      b.setAttribute("aria-pressed", App.karte.route === r.id ? "true" : "false");
+      b.addEventListener("click", function () {
+        App.selectRoute(App.karte.route === r.id ? null : r.id);
+      });
+      box.appendChild(b);
+    });
+  }
+
+  function renderBaum(norm) {
+    var box = document.getElementById("baum-container");
+    box.innerHTML = "";
+    if (!norm) return;
+    (norm.karte.zonen || []).forEach(function (zone) {
+      var kap = norm.kapitel.filter(function (k) { return k.zone === zone.id; });
+      if (!kap.length) return;
+      var sec = document.createElement("section");
+      sec.className = "baum-zone";
+      var h = document.createElement("h3");
+      h.className = "baum-zone-titel";
+      var zst = App.zonenStil(zone.name);
+      h.style.background = zst.farbe;
+      h.style.color = "#ffffff";
+      h.textContent = zone.name;
+      sec.appendChild(h);
+      var ul = document.createElement("ul");
+      ul.className = "baum-liste";
+      kap.forEach(function (k) {
+        var li = document.createElement("li");
+        li.className = "baum-eintrag" + (App.aktivesKapitel === k.id ? " is-aktiv" : "");
+        var b = document.createElement("button");
+        b.type = "button";
+        var ref = document.createElement("span");
+        ref.className = "baum-ref";
+        ref.textContent = k.ref;
+        var titel = document.createElement("span");
+        titel.textContent = k.titel;
+        b.appendChild(ref);
+        b.appendChild(titel);
+        b.addEventListener("click", function () {
+          App.selectKapitel(k.id);
+        });
+        li.appendChild(b);
+        ul.appendChild(li);
+      });
+      sec.appendChild(ul);
+      box.appendChild(sec);
+    });
+  }
+
   var sucheTimer = null;
   function suche(text) {
     clearTimeout(sucheTimer);
