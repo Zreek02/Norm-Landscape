@@ -69,9 +69,21 @@ minimal gehaltene Beispiel-Norm mit drei Kapiteln als Vorlage.
 
 ## Deep-Links
 
-- `#9001/k7-2` – Kapitel 7.2 der ISO 9001 (ID des Kapitels)
+- `#9001/kapitel-7-2` – Kapitel 7.2 der ISO 9001 (ID des Kapitels)
 - `#27001/route/mitarbeiter` – Route „Mitarbeiter-Reise“ der ISO 27001
 - Der Zurück-Button des Browsers funktioniert (History-API).
+- Der Button „Link kopieren“ im Detailpanel kopiert den Deep-Link des aktuellen Kapitels.
+
+## Bedienung & UI
+
+- **Pan & Zoom**: Karte mit der Maus ziehen, mit dem Mausrad zoomen, Buttons +/−/⟲ oben rechts.
+- **Hover-Vorschau**: Maus über einen Knoten zeigt sofort dessen Verbindungen und Kantentexte, ohne Klick.
+- **Routen-Autoplay**: Route wählen, dann „Route abspielen“ – die Schritte laufen automatisch mit animierten Wegkanten durch.
+- **KPI-Schicht**: Button „KPIs einblenden“ setzt Badges auf alle Knoten mit Messgrößen.
+- **Suche**: Taste `/` springt ins Suchfeld, `Escape` schließt die Treffer; Suche filtert über Titel, Kernaussage, KPIs und Auditfragen aller Normen.
+- **Normfarbe**: Kopfleiste, Markenzeichen und Akzente übernehmen die Farbe der aktiven Norm.
+- **Sticky-Detailpanel**: Das Detailpanel scrollt unabhängig und bleibt beim Kartennavigieren sichtbar; auf Mobile stapelt es unter der Karte.
+- Bedienung vollständig per Tastatur (Tabs, Knoten mit Tab/Enter, sichtbare Fokusränder).
 
 ## Status (Abnahme)
 
