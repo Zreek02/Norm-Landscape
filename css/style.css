@@ -431,3 +431,35 @@ details[open] > .detail-summary::after { transform: rotate(0deg); }
 
 .versions-zeile { margin-top: 0.3rem; font-size: 0.75rem; color: #94a3b8; }
 .versions-zeile span { font-weight: 700; color: #64748b; }
+
+/* === Route-Stepper (schwebende Leiste) === */
+.route-leiste {
+  position: fixed; bottom: 1.1rem; left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 0; z-index: 280;
+  background: var(--farbe-kopf); color: #fff; padding: 0;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.35);
+  animation: toast-weich 220ms var(--transition-weich) both;
+  max-width: min(92vw, 640px);
+}
+.route-btn {
+  border: 0; background: transparent; color: #e2e8f0; padding: 0.6rem 0.8rem;
+  font-size: 0.95rem; cursor: pointer;
+  transition: background var(--transition), color var(--transition);
+}
+.route-btn:hover { background: #334155; color: #fff; }
+.route-btn-breit { font-weight: 700; border-left: 1px solid #334155; border-right: 1px solid #334155; }
+.route-ende:hover { background: #b91c1c; color: #fff; }
+.route-status { padding: 0.6rem 0.9rem; font-size: 0.85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* === HLS-Vergleich === */
+.vergleich-select {
+  appearance: none; -webkit-appearance: none;
+  background-image: none; text-overflow: ellipsis; max-width: 220px;
+}
+.raum.is-gemeinsam .raum-flaeche { stroke: #10b981; stroke-width: 3.5; }
+.raum.is-spezifisch .raum-flaeche { stroke: #f59e0b; stroke-width: 3.5; stroke-dasharray: 7 4; }
+
+@media (max-width: 700px) {
+  .route-status { max-width: 40vw; }
+  .vergleich-select { max-width: 150px; }
+}

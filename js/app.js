@@ -102,41 +102,94 @@
       detail: { norm: norm, route: routeId ? findRoute(norm, routeId) : null }
     }));
     setHash(norm.id, App.aktivesKapitel, routeId);
+    if (routeId) App.routeStart(false);
+    else App.routeEnde();
   };
 
-  App.autoplayStart = function () {
-    var norm = App.aktiveNorm;
-    var route = App.karte.route ? findRoute(norm, App.karte.route) : null;
-    if (!route || !route.knoten || !route.knoten.length) return;
-    var knotenListe = route.knoten.slice();
-    var knotenMap = {};
-    (norm.karte.knoten || []).forEach(function (kn) { knotenMap[kn.id] = kn; });
-    var idx = 0;
-    App.routeLaueft = true;
-    var btn = document.getElementById("route-autoplay");
-    btn.textContent = "Route pausieren";
-    btn.classList.add("is-aktiv");
+  /* Interaktiver Route-Stepper: Vor/Zurück/Pause/Ende */
+  App._routeIdx = 0;
 
-    function schritt() {
-      var kn = knotenMap[knotenListe[idx]];
-      if (kn) App.selectKapitel(kn.kapitelId);
-      idx++;
-      if (idx >= knotenListe.length) {
-        App.autoplayStop();
+  function routeKnotenZuKapitel(route, idx) {
+    var norm = App.aktiveNorm;
+    var kid = route.knoten[idx];
+    var kn = (norm.karte.knoten || []).filter(function (k) { return k.id === kid; })[0];
+    return kn ? App.findKapitel(norm, kn.kapitelId) : null;
+  }
+
+  function routeSchrittAnzeigen() {
+    var route = App.karte.route ? findRoute(App.aktiveNorm, App.karte.route) : null;
+    if (!route) return;
+    var kap = routeKnotenZuKapitel(route, App._routeIdx || 0);
+    if (kap) App.selectKapitel(kap.id);
+    var status = document.getElementById("route-status");
+    var toggle = document.getElementById("route-toggle");
+    if (status) status.textContent = "Schritt " + ((App._routeIdx || 0) + 1) + " / " + route.knoten.length +
+      (kap ? ": " + kap.ref + " " + kap.titel : "");
+    if (toggle) toggle.textContent = App.routeLaueft ? "Pause" : "Abspielen";
+  }
+
+  function routeTimer() {
+    clearTimeout(App._autoplayTimer);
+    App._autoplayTimer = setTimeout(function () {
+      var route = App.karte.route ? findRoute(App.aktiveNorm, App.karte.route) : null;
+      if (!App.routeLaueft || !route) return;
+      if ((App._routeIdx || 0) + 1 >= route.knoten.length) {
+        App.routeLaueft = false;
         App.toast("Route abgeschlossen: " + route.name);
+        routeSchrittAnzeigen();
         return;
       }
-      App._autoplayTimer = setTimeout(schritt, 1400);
-    }
-    schritt();
+      App._routeIdx = (App._routeIdx || 0) + 1;
+      routeSchrittAnzeigen();
+      routeTimer();
+    }, 1600);
+  }
+
+  App.routeStart = function (autostart) {
+    var route = App.karte.route ? findRoute(App.aktiveNorm, App.karte.route) : null;
+    if (!route || !route.knoten || !route.knoten.length) return;
+    App._routeIdx = 0;
+    App.routeLaueft = !!autostart;
+    var bar = document.getElementById("route-leiste");
+    if (bar) bar.hidden = false;
+    routeSchrittAnzeigen();
+    if (App.routeLaueft) routeTimer();
   };
 
+  App.routeGehe = function (delta) {
+    var route = App.karte.route ? findRoute(App.aktiveNorm, App.karte.route) : null;
+    if (!route) return;
+    App.routeLaueft = false;
+    clearTimeout(App._autoplayTimer);
+    App._routeIdx = Math.min(route.knoten.length - 1, Math.max(0, (App._routeIdx || 0) + delta));
+    routeSchrittAnzeigen();
+  };
+
+  App.routeUmschalten = function () {
+    if (App.routeLaueft) {
+      App.routeLaueft = false;
+      clearTimeout(App._autoplayTimer);
+      routeSchrittAnzeigen();
+    } else {
+      App.routeLaueft = true;
+      routeSchrittAnzeigen();
+      routeTimer();
+    }
+  };
+
+  App.routeEnde = function () {
+    App.routeLaueft = false;
+    clearTimeout(App._autoplayTimer);
+    var bar = document.getElementById("route-leiste");
+    if (bar) bar.hidden = true;
+  };
+
+  App.autoplayStart = function () { App.routeStart(true); };
   App.autoplayStop = function () {
     App.routeLaueft = false;
     clearTimeout(App._autoplayTimer);
-    var btn = document.getElementById("route-autoplay");
-    btn.textContent = "Route abspielen";
-    btn.classList.remove("is-aktiv");
+    var toggle = document.getElementById("route-toggle");
+    if (toggle) toggle.textContent = "Abspielen";
   };
 
   App.ansichtWechseln = function (ansicht) {
@@ -234,6 +287,12 @@
     box.appendChild(svg);
   };
 
+  App.vergleichsNorm = null;
+  App.vergleichSetzen = function (normId) {
+    App.vergleichsNorm = normId || null;
+    window.dispatchEvent(new CustomEvent("vergleich-geaendert", { detail: { normId: App.vergleichsNorm } }));
+  };
+
   App.kpisAn = function (an) {
     App.karte.kpis = !!an;
     var btn = document.getElementById("kpi-btn");
@@ -291,9 +350,29 @@
     return { norm: parts[0], kapitel: parts[1] || null, route: null };
   }
 
+  function renderVergleich(aktiveId) {
+    var sel = document.getElementById("vergleich-select");
+    if (!sel) return;
+    sel.innerHTML = "";
+    var aus = document.createElement("option");
+    aus.value = "";
+    aus.textContent = "Vergleich: aus";
+    sel.appendChild(aus);
+    Object.keys(App.normen).forEach(function (id) {
+      if (id === aktiveId) return;
+      var o = document.createElement("option");
+      o.value = id;
+      o.textContent = "Vergleich mit " + App.normen[id].name;
+      sel.appendChild(o);
+    });
+    sel.value = App.vergleichsNorm && App.vergleichsNorm !== aktiveId ? App.vergleichsNorm : "";
+    sel.hidden = Object.keys(App.normen).length < 2;
+  }
+
   function renderTabs(aktiveId) {
     var nav = document.getElementById("norm-tabs");
     nav.innerHTML = "";
+    renderVergleich(aktiveId);
     Object.keys(App.normen).forEach(function (id) {
       var norm = App.normen[id];
       var b = document.createElement("button");
@@ -392,6 +471,11 @@
       });
     });
     window.dispatchEvent(new CustomEvent("suche-geaendert", { detail: { filter: filterEvent } }));
+    window.dispatchEvent(new CustomEvent("suche-fokus", { detail: {
+      treffer: treffer.slice(0, 5).map(function (t) {
+        return { normId: t.norm.id, kapitelId: t.kapitel.id, ref: t.kapitel.ref, titel: t.kapitel.titel };
+      })
+    } }));
     if (!treffer.length) {
       box.hidden = false;
       var p = document.createElement("p");
@@ -460,6 +544,18 @@
     document.getElementById("route-autoplay").addEventListener("click", function () {
       if (App.routeLaueft) App.autoplayStop();
       else App.autoplayStart();
+    });
+    document.getElementById("route-prev").addEventListener("click", function () { App.routeGehe(-1); });
+    document.getElementById("route-next").addEventListener("click", function () { App.routeGehe(1); });
+    document.getElementById("route-toggle").addEventListener("click", function () { App.routeUmschalten(); });
+    document.getElementById("route-close").addEventListener("click", function () {
+      App.routeEnde();
+      App.toast("Route beendet");
+    });
+    document.getElementById("vergleich-select").addEventListener("change", function (ev) {
+      App.vergleichSetzen(ev.target.value || null);
+      if (ev.target.value) App.toast("HLS-Vergleich mit " + App.normen[ev.target.value].name +
+        ": grün = gemeinsame Klauseln, bernstein = normspezifisch");
     });
 
     window.addEventListener("hashchange", function () {

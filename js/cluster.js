@@ -15,6 +15,8 @@
   var suchFilter = null;
 
   var GOLD = Math.PI * (3 - Math.sqrt(5));
+  var IS_TOUCH = window.matchMedia ? window.matchMedia("(pointer: coarse)").matches : false;
+  var vorschauId = null;
 
   function hash(s) {
     var h = 0;
@@ -180,6 +182,16 @@
       ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
       ctx.fillStyle = istHover ? "#ea580c" : stil.farbe;
       ctx.fill();
+      if (App.vergleichsNorm && App.vergleichsNorm !== norm.id && App.normen[App.vergleichsNorm]) {
+        var geteilt = App.normen[App.vergleichsNorm].kapitel.some(function (kk) {
+          return kk.ref === d.kapitel.ref;
+        });
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, r + 4, 0, Math.PI * 2);
+        ctx.strokeStyle = geteilt ? "#10b981" : "#f59e0b";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
       if (istHier || istHover || inRoute) {
         ctx.lineWidth = 3;
         ctx.strokeStyle = istHier ? "#0f172a" : (inRoute ? "#1d4ed8" : "#ea580c");
@@ -337,7 +349,16 @@
       ziehen = false;
       if (!bewegt && maus) {
         var getroffen = treffer(maus.x, maus.y);
-        if (getroffen) App.selectKapitel(getroffen.kapitel.id);
+        if (getroffen && IS_TOUCH && vorschauId !== getroffen.kapitel.id && App.aktivesKapitel !== getroffen.kapitel.id) {
+          vorschauId = getroffen.kapitel.id;
+          hover = getroffen;
+          if (typeof App.toast === "function") {
+            App.toast(getroffen.kapitel.ref + " " + getroffen.kapitel.titel + " \u2013 nochmal tippen f\u00fcr Details");
+          }
+        } else if (getroffen) {
+          vorschauId = null;
+          App.selectKapitel(getroffen.kapitel.id);
+        }
       }
     });
 
@@ -393,6 +414,18 @@
     window.addEventListener("suche-geaendert", function (ev) {
       suchFilter = ev.detail.filter || null;
     });
+    window.addEventListener("suche-fokus", function (ev) {
+      if (!aktiv || !ev.detail.treffer || !ev.detail.treffer.length) return;
+      var top = ev.detail.treffer[0];
+      if (top.normId !== App.aktiveNorm.id) return;
+      var d = docZu(top.kapitelId);
+      if (d) {
+        zielX = d.x;
+        zielY = d.y;
+        zielF = Math.max(zielF, 1.6);
+      }
+    });
+    window.addEventListener("vergleich-geaendert", function () { /* nächster Frame zeichnet neu */ });
   }
 
   if (document.readyState === "loading") {

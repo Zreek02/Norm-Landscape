@@ -136,6 +136,33 @@
     window.dispatchEvent(new CustomEvent("karte-ansicht-reset"));
   };
 
+  var IS_TOUCH = window.matchMedia ? window.matchMedia("(pointer: coarse)").matches : false;
+  var vorschauKapitel = null;
+
+  function kapitelText(norm, kapitelId) {
+    for (var i = 0; i < norm.kapitel.length; i++) {
+      if (norm.kapitel[i].id === kapitelId) return norm.kapitel[i];
+    }
+    return null;
+  }
+
+  function passtZuSuche(norm, kapitelId) {
+    if (!App.suchFilter) return true;
+    var k = kapitelText(norm, kapitelId);
+    if (!k) return true;
+    var text = (k.titel + " " + k.kernaussage + " " + (k.kpis || []).join(" ") + " " +
+      (k.auditfragen || []).join(" ")).toLowerCase();
+    return text.indexOf(App.suchFilter) !== -1;
+  }
+
+  function vergleichKlassen(norm, kapitel) {
+    if (!App.vergleichsNorm || App.vergleichsNorm === norm.id) return null;
+    var andere = App.normen[App.vergleichsNorm];
+    if (!andere) return null;
+    var geteilt = andere.kapitel.some(function (k) { return k.ref === kapitel.ref; });
+    return geteilt ? "is-gemeinsam" : "is-spezifisch";
+  }
+
   function zustandAnwenden(svg, norm, aktivesKapitel, route, knotenZuKapitel) {
     var routePaare = {}, routeKapitel = {};
     if (route) {
@@ -159,9 +186,17 @@
     }
     svg.querySelectorAll(".raum").forEach(function (g) {
       var id = g.dataset.kapitelId;
-      g.classList.toggle("is-dim", !!((aktivesKapitel && id !== aktivesKapitel && !nachbarn[id]) ||
+      var suchOk = App.suchFilter ? passtZuSuche(norm, id) : true;
+      g.classList.toggle("is-dim", !!(!suchOk ||
+        (aktivesKapitel && id !== aktivesKapitel && !nachbarn[id]) ||
         (route && !routeKapitel[id])));
       g.classList.toggle("is-aktiv", id === aktivesKapitel);
+      var kap = kapitelText(norm, id);
+      if (kap) {
+        var vkl = vergleichKlassen(norm, kap);
+        g.classList.toggle("is-gemeinsam", vkl === "is-gemeinsam");
+        g.classList.toggle("is-spezifisch", vkl === "is-spezifisch");
+      }
     });
     svg.querySelectorAll(".kante").forEach(function (p) {
       var ka = p.dataset.kapitelA, kb = p.dataset.kapitelB;
@@ -323,7 +358,16 @@
         raum.appendChild(el("text", { x: r.x + r.w - 25, y: r.y + 12, class: "kpi-badge" }, "KPI"));
       }
 
-      function oeffnen() { App.selectKapitel(k.id); }
+      function oeffnen() {
+        if (IS_TOUCH && vorschauKapitel !== k.id && App.aktivesKapitel !== k.id) {
+          vorschauKapitel = k.id;
+          zustandAnwenden(svg, norm, k.id, route, knotenZuKapitel);
+          App.toast(k.ref + " " + k.titel + " \u2013 nochmal tippen f\u00fcr Details");
+          return;
+        }
+        vorschauKapitel = null;
+        App.selectKapitel(k.id);
+      }
       raum.addEventListener("click", oeffnen);
       raum.addEventListener("keydown", function (ev) {
         if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); oeffnen(); }
@@ -531,8 +575,24 @@
     ansicht = { x: 0, y: 0, f: 1 };
   });
   window.addEventListener("kapitel-gewaehlt", function (ev) {
+    vorschauKapitel = null;
     App.renderKarte(ev.detail.norm, ev.detail.kapitel ? ev.detail.kapitel.id : null,
       App.karte.route, App.karte.kpis);
+  });
+  window.addEventListener("suche-geaendert", function (ev) {
+    App.suchFilter = ev.detail.filter || null;
+    if (letzterStand && App.aktiveNorm) {
+      zustandAnwenden(letzterStand.svg, App.aktiveNorm, App.aktivesKapitel,
+        App.karte.route ? App.findRoute(App.aktiveNorm, App.karte.route) : null,
+        letzterStand.knotenZuKapitel);
+    }
+  });
+  window.addEventListener("vergleich-geaendert", function () {
+    if (letzterStand && App.aktiveNorm) {
+      zustandAnwenden(letzterStand.svg, App.aktiveNorm, App.aktivesKapitel,
+        App.karte.route ? App.findRoute(App.aktiveNorm, App.karte.route) : null,
+        letzterStand.knotenZuKapitel);
+    }
   });
   window.addEventListener("route-gewaehlt", function (ev) {
     App.renderKarte(App.aktiveNorm, App.aktivesKapitel,

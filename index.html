@@ -41,6 +41,7 @@
       <div class="map-steuerung" id="map-steuerung">
         <div class="routen-chips" id="routen-chips" aria-label="Routen über die Landkarte"></div>
         <button type="button" id="route-autoplay" class="ctrl-btn" hidden>Route abspielen</button>
+        <select id="vergleich-select" class="ctrl-btn vergleich-select" aria-label="HLS-Normenvergleich"></select>
         <button type="button" id="kpi-btn" class="ctrl-btn" aria-pressed="false">KPIs einblenden</button>
 
       </div>
@@ -59,10 +60,18 @@
   </aside>
 </div>
 
-<div id="toast" class="toast" role="status" hidden></div>
+<div id="route-leiste" class="route-leiste" hidden>
+    <button type="button" id="route-prev" class="route-btn" aria-label="Vorheriger Schritt">&#9664;</button>
+    <span id="route-status" class="route-status">-</span>
+    <button type="button" id="route-toggle" class="route-btn route-btn-breit">Abspielen</button>
+    <button type="button" id="route-next" class="route-btn" aria-label="Nächster Schritt">&#9654;</button>
+    <button type="button" id="route-close" class="route-btn route-ende" aria-label="Route beenden">&#10005;</button>
+  </div>
+
+  <div id="toast" class="toast" role="status" hidden></div>
 
 <footer class="site-footer">
-  <p>Inhalte sind freie Zusammenfassungen, kein offizieller Normtext. Maßgeblich ist ausschließlich die beim Beuth-Verlag erworbene Norm.</p>
+  <p>Inhalte sind freie Zusammenfassungen, kein offizieller Normtext. Maßgeblich ist ausschließlich die bei DIN Media (bis 2024 Beuth-Verlag) erworbene Norm.</p>
   <p class="versions-zeile">Build <span id="build-stand">–</span> · Hosting in jedem Unterordner möglich (alle Pfade relativ)</p>
 </footer>
 

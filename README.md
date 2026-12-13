@@ -6,7 +6,7 @@ Verbindungen, dazu Kernaussagen, Umsetzungsempfehlungen, Nachweise, Auditfragen
 und KPIs je Kapitel.
 
 **Rechtlicher Hinweis:** Inhalte sind freie Zusammenfassungen, kein offizieller
-Normtext. Maßgeblich ist ausschließlich die beim Beuth-Verlag erworbene Norm.
+Normtext. Maßgeblich ist ausschließlich die bei DIN Media (bis 2024 Beuth-Verlag) erworbene Norm.
 
 ## Hosting
 
@@ -98,6 +98,10 @@ minimal gehaltene Beispiel-Norm mit drei Kapiteln als Vorlage.
 - **Cluster-Karte**: Räumliche Dokument-Karte auf HTML5-Canvas – Kapitel liegen als Punkte in Zonen-Clustern (datengetrieben statt fixer Koordinaten). **Semantischer Zoom**: weiter heraus = nur farbige Cluster mit Zonennamen, mittlere Ebene = Kapitelnummern, nah heran = Titel und Kernaussage-Schnipsel. Kamera frei zieh- und zoombar (Maus, Mausrad, Doppeltklick, Touch/Pinch), Hover zeigt Nachbarn samt Kantentext im Tooltip, Klick öffnet das Detailpanel, die Suche dimmt Nicht-Treffer live. Keine externe Library nötig – Engine ist Vanilla JavaScript (js/cluster.js).
 - **Norm-Netz**: Der dritte Tab zeigt alle Normen als Kacheln mit farbcodierten Verbindungen (Art der Beziehung, z. B. „27701 erweitert das ISMS um Datenschutz“); Klick öffnet die jeweilige Landkarte. Daten: `data/normen/verbindungen.json`.
 - **Farbcodierte Verbindungen in den Landkarten**: Kantentypen (Risiko & Chancen, Ziele & Messung, Nachweise & Prüfungen, Schutz & Zugriff, Verbesserung & Menschen, Anforderungen & Verträge, Prozessfluss) haben feste Farben; die Legende unter der Werkzeugleiste erklärt sie.
+- **Interaktiver Route-Stepper**: Beim Wählen einer Route erscheint eine schwebende Leiste mit ◀ Vor / ▶ Zurück / Pause / Abspielen / ✕ Beenden und Schrittanzeige („Schritt 2 / 7: 6.1 Risiken…“) – Lernen im eigenen Tempo statt passiver Animation.
+- **HLS-Normenvergleich**: Auswahl „Vergleich mit …“ in der Werkzeugleiste markiert in Gebäude- und Cluster-Karte gemeinsame High-Level-Structure-Klauseln (grüner Rand) und normspezifische Klauseln (bernstein, gestrichelt), z. B. ISO 9001 vs. ISO/IEC 27001.
+- **Touch-Zwei-Stufen**: Auf Touchgeräten (pointer: coarse) hebt der erste Tipp auf einen Raum/Punkt dessen Verbindungen hervor (mit Hinweis), der zweite Tipp öffnet die Details – kein „Hover-Stein des Anstoßes“ mehr auf Tablets.
+- **Suche mit Kamera-Fokus**: Tippen in der Suche dimmt Nicht-Treffer auf allen Karten und die Cluster-Karte fliegt weich zum besten Treffer (fly-to mit Zoom).
 - **Karte in alle Richtungen**: Maus ziehen, ein Finger wischen (Touch), Pfeiltasten; Zoom per Mausrad, Zwei-Finger-Pinch oder +/−-Buttons.
 - **Sticky-Detailpanel**: Das Detailpanel scrollt unabhängig und bleibt beim Kartennavigieren sichtbar; auf Mobile stapelt es unter der Karte.
 - Bedienung vollständig per Tastatur (Tabs, Knoten mit Tab/Enter, sichtbare Fokusränder).
