@@ -1,0 +1,10 @@
+@media print {
+  body { background: #fff; font-size: 11pt; }
+  .site-header, .toolbar, .ansicht-tabs, .map-pane, .routen-chips, .kpi-toggle, .site-footer, .skip-link { display: none !important; }
+  .layout { display: block; padding: 0; }
+  .detail-pane { border: 0; padding: 0; }
+  .detail-abschnitt { break-inside: avoid; }
+  .zusammenspiel-liste button { background: none; padding: 0; display: list-item; cursor: default; }
+  .zusammenspiel-liste .vz-label { display: inline; }
+  a[href]:after { content: ""; }
+}

@@ -1,0 +1,90 @@
+# Normen-Atlas
+
+Interaktive Landkarte der Managementnormen: Kapitel, Kontrollen und ihre
+Zusammenspiele auf einen Blick – pro Norm eine Landkarte mit Zonen, Knoten und
+Verbindungen, dazu Kernaussagen, Umsetzungsempfehlungen, Nachweise, Auditfragen
+und KPIs je Kapitel.
+
+**Rechtlicher Hinweis:** Inhalte sind freie Zusammenfassungen, kein offizieller
+Normtext. Maßgeblich ist ausschließlich die beim Beuth-Verlag erworbene Norm.
+
+## Lokale Nutzung
+
+Rein statische Seite (HTML/CSS/Vanilla-JS, kein Build, keine externen Aufrufe).
+
+```bash
+python3 -m http.server 8000
+# dann im Browser: http://localhost:8000
+```
+
+Direktes Öffnen der `index.html` per Doppelklick funktioniert in vielen
+Browsern; manche Browser blockieren jedoch `fetch` bei `file://`-URLs, daher
+wird der kleine lokale Server empfohlen.
+
+Deployment auf GitHub Pages: Push auf `main` löst den Workflow in
+`.github/workflows/pages.yml` aus (statischer Upload aus dem Wurzelverzeichnis,
+kein Build-Schritt).
+
+## Neue Norm ergänzen
+
+Nur zwei Schritte, keine Codeänderung:
+
+1. JSON-Datei nach `data/normen/<id>.json` legen (z. B. `iso45001.json`).
+2. Die ID in `data/normen/manifest.json` eintragen.
+
+Das JSON-Schema je Norm (Kurzfassung):
+
+```json
+{
+  "id": "iso9001",             // Dateiname ohne .json, gleichzeitig Hash-Präfix
+  "name": "ISO 9001",           // Tab-Beschriftung
+  "fassung": "2015",            // Fassung als Text
+  "farbe": "#1e40af",           // Akzentfarbe der Norm
+  "einleitung": "1–2 Sätze",    // Untertitel unter dem Titel
+  "kapitel": [{                 // ein Objekt je Klausel/Kontrolle
+    "id": "k7-2",               // eindeutige ID, Ziel von Deep-Links (#9001/k7-2)
+    "ref": "7.2",               // Kapitelnummer laut Norm (Pflichtfeld)
+    "titel": "Kompetenz",
+    "zone": "U",                // Zonen-ID aus karte.zonen
+    "kernaussage": "...",       // freie Zusammenfassung, 3–6 Sätze
+    "anforderungen": ["..."],   // Pflichten als Kurzformeln
+    "umsetzung": ["..."],       // 4–8 praktische Maßnahmen
+    "nachweise": ["..."],       // Dokumente für den Auditor
+    "auditfragen": ["..."],     // 3–5 typische Fragen
+    "kpis": ["..."],            // Messgrößen mit Zielwerten
+    "fehler": ["..."]           // typische Nichtkonformitäten
+  }],
+  "karte": {
+    "zonen":  [{ "id": "U", "name": "Unterstützung", "farbe": "#…", "fuellung": "#…", "rect": [x, y, breite, hoehe] }],
+    "knoten": [{ "id": "kompetenz", "kapitelId": "k7-2", "zone": "U", "x": 255, "y": 460 }],
+    "kanten": [{ "von": "wissen", "zu": "kompetenz", "label": "Beschreibung der Verbindung" }],
+    "routen": [{ "id": "mitarbeiter", "name": "Mitarbeiter-Reise", "beschreibung": "…", "knoten": ["a", "b"], "paare": [["a", "b"]] }]
+  }
+}
+```
+
+Jeder Knoten verweist über `kapitelId` auf ein Kapitel; Landkarte und Texte
+bleiben so immer synchron. Das Beispiel `data/normen/iso14001.json` zeigt eine
+minimal gehaltene Beispiel-Norm mit drei Kapiteln als Vorlage.
+
+## Deep-Links
+
+- `#9001/k7-2` – Kapitel 7.2 der ISO 9001 (ID des Kapitels)
+- `#27001/route/mitarbeiter` – Route „Mitarbeiter-Reise“ der ISO 27001
+- Der Zurück-Button des Browsers funktioniert (History-API).
+
+## Status (Abnahme)
+
+Alle Abnahmekriterien erfüllt:
+
+- [x] Normwechsel ohne Reload, Ansicht (Karte/Baum) bleibt erhalten
+- [x] Deep-Link `#27001/kapitel-a-5-15` öffnet Access Management mit hervorgehobenen Verbindungen
+- [x] Neue Norm nur per JSON + Manifesteintrag (Beispiel `iso14001.json` dokumentiert)
+- [x] Keine externen Netzwerkaufrufe, offlinefähig
+- [x] Mobile: Karte skaliert, Panel stapelt, Knoten daumengerecht
+- [x] Suche liefert für „Wirksamkeit“ Treffer in beiden Normen
+- [x] Screenshot der ISO-9001-Landkarte unter `docs/screenshot-normenatlas.png`
+
+## Lizenz
+
+MIT, siehe [LICENSE](LICENSE).
