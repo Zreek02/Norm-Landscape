@@ -36,6 +36,22 @@
     if (svg) wendeAnsichtAn(svg);
   };
 
+  function titelZeilen(titel, maxZeichen) {
+    var worte = (titel || "").split(" ");
+    var zeilen = [""];
+    worte.forEach(function (w) {
+      var cur = zeilen[zeilen.length - 1];
+      if ((cur + " " + w).trim().length <= maxZeichen) {
+        zeilen[zeilen.length - 1] = (cur ? cur + " " : "") + w;
+      } else if (zeilen.length < 2) {
+        zeilen.push(w);
+      } else {
+        zeilen[1] = zeilen[1] + "…";
+      }
+    });
+    return zeilen.filter(function (z) { return z !== ""; });
+  }
+
   App.renderKarte = function (norm, aktivesKapitel, routeId, kpisAn) {
     var box = document.getElementById("karte-container");
     box.innerHTML = "";
@@ -104,7 +120,11 @@
       if (istAktiv && !route) kante.classList.add("is-aktiv");
       if (istDim) kante.classList.add("is-dim");
 
-      var label = el("text", { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 - 6,
+      var idx = labels.length;
+      var anteil = 0.5 + ((idx % 3) - 1) * 0.16;
+      var lx = a.x + (b.x - a.x) * anteil;
+      var ly = a.y + (b.y - a.y) * anteil - 6;
+      var label = el("text", { x: lx, y: ly,
         class: "kante-label" + (istRoute && route ? " is-route" : "") }, k.label || "");
       label.dataset.von = k.von;
       label.dataset.zu = k.zu;
@@ -133,7 +153,11 @@
       gruppe.appendChild(el("circle", { cx: kn.x, cy: kn.y, r: KNOTEN_R,
         class: "knoten-kreis", stroke: norm.farbe }));
       gruppe.appendChild(el("text", { x: kn.x, y: kn.y, class: "knoten-ref" }, kap.ref));
-      gruppe.appendChild(el("text", { x: kn.x, y: kn.y + KNOTEN_R + 13, class: "knoten-titel" }, kap.titel));
+      var zeilen = titelZeilen(kap.titel, 18);
+      zeilen.forEach(function (z, zi) {
+        gruppe.appendChild(el("text", { x: kn.x, y: kn.y + KNOTEN_R + 12 + zi * 12,
+          class: "knoten-titel" }, z));
+      });
 
       if (routeNummer[kn.id]) {
         gruppe.appendChild(el("circle", { cx: kn.x + KNOTEN_R - 2, cy: kn.y - KNOTEN_R + 2, r: 9, class: "routen-nummer-kreis" }));

@@ -8,16 +8,21 @@
     return e;
   }
 
-  function abschnitt(titel, items) {
+  function abschnitt(titel, items, offen) {
     if (!items || !items.length) return null;
-    var div = h("div", "detail-abschnitt");
-    div.appendChild(h("h3", null, titel));
+    var box = h(offen ? "div" : "details", "detail-abschnitt");
+    if (!offen) {
+      box.open = false;
+      box.appendChild(h("summary", "detail-summary", titel));
+    } else {
+      box.appendChild(h("h3", null, titel));
+    }
     var ul = h("ul");
     items.forEach(function (i) {
       ul.appendChild(h("li", null, i));
     });
-    div.appendChild(ul);
-    return div;
+    box.appendChild(ul);
+    return box;
   }
 
   App.renderDetail = function (norm, kapitel, route) {
@@ -51,20 +56,24 @@
     kern.appendChild(h("p", null, kapitel.kernaussage));
     inhalt.appendChild(kern);
 
-    var felder = [
-      ["Anforderungen (Kurzformeln)", kapitel.anforderungen],
+    inhalt.appendChild(abschnitt("Anforderungen (Kurzformeln)", kapitel.anforderungen, true));
+    inhalt.appendChild(renderZusammenspiele(norm, kapitel));
+
+    var weiteres = [
       ["Empfohlene Umsetzung", kapitel.umsetzung],
       ["Nachweise für den Auditor", kapitel.nachweise],
       ["Typische Auditfragen", kapitel.auditfragen],
       ["KPIs (Vorschläge mit Zielwerten)", kapitel.kpis],
       ["Typische Fehler / Nichtkonformitäten", kapitel.fehler]
     ];
-    felder.forEach(function (f) {
-      var elx = abschnitt(f[0], f[1]);
-      if (elx) inhalt.appendChild(elx);
+    var detailsBox = h("details", "detail-gruppe-weiteres");
+    detailsBox.open = false;
+    detailsBox.appendChild(h("summary", "detail-summary detail-summary-gross", "Empfehlungen, Nachweise & Co."));
+    weiteres.forEach(function (f) {
+      var elx = abschnitt(f[0], f[1], true);
+      if (elx) detailsBox.appendChild(elx);
     });
-
-    inhalt.appendChild(renderZusammenspiele(norm, kapitel));
+    inhalt.appendChild(detailsBox);
     pane.appendChild(inhalt);
     if (route) renderRoutenPanel(pane, norm, route);
     pane.scrollTop = 0;
@@ -139,6 +148,18 @@
     div.appendChild(ol);
     pane.appendChild(div);
   }
+
+  window.addEventListener("beforeprint", function () {
+    document.querySelectorAll("details").forEach(function (d) {
+      d.dataset.vorher = d.open ? "1" : "0";
+      d.open = true;
+    });
+  });
+  window.addEventListener("afterprint", function () {
+    document.querySelectorAll("details").forEach(function (d) {
+      d.open = d.dataset.vorher !== "0";
+    });
+  });
 
   window.addEventListener("kapitel-gewaehlt", function (ev) {
     App.renderDetail(ev.detail.norm, ev.detail.kapitel, ev.detail.route);

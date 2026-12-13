@@ -264,3 +264,38 @@ body {
   .karte-container { max-height: 70vh; }
   .site-header { position: static; }
 }
+
+/* Halo gegen Schrift-Überlappungen auf der Landkarte */
+.knoten-titel, .kante-label, .zone-label {
+  paint-order: stroke;
+  stroke: #ffffff;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+/* Accordions im Detailpanel */
+.detail-summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em;
+  color: var(--farbe-mild);
+  border-bottom: 1px solid var(--farbe-linie);
+  padding: 0.35rem 0;
+  margin: 0 0 0.35rem;
+  transition: color var(--transition), border-color var(--transition);
+}
+.detail-summary::-webkit-details-marker { display: none; }
+.detail-summary::after { content: "+"; font-size: 1rem; color: var(--norm-farbe); }
+details[open] > .detail-summary::after { content: "\2212"; }
+.detail-summary:hover { color: var(--farbe-text); border-color: var(--farbe-text); }
+.detail-summary-gross {
+  background: var(--farbe-text); color: #fff;
+  border: 0; padding: 0.55rem 0.7rem; margin: 0.25rem 0 0.75rem;
+}
+.detail-summary-gross::after { color: #fff; font-size: 1.1rem; }
+.detail-summary-gross:hover { color: #fff; background: #1e293b; }
+details.detail-gruppe-weiteres > .detail-abschnitt { border-left: 3px solid var(--farbe-linie); padding-left: 0.6rem; margin-bottom: 0.9rem; }
+details.detail-gruppe-weiteres[open] > .detail-abschnitt { border-left-color: var(--norm-farbe); }
