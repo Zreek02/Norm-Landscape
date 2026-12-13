@@ -1,0 +1,65 @@
+{
+  "id": "iso14001",
+  "name": "ISO 14001 (Beispiel)",
+  "fassung": "2015 – Beispiel-Norm mit 3 Kapiteln als Vorlage",
+  "farbe": "#15803d",
+  "einleitung": "Beispiel-Norm, die zeigt, wie eine neue Norm allein durch eine JSON-Datei plus Manifesteintrag ergänzt wird. Inhaltlich reduziert auf drei Kapitel.",
+  "kapitel": [
+    {
+      "id": "kapitel-4-1",
+      "ref": "4.1",
+      "titel": "Kontext der Organisation",
+      "zone": "K",
+      "kernaussage": "Die Organisation muss interne und externe Umweltthemen bestimmen, die für den Zweck und die strategische Ausrichtung relevant sind. Dazu zählen rechtliche Vorgaben, Umweltrisiken und Erwartungen der Gesellschaft. Der Kontext ist Grundlage der Umwelt Risiken und Chancen (6.1).",
+      "anforderungen": ["interne und externe Umweltthemen bestimmen", "Überwachung und Aktualisierung festlegen"],
+      "umsetzung": ["Kontextanalyse mit Umweltbeauftragtem und Leitung", "Rechtsregister Umwelt mit Fristenüberwachung", "Jährliche Überprüfung bei Änderungen"],
+      "nachweise": ["Kontextanalyse", "Rechtsregister Umwelt"],
+      "auditfragen": ["Welche Umweltthemen sind für Sie relevant?", "Wann wurde der Kontext zuletzt geprüft?"],
+      "kpis": ["Rechtsregister zu 100 % aktuell"],
+      "fehler": ["Kontextanalyse nie aktualisiert", "Umweltthemen ohne Bewertung"]
+    },
+    {
+      "id": "kapitel-6-1",
+      "ref": "6.1",
+      "titel": "Umwelt-Risiken und Chancen",
+      "zone": "P",
+      "kernaussage": "Umweltbezogene Risiken und Chancen sind zu bestimmen und mit Maßnahmen zu behandeln. Bedeutende Umweltaspekte sind zu bewerten. Maßnahmen sind auf Wirksamkeit zu prüfen. Der KVP (10.3) schließt zurück auf diese Bewertung.",
+      "anforderungen": ["Umweltaspekte bestimmen und bewerten", "Maßnahmen planen", "Wirksamkeit bewerten"],
+      "umsetzung": ["Verfahren zur Bewertung von Umweltaspekten (Direkt/Indirekt)", "Aspektregister mit Signifikanzbewertung", "Maßnahmenplan mit Verantwortlichem und Termin", "Wirksamkeitsprüfung nach festgelegter Frist"],
+      "nachweise": ["Aspektregister", "Maßnahmenplan", "Wirksamkeitsbewertungen"],
+      "auditfragen": ["Wie bewerten Sie die Signifikanz?", "Welche Maßnahme war wirksam?"],
+      "kpis": ["100 % der bedeutenden Aspekte mit Maßnahmen oder Akzeptanz"],
+      "fehler": ["Aspektregister ohne Bewertung", "Maßnahmen nie geprüft"]
+    },
+    {
+      "id": "kapitel-9-1",
+      "ref": "9.1",
+      "titel": "Überwachung und Messung",
+      "zone": "W",
+      "kernaussage": "Die Umweltleistung ist zu überwachen, zu messen und zu bewerten. Kennzahlen wie Energieverbrauch, Abfallmenge und Emissionen machen die Leistung messbar. Ergebnisse fließen in den Management-Review (9.3).",
+      "anforderungen": ["Was, Wie, Wann und Mittel festlegen", "Einhaltung der Verpflichtungen bewerten", "Ergebnisse dokumentieren"],
+      "umsetzung": ["Umweltkennzahlen mit Frequenz und Zielwert", "Messkonzept für Emissionen und Abfall", "Quartalsberichte an die Leitung"],
+      "nachweise": ["Messkonzept", "Kennzahlenberichte"],
+      "auditfragen": ["Wie messen Sie Ihre Umweltleistung?", "Wo liegt Ihr Energie-Sollwert?"],
+      "kpis": ["Energieverbrauch -5 % pro Jahr", "100 % der Kennzahlen mit Messfrequenz"],
+      "fehler": ["Daten ohne Analyse", "keine Zielwerte"]
+    }
+  ],
+  "karte": {
+    "zonen": [
+      { "id": "K", "name": "Kontext (Kap. 4)", "farbe": "#166534", "fuellung": "#dcfce7", "rect": [20, 20, 460, 220] },
+      { "id": "P", "name": "Planung (Kap. 6)", "farbe": "#0f766e", "fuellung": "#ccfbf1", "rect": [20, 260, 460, 200] },
+      { "id": "W", "name": "Bewertung (Kap. 9)", "farbe": "#4d7c0f", "fuellung": "#ecfccb", "rect": [520, 20, 460, 220] }
+    ],
+    "knoten": [
+      { "id": "kontext", "kapitelId": "kapitel-4-1", "zone": "K", "x": 120, "y": 120 },
+      { "id": "umwelt-risiken", "kapitelId": "kapitel-6-1", "zone": "P", "x": 200, "y": 370 },
+      { "id": "messung", "kapitelId": "kapitel-9-1", "zone": "W", "x": 740, "y": 120 }
+    ],
+    "kanten": [
+      { "von": "kontext", "zu": "umwelt-risiken", "label": "Kontextthemen werden zu Umweltaspekten" },
+      { "von": "umwelt-risiken", "zu": "messung", "label": "Jede Maßnahme braucht eine Messgröße" }
+    ],
+    "routen": []
+  }
+}
