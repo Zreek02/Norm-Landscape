@@ -119,6 +119,8 @@ minimal gehaltene Beispiel-Norm mit drei Kapiteln als Vorlage.
 - **Deep-Link-Konvention**: Kapitel-IDs (`kapitel-6-1` usw.) bleiben bei Inhaltsänderungen stabil; nur bei inhaltlichen Umbauten einer Norm können sich Hashes ändern – Titel und Refs dürfen sich ändern, IDs nicht.
 - **Robuste Fehlerbehandlung**: Lade- und Fehlermeldungen erscheinen als Toast im Layout statt als blockierendes `alert()`; im Norm-Netz gilt auf Touch-Geräten wie in der Gebäude-Karte die Zwei-Stufen-Tipp-Logik (erster Tipp fokussiert Beziehungen, zweiter öffnet).
 
+- **Design-Pass**: Blueprint-Raster hinter der Karte, Flügel mit Farbstreifen und farbigem Zonentitel statt Vollflächen-Balken, Toolbar in zwei Rängen (Routen/Ebenen links, Ansichts-Einstellungen rechts mit Trennlinie), einklappbare Legende, Kanten im Norm-Netz als Farbverläufe von Normfarbe zu Normfarbe, Route-Geher in der Farbe der aktuellen Zone mit Puls, nach Norm gruppierte Suchtreffer, kompakter Detailkopf (Breadcrumb statt Doppelzeile) und dunkler UI-Werkzeugton – das Norm-Indigo bleibt exklusiv für die Norm-Identität.
+
 - **Norm-Netz mit Progressive Disclosure**: Standardmäßig ruhiges Bild – erst beim Überfahren (oder Fokussieren) einer Norm-Kachel werden deren Beziehungen scharf gestellt und beschriftet, alle anderen Linien dimmen.
 
 - **Touch-Zwei-Stufen**: Auf Touchgeräten (pointer: coarse) hebt der erste Tipp auf einen Raum/Punkt dessen Verbindungen hervor (mit Hinweis), der zweite Tipp öffnet die Details – kein „Hover-Stein des Anstoßes“ mehr auf Tablets.

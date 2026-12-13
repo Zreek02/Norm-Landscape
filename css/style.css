@@ -2,7 +2,7 @@
   --farbe-text: #111827;
   --farbe-mild: #64748b;
   --farbe-linie: #cbd5e1;
-  --farbe-akzent: #1d4ed8;
+  --farbe-akzent: #1e293b;
   --farbe-route: #1d4ed8;
   --farbe-hervor: #ea580c;
   --farbe-grund: #f8fafc;
@@ -522,4 +522,57 @@ details.baum-zone > .baum-liste { animation: baum-auf 180ms ease-out; }
   .route-leiste { flex-wrap: wrap; justify-content: center; gap: .35rem; padding: .5rem .75rem; }
   .route-btn-breit { min-width: 0; }
   .route-status { flex-basis: 100%; text-align: center; }
+}
+
+/* === Design-Pass: Blueprint, Toolbar-Raenge, Legende, Treffer-Gruppen === */
+
+/* Blueprint-Raster hinter der Karte */
+.karte-container {
+  background:
+    linear-gradient(rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Toolbar: inhaltsbestimmende Elemente links, Ansichts-Einstellungen rechts */
+.steuerung-ansicht {
+  display: flex; gap: .4rem; align-items: center;
+  margin-left: auto; padding-left: .85rem;
+  border-left: 2px solid #e2e8f0;
+}
+
+/* Legende einklappbar */
+.karten-legende-details {
+  border: 1px solid #e2e8f0; background: #ffffff;
+  margin: 0 0 .6rem; max-width: 60rem;
+}
+.karten-legende-kopf {
+  cursor: pointer; padding: .45rem .75rem; font-size: .82rem; font-weight: 600;
+  color: #334155; list-style: none; display: flex; align-items: center; gap: .4rem;
+}
+.karten-legende-kopf::-webkit-details-marker { display: none; }
+.karten-legende-kopf::before { content: "\25B8"; color: #64748b; transition: transform var(--transition); }
+.karten-legende-details[open] .karten-legende-kopf::before { transform: rotate(90deg); }
+.karten-legende-details > .karten-legende { padding: 0 .75rem .6rem; margin: 0; border: 0; }
+@media print { .karten-legende-details { display: none; } }
+
+/* Fluegel-Streifen statt Vollbalken */
+.fluegel-streifen { transition: none; }
+
+/* Suchtreffer: Gruppenkopf je Norm */
+.treffer-gruppe {
+  display: flex; justify-content: space-between; align-items: baseline; gap: .6rem;
+  padding: .35rem .6rem .15rem; font-size: .75rem; font-weight: 700;
+  color: #0f172a; background: #f1f5f9;
+  border-left: 4px solid #4f46e5;
+  text-transform: uppercase; letter-spacing: .04em;
+}
+.treffer-zaehler { font-weight: 500; color: #64748b; letter-spacing: 0; text-transform: none; }
+
+/* Leerer Zustand: Hinweis mit Zeiger-Ikonik */
+.detail-hinweis { position: relative; padding-left: 2.4rem; }
+.detail-hinweis::before {
+  content: ""; position: absolute; left: .9rem; top: 1.1rem;
+  width: 1.1rem; height: 1.1rem;
+  background: no-repeat center / contain url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 3l7 17 2.5-7.5L21 10z' fill='%234f46e5'/%3E%3C/svg%3E");
 }

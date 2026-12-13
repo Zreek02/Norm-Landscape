@@ -42,13 +42,18 @@
         <div class="routen-chips" id="routen-chips" aria-label="Routen über die Landkarte"></div>
         <div class="ebenen-chips" id="ebenen-chips" hidden aria-label="Ebenen-Filter: Managementsystem oder Annex A"></div>
         <button type="button" id="route-autoplay" class="ctrl-btn" hidden>Route abspielen</button>
-        <select id="vergleich-select" class="ctrl-btn vergleich-select" aria-label="HLS-Normenvergleich"></select>
-        <button type="button" id="kpi-btn" class="ctrl-btn" aria-pressed="false">KPIs einblenden</button>
-        <button type="button" id="ansicht-reset" class="ctrl-btn" aria-label="Ansicht zurücksetzen">Ansicht zurücksetzen</button>
+        <div class="steuerung-ansicht" role="group" aria-label="Ansichts-Einstellungen">
+          <select id="vergleich-select" class="ctrl-btn vergleich-select" aria-label="HLS-Normenvergleich"></select>
+          <button type="button" id="kpi-btn" class="ctrl-btn" aria-pressed="false">KPIs einblenden</button>
+          <button type="button" id="ansicht-reset" class="ctrl-btn" aria-label="Ansicht zurücksetzen">Ansicht zurücksetzen</button>
+        </div>
 
       </div>
     </div>
-    <div id="karten-legende" class="karten-legende" aria-label="Farb-Codes der Verbindungen"></div>
+    <details class="karten-legende-details" aria-label="Farb-Codes der Verbindungen">
+    <summary class="karten-legende-kopf">Legende: Kantentypen &amp; Zustände</summary>
+    <div id="karten-legende" class="karten-legende"></div>
+  </details>
     <div id="karte-container" class="karte-container" tabindex="0" role="application" aria-label="Gebäude-Karte: ziehen zum Verschieben, Mausrad oder Doppeltklick zum Zoomen, Pfeiltasten zum Navigieren"></div>
     <div id="cluster-container" class="karte-container cluster-container" hidden>
       <canvas id="cluster-canvas" aria-label="Räumliche Cluster-Karte: ziehen, zoomen, Dokument anklicken"></canvas>

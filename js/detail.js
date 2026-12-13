@@ -54,8 +54,8 @@
 
     if (!kapitel) {
       pane.appendChild(h("p", "detail-hinweis",
-        "Wähle ein Kapitel in der Landkarte oder im Kapitelbaum aus, um Details zu sehen. " +
-        "Fahre mit der Maus über einen Knoten, um seine Verbindungen anzuzeigen."));
+        "Tippe auf einen Raum – jeder Raum erzählt, was die Norm dort prüft. " +
+        "Auf dem Weg dorthin zeigt Dir eine Route die Zusammenhänge."));
       if (route) renderRoutenPanel(pane, norm, route);
       return;
     }
@@ -68,7 +68,6 @@
     tools.appendChild(kopieren);
     kopf.appendChild(tools);
     kopf.appendChild(renderBreadcrumb(norm, kapitel));
-    kopf.appendChild(h("p", "detail-ref", kapitel.ref + " · " + norm.name));
     kopf.appendChild(h("h2", "detail-titel", kapitel.titel));
     pane.appendChild(kopf);
 

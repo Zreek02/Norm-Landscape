@@ -13,7 +13,7 @@
   };
   window.App = App;
 
-  App.VERSION = "2026-12-13 / ISO 14001 vollständig (HS 4-10), Lade- und Fehlermeldung statt alert, Touch-Zwei-Stufen im Norm-Netz";
+  App.VERSION = "2026-12-13 / Design-Pass: Blueprint-Raster, Flügel-Streifen, Toolbar-Ränge, Netz-Verläufe, gruppierte Suchtreffer";
 
   App.toast = function (text) {
     var t = document.getElementById("toast");
@@ -234,17 +234,29 @@
     }
     var svg = el("svg", { viewBox: "0 0 1000 800", role: "img",
       "aria-label": "Netzwerk der Normen mit farbcodierten Verbindungen" });
+    var defs = el("defs", {});
+    svg.appendChild(defs);
 
     var netzKanten = [];
-    (App.verbindungen.kanten || []).forEach(function (k) {
+    (App.verbindungen.kanten || []).forEach(function (k, ki) {
       var a = NETZ_POSITIONEN[k.von], b = NETZ_POSITIONEN[k.zu];
       if (!a || !b) return;
       var mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
       var biege = Math.min(70, Math.abs(b[0] - a[0]) * 0.18) * (mx > 500 ? 1 : -1);
       var cy = my + biege;
+      var farbeA = (App.normen[k.von] || {}).farbe || k.farbe;
+      var farbeB = (App.normen[k.zu] || {}).farbe || k.farbe;
+      var gid = "netz-grad-" + ki;
+      var grad = el("linearGradient", { id: gid, x1: a[0], y1: a[1], x2: b[0], y2: b[1],
+        gradientUnits: "userSpaceOnUse" });
+      var stopA = el("stop", { offset: "0%", "stop-color": farbeA });
+      var stopB = el("stop", { offset: "100%", "stop-color": farbeB });
+      grad.appendChild(stopA);
+      grad.appendChild(stopB);
+      defs.appendChild(grad);
       var pfad = el("path", {
         d: "M" + a[0] + " " + a[1] + " Q" + mx + " " + cy + " " + b[0] + " " + b[1],
-        stroke: k.farbe, "stroke-width": 3, fill: "none", class: "netz-kante" });
+        stroke: "url(#" + gid + ")", "stroke-width": 3, fill: "none", class: "netz-kante" });
       pfad.dataset.von = k.von;
       pfad.dataset.zu = k.zu;
       svg.appendChild(pfad);
@@ -548,24 +560,47 @@
       box.appendChild(p);
       return;
     }
-    treffer.slice(0, 20).forEach(function (t) {
-      var b = document.createElement("button");
-      b.type = "button";
-      b.setAttribute("role", "option");
-      var ref = document.createElement("span");
-      ref.className = "treffer-ref";
-      ref.textContent = t.norm.name + " " + t.kapitel.ref;
-      b.appendChild(ref);
-      b.appendChild(document.createTextNode(t.kapitel.titel));
-      b.addEventListener("click", function () {
-        box.hidden = true;
-        if (App.aktiveNorm && App.aktiveNorm.id !== t.norm.id) {
-          App.showNorm(t.norm.id, t.kapitel.id, null);
-        } else {
-          App.selectKapitel(t.kapitel.id);
+    var gruppen = [];
+    treffer.forEach(function (t) {
+      var g = null;
+      for (var i = 0; i < gruppen.length; i++) if (gruppen[i].norm === t.norm) g = gruppen[i];
+      if (!g) { g = { norm: t.norm, items: [] }; gruppen.push(g); }
+      g.items.push(t.kapitel);
+    });
+    var gezaehlt = 0;
+    gruppen.forEach(function (g) {
+      var kopf = document.createElement("div");
+      kopf.className = "treffer-gruppe";
+      kopf.style.borderLeftColor = g.norm.farbe;
+      var kopfText = document.createElement("span");
+      kopfText.textContent = g.norm.name;
+      var kopfZahl = document.createElement("span");
+      kopfZahl.className = "treffer-zaehler";
+      kopfZahl.textContent = g.items.length + (g.items.length === 1 ? " Treffer" : " Treffer");
+      kopf.appendChild(kopfText);
+      kopf.appendChild(kopfZahl);
+      box.appendChild(kopf);
+      g.items.forEach(function (k) {
+        if (gezaehlt++ >= 20) return;
+        var t = { norm: g.norm, kapitel: k };
+        var b = document.createElement("button");
+        b.type = "button";
+        b.setAttribute("role", "option");
+        var ref = document.createElement("span");
+        ref.className = "treffer-ref";
+        ref.textContent = t.kapitel.ref;
+        b.appendChild(ref);
+        b.appendChild(document.createTextNode(t.kapitel.titel));
+        b.addEventListener("click", function () {
+          box.hidden = true;
+          if (App.aktiveNorm && App.aktiveNorm.id !== t.norm.id) {
+            App.showNorm(t.norm.id, t.kapitel.id, null);
+          } else {
+            App.selectKapitel(t.kapitel.id);
         }
       });
-      box.appendChild(b);
+        box.appendChild(b);
+      });
     });
     box.hidden = false;
   }

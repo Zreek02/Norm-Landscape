@@ -26,6 +26,17 @@
       var d = routeSegmente[Math.min(idx, routeSegmente.length - 1)];
       if (d) {
         geher.innerHTML = "";
+        var kap = (App.aktiveNorm && App.aktivesKapitel) ? App.findKapitel(App.aktiveNorm, App.aktivesKapitel) : null;
+        if (kap) {
+          var zone = (App.aktiveNorm.karte.zonen || []).filter(function (z) { return z.id === kap.zone; })[0];
+          if (zone) geher.setAttribute("fill", App.zonenStil(zone.name).farbe);
+        }
+        var puls = document.createElementNS(NS, "animate");
+        puls.setAttribute("attributeName", "r");
+        puls.setAttribute("values", "5;7.5;5");
+        puls.setAttribute("dur", "1.2s");
+        puls.setAttribute("repeatCount", "indefinite");
+        geher.appendChild(puls);
         var motion = document.createElementNS(NS, "animateMotion");
         motion.setAttribute("dur", "2.4s");
         motion.setAttribute("repeatCount", "indefinite");
@@ -355,9 +366,11 @@
       var zst = stil(f.zone.name);
       svg.appendChild(el("rect", { x: 28, y: f.y, width: BREITE - 56, height: f.h,
         fill: zst.fuellung, stroke: zst.farbe, "stroke-width": 1.5, class: "zone-rect" }));
-      svg.appendChild(el("rect", { x: 28, y: f.y, width: BREITE - 56, height: FLUEGEL_KOPF,
-        fill: zst.farbe, stroke: "none" }));
-      svg.appendChild(el("text", { x: 42, y: f.y + 20, class: "fluegel-titel", fill: "#ffffff" },
+      svg.appendChild(el("rect", { x: 28, y: f.y, width: 8, height: f.h,
+        fill: zst.farbe, stroke: "none", class: "fluegel-streifen" }));
+      svg.appendChild(el("line", { x1: 28, y1: f.y + FLUEGEL_KOPF, x2: BREITE - 28, y2: f.y + FLUEGEL_KOPF,
+        stroke: zst.farbe, "stroke-width": 1, "stroke-opacity": 0.5 }));
+      svg.appendChild(el("text", { x: 46, y: f.y + 21, class: "fluegel-titel", fill: zst.farbe },
         f.zone.name.toUpperCase()));
     });
 
