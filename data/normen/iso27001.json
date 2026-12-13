@@ -52,7 +52,7 @@
       "kernaussage": "Das ISMS ist aufzubauen, umzusetzen, aufrechtzuerhalten und fortlaufend zu verbessern. Es umfasst Prozesse, Wechselwirkungen, Ressourcen und Kriterien für die Bewertung. Kennzahlen machen die Wirksamkeit messbar. Es ist das tragende Gerüst für Risikobehandlung (6.1) und Kontrollen (Annex A).",
       "anforderungen": ["Prozesse bestimmen und festlegen", "Sequenzen und Wechselwirkungen bestimmen", "Kriterien und Kennzahlen festlegen", "Ressourcen und Verantwortlichkeiten zuordnen", "Wirksamkeit bewerten"],
       "umsetzung": ["ISMS-Prozesslandkarte: Leitungs-, Kern- und Unterstützungsprozesse", "Prozesssteckbriefe mit Eigentümer, Input/Output, Kennzahl", "ISMS-Kennzahlen: Vorfälle, offene Maßnahmen, Awareness-Quote", "Jährliche Prozessreviews mit den Verantwortlichen"],
-      "nachweisen": ["Prozesslandkarte", "Prozesssteckbriefe", "Review-Protokolle", "Kennzahlenberichte"],
+      "nachweise": ["Prozesslandkarte", "Prozesssteckbriefe", "Review-Protokolle", "Kennzahlenberichte"],
       "auditfragen": ["Welche Prozesse bilden Ihr ISMS?", "Wie messen Sie die Wirksamkeit des ISMS?", "Wer besitzt welchen Prozess?"],
       "kpis": ["100 % der Kernprozesse mit Kennzahl", "ISMS-Review mind. 1× pro Jahr"],
       "fehler": ["ISMS nur als Dokumentation ohne gelebte Prozesse", "keine Kennzahlen definiert", "Prozesseigner ohne Befugnisse"]
