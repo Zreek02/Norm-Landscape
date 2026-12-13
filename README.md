@@ -8,6 +8,10 @@ und KPIs je Kapitel.
 **Rechtlicher Hinweis:** Inhalte sind freie Zusammenfassungen, kein offizieller
 Normtext. Maßgeblich ist ausschließlich die beim Beuth-Verlag erworbene Norm.
 
+## Hosting
+
+Die Seite nutzt ausschließlich relative Pfade (`css/`, `js/`, `data/`) und funktioniert daher in jedem Unterordner einer Domain – z. B. `https://example.com/projekte/normen-atlas/`. Der Footer zeigt den Build-Stand, damit jederzeit prüfbar ist, ob der Webspace den aktuellen Stand ausliefern muss.
+
 ## Lokale Nutzung
 
 Rein statische Seite (HTML/CSS/Vanilla-JS, kein Build, keine externen Aufrufe).

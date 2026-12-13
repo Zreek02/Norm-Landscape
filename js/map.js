@@ -9,6 +9,7 @@
 
   var ansicht = { x: 0, y: 0, f: 1 };
   var zielF = 1, zoomRaf = null;
+  var letzterStand = null;
 
   /* === Einheitliches, normübergreifendes Farb-Schema === */
   var ZONEN_STILE = [
@@ -135,10 +136,70 @@
     window.dispatchEvent(new CustomEvent("karte-ansicht-reset"));
   };
 
+  function zustandAnwenden(svg, norm, aktivesKapitel, route, knotenZuKapitel) {
+    var routePaare = {}, routeKapitel = {};
+    if (route) {
+      (route.knoten || []).forEach(function (kid) {
+        var k = knotenZuKapitel[kid];
+        if (k) routeKapitel[k] = true;
+      });
+      (route.paare || []).forEach(function (p) {
+        var a = knotenZuKapitel[p[0]], b = knotenZuKapitel[p[1]];
+        if (a && b) routePaare[a + "|" + b] = true;
+      });
+    }
+    var nachbarn = {};
+    if (aktivesKapitel) {
+      (norm.karte.kanten || []).forEach(function (k) {
+        var ka = knotenZuKapitel[k.von], kb = knotenZuKapitel[k.zu];
+        if (ka === aktivesKapitel || kb === aktivesKapitel) {
+          nachbarn[ka] = true; nachbarn[kb] = true;
+        }
+      });
+    }
+    svg.querySelectorAll(".raum").forEach(function (g) {
+      var id = g.dataset.kapitelId;
+      g.classList.toggle("is-dim", !!((aktivesKapitel && id !== aktivesKapitel && !nachbarn[id]) ||
+        (route && !routeKapitel[id])));
+      g.classList.toggle("is-aktiv", id === aktivesKapitel);
+    });
+    svg.querySelectorAll(".kante").forEach(function (p) {
+      var ka = p.dataset.kapitelA, kb = p.dataset.kapitelB;
+      var istRoute = routePaare[ka + "|" + kb] || routePaare[kb + "|" + ka];
+      var istAktiv = aktivesKapitel && (ka === aktivesKapitel || kb === aktivesKapitel);
+      p.classList.toggle("is-route", !!(istRoute && route));
+      p.classList.toggle("is-route-stopp", !!(istRoute && route && App.routeLaueft));
+      p.classList.toggle("is-aktiv", !!(istAktiv && !route));
+      p.classList.toggle("is-dim", !!((aktivesKapitel && !istAktiv) || (route && !istRoute)));
+    });
+    svg.querySelectorAll(".kante-label").forEach(function (l) {
+      var ka = l.dataset.kapitelA, kb = l.dataset.kapitelB;
+      var istRoute = routePaare[ka + "|" + kb] || routePaare[kb + "|" + ka];
+      var istAktiv = aktivesKapitel && (ka === aktivesKapitel || kb === aktivesKapitel);
+      l.classList.toggle("is-route", !!(istRoute && route));
+      if (istAktiv || (istRoute && route)) {
+        l.removeAttribute("hidden");
+        l.classList.add("sichtbar");
+      } else {
+        l.classList.remove("sichtbar");
+        l.setAttribute("hidden", "hidden");
+      }
+    });
+  }
+
   App.renderKarte = function (norm, aktivesKapitel, routeId, kpisAn) {
     var box = document.getElementById("karte-container");
+
+    /* Inkrementell: gleiche Norm, Route und KPI-Einstellung -> nur Klassen aktualisieren */
+    if (letzterStand && letzterStand.normId === norm.id && letzterStand.routeId === routeId &&
+        letzterStand.kpis === kpisAn && letzterStand.svg.isConnected) {
+      zustandAnwenden(letzterStand.svg, norm, aktivesKapitel,
+        routeId ? App.findRoute(norm, routeId) : null, letzterStand.knotenZuKapitel);
+      return;
+    }
+
     box.innerHTML = "";
-    if (!norm || !norm.karte) return;
+    if (!norm || !norm.karte) { letzterStand = null; return; }
 
     var layout = berechneLayout(norm);
     var knotenZuKapitel = {};
@@ -304,6 +365,8 @@
 
     renderLegende(kanten);
     wendeAnsichtAn(svg, layout);
+    letzterStand = { normId: norm.id, routeId: routeId, kpis: kpisAn, svg: svg,
+      knotenZuKapitel: knotenZuKapitel };
     initInteraktion(box, svg, layout, kanten, knotenZuKapitel);
   };
 

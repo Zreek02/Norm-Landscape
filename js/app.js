@@ -13,6 +13,8 @@
   };
   window.App = App;
 
+  App.VERSION = "2026-12-13 / inkrementelle Karten-Updates";
+
   App.toast = function (text) {
     var t = document.getElementById("toast");
     t.textContent = text;
@@ -421,6 +423,9 @@
   }
 
   function init() {
+    var build = document.getElementById("build-stand");
+    if (build) build.textContent = App.VERSION;
+
     document.querySelectorAll(".ansicht-tab").forEach(function (tab) {
       tab.addEventListener("click", function () {
         App.ansichtWechseln(tab.getAttribute("data-ansicht"));
