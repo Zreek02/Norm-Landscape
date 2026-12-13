@@ -13,7 +13,7 @@
   };
   window.App = App;
 
-  App.VERSION = "2026-12-13 / Ebenen-Filter (HS vs. Annex A), Kamera-Follow bei Routen, Deep-Link-Fokus, vollständiger Ansichts-Reset";
+  App.VERSION = "2026-12-13 / ISO 14001 vollständig (HS 4-10), Lade- und Fehlermeldung statt alert, Touch-Zwei-Stufen im Norm-Netz";
 
   App.toast = function (text) {
     var t = document.getElementById("toast");
@@ -289,7 +289,17 @@
       g.appendChild(el("text", { x: x + 8, y: y - 6, class: "netz-name", fill: "#ffffff" }, norm.name));
       g.appendChild(el("text", { x: x + 8, y: y + 14, class: "netz-unterzeile", fill: "#94a3b8" },
         norm.kapitel.length + " Kapitel"));
+      var netzVorschau = null;
+      var IS_TOUCH = window.matchMedia ? window.matchMedia("(pointer: coarse)").matches : false;
       function oeffnen() {
+        if (IS_TOUCH && netzVorschau !== id) {
+          netzVorschau = id;
+          netzFokus(id);
+          App.toast(norm.name + " \u2013 nochmal tippen zum \u00f6ffnen");
+          return;
+        }
+        netzVorschau = null;
+        netzFokus(null);
         App.showNorm(id, null, null);
         App.ansichtWechseln("karte");
       }
@@ -654,6 +664,7 @@
       }
     });
 
+    App.toast("Normen werden geladen \u2026");
     App.loadManifest().then(function () {
       var p = parseHash();
       if (p) {
@@ -665,7 +676,7 @@
       }
     }).catch(function (e) {
       console.error(e);
-      alert("Normdaten konnten nicht geladen werden: " + e.message);
+      App.toast("Normdaten konnten nicht geladen werden (" + e.message + ") \u2013 bitte Seite neu laden");
     });
   }
 

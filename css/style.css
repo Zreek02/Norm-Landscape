@@ -516,3 +516,10 @@ details.baum-zone > .baum-liste { animation: baum-auf 180ms ease-out; }
 /* Ausgeblendete Ebenen: Raum, Kante, Trefferflaeche, Label */
 .raum.is-aus, .kante.is-aus, .kante-treffer.is-aus { display: none; }
 .kante-label.is-aus { display: none !important; }
+
+/* === Route-Leiste auf schmalen Viewporten === */
+@media (max-width: 640px) {
+  .route-leiste { flex-wrap: wrap; justify-content: center; gap: .35rem; padding: .5rem .75rem; }
+  .route-btn-breit { min-width: 0; }
+  .route-status { flex-basis: 100%; text-align: center; }
+}

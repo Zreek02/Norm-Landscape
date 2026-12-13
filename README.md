@@ -115,6 +115,10 @@ minimal gehaltene Beispiel-Norm mit drei Kapiteln als Vorlage.
 - **Deep-Link mit Fokus**: Ein Einstieg über `#iso27001/kapitel-x` öffnet nicht nur das Detail, sondern zentriert die Karte sanft auf das Kapitel.
 - **Vollständiger Reset**: „Ansicht zurücksetzen“ stellt Kamera, Ebenen-Filter, Suche, Vergleich und Auswahl in den Ausgangszustand.
 
+- **ISO 14001 vollständig**: Umweltmanagementsystem nach Harmonized Structure mit 22 Kapiteln (4.1–10.3), Zonen (Leitung & Kontext, Umweltaspekte & Planung, Unterstützung, Betrieb, Bewertung, Verbesserung), 22 Kanten und 3 Routen (u. a. PDCA-Reise). Die Kapitel-IDs der alten 3-Kapitel-Version sind unverändert – bestehende Deep-links funktionieren weiter.
+- **Deep-Link-Konvention**: Kapitel-IDs (`kapitel-6-1` usw.) bleiben bei Inhaltsänderungen stabil; nur bei inhaltlichen Umbauten einer Norm können sich Hashes ändern – Titel und Refs dürfen sich ändern, IDs nicht.
+- **Robuste Fehlerbehandlung**: Lade- und Fehlermeldungen erscheinen als Toast im Layout statt als blockierendes `alert()`; im Norm-Netz gilt auf Touch-Geräten wie in der Gebäude-Karte die Zwei-Stufen-Tipp-Logik (erster Tipp fokussiert Beziehungen, zweiter öffnet).
+
 - **Norm-Netz mit Progressive Disclosure**: Standardmäßig ruhiges Bild – erst beim Überfahren (oder Fokussieren) einer Norm-Kachel werden deren Beziehungen scharf gestellt und beschriftet, alle anderen Linien dimmen.
 
 - **Touch-Zwei-Stufen**: Auf Touchgeräten (pointer: coarse) hebt der erste Tipp auf einen Raum/Punkt dessen Verbindungen hervor (mit Hinweis), der zweite Tipp öffnet die Details – kein „Hover-Stein des Anstoßes“ mehr auf Tablets.
