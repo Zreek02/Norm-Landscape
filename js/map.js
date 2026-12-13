@@ -608,6 +608,18 @@
     }, { passive: true });
     box.addEventListener("touchmove", function (ev) {
       if (!touchStart) return;
+      if (touchStart.modus === "pan" && ev.touches.length === 1 &&
+          !touchStart.richtung && window.innerWidth < 760) {
+        var dx0 = ev.touches[0].clientX - touchStart.x;
+        var dy0 = ev.touches[0].clientY - touchStart.y;
+        if (Math.abs(dx0) > 7 || Math.abs(dy0) > 7) {
+          touchStart.richtung = Math.abs(dy0) > Math.abs(dx0) * 1.2 ? "vertikal" : "horizontal";
+          if (touchStart.richtung === "vertikal") {
+            touchStart = null;
+            return;
+          }
+        }
+      }
       ev.preventDefault();
       if (touchStart.modus === "pan" && ev.touches.length === 1) {
         var skala = BREITE / ansicht.f / box.clientWidth;

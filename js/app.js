@@ -13,7 +13,7 @@
   };
   window.App = App;
 
-  App.VERSION = "2026-12-13 / DOSIS-Theme: grüner Marken-Kopf, grüne Interaktionsakzente";
+  App.VERSION = "2026-12-13 / Mobile-Fix: kein Horizontal-Overflow mehr, vertikales Wischen scrollt die Seite";
 
   App.toast = function (text) {
     var t = document.getElementById("toast");
