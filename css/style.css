@@ -463,3 +463,46 @@ details[open] > .detail-summary::after { transform: rotate(0deg); }
   .route-status { max-width: 40vw; }
   .vergleich-select { max-width: 150px; }
 }
+
+/* === Phase 11: UX-Verfeinerung === */
+
+/* Tabellarische Ziffern für Norm-Nummern, Refs und KPI-Werte */
+body { font-variant-numeric: tabular-nums; }
+
+/* Breitere unsichtbare Trefferfläche für Kantenzugehörigkeit */
+.kante-treffer { stroke: transparent; stroke-width: 12; fill: none; pointer-events: stroke; cursor: help; }
+
+/* Route: Pfad-Zustände erledigt / aktuell / kommend */
+.route-seg { fill: none; stroke-width: 4; opacity: .9; }
+.route-seg.route-erledigt { stroke-dasharray: none; }
+.route-seg.route-aktuell { stroke-width: 5; animation: kante-puls 1s linear infinite; }
+.route-seg.route-kommend { stroke-dasharray: 8 8; opacity: .35; }
+
+/* Semantic Zoom: Raumtitel nur im nahen Zoom */
+.ist-weit .raum-titel { display: none; }
+
+/* KPI-Modus: Hintergrundlinien blasser, damit Badges lesbar bleiben */
+.kpi-modus .kante { opacity: .35; }
+
+/* Breadcrumb im Detailpanel */
+.breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin: .35rem 0 0; font-size: .8rem; }
+.crumb { color: #64748b; white-space: nowrap; max-width: 22ch; overflow: hidden; text-overflow: ellipsis; }
+.crumb-link { color: #4f46e5; background: none; border: none; padding: 0; font: inherit; cursor: pointer; text-align: left; }
+.crumb-link:hover { text-decoration: underline; }
+.crumb-aktiv { color: #0f172a; font-weight: 600; }
+.crumb-trenner { color: #94a3b8; }
+
+/* Kollabierbare Zonen im Kapitelbaum */
+details.baum-zone { border: 1px solid #e2e8f0; }
+details.baum-zone > .baum-zone-titel { cursor: pointer; list-style: none; display: block; padding: .55rem .75rem; }
+details.baum-zone > .baum-zone-titel::-webkit-details-marker { display: none; }
+details.baum-zone > .baum-zone-titel::after { content: "+"; float: right; color: #ffffff; opacity: .8; }
+details.baum-zone[open] > .baum-zone-titel::after { content: "\2013"; }
+details.baum-zone > .baum-liste { animation: baum-auf 180ms ease-out; }
+@keyframes baum-auf { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+/* Norm-Netz: Progressive Disclosure */
+.netz-kante { transition: opacity 200ms; }
+.netz-kante.is-dim { opacity: .15; }
+.netz-kante.is-fokus { stroke-width: 4; }
+.netz-label[hidden] { display: none; }

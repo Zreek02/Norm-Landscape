@@ -21,6 +21,12 @@ python3 -m http.server 8000
 # dann im Browser: http://localhost:8000
 ```
 
+Regressionstest ohne Browser (Fake-DOM-Simulation, prüft Bootstrap, Netz-Progressive-Disclosure, Breadcrumb, Route-Tempo und Esc-Logik):
+
+```bash
+node tests/dom-sim.js
+```
+
 Direktes Öffnen der `index.html` per Doppelklick funktioniert in vielen
 Browsern; manche Browser blockieren jedoch `fetch` bei `file://`-URLs, daher
 wird der kleine lokale Server empfohlen.
@@ -100,9 +106,15 @@ minimal gehaltene Beispiel-Norm mit drei Kapiteln als Vorlage.
 - **Farbcodierte Verbindungen in den Landkarten**: Kantentypen (Risiko & Chancen, Ziele & Messung, Nachweise & Prüfungen, Schutz & Zugriff, Verbesserung & Menschen, Anforderungen & Verträge, Prozessfluss) haben feste Farben; die Legende unter der Werkzeugleiste erklärt sie.
 - **Interaktiver Route-Stepper**: Beim Wählen einer Route erscheint eine schwebende Leiste mit ◀ Vor / ▶ Zurück / Pause / Abspielen / ✕ Beenden und Schrittanzeige („Schritt 2 / 7: 6.1 Risiken…“) – Lernen im eigenen Tempo statt passiver Animation.
 - **HLS-Normenvergleich**: Auswahl „Vergleich mit …“ in der Werkzeugleiste markiert in Gebäude- und Cluster-Karte gemeinsame High-Level-Structure-Klauseln (grüner Rand) und normspezifische Klauseln (bernstein, gestrichelt), z. B. ISO 9001 vs. ISO/IEC 27001.
+- **Route mit Tempo & Pfad-Zuständen**: Die schwebende Route-Leiste bietet zusätzlich ein Tempo (1x / 1.5x / 2x); auf der Karte ist der zurückgelegte Pfad durchgehend, der aktuelle Schritt pulsierend hervorgehoben und kommende Schritte gestrichelt angedeutet. Manuelles Ziehen oder Zoomen pausiert das Autoplay.
+- **Breadcrumb & Esc**: Das Detailpanel zeigt oben einen Breadcrumb (Normen-Atlas › Norm › Zone › Kapitel) mit Sprüngen zurück; die Esc-Taste beendet die laufende Route oder schließt die Kapitel-Detailansicht.
+- **Lesbarkeit auf der Karte**: Semantischer Zoom blendet Raumtitel erst im Nahbereich ein; Kantentexte haben breite unsichtbare Trefferflächen (leichtes Hover-Highlight auch dünner Linien); im KPI-Modus dimmen Hintergrundlinien; Norm-Ziffern und KPIs stehen in tabellarischen Ziffern (kein Springen der Spalten).
+- **Kollabierbarer Kapitelbaum**: Zonen im Kapitelbaum sind ein-/ausklappbar; die Zone des aktiven Kapitels öffnet automatisch.
+- **Norm-Netz mit Progressive Disclosure**: Standardmäßig ruhiges Bild – erst beim Überfahren (oder Fokussieren) einer Norm-Kachel werden deren Beziehungen scharf gestellt und beschriftet, alle anderen Linien dimmen.
+
 - **Touch-Zwei-Stufen**: Auf Touchgeräten (pointer: coarse) hebt der erste Tipp auf einen Raum/Punkt dessen Verbindungen hervor (mit Hinweis), der zweite Tipp öffnet die Details – kein „Hover-Stein des Anstoßes“ mehr auf Tablets.
 - **Suche mit Kamera-Fokus**: Tippen in der Suche dimmt Nicht-Treffer auf allen Karten und die Cluster-Karte fliegt weich zum besten Treffer (fly-to mit Zoom).
-- **Karte in alle Richtungen**: Maus ziehen, ein Finger wischen (Touch), Pfeiltasten; Zoom per Mausrad, Zwei-Finger-Pinch oder +/−-Buttons.
+- **Karte in alle Richtungen**: Maus ziehen, ein Finger wischen (Touch), Pfeiltasten; Zoom per Mausrad, Zwei-Finger-Pinch oder Doppeltipp – ganz ohne Zoom-Buttons („Ansicht zurücksetzen“ in der Werkzeugleiste stellt Kamera und Zoom wieder her).
 - **Sticky-Detailpanel**: Das Detailpanel scrollt unabhängig und bleibt beim Kartennavigieren sichtbar; auf Mobile stapelt es unter der Karte.
 - Bedienung vollständig per Tastatur (Tabs, Knoten mit Tab/Enter, sichtbare Fokusränder).
 - **Detailpanel nach Wichtigkeit**: Kernaussage, Anforderungen und Zusammenspiele stehen immer oben und offen; Empfehlungen, Nachweise, Auditfragen, KPIs und typische Fehler klappen über „Empfehlungen, Nachweise & Co.“ erst auf Klick auf (beim Drucken öffnen sie sich automatisch).

@@ -25,6 +25,28 @@
     return box;
   }
 
+  function renderBreadcrumb(norm, kapitel) {
+    var nav = h("nav", "breadcrumb");
+    nav.setAttribute("aria-label", "Breadcrumb");
+    var start = h("button", "crumb crumb-link", "Normen-Atlas");
+    start.type = "button";
+    start.addEventListener("click", function () { App.ansichtWechseln("netz"); });
+    nav.appendChild(start);
+    var normBtn = h("button", "crumb crumb-link", norm.name);
+    normBtn.type = "button";
+    normBtn.addEventListener("click", function () { App.showNorm(norm.id, null, null); });
+    nav.appendChild(h("span", "crumb-trenner", "\u203a"));
+    nav.appendChild(normBtn);
+    var zone = (norm.karte.zonen || []).filter(function (z) { return z.id === kapitel.zone; })[0];
+    if (zone) {
+      nav.appendChild(h("span", "crumb-trenner", "\u203a"));
+      nav.appendChild(h("span", "crumb", zone.name));
+    }
+    nav.appendChild(h("span", "crumb-trenner", "\u203a"));
+    nav.appendChild(h("span", "crumb crumb-aktiv", kapitel.ref + " " + kapitel.titel));
+    return nav;
+  }
+
   App.renderDetail = function (norm, kapitel, route) {
     var pane = document.getElementById("detail");
     pane.innerHTML = "";
@@ -45,6 +67,7 @@
     kopieren.addEventListener("click", function () { App.deepLinkKopieren(); });
     tools.appendChild(kopieren);
     kopf.appendChild(tools);
+    kopf.appendChild(renderBreadcrumb(norm, kapitel));
     kopf.appendChild(h("p", "detail-ref", kapitel.ref + " · " + norm.name));
     kopf.appendChild(h("h2", "detail-titel", kapitel.titel));
     pane.appendChild(kopf);

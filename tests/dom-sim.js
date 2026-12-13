@@ -1,0 +1,268 @@
+"use strict";
+/* Simulations-Harness: lädt app.js, map.js, detail.js, cluster.js in einer Fake-DOM-Umgebung */
+var fs = require("fs");
+var path = require("path");
+var ROOT = require("path").resolve(__dirname, "..");
+var ECHT_SET_TIMEOUT = global.setTimeout;
+var ECHT_CLEAR_TIMEOUT = global.clearTimeout;
+
+function Element(tag) {
+  this.tagName = String(tag || "div").toUpperCase();
+  this.children = [];
+  this.parentNode = null;
+  this.attributes = {};
+  this.style = {}; this.style.setProperty = function (k, v) { this[k] = v; };
+  this.dataset = {};
+  this.listeners = {};
+  this.textContent = "";
+  this.hidden = false;
+  this.classList = {
+    _s: new Set(),
+    add: function () { for (var i = 0; i < arguments.length; i++) this._s.add(arguments[i]); },
+    remove: function () { for (var i = 0; i < arguments.length; i++) this._s.delete(arguments[i]); },
+    toggle: function (c, an) { if (an === undefined) { if (this._s.has(c)) this._s.delete(c); else this._s.add(c); return this._s.has(c); } if (an) this._s.add(c); else this._s.delete(c); return !!an; },
+    contains: function (c) { return this._s.has(c); }
+  };
+}
+Object.defineProperty(Element.prototype, "className", {
+  get: function () { return Array.prototype.join.call(this.classList._s, " "); },
+  set: function (v) {
+    var self = this;
+    self.classList._s = new Set();
+    String(v).split(/\s+/).forEach(function (c) { if (c) self.classList._s.add(c); });
+  }
+});
+Object.defineProperty(Element.prototype, "innerHTML", {
+  get: function () { return this._html || ""; },
+  set: function (v) { this._html = String(v); this.children = []; }
+});
+Object.defineProperty(Element.prototype, "isConnected", {
+  get: function () { var p = this; while (p) { if (p === document.body) return true; p = p.parentNode; } return false; }
+});
+Element.prototype.appendChild = function (c) { c.parentNode = this; this.children.push(c); return c; };
+Element.prototype.insertBefore = function (c, ref) {
+  c.parentNode = this;
+  var i = ref ? this.children.indexOf(ref) : -1;
+  if (i === -1) this.children.push(c); else this.children.splice(i, 0, c);
+  return c;
+};
+Element.prototype.removeChild = function (c) { var i = this.children.indexOf(c); if (i !== -1) this.children.splice(i, 1); c.parentNode = null; return c; };
+Element.prototype.setAttribute = function (k, v) {
+  if (k === "class") { this.className = String(v); return; }
+  this.attributes[k] = String(v);
+  if (k === "hidden") this.hidden = v !== null && v !== false && v !== "false";
+};
+Element.prototype.removeAttribute = function (k) { delete this.attributes[k]; if (k === "hidden") this.hidden = false; };
+Element.prototype.getAttribute = function (k) { return this.attributes.hasOwnProperty(k) ? this.attributes[k] : null; };
+Element.prototype.addEventListener = function (t, f) { (this.listeners[t] = this.listeners[t] || []).push(f); };
+Element.prototype.removeEventListener = function () {};
+Element.prototype.dispatchEvent = function (ev) {
+  ev.target = ev.target || this;
+  (this.listeners[ev.type] || []).forEach(function (f) { f(ev); });
+  (this.listeners["*" + ev.type] || []).slice().forEach(function (f) { f(ev); });
+  return true;
+};
+Element.prototype.querySelector = function () { return null; };
+Element.prototype.querySelectorAll = function () { return []; };
+Element.prototype.getBoundingClientRect = function () { return { left: 0, top: 0, right: 1000, bottom: 800, width: 1000, height: 800 }; };
+Element.prototype.focus = function () {}; Element.prototype.blur = function () {}; Element.prototype.click = function () { this.dispatchEvent({ type: "click", target: this }); };
+Element.prototype.getContext = function () {
+  var noop = function () {};
+  return { save: noop, restore: noop, clearRect: noop, beginPath: noop, arc: noop, fill: noop, stroke: noop,
+    moveTo: noop, lineTo: noop, quadraticCurveTo: noop, bezierCurveTo: noop, closePath: noop,
+    fillText: noop, strokeText: noop, measureText: function (t) { return { width: String(t).length * 7 }; },
+    translate: noop, scale: noop, setLineDash: noop, ellipse: noop, roundRect: noop, rect: noop,
+    createLinearGradient: function () { return { addColorStop: noop }; } };
+};
+
+var ids = {};
+["suche", "suche-treffer", "kpi-btn", "route-autoplay", "route-prev", "route-next", "route-toggle",
+ "route-close", "route-tempo", "route-status", "route-leiste", "vergleich-select", "build-stand",
+ "norm-tabs", "karten-legende", "map-steuerung", "routen-chips", "karte-container", "cluster-container",
+ "cluster-canvas", "netz-container", "baum-container", "detail", "toast", "ansicht-reset", "pane", "norm-einleitung"
+].forEach(function (id) { ids[id] = new Element("div"); });
+ids["cluster-canvas"] = new Element("canvas");
+ids["cluster-canvas"].clientWidth = 1000; ids["cluster-canvas"].clientHeight = 600;
+ids["route-leiste"].hidden = true;
+
+function alleKnoten(node, out) {
+  out = out || [];
+  if (!node) return out;
+  if (node instanceof Element) {
+    out.push(node);
+    (node.children || []).forEach(function (c) { alleKnoten(c, out); });
+  }
+  return out;
+}
+function querySelectorAll(sel) {
+  if (sel.charAt(0) === "#") return ids[sel.slice(1)] ? [ids[sel.slice(1)]] : [];
+  var klasse = sel.split(".").pop();
+  var out = [];
+  Object.keys(ids).forEach(function (id) {
+    alleKnoten(ids[id]).forEach(function (n) {
+      if (n.classList.contains(klasse)) out.push(n);
+    });
+  });
+  return out;
+}
+
+var document = {
+  createElement: function (t) { return new Element(t); },
+  createElementNS: function (ns, t) { var e = new Element(t); e.namespaceURI = ns; return e; },
+  createTextNode: function (t) { var e = new Element("#text"); e.textContent = t; return e; },
+  getElementById: function (id) { return ids[id] || null; },
+  querySelector: function (s) { var r = querySelectorAll(s); return r[0] || null; },
+  querySelectorAll: querySelectorAll,
+  addEventListener: function (t, f) { (this.listeners[t] = this.listeners[t] || []).push(f); },
+  removeEventListener: function () {},
+  dispatchEvent: function (ev) { (this.listeners[ev.type] || []).forEach(function (f) { f(ev); }); return true; },
+  body: new Element("body"),
+  documentElement: new Element("html"),
+  activeElement: null,
+  listeners: {}
+};
+document.body.appendChild = function (c) { c.parentNode = this; this.children.push(c); return c; };
+
+var windowListeneren = {};
+var window = {
+  addEventListener: function (t, f) { (windowListeneren[t] = windowListeneren[t] || []).push(f); },
+  removeEventListener: function () {},
+  dispatchEvent: function (ev) {
+    ev.target = ev.target || window;
+    (windowListeneren[ev.type] || []).forEach(function (f) { f(ev); });
+    return true;
+  },
+  matchMedia: function (q) { return { matches: false, addEventListener: function () {}, addListener: function () {} }; },
+  location: { hash: "" },
+  requestAnimationFrame: function (f) { return ECHT_SET_TIMEOUT(f, 0); },
+  innerWidth: 1400, innerHeight: 900, devicePixelRatio: 1,
+  history: { replaceState: function () {} }
+};
+window.document = document;
+
+var fetches = {};
+function ladeDaten() {
+  var dir = path.join(ROOT, "data");
+  fetches["data/normen/manifest.json"] = JSON.parse(fs.readFileSync(path.join(dir, "normen/manifest.json"), "utf8"));
+  fetches["data/normen/verbindungen.json"] = JSON.parse(fs.readFileSync(path.join(dir, "normen/verbindungen.json"), "utf8"));
+  fetches["manifest.json"] = fetches["data/normen/manifest.json"];
+  fetches["data/normen/verbindungen.json"].kanten.forEach(function () {});
+  ["iso9001", "iso27001", "iso14001", "iso45001", "iso27701"].forEach(function (id) {
+    fetches["data/normen/" + id + ".json"] = JSON.parse(fs.readFileSync(path.join(dir, "normen/" + id + ".json"), "utf8"));
+    fetches[id + ".json"] = fetches["data/normen/" + id + ".json"];
+  });
+}
+ladeDaten();
+
+global.window = window; global.document = document; window.App = {};
+Object.defineProperty(global, "App", { get: function () { return window.App; }, configurable: true });
+global.fetch = function (url) {
+  var key = String(url);
+  var treffer = null;
+  Object.keys(fetches).forEach(function (k) { if (key.indexOf(k) !== -1 && (!treffer || k.length > treffer.length)) treffer = k; });
+  if (!treffer) return Promise.reject(new Error("fetch fehlt: " + key));
+  return Promise.resolve({ ok: true, json: function () { return Promise.resolve(fetches[treffer]); } });
+};
+global.CustomEvent = function (t, o) { this.type = t; this.detail = (o && o.detail) || {}; };
+global.addEventListener = function (t, f) { window.addEventListener(t, f); };
+global.matchMedia = window.matchMedia;
+global.requestAnimationFrame = window.requestAnimationFrame;
+global.innerWidth = 1400; global.innerHeight = 900; global.devicePixelRatio = 1;
+
+global.location = window.location; global.history = window.history = { replaceState: function () {} };
+global.HTMLElement = Element; global.SVGElement = Element; global.alert = function (m) { console.log("ALERT:", m); };
+
+var FEHLER = [];
+function praefix() {
+  global.setTimeout = function (f, ms) { return ECHT_SET_TIMEOUT(f, 0); };
+  global.clearTimeout = ECHT_CLEAR_TIMEOUT;
+}
+
+["js/app.js", "js/map.js", "js/detail.js", "js/cluster.js"].forEach(function (f) {
+  var src = fs.readFileSync(path.join(ROOT, f), "utf8");
+  try { (0, eval)(src); console.log("geladen:", f); }
+  catch (e) { FEHLER.push(f + ": " + e.message + "\n" + e.stack.split("\n").slice(0, 4).join("\n")); }
+});
+
+praefix();
+
+function warte(ms) { return new Promise(function (res) { ECHT_SET_TIMEOUT(res, ms); }); }
+function assert(cond, msg) { if (!cond) { FEHLER.push("ASSERT: " + msg); console.log("FAIL:", msg); } else console.log("ok:", msg); }
+
+(async function () {
+  await warte(50);
+  await warte(50);
+
+  assert(App.normen && Object.keys(App.normen).length === 5, "5 Normen geladen");
+  assert(App.aktiveNorm, "aktive Norm gesetzt");
+  assert(App.VERSION && App.VERSION.indexOf("UX-Verfeinerung") !== -1, "VERSION aktualisiert: " + (App.VERSION || ""));
+
+  /* Kapitelbaum: details-Elemente */
+  var zonen = querySelectorAll("baum-zone");
+  assert(zonen.length >= 4, "Baum: " + zonen.length + " Zonen gerendert");
+  assert(zonen.length && zonen[0].tagName === "DETAILS", "Baum-Zonen sind <details>");
+  var offene = zonen.filter(function (z) { return z.open === true; }).length;
+  assert(offene >= 1, "Baum: mind. eine Zone offen (alle offen ohne Auswahl), offen=" + offene);
+
+  /* Norm-Netz: Progressive Disclosure */
+  App.ansichtWechseln("netz");
+  await warte(30);
+  var kanten = querySelectorAll("netz-kante");
+  var labels = querySelectorAll("netz-label");
+  assert(kanten.length === 8, "Netz: 8 Kanten, gefunden " + kanten.length);
+  assert(labels.length > 0, "Netz: " + labels.length + " Labels vorhanden");
+  assert(labels.every(function (l) { return l.hidden; }), "Netz-Labels standardmaessig versteckt");
+  var kachel = querySelectorAll("netz-kachel")[0];
+  var kachelGruppe = kachel ? kachel.parentNode : null;
+  assert(kachelGruppe, "Netz-Kachel gefunden");
+  kachelGruppe.dispatchEvent({ type: "mouseenter", target: kachelGruppe });
+  var sichtbar = labels.filter(function (l) { return !l.hidden; }).length;
+  assert(sichtbar > 0, "Netz: nach Hover sind Labels sichtbar (" + sichtbar + ")");
+  var fokusKanten = kanten.filter(function (k) { return k.classList.contains("is-fokus"); }).length;
+  assert(fokusKanten > 0, "Netz: " + fokusKanten + " Kanten im Fokus");
+  var dim = kanten.filter(function (k) { return k.classList.contains("is-dim"); }).length;
+  assert(dim > 0, "Netz: " + dim + " Kanten gedimmt");
+  kachelGruppe.dispatchEvent({ type: "mouseleave", target: kachelGruppe });
+  assert(labels.every(function (l) { return l.hidden; }), "Netz: Labels nach Mouseleave wieder zu");
+
+  /* Karte + Kapitelwahl + Breadcrumb */
+  App.ansichtWechseln("karte");
+  await warte(30);
+  var norm = App.aktiveNorm;
+  App.selectKapitel(norm.kapitel[2].id);
+  await warte(30);
+  var crumbs = querySelectorAll("breadcrumb");
+  assert(crumbs.length === 1, "Breadcrumb gerendert");
+  var aktiv = querySelectorAll("crumb-aktiv");
+  assert(aktiv.length === 1 && aktiv[0].textContent.indexOf(norm.kapitel[2].ref) !== -1, "Breadcrumb zeigt aktives Kapitel: " + (aktiv[0] && aktiv[0].textContent.slice(0, 40)));
+
+  /* Route: Start, Tempo, Schritte, Esc */
+  App.selectRoute((norm.karte.routen[0] || {}).id);
+  await warte(30);
+  assert(ids["route-leiste"].hidden === false, "Route-Leiste sichtbar");
+  var tempoBtn = ids["route-tempo"];
+  assert(!!tempoBtn, "route-tempo Button existiert (via ID)");
+  var tempoListener = (tempoBtn.listeners["click"] || []);
+  assert(tempoListener.length === 1, "route-tempo hat Click-Listener");
+  tempoBtn.dispatchEvent({ type: "click", target: tempoBtn });
+  assert(App.routeTempo === 1.5, "Tempo nach 1. Klick = 1.5, ist " + App.routeTempo);
+  tempoBtn.dispatchEvent({ type: "click", target: tempoBtn });
+  assert(App.routeTempo === 2, "Tempo nach 2. Klick = 2, ist " + App.routeTempo);
+  tempoBtn.dispatchEvent({ type: "click", target: tempoBtn });
+  assert(App.routeTempo === 1, "Tempo nach 3. Klick = 1, ist " + App.routeTempo);
+
+  /* Esc beendet Route */
+  assert(ids["route-leiste"].hidden === false, "Route läuft noch vor Esc");
+  document.dispatchEvent({ type: "keydown", key: "Escape" });
+  await warte(30);
+  assert(ids["route-leiste"].hidden === true, "Esc beendet Route");
+
+  /* Esc schließt Kapitel */
+  assert(App.aktivesKapitel, "Kapitel ausgewählt");
+  document.dispatchEvent({ type: "keydown", key: "Escape" });
+  await warte(30);
+  assert(!App.aktivesKapitel, "Esc hebt Kapitel-Auswahl auf");
+
+  console.log("\n" + (FEHLER.length ? "FEHLER:\n" + FEHLER.join("\n---\n") : "SIMULATION OK"));
+  process.exit(FEHLER.length ? 1 : 0);
+})().catch(function (e) { console.error("CRASH:", e); process.exit(2); });

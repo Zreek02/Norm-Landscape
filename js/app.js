@@ -13,7 +13,7 @@
   };
   window.App = App;
 
-  App.VERSION = "2026-12-13 / inkrementelle Karten-Updates";
+  App.VERSION = "2026-12-13 / UX-Verfeinerung: Route-Tempo & Pfad-Zustände, Esc, Breadcrumb, Kanten-Trefferflächen, kollabierbarer Baum";
 
   App.toast = function (text) {
     var t = document.getElementById("toast");
@@ -106,8 +106,9 @@
     else App.routeEnde();
   };
 
-  /* Interaktiver Route-Stepper: Vor/Zurück/Pause/Ende */
+  /* Interaktiver Route-Stepper: Vor/Zurück/Pause/Tempo/Ende */
   App._routeIdx = 0;
+  App.routeTempo = 1;
 
   function routeKnotenZuKapitel(route, idx) {
     var norm = App.aktiveNorm;
@@ -142,7 +143,7 @@
       App._routeIdx = (App._routeIdx || 0) + 1;
       routeSchrittAnzeigen();
       routeTimer();
-    }, 1600);
+    }, 1600 / (App.routeTempo || 1));
   }
 
   App.routeStart = function (autostart) {
@@ -233,15 +234,19 @@
     var svg = el("svg", { viewBox: "0 0 1000 800", role: "img",
       "aria-label": "Netzwerk der Normen mit farbcodierten Verbindungen" });
 
+    var netzKanten = [];
     (App.verbindungen.kanten || []).forEach(function (k) {
       var a = NETZ_POSITIONEN[k.von], b = NETZ_POSITIONEN[k.zu];
       if (!a || !b) return;
       var mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
       var biege = Math.min(70, Math.abs(b[0] - a[0]) * 0.18) * (mx > 500 ? 1 : -1);
       var cy = my + biege;
-      svg.appendChild(el("path", {
+      var pfad = el("path", {
         d: "M" + a[0] + " " + a[1] + " Q" + mx + " " + cy + " " + b[0] + " " + b[1],
-        stroke: k.farbe, "stroke-width": 3, fill: "none" }));
+        stroke: k.farbe, "stroke-width": 3, fill: "none", class: "netz-kante" });
+      pfad.dataset.von = k.von;
+      pfad.dataset.zu = k.zu;
+      svg.appendChild(pfad);
 
       var words = (k.label || "").split(" ");
       var zeilen = [], cur = "";
@@ -251,12 +256,24 @@
       });
       zeilen.push(cur);
       var nZeilen = Math.min(3, zeilen.length);
+      var labels = [];
       zeilen.slice(0, nZeilen).forEach(function (z, i) {
         var y = cy + (i - (nZeilen - 1) / 2) * 13 + 22;
-        svg.appendChild(el("text", { x: mx, y: y, class: "kante-label", fill: k.farbe,
-          "text-anchor": "middle" }, z));
+        var t = el("text", { x: mx, y: y, class: "kante-label netz-label", fill: k.farbe,
+          "text-anchor": "middle", hidden: "hidden" }, z);
+        labels.push(t);
+        svg.appendChild(t);
       });
+      netzKanten.push({ path: pfad, labels: labels, von: k.von, zu: k.zu });
     });
+    function netzFokus(id) {
+      netzKanten.forEach(function (k) {
+        var relevant = id && (k.von === id || k.zu === id);
+        k.path.classList.toggle("is-fokus", !!relevant);
+        k.path.classList.toggle("is-dim", !!id && !relevant);
+        k.labels.forEach(function (l) { l.hidden = !relevant; });
+      });
+    }
 
     Object.keys(App.normen).forEach(function (id) {
       var norm = App.normen[id];
@@ -276,6 +293,10 @@
         App.ansichtWechseln("karte");
       }
       g.addEventListener("click", oeffnen);
+      g.addEventListener("mouseenter", function () { netzFokus(id); });
+      g.addEventListener("mouseleave", function () { netzFokus(null); });
+      g.addEventListener("focus", function () { netzFokus(id); });
+      g.addEventListener("blur", function () { netzFokus(null); });
       g.addEventListener("keydown", function (ev) {
         if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); oeffnen(); }
       });
@@ -283,7 +304,7 @@
     });
 
     svg.appendChild(el("text", { x: 30, y: 770, class: "zone-label", fill: "#475569" },
-      "Klick auf eine Norm-Kachel öffnet deren Gebäude-Karte – die Linienfarben kennzeichnen die Art der Verbindung."));
+      "Fahre über eine Norm-Kachel, um nur deren Beziehungen scharf zu sehen – Klick öffnet deren Gebäude-Karte."));
     box.appendChild(svg);
   };
 
@@ -413,9 +434,9 @@
     (norm.karte.zonen || []).forEach(function (zone) {
       var kap = norm.kapitel.filter(function (k) { return k.zone === zone.id; });
       if (!kap.length) return;
-      var sec = document.createElement("section");
+      var sec = document.createElement("details");
       sec.className = "baum-zone";
-      var h = document.createElement("h3");
+      var h = document.createElement("summary");
       h.className = "baum-zone-titel";
       var zst = App.zonenStil(zone.name);
       h.style.background = zst.farbe;
@@ -443,6 +464,7 @@
         ul.appendChild(li);
       });
       sec.appendChild(ul);
+      sec.open = !App.aktivesKapitel || kap.some(function (k) { return k.id === App.aktivesKapitel; });
       box.appendChild(sec);
     });
   }
@@ -526,6 +548,17 @@
       }
     });
     document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape") {
+        var leiste = document.getElementById("route-leiste");
+        if (leiste && !leiste.hidden) {
+          App.routeEnde();
+          App.toast("Route beendet");
+        } else if (App.aktivesKapitel) {
+          App.selectKapitel(null);
+          App.toast("Kapitel-Detailansicht geschlossen");
+        }
+        return;
+      }
       if (ev.key === "/" && document.activeElement !== suchfeld) {
         ev.preventDefault();
         suchfeld.focus();
@@ -551,6 +584,13 @@
     document.getElementById("route-close").addEventListener("click", function () {
       App.routeEnde();
       App.toast("Route beendet");
+    });
+    document.getElementById("route-tempo").addEventListener("click", function () {
+      App.routeTempo = App.routeTempo === 1 ? 1.5 : (App.routeTempo === 1.5 ? 2 : 1);
+      var btn = document.getElementById("route-tempo");
+      if (btn) btn.textContent = App.routeTempo + "x";
+      App.toast("Route-Tempo: " + App.routeTempo + "x");
+      if (App.routeLaueft) routeTimer();
     });
     document.getElementById("vergleich-select").addEventListener("change", function (ev) {
       App.vergleichSetzen(ev.target.value || null);
