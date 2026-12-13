@@ -8,40 +8,55 @@
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/print.css" media="print">
 </head>
-<body>
+<body data-ansicht="karte">
 <a class="skip-link" href="#detail">Zum Detailbereich springen</a>
 
 <header class="site-header">
-  <h1 class="site-title">Normen-Atlas</h1>
-  <p class="site-subtitle" id="norm-einleitung">Interaktive Landkarte der Managementnormen</p>
-  <nav class="norm-tabs" id="norm-tabs" aria-label="Norm auswählen"></nav>
+  <div class="brand">
+    <span class="brand-marke" aria-hidden="true">NA</span>
+    <div class="brand-text">
+      <h1 class="site-title">Normen-Atlas</h1>
+      <p class="site-subtitle" id="norm-einleitung">Interaktive Landkarte der Managementnormen</p>
+    </div>
+  </div>
+  <div class="header-controls">
+    <nav class="norm-tabs" id="norm-tabs" aria-label="Norm auswählen"></nav>
+    <div class="search-wrap">
+      <label class="search-label" for="suche">Suche</label>
+      <input type="search" id="suche" placeholder="Suchen (z. B. Wirksamkeit) – Escape schließt" aria-label="Kapitel durchsuchen (Titel, Kernaussage, KPIs, Auditfragen)">
+      <div id="suche-treffer" class="suche-treffer" role="listbox" aria-label="Suchtreffer" hidden></div>
+    </div>
+  </div>
 </header>
 
-<div class="toolbar" role="search">
-  <label class="search-label" for="suche">Suche</label>
-  <input type="search" id="suche" placeholder="Kapitel, KPI, Auditfrage suchen … z. B. Wirksamkeit" aria-label="Kapitel durchsuchen (Titel, Kernaussage, KPIs, Auditfragen)">
-  <div id="suche-treffer" class="suche-treffer" role="listbox" aria-label="Suchtreffer" hidden></div>
-</div>
-
-<nav class="ansicht-tabs" aria-label="Ansicht wechseln">
-  <button type="button" class="ansicht-tab is-aktiv" data-ansicht="karte" aria-pressed="true">Landkarte</button>
-  <button type="button" class="ansicht-tab" data-ansicht="baum" aria-pressed="false">Kapitelbaum</button>
-</nav>
-
-<main class="layout">
+<div class="arbeitsbereich">
   <section class="map-pane" id="map-pane" aria-label="Landkarte">
-    <div class="routen-chips" id="routen-chips" aria-label="Routen über die Landkarte"></div>
-    <div class="kpi-toggle">
-      <button type="button" id="kpi-btn" aria-pressed="false">KPIs einblenden</button>
+    <div class="pane-toolbar">
+      <nav class="ansicht-tabs" aria-label="Ansicht wechseln">
+        <button type="button" class="ansicht-tab is-aktiv" data-ansicht="karte" aria-pressed="true">Landkarte</button>
+        <button type="button" class="ansicht-tab" data-ansicht="baum" aria-pressed="false">Kapitelbaum</button>
+      </nav>
+      <div class="map-steuerung" id="map-steuerung">
+        <div class="routen-chips" id="routen-chips" aria-label="Routen über die Landkarte"></div>
+        <button type="button" id="route-autoplay" class="ctrl-btn" hidden>Route abspielen</button>
+        <button type="button" id="kpi-btn" class="ctrl-btn" aria-pressed="false">KPIs einblenden</button>
+        <div class="zoom-steuerung" role="group" aria-label="Karte zoomen">
+          <button type="button" id="zoom-rein" class="ctrl-btn ctrl-klein" aria-label="Vergrößern">+</button>
+          <button type="button" id="zoom-raus" class="ctrl-klein ctrl-btn" aria-label="Verkleinern">−</button>
+          <button type="button" id="zoom-reset" class="ctrl-btn ctrl-klein" aria-label="Ansicht zurücksetzen">⟲</button>
+        </div>
+      </div>
     </div>
     <div id="karte-container" class="karte-container"></div>
     <div id="baum-container" class="baum-container" hidden></div>
   </section>
 
   <aside class="detail-pane" id="detail" aria-label="Kapiteldetails" aria-live="polite">
-    <p class="detail-hinweis">Wähle ein Kapitel in der Landkarte oder im Kapitelbaum aus, um Details zu sehen.</p>
+    <p class="detail-hinweis">Wähle ein Kapitel in der Landkarte oder im Kapitelbaum aus, um Details zu sehen. Fahre mit der Maus über einen Knoten, um seine Verbindungen anzuzeigen.</p>
   </aside>
-</main>
+</div>
+
+<div id="toast" class="toast" role="status" hidden></div>
 
 <footer class="site-footer">
   <p>Inhalte sind freie Zusammenfassungen, kein offizieller Normtext. Maßgeblich ist ausschließlich die beim Beuth-Verlag erworbene Norm.</p>

@@ -6,9 +6,19 @@
     aktiveNorm: null,
     ansicht: "karte",
     karte: { kpis: false, route: null },
-    aktivesKapitel: null
+    aktivesKapitel: null,
+    routeLaueft: false,
+    _autoplayTimer: null
   };
   window.App = App;
+
+  App.toast = function (text) {
+    var t = document.getElementById("toast");
+    t.textContent = text;
+    t.hidden = false;
+    clearTimeout(App._toastTimer);
+    App._toastTimer = setTimeout(function () { t.hidden = true; }, 2200);
+  };
 
   App.loadManifest = function () {
     return fetch("data/normen/manifest.json").then(function (r) {
@@ -31,7 +41,12 @@
 
   App.getNorm = function (id) { return App.normen[id] || null; };
 
+  function normFarbeSetzen(norm) {
+    document.documentElement.style.setProperty("--norm-farbe", norm.farbe || "#1d4ed8");
+  }
+
   App.showNorm = function (normId, kapitelId, routeId) {
+    App.autoplayStop();
     var norm = App.getNorm(normId);
     if (!norm) {
       var erste = Object.keys(App.normen)[0];
@@ -42,19 +57,16 @@
     App.aktiveNorm = norm;
     App.karte.route = routeId || null;
     App.kpisAn(App.karte.kpis);
+    normFarbeSetzen(norm);
 
-    var einleitung = document.getElementById("norm-einleitung");
-    einleitung.textContent = norm.einleitung;
+    document.getElementById("norm-einleitung").textContent = norm.einleitung;
+    document.title = "Normen-Atlas – " + norm.name;
 
     renderTabs(normId);
     renderRouten(norm);
     renderBaum(norm);
 
-    if (kapitelId) {
-      App.selectKapitel(kapitelId);
-    } else {
-      App.selectKapitel(null);
-    }
+    App.selectKapitel(kapitelId || null);
     window.dispatchEvent(new CustomEvent("norm-geladen", { detail: { norm: norm } }));
   };
 
@@ -70,16 +82,56 @@
   };
 
   App.selectRoute = function (routeId) {
+    App.autoplayStop();
     App.karte.route = routeId;
     var norm = App.aktiveNorm;
     renderRouten(norm);
-    window.dispatchEvent(new CustomEvent("route-gewaehlt", { detail: { norm: norm, route: routeId ? findRoute(norm, routeId) : null } }));
+    window.dispatchEvent(new CustomEvent("route-gewaehlt", {
+      detail: { norm: norm, route: routeId ? findRoute(norm, routeId) : null }
+    }));
     setHash(norm.id, App.aktivesKapitel, routeId);
+  };
+
+  App.autoplayStart = function () {
+    var norm = App.aktiveNorm;
+    var route = App.karte.route ? findRoute(norm, App.karte.route) : null;
+    if (!route || !route.knoten || !route.knoten.length) return;
+    var knotenListe = route.knoten.slice();
+    var knotenMap = {};
+    (norm.karte.knoten || []).forEach(function (kn) { knotenMap[kn.id] = kn; });
+    var idx = 0;
+    App.routeLaueft = true;
+    var btn = document.getElementById("route-autoplay");
+    btn.textContent = "Route pausieren";
+    btn.classList.add("is-aktiv");
+
+    function schritt() {
+      var kn = knotenMap[knotenListe[idx]];
+      if (kn) App.selectKapitel(kn.kapitelId);
+      idx++;
+      if (idx >= knotenListe.length) {
+        App.autoplayStop();
+        App.toast("Route abgeschlossen: " + route.name);
+        return;
+      }
+      App._autoplayTimer = setTimeout(schritt, 1400);
+    }
+    schritt();
+  };
+
+  App.autoplayStop = function () {
+    App.routeLaueft = false;
+    clearTimeout(App._autoplayTimer);
+    var btn = document.getElementById("route-autoplay");
+    btn.textContent = "Route abspielen";
+    btn.classList.remove("is-aktiv");
   };
 
   App.ansichtWechseln = function (ansicht) {
     App.ansicht = ansicht;
+    document.body.dataset.ansicht = ansicht;
     document.getElementById("karte-container").hidden = ansicht !== "karte";
+    document.getElementById("map-steuerung").hidden = ansicht !== "karte";
     document.getElementById("baum-container").hidden = ansicht !== "baum";
     var tabs = document.querySelectorAll(".ansicht-tab");
     for (var i = 0; i < tabs.length; i++) {
@@ -94,6 +146,17 @@
     var btn = document.getElementById("kpi-btn");
     if (btn) btn.setAttribute("aria-pressed", an ? "true" : "false");
     window.dispatchEvent(new CustomEvent("kpis-geaendert", { detail: { an: !!an } }));
+  };
+
+  App.deepLinkKopieren = function () {
+    var text = location.href;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        App.toast("Deep-Link kopiert: " + (location.hash || "#"));
+      }, function () { App.toast("Kopieren nicht möglich"); });
+    } else {
+      App.toast("Deep-Link: " + text);
+    }
   };
 
   function findKapitel(norm, kapitelId) {
@@ -155,7 +218,10 @@
   function renderRouten(norm) {
     var box = document.getElementById("routen-chips");
     box.innerHTML = "";
-    (norm.karte.routen || []).forEach(function (r) {
+    var autoplayBtn = document.getElementById("route-autoplay");
+    var routen = norm.karte.routen || [];
+    autoplayBtn.hidden = !App.karte.route || !routen.length;
+    routen.forEach(function (r) {
       var b = document.createElement("button");
       b.type = "button";
       b.className = "routen-chip" + (App.karte.route === r.id ? " is-aktiv" : "");
@@ -172,8 +238,7 @@
     var box = document.getElementById("baum-container");
     box.innerHTML = "";
     if (!norm) return;
-    var zonen = norm.karte.zonen || [];
-    zonen.forEach(function (zone) {
+    (norm.karte.zonen || []).forEach(function (zone) {
       var kap = norm.kapitel.filter(function (k) { return k.zone === zone.id; });
       if (!kap.length) return;
       var sec = document.createElement("section");
@@ -192,8 +257,10 @@
         var ref = document.createElement("span");
         ref.className = "baum-ref";
         ref.textContent = k.ref;
+        var titel = document.createElement("span");
+        titel.textContent = k.titel;
         b.appendChild(ref);
-        b.appendChild(document.createTextNode(k.titel));
+        b.appendChild(titel);
         b.addEventListener("click", function () {
           App.selectKapitel(k.id);
         });
@@ -205,7 +272,13 @@
     });
   }
 
+  var sucheTimer = null;
   function suche(text) {
+    clearTimeout(sucheTimer);
+    sucheTimer = setTimeout(function () { sucheAusfuehren(text); }, 120);
+  }
+
+  function sucheAusfuehren(text) {
     var q = text.trim().toLowerCase();
     var box = document.getElementById("suche-treffer");
     box.innerHTML = "";
@@ -215,21 +288,20 @@
       var norm = App.normen[id];
       norm.kapitel.forEach(function (k) {
         var felder = [k.titel, k.kernaussage].concat(k.kpis || [], k.auditfragen || []);
-        var gefunden = felder.some(function (f) {
-          return f && f.toLowerCase().indexOf(q) !== -1;
-        });
-        if (gefunden) treffer.push({ norm: norm, kapitel: k });
+        if (felder.some(function (f) { return f && f.toLowerCase().indexOf(q) !== -1; })) {
+          treffer.push({ norm: norm, kapitel: k });
+        }
       });
     });
     if (!treffer.length) {
       box.hidden = false;
       var p = document.createElement("p");
-      p.style.padding = "0.5rem 0.75rem";
+      p.className = "suche-leer";
       p.textContent = "Keine Treffer.";
       box.appendChild(p);
       return;
     }
-    treffer.slice(0, 15).forEach(function (t) {
+    treffer.slice(0, 20).forEach(function (t) {
       var b = document.createElement("button");
       b.type = "button";
       b.setAttribute("role", "option");
@@ -260,12 +332,32 @@
 
     var suchfeld = document.getElementById("suche");
     suchfeld.addEventListener("input", function () { suche(suchfeld.value); });
+    suchfeld.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape") {
+        suchfeld.value = "";
+        document.getElementById("suche-treffer").hidden = true;
+        suchfeld.blur();
+      }
+    });
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "/" && document.activeElement !== suchfeld) {
+        ev.preventDefault();
+        suchfeld.focus();
+        suchfeld.select();
+      }
+    });
     suchfeld.addEventListener("blur", function () {
       setTimeout(function () { document.getElementById("suche-treffer").hidden = true; }, 200);
     });
 
     document.getElementById("kpi-btn").addEventListener("click", function () {
       App.kpisAn(!App.karte.kpis);
+      App.toast(App.karte.kpis ? "KPI-Badges eingeblendet" : "KPI-Badges ausgeblendet");
+    });
+
+    document.getElementById("route-autoplay").addEventListener("click", function () {
+      if (App.routeLaueft) App.autoplayStop();
+      else App.autoplayStart();
     });
 
     window.addEventListener("hashchange", function () {
