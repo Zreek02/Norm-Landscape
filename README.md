@@ -110,6 +110,11 @@ minimal gehaltene Beispiel-Norm mit drei Kapiteln als Vorlage.
 - **Breadcrumb & Esc**: Das Detailpanel zeigt oben einen Breadcrumb (Normen-Atlas › Norm › Zone › Kapitel) mit Sprüngen zurück; die Esc-Taste beendet die laufende Route oder schließt die Kapitel-Detailansicht.
 - **Lesbarkeit auf der Karte**: Semantischer Zoom blendet Raumtitel erst im Nahbereich ein; Kantentexte haben breite unsichtbare Trefferflächen (leichtes Hover-Highlight auch dünner Linien); im KPI-Modus dimmen Hintergrundlinien; Norm-Ziffern und KPIs stehen in tabellarischen Ziffern (kein Springen der Spalten).
 - **Kollabierbarer Kapitelbaum**: Zonen im Kapitelbaum sind ein-/ausklappbar; die Zone des aktiven Kapitels öffnet automatisch.
+- **Ebenen-Filter für Normen mit Annex A**: Bei ISO/IEC 27001 schaltet eine Chip-Leiste zwischen *Gesamt*, *Managementsystem (HS 4–10)* und *Annex A (Maßnahmen)* um – ausgeblendete Räume verschwinden samt ihrer Kanten und Labels, Querverweise bleiben damit überschaubar. Standardmäßig gedimmt sind ohnehin nur Kanten zum aktiven Knoten.
+- **Kamera folgt der Route**: Beim Abspielen (und bei Vor/Zurück-Schritten) fliegt die Kamera weich zum aktiven Raum; beim Beenden der Route (✕ oder Esc) kehrt sie in die Ausgangsansicht zurück.
+- **Deep-Link mit Fokus**: Ein Einstieg über `#iso27001/kapitel-x` öffnet nicht nur das Detail, sondern zentriert die Karte sanft auf das Kapitel.
+- **Vollständiger Reset**: „Ansicht zurücksetzen“ stellt Kamera, Ebenen-Filter, Suche, Vergleich und Auswahl in den Ausgangszustand.
+
 - **Norm-Netz mit Progressive Disclosure**: Standardmäßig ruhiges Bild – erst beim Überfahren (oder Fokussieren) einer Norm-Kachel werden deren Beziehungen scharf gestellt und beschriftet, alle anderen Linien dimmen.
 
 - **Touch-Zwei-Stufen**: Auf Touchgeräten (pointer: coarse) hebt der erste Tipp auf einen Raum/Punkt dessen Verbindungen hervor (mit Hinweis), der zweite Tipp öffnet die Details – kein „Hover-Stein des Anstoßes“ mehr auf Tablets.

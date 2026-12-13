@@ -62,8 +62,35 @@ Element.prototype.dispatchEvent = function (ev) {
   (this.listeners["*" + ev.type] || []).slice().forEach(function (f) { f(ev); });
   return true;
 };
-Element.prototype.querySelector = function () { return null; };
-Element.prototype.querySelectorAll = function () { return []; };
+function selektorTeile(sel) {
+  var teile = String(sel).split(",").map(function (t) { return t.trim(); }).filter(Boolean);
+  return teile.map(function (t) {
+    if (t.charAt(0) === ".") return { art: "klasse", wert: t.slice(1) };
+    if (t.charAt(0) === "#") return { art: "id", wert: t.slice(1) };
+    return { art: "tag", wert: t.toUpperCase() };
+  });
+}
+function matchesSelektor(node, s) {
+  if (!node || !(node instanceof Element)) return false;
+  if (s.art === "klasse") return node.classList.contains(s.wert);
+  if (s.art === "tag") return node.tagName === s.wert;
+  return false;
+}
+function subtree(node, out) {
+  if (!node || !(node instanceof Element)) return out;
+  out.push(node);
+  (node.children || []).forEach(function (c) { subtree(c, out); });
+  return out;
+}
+Element.prototype.querySelectorAll = function (sel) {
+  var alle = subtree(this, []);
+  var teile = selektorTeile(sel);
+  return alle.filter(function (n) { return teile.some(function (t) { return matchesSelektor(n, t); }); });
+};
+Element.prototype.querySelector = function (sel) {
+  var r = this.querySelectorAll(sel);
+  return r.length ? r[0] : null;
+};
 Element.prototype.getBoundingClientRect = function () { return { left: 0, top: 0, right: 1000, bottom: 800, width: 1000, height: 800 }; };
 Element.prototype.focus = function () {}; Element.prototype.blur = function () {}; Element.prototype.click = function () { this.dispatchEvent({ type: "click", target: this }); };
 Element.prototype.getContext = function () {
@@ -79,7 +106,7 @@ var ids = {};
 ["suche", "suche-treffer", "kpi-btn", "route-autoplay", "route-prev", "route-next", "route-toggle",
  "route-close", "route-tempo", "route-status", "route-leiste", "vergleich-select", "build-stand",
  "norm-tabs", "karten-legende", "map-steuerung", "routen-chips", "karte-container", "cluster-container",
- "cluster-canvas", "netz-container", "baum-container", "detail", "toast", "ansicht-reset", "pane", "norm-einleitung"
+ "cluster-canvas", "netz-container", "baum-container", "detail", "toast", "ansicht-reset", "pane", "norm-einleitung", "ebenen-chips"
 ].forEach(function (id) { ids[id] = new Element("div"); });
 ids["cluster-canvas"] = new Element("canvas");
 ids["cluster-canvas"].clientWidth = 1000; ids["cluster-canvas"].clientHeight = 600;
@@ -195,7 +222,7 @@ function assert(cond, msg) { if (!cond) { FEHLER.push("ASSERT: " + msg); console
 
   assert(App.normen && Object.keys(App.normen).length === 5, "5 Normen geladen");
   assert(App.aktiveNorm, "aktive Norm gesetzt");
-  assert(App.VERSION && App.VERSION.indexOf("UX-Verfeinerung") !== -1, "VERSION aktualisiert: " + (App.VERSION || ""));
+  assert(App.VERSION && App.VERSION.indexOf("Ebenen-Filter") !== -1, "VERSION aktualisiert: " + (App.VERSION || ""));
 
   /* Kapitelbaum: details-Elemente */
   var zonen = querySelectorAll("baum-zone");
@@ -262,6 +289,82 @@ function assert(cond, msg) { if (!cond) { FEHLER.push("ASSERT: " + msg); console
   document.dispatchEvent({ type: "keydown", key: "Escape" });
   await warte(30);
   assert(!App.aktivesKapitel, "Esc hebt Kapitel-Auswahl auf");
+
+  /* === Phase 12: ISO-27001-Ebenen, Kamera-Follow, Deep-Link, Reset === */
+  var flugZaehler = 0;
+  var flugOriginal = App.fliegeZu;
+  App.fliegeZu = function (svg, layout, x, y, f) { flugZaehler++; return flugOriginal(svg, layout, x, y, f); };
+
+  /* Ebenen-Chips nur bei Normen mit Annex A */
+  App.showNorm("iso9001", null, null);
+  await warte(20);
+  var ebenenBox = ids["ebenen-chips"];
+  assert(ebenenBox && ebenenBox.hidden === true, "Ebenen-Chips bei ISO 9001 versteckt");
+
+  App.showNorm("iso27001", null, null);
+  await warte(20);
+  assert(ebenenBox.hidden === false, "Ebenen-Chips bei ISO 27001 sichtbar");
+  var ebenenBtns = querySelectorAll("ebenen-btn");
+  assert(ebenenBtns.length === 3, "Ebenen: 3 Buttons (Gesamt/MS/Annex), gefunden " + ebenenBtns.length);
+
+  /* Ebene "ms": Annex-A-Raeume ausgeblendet */
+  ebenenBtns[1].dispatchEvent({ type: "click", target: ebenenBtns[1] });
+  await warte(20);
+  var raeume = querySelectorAll("raum");
+  assert(raeume.length > 0, "Raeume gerendert (" + raeume.length + ")");
+  var ausMs = raeume.filter(function (r) { return r.classList.contains("is-aus"); });
+  assert(ausMs.length > 0, "Ebene MS: " + ausMs.length + " Annex-A-Raeume ausgeblendet");
+  var sichtbarMs = raeume.filter(function (r) { return !r.classList.contains("is-aus"); });
+  var alleSichtbar = sichtbarMs.every(function (r) { return !/^A\./.test((r.getAttribute("aria-label") || "").trim()); });
+  assert(alleSichtbar, "Ebene MS: keine sichtbare Raum-Bezeichnung beginnt mit A.");
+
+  /* Ebene "annex": HS-Raeume ausgeblendet */
+  ebenenBtns[2].dispatchEvent({ type: "click", target: ebenenBtns[2] });
+  await warte(20);
+  var ausAn = raeume.filter(function (r) { return r.classList.contains("is-aus"); });
+  assert(ausAn.length > 0, "Ebene Annex: " + ausAn.length + " HS-Raeume ausgeblendet");
+  var sichtbarAn = raeume.filter(function (r) { return !r.classList.contains("is-aus"); });
+  var nurAnnex = sichtbarAn.every(function (r) { return /^A\./.test((r.getAttribute("aria-label") || "").trim()); });
+  assert(nurAnnex, "Ebene Annex: nur A.-Raeume sichtbar");
+
+  /* Ebene zurueck auf Gesamt */
+  ebenenBtns[0].dispatchEvent({ type: "click", target: ebenenBtns[0] });
+  await warte(20);
+  assert(raeume.every(function (r) { return !r.classList.contains("is-aus"); }), "Ebene Gesamt: alle Raeume sichtbar");
+
+  /* Deep-Link-Fokus: Kamera fliegt zum Kapitel */
+  App.selectKapitel(App.aktiveNorm.kapitel[0].id);
+  await warte(20);
+  flugZaehler = 0;
+  window.dispatchEvent({ type: "deep-link-fokus", detail: { kapitelId: App.aktiveNorm.kapitel[0].id } });
+  assert(flugZaehler === 1, "Deep-Link-Fokus loest einen Kamera-Flug aus");
+
+  /* Route: Kamera folgt den Schritten */
+  App.selectRoute((App.aktiveNorm.karte.routen[0] || {}).id);
+  await warte(20);
+  flugZaehler = 0;
+  App.routeStart(true);
+  await warte(80);
+  var nextBtn = ids["route-next"];
+  nextBtn.dispatchEvent({ type: "click", target: nextBtn });
+  await warte(20);
+  assert(flugZaehler >= 1, "Kamera folgt dem Routenschritt (Fluege: " + flugZaehler + ")");
+
+  /* Route-Ende (X): Kamera heim */
+  flugZaehler = 0;
+  ids["route-close"].dispatchEvent({ type: "click", target: ids["route-close"] });
+  await warte(20);
+  assert(ids["route-leiste"].hidden === true, "Route-Leiste nach X zu");
+  assert(flugZaehler >= 1, "Kamera-Heim nach Route-Ende (Fluege: " + flugZaehler + ")");
+
+  /* Vollstaendiger Reset ueber Ansicht-zuruecksetzen */
+  App.selectKapitel(App.aktiveNorm.kapitel[3].id);
+  await warte(20);
+  ids["ansicht-reset"].dispatchEvent({ type: "click", target: ids["ansicht-reset"] });
+  await warte(20);
+  assert(!App.aktivesKapitel, "Reset hebt Kapitel-Auswahl auf");
+  assert(!App.suchFilter, "Reset leert den Suchfilter");
+  assert(App.karte.ebene === "alles", "Reset stellt Ebene auf Gesamt");
 
   console.log("\n" + (FEHLER.length ? "FEHLER:\n" + FEHLER.join("\n---\n") : "SIMULATION OK"));
   process.exit(FEHLER.length ? 1 : 0);

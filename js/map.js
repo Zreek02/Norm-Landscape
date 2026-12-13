@@ -211,6 +211,16 @@
     return geteilt ? "is-gemeinsam" : "is-spezifisch";
   }
 
+  function istAnnex(kap) {
+    return !!kap && /^A\./.test(String(kap.ref || ""));
+  }
+
+  function ebeneSichtbar(kap) {
+    var ebene = App.karte.ebene || "alles";
+    if (ebene === "alles") return true;
+    return ebene === "annex" ? istAnnex(kap) : !istAnnex(kap);
+  }
+
   function zustandAnwenden(svg, norm, aktivesKapitel, route, knotenZuKapitel) {
     var routePaare = {}, routeKapitel = {};
     if (route) {
@@ -235,21 +245,24 @@
     svg.querySelectorAll(".raum").forEach(function (g) {
       var id = g.dataset.kapitelId;
       var suchOk = App.suchFilter ? passtZuSuche(norm, id) : true;
+      var kap = kapitelText(norm, id);
       g.classList.toggle("is-dim", !!(!suchOk ||
         (aktivesKapitel && id !== aktivesKapitel && !nachbarn[id]) ||
         (route && !routeKapitel[id])));
       g.classList.toggle("is-aktiv", id === aktivesKapitel);
-      var kap = kapitelText(norm, id);
+      g.classList.toggle("is-aus", !!(kap && !ebeneSichtbar(kap)));
       if (kap) {
         var vkl = vergleichKlassen(norm, kap);
         g.classList.toggle("is-gemeinsam", vkl === "is-gemeinsam");
         g.classList.toggle("is-spezifisch", vkl === "is-spezifisch");
       }
     });
-    svg.querySelectorAll(".kante").forEach(function (p) {
+    svg.querySelectorAll(".kante, .kante-treffer").forEach(function (p) {
       var ka = p.dataset.kapitelA, kb = p.dataset.kapitelB;
       var istRoute = routePaare[ka + "|" + kb] || routePaare[kb + "|" + ka];
       var istAktiv = aktivesKapitel && (ka === aktivesKapitel || kb === aktivesKapitel);
+      var kapA = kapitelText(norm, ka), kapB = kapitelText(norm, kb);
+      p.classList.toggle("is-aus", !!((kapA && !ebeneSichtbar(kapA)) || (kapB && !ebeneSichtbar(kapB))));
       p.classList.toggle("is-route", !!(istRoute && route));
       p.classList.toggle("is-route-stopp", !!(istRoute && route && App.routeLaueft));
       p.classList.toggle("is-aktiv", !!(istAktiv && !route));
@@ -267,6 +280,8 @@
         l.classList.remove("sichtbar");
         l.setAttribute("hidden", "hidden");
       }
+      var kapA = kapitelText(norm, ka), kapB = kapitelText(norm, kb);
+      l.classList.toggle("is-aus", !!((kapA && !ebeneSichtbar(kapA)) || (kapB && !ebeneSichtbar(kapB))));
     });
     routeSegmenteAktualisieren(svg);
   }
@@ -377,6 +392,8 @@
 
       /* Trefferfläche: dünn sichtbare Linie, breit klickbar */
       var treffer = el("path", { d: weg.d, class: "kante-treffer" });
+      treffer.dataset.kapitelA = ka;
+      treffer.dataset.kapitelB = kb;
       treffer.addEventListener("mouseenter", function () {
         pfad.classList.add("is-hover");
         if (!label.classList.contains("sichtbar")) label.removeAttribute("hidden");
@@ -454,6 +471,7 @@
       routeSegmenteAktualisieren(svg);
     }
 
+    zustandAnwenden(svg, norm, aktivesKapitel, route, knotenZuKapitel);
     box.appendChild(svg);
 
     renderLegende(kanten);
@@ -626,6 +644,7 @@
     var resetBtn = document.getElementById("ansicht-reset");
     if (resetBtn) resetBtn.addEventListener("click", function () {
       fliegeZu(svg, layout, 0, 0, 1);
+      window.dispatchEvent(new CustomEvent("ansicht-zurueckgesetzt"));
     });
 
     window.addEventListener("karte-ansicht-reset", function () {
@@ -641,6 +660,27 @@
     vorschauKapitel = null;
     App.renderKarte(ev.detail.norm, ev.detail.kapitel ? ev.detail.kapitel.id : null,
       App.karte.route, App.karte.kpis);
+    var leiste = document.getElementById("route-leiste");
+    var routeAktiv = App.routeLaueft || (leiste && !leiste.hidden);
+    if (routeAktiv && ev.detail.kapitel && letzterStand && letzterStand.layout) {
+      var rr = letzterStand.layout.raumPos[ev.detail.kapitel.id];
+      if (rr) App.fliegeZu(letzterStand.svg, letzterStand.layout, rr.cx, rr.cy, Math.max(ansicht.f, 1.05));
+    }
+  });
+  window.addEventListener("deep-link-fokus", function (ev) {
+    if (!letzterStand || !letzterStand.layout || !ev.detail.kapitelId) return;
+    var r = letzterStand.layout.raumPos[ev.detail.kapitelId];
+    if (r) App.fliegeZu(letzterStand.svg, letzterStand.layout, r.cx, r.cy, 1.35);
+  });
+  window.addEventListener("kamera-heim", function () {
+    if (letzterStand && letzterStand.layout) App.fliegeZu(letzterStand.svg, letzterStand.layout, 0, 0, 1);
+  });
+  window.addEventListener("ebene-geaendert", function () {
+    if (letzterStand && App.aktiveNorm) {
+      zustandAnwenden(letzterStand.svg, App.aktiveNorm, App.aktivesKapitel,
+        App.karte.route ? App.findRoute(App.aktiveNorm, App.karte.route) : null,
+        letzterStand.knotenZuKapitel);
+    }
   });
   window.addEventListener("suche-geaendert", function (ev) {
     App.suchFilter = ev.detail.filter || null;

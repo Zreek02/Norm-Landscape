@@ -5,7 +5,7 @@
     normen: {},
     aktiveNorm: null,
     ansicht: "karte",
-    karte: { kpis: false, route: null },
+    karte: { kpis: false, route: null, ebene: "alles" },
     aktivesKapitel: null,
     verbindungen: { kanten: [] },
     routeLaueft: false,
@@ -13,7 +13,7 @@
   };
   window.App = App;
 
-  App.VERSION = "2026-12-13 / UX-Verfeinerung: Route-Tempo & Pfad-Zustände, Esc, Breadcrumb, Kanten-Trefferflächen, kollabierbarer Baum";
+  App.VERSION = "2026-12-13 / Ebenen-Filter (HS vs. Annex A), Kamera-Follow bei Routen, Deep-Link-Fokus, vollständiger Ansichts-Reset";
 
   App.toast = function (text) {
     var t = document.getElementById("toast");
@@ -76,6 +76,7 @@
 
     renderTabs(normId);
     renderRouten(norm);
+    renderEbenen(norm);
     renderBaum(norm);
 
     App.selectKapitel(kapitelId || null);
@@ -427,6 +428,37 @@
     });
   }
 
+  function renderEbenen(norm) {
+    var box = document.getElementById("ebenen-chips");
+    if (!box) return;
+    var hatAnnex = norm.kapitel.some(function (k) { return /^A\./.test(String(k.ref || "")); });
+    if (!hatAnnex) { box.hidden = true; box.innerHTML = ""; return; }
+    box.hidden = false;
+    box.innerHTML = "";
+    var ebenen = [
+      { id: "alles", titel: "Gesamt" },
+      { id: "ms", titel: "Managementsystem (HS 4\u201310)" },
+      { id: "annex", titel: "Annex A (Ma\u00dfnahmen)" }
+    ];
+    ebenen.forEach(function (eb) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "ebenen-btn" + (App.karte.ebene === eb.id ? " is-aktiv" : "");
+      b.setAttribute("aria-pressed", App.karte.ebene === eb.id ? "true" : "false");
+      b.textContent = eb.titel;
+      b.addEventListener("click", function () {
+        App.karte.ebene = eb.id;
+        (box.querySelectorAll(".ebenen-btn") || []).forEach(function (x) {
+          x.classList.toggle("is-aktiv", x === b);
+          x.setAttribute("aria-pressed", x === b ? "true" : "false");
+        });
+        window.dispatchEvent(new CustomEvent("ebene-geaendert", { detail: { ebene: eb.id } }));
+        App.toast("Ebene: " + (eb.id === "alles" ? "Gesamtnetz" : (eb.id === "ms" ? "Managementsystem (HS 4\u201310)" : "Annex A (Ma\u00dfnahmen)")));
+      });
+      box.appendChild(b);
+    });
+  }
+
   function renderBaum(norm) {
     var box = document.getElementById("baum-container");
     box.innerHTML = "";
@@ -583,6 +615,7 @@
     document.getElementById("route-toggle").addEventListener("click", function () { App.routeUmschalten(); });
     document.getElementById("route-close").addEventListener("click", function () {
       App.routeEnde();
+      window.dispatchEvent(new CustomEvent("kamera-heim"));
       App.toast("Route beendet");
     });
     document.getElementById("route-tempo").addEventListener("click", function () {
@@ -598,16 +631,34 @@
         ": grün = gemeinsame Klauseln, bernstein = normspezifisch");
     });
 
+    window.addEventListener("ansicht-zurueckgesetzt", function () {
+      if (App.routeLaueft) App.routeEnde();
+      if (App.aktivesKapitel) App.selectKapitel(null);
+      var suchfeld = document.getElementById("suche");
+      if (suchfeld && suchfeld.value) { suchfeld.value = ""; suche(""); }
+      if (App.vergleichsNorm) App.vergleichSetzen(null);
+      if (App.karte.ebene !== "alles" && App.aktiveNorm) {
+        App.karte.ebene = "alles";
+        renderEbenen(App.aktiveNorm);
+        window.dispatchEvent(new CustomEvent("ebene-geaendert", { detail: { ebene: "alles" } }));
+      }
+      App.toast("Ansicht zurückgesetzt");
+    });
+
     window.addEventListener("hashchange", function () {
       if (App.hashStill) { App.hashStill = false; return; }
       var p = parseHash();
-      if (p) App.showNorm(p.norm, p.kapitel, p.route);
+      if (p) {
+        App.showNorm(p.norm, p.kapitel, p.route);
+        if (p.kapitel) window.dispatchEvent(new CustomEvent("deep-link-fokus", { detail: { kapitelId: p.kapitel } }));
+      }
     });
 
     App.loadManifest().then(function () {
       var p = parseHash();
       if (p) {
         App.showNorm(p.norm, p.kapitel, p.route);
+        if (p.kapitel) window.dispatchEvent(new CustomEvent("deep-link-fokus", { detail: { kapitelId: p.kapitel } }));
       } else {
         var erste = Object.keys(App.normen)[0];
         if (erste) App.showNorm(erste, null, null);
