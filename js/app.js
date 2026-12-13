@@ -13,7 +13,7 @@
   };
   window.App = App;
 
-  App.VERSION = "2026-12-13 / Mobile-Pass: scrollbarer Norm-Tab, Touch-Ziele 44px, Detail-Scroll nach Raum-Tipp";
+  App.VERSION = "2026-12-13 / DOSIS-Theme: grüner Marken-Kopf, grüne Interaktionsakzente";
 
   App.toast = function (text) {
     var t = document.getElementById("toast");

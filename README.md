@@ -123,6 +123,8 @@ minimal gehaltene Beispiel-Norm mit drei Kapiteln als Vorlage.
 
 - **Mobile-Pass (<= 700px)**: Norm-Tabs und Ansicht-Tabs als horizontale Scrollleisten statt Umbruch-Blöcken, Route-/Ebenen-Chips scrollbar, Ansichts-Einstellungen als eigene Zeile, Touch-Ziele mit 44 px Mindesthöhe, kompakte Karte (52 vh) – und nach dem Tippen auf einen Raum scrollt die Seite automatisch zum Detailpanel (respektiert `prefers-reduced-motion`).
 
+- **DOSIS-Theme (css/dosis.css)**: Override-Theme in der DOSIS-Consulting-Farbe (Gruen): Kopfleiste im Marken-Farbverlauf, Norm-Tabs, Suche, Chips, Buttons, Route-Leiste, Toast, Fokus-Ringe und Netz-Kacheln in Gruen-Toenen. Wer das urspruengliche Indigo-Design zurueck will, entfernt einfach den `dosis.css`-Link in der index.html.
+
 - **Norm-Netz mit Progressive Disclosure**: Standardmäßig ruhiges Bild – erst beim Überfahren (oder Fokussieren) einer Norm-Kachel werden deren Beziehungen scharf gestellt und beschriftet, alle anderen Linien dimmen.
 
 - **Touch-Zwei-Stufen**: Auf Touchgeräten (pointer: coarse) hebt der erste Tipp auf einen Raum/Punkt dessen Verbindungen hervor (mit Hinweis), der zweite Tipp öffnet die Details – kein „Hover-Stein des Anstoßes“ mehr auf Tablets.

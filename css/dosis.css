@@ -1,0 +1,51 @@
+/* === DOSIS-Consulting-Theme (daszeugs.com) ===
+   Gruene Primaerfarbe, Kopf in Markenfarbe.
+   Alle Regeln ueberschreiben css/style.css und lassen das Basis-Theme umschaltbar:
+   Diese Datei entfernen = urspruengliches Indigo-Design. */
+
+:root {
+  --farbe-akzent: #15803d;
+  --farbe-route: #15803d;
+  --farbe-kopf: #14532d;
+  --norm-farbe: #166534;
+  --farbe-hervor: #ea580c;
+}
+
+/* Kopf in DOSIS-Gruen */
+.site-header {
+  background: linear-gradient(160deg, #14532d 0%, #166534 100%);
+  border-bottom-color: #0f3d22;
+}
+.site-subtitle { color: #bbf7d0; }
+
+/* Norm-Tabs im gruenen Kopf */
+.norm-tabs { background: #0f3d22; border-color: #166534; }
+.norm-tab { border-right-color: #166534; color: #d9f2e2; }
+.norm-tab:hover { background: #15803d; color: #ffffff; }
+.norm-tab.is-aktiv { background: #bbf7d0; color: #14532d; }
+
+/* Suche im gruenen Kopf */
+.search-label { color: #bbf7d0; }
+#suche { background: #0f3d22; color: #ffffff; border-color: #166534; }
+#suche::placeholder { color: #86cfa0; }
+#suche:focus { background: #0f3d22; outline-color: #bbf7d0; }
+
+/* Chips, Buttons, Interaktionen in Gruen */
+.ctrl-btn:hover { border-color: #15803d; color: #15803d; }
+.ebenen-btn:hover { border-color: #15803d; color: #15803d; }
+.ebenen-btn.is-aktiv { background: #15803d; border-color: #15803d; }
+.crumb-link { color: #15803d; }
+.crumb-link:hover { color: #166534; }
+.routen-chip.is-aktiv { background: #15803d; }
+.treffer-gruppe { border-left-color: #15803d; }
+
+/* Route-Leiste und Toast in Markenfarbe */
+.route-leiste { background: var(--farbe-kopf); }
+.route-btn:hover { background: #15803d; }
+#toast { border-left-color: #15803d; }
+
+/* Norm-Netz: Kacheln im dunklen Gruen statt Slate */
+.netz-kachel { fill: #14532d; }
+
+/* Fokus-Ring in Gruen */
+:focus-visible { outline-color: #15803d; }
