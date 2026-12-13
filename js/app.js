@@ -7,6 +7,7 @@
     ansicht: "karte",
     karte: { kpis: false, route: null },
     aktivesKapitel: null,
+    verbindungen: { kanten: [] },
     routeLaueft: false,
     _autoplayTimer: null
   };
@@ -35,6 +36,15 @@
           console.warn("Norm übersprungen:", id, e);
         });
       });
+      proms.push(fetch("data/normen/verbindungen.json").then(function (r) {
+        if (!r.ok) throw new Error("verbindungen.json nicht ladbar");
+        return r.json();
+      }).then(function (v) {
+        App.verbindungen = v;
+      }).catch(function (e) {
+        console.warn("Verbindungen übersprungen:", e);
+        App.verbindungen = { kanten: [] };
+      }));
       return Promise.all(proms);
     });
   };
@@ -131,7 +141,9 @@
     App.ansicht = ansicht;
     document.body.dataset.ansicht = ansicht;
     document.getElementById("karte-container").hidden = ansicht !== "karte";
+    document.getElementById("karten-legende").hidden = ansicht !== "karte";
     document.getElementById("map-steuerung").hidden = ansicht !== "karte";
+    document.getElementById("netz-container").hidden = ansicht !== "netz";
     document.getElementById("baum-container").hidden = ansicht !== "baum";
     var tabs = document.querySelectorAll(".ansicht-tab");
     for (var i = 0; i < tabs.length; i++) {
@@ -139,6 +151,72 @@
       tabs[i].classList.toggle("is-aktiv", aktiv);
       tabs[i].setAttribute("aria-pressed", aktiv ? "true" : "false");
     }
+    if (ansicht === "netz") App.renderNetz();
+  };
+
+  var NETZ_POSITIONEN = {
+    iso9001: [400, 300],
+    iso27001: [720, 180],
+    iso27701: [830, 470],
+    iso14001: [160, 560],
+    iso45001: [460, 650]
+  };
+
+  App.renderNetz = function () {
+    var box = document.getElementById("netz-container");
+    box.innerHTML = "";
+    var NS = "http://www.w3.org/2000/svg";
+    function el(n, a, t) {
+      var e = document.createElementNS(NS, n);
+      if (a) Object.keys(a).forEach(function (k) { e.setAttribute(k, a[k]); });
+      if (t !== undefined) e.textContent = t;
+      return e;
+    }
+    var svg = el("svg", { viewBox: "0 0 1000 800", role: "img",
+      "aria-label": "Netzwerk der Normen mit farbcodierten Verbindungen" });
+
+    (App.verbindungen.kanten || []).forEach(function (k) {
+      var a = NETZ_POSITIONEN[k.von], b = NETZ_POSITIONEN[k.zu];
+      if (!a || !b) return;
+      var mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2 - 10;
+      svg.appendChild(el("path", { d: "M" + a[0] + " " + a[1] + " L" + b[0] + " " + b[1],
+        stroke: k.farbe, "stroke-width": 3, fill: "none" }));
+      var label = el("text", { x: mx, y: my, class: "kante-label", fill: k.farbe }, k.label);
+      var words = k.label.split(" ");
+      var zeilen = [], cur = "";
+      words.forEach(function (w) {
+        if ((cur + " " + w).trim().length <= 28) cur = (cur ? cur + " " : "") + w;
+        else { zeilen.push(cur); cur = w; }
+      });
+      zeilen.push(cur);
+      zeilen.slice(0, 3).forEach(function (z, i) {
+        var t = el("text", { x: mx, y: my + i * 12 - (zeilen.length - 1) * 6, class: "kante-label", fill: k.farbe }, z);
+        svg.appendChild(t);
+      });
+      void label;
+    });
+
+    Object.keys(App.normen).forEach(function (id) {
+      var norm = App.normen[id];
+      var pos = NETZ_POSITIONEN[id] || [500, 400];
+      var x = pos[0], y = pos[1];
+      var g = el("g", { class: "knoten", tabindex: "0", role: "button",
+        "aria-label": norm.name + " öffnen" });
+      g.appendChild(el("rect", { x: x - 90, y: y - 26, width: 180, height: 52,
+        fill: norm.farbe, stroke: "#0f172a", "stroke-width": 1.5, class: "netz-kachel" }));
+      g.appendChild(el("text", { x: x, y: y + 6, class: "netz-name",
+        "text-anchor": "middle", fill: "#ffffff" }, norm.name));
+      function oeffnen() { App.showNorm(id, null, null); }
+      g.addEventListener("click", oeffnen);
+      g.addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); oeffnen(); }
+      });
+      svg.appendChild(g);
+    });
+
+    svg.appendChild(el("text", { x: 30, y: 760, class: "zone-label", fill: "#475569" },
+      "Klick auf eine Norm-Kachel öffnet deren Landkarte – die Farben der Linien kennzeichnen die Art der Verbindung."));
+    box.appendChild(svg);
   };
 
   App.kpisAn = function (an) {

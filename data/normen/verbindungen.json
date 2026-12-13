@@ -1,0 +1,12 @@
+{
+  "kanten": [
+    { "von": "iso9001", "zu": "iso27001", "farbe": "#0891b2", "label": "Gemeinsame High-Level-Structure (Kap. 4-10) und PDCA – als integriertes Managementsystem (IMS) kombinierbar" },
+    { "von": "iso27001", "zu": "iso27701", "farbe": "#7c3aed", "label": "27701 erweitert das ISMS um Datenschutz (PIMS): neue Klauseln 5-8 plus Annex A/B" },
+    { "von": "iso9001", "zu": "iso14001", "farbe": "#16a34a", "label": "Identische HLS – Qualität und Umwelt teilen Kontext-, Risiko- und Bewertunglogik" },
+    { "von": "iso9001", "zu": "iso45001", "farbe": "#ea580c", "label": "Identische HLS – Arbeitsschutz ergänzt Qualität; auch als IMS kombinierbar" },
+    { "von": "iso14001", "zu": "iso45001", "farbe": "#0f766e", "label": "Umwelt- und Arbeitsschutz teilen die Logik von Aspekten/Gefährdungen und Rechtsregistern" },
+    { "von": "iso14001", "zu": "iso27001", "farbe": "#64748b", "label": "Gleiche HLS und PDCA – getrennte Ziele, gemeinsame Bewertungsprozesse" },
+    { "von": "iso45001", "zu": "iso27001", "farbe": "#9d174d", "label": "Beide lenken betriebliche Risiken – gemeinsame Bewertungs- und Auditprozesse möglich" },
+    { "von": "iso27701", "zu": "iso14001", "farbe": "#4d7c0f", "label": "Datenschutz und Umwelt berühren sich bei Anforderungen interessierter Parteien und Rechtsregistern" }
+  ]
+}
