@@ -82,6 +82,9 @@ minimal gehaltene Beispiel-Norm mit drei Kapiteln als Vorlage.
 - **KPI-Schicht**: Button „KPIs einblenden“ setzt Badges auf alle Knoten mit Messgrößen.
 - **Suche**: Taste `/` springt ins Suchfeld, `Escape` schließt die Treffer; Suche filtert über Titel, Kernaussage, KPIs und Auditfragen aller Normen.
 - **Normfarbe**: Kopfleiste, Markenzeichen und Akzente übernehmen die Farbe der aktiven Norm.
+- **Norm-Netz**: Der dritte Tab zeigt alle Normen als Kacheln mit farbcodierten Verbindungen (Art der Beziehung, z. B. „27701 erweitert das ISMS um Datenschutz“); Klick öffnet die jeweilige Landkarte. Daten: `data/normen/verbindungen.json`.
+- **Farbcodierte Verbindungen in den Landkarten**: Kantentypen (Risiko & Chancen, Ziele & Messung, Nachweise & Prüfungen, Schutz & Zugriff, Verbesserung & Menschen, Anforderungen & Verträge, Prozessfluss) haben feste Farben; die Legende unter der Werkzeugleiste erklärt sie.
+- **Karte in alle Richtungen**: Maus ziehen, ein Finger wischen (Touch), Pfeiltasten; Zoom per Mausrad, Zwei-Finger-Pinch oder +/−-Buttons.
 - **Sticky-Detailpanel**: Das Detailpanel scrollt unabhängig und bleibt beim Kartennavigieren sichtbar; auf Mobile stapelt es unter der Karte.
 - Bedienung vollständig per Tastatur (Tabs, Knoten mit Tab/Enter, sichtbare Fokusränder).
 - **Detailpanel nach Wichtigkeit**: Kernaussage, Anforderungen und Zusammenspiele stehen immer oben und offen; Empfehlungen, Nachweise, Auditfragen, KPIs und typische Fehler klappen über „Empfehlungen, Nachweise & Co.“ erst auf Klick auf (beim Drucken öffnen sie sich automatisch).
