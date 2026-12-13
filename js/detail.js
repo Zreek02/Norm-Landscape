@@ -11,12 +11,10 @@
   function abschnitt(titel, items) {
     if (!items || !items.length) return null;
     var div = h("div", "detail-abschnitt");
-    var titelEl = h("h3", null, titel);
-    div.appendChild(titelEl);
+    div.appendChild(h("h3", null, titel));
     var ul = h("ul");
     items.forEach(function (i) {
-      var li = h("li", null, i);
-      ul.appendChild(li);
+      ul.appendChild(h("li", null, i));
     });
     div.appendChild(ul);
     return div;
@@ -28,20 +26,30 @@
     if (!norm) return;
 
     if (!kapitel) {
-      pane.appendChild(h("p", "detail-hinweis", "Wähle ein Kapitel in der Landkarte oder im Kapitelbaum aus, um Details zu sehen."));
+      pane.appendChild(h("p", "detail-hinweis",
+        "Wähle ein Kapitel in der Landkarte oder im Kapitelbaum aus, um Details zu sehen. " +
+        "Fahre mit der Maus über einen Knoten, um seine Verbindungen anzuzeigen."));
       if (route) renderRoutenPanel(pane, norm, route);
       return;
     }
 
     var kopf = h("header", "detail-kopf");
+    var tools = h("div", "detail-kopf-tools");
+    var kopieren = h("button", null, "Link kopieren");
+    kopieren.type = "button";
+    kopieren.addEventListener("click", function () { App.deepLinkKopieren(); });
+    tools.appendChild(kopieren);
+    kopf.appendChild(tools);
     kopf.appendChild(h("p", "detail-ref", kapitel.ref + " · " + norm.name));
     kopf.appendChild(h("h2", "detail-titel", kapitel.titel));
     pane.appendChild(kopf);
 
+    var inhalt = h("div", "detail-inhalt");
+
     var kern = h("div", "detail-abschnitt");
     kern.appendChild(h("h3", null, "Kernaussage (freie Zusammenfassung)"));
     kern.appendChild(h("p", null, kapitel.kernaussage));
-    pane.appendChild(kern);
+    inhalt.appendChild(kern);
 
     var felder = [
       ["Anforderungen (Kurzformeln)", kapitel.anforderungen],
@@ -53,11 +61,13 @@
     ];
     felder.forEach(function (f) {
       var elx = abschnitt(f[0], f[1]);
-      if (elx) pane.appendChild(elx);
+      if (elx) inhalt.appendChild(elx);
     });
 
-    pane.appendChild(renderZusammenspiele(norm, kapitel));
+    inhalt.appendChild(renderZusammenspiele(norm, kapitel));
+    pane.appendChild(inhalt);
     if (route) renderRoutenPanel(pane, norm, route);
+    pane.scrollTop = 0;
   };
 
   function renderZusammenspiele(norm, kapitel) {
@@ -82,8 +92,6 @@
       var zielKap = zielKnoten ? kapitelMap[zielKnoten.kapitelId] : null;
       if (!zielKap) return;
       var li = h("li");
-      li.style.listStyle = "none";
-      li.style.display = "inline-block";
       var b = h("button", null, zielKap.ref + " " + zielKap.titel);
       var richtung = k.von === knotenId ? "→ " : "← ";
       b.insertBefore(document.createTextNode(richtung), b.firstChild);
@@ -94,8 +102,7 @@
       n++;
     });
     if (!n) {
-      var p = h("p", null, "Keine direkten Verbindungen in der Landkarte definiert.");
-      div.appendChild(p);
+      div.appendChild(h("p", null, "Keine direkten Verbindungen in der Landkarte definiert."));
     } else {
       div.appendChild(ul);
     }
@@ -103,23 +110,33 @@
   }
 
   function renderRoutenPanel(pane, norm, route) {
-    var div = h("div", "detail-abschnitt");
-    div.appendChild(h("h3", null, "Route: " + route.name));
+    var div = h("div", "detail-inhalt");
+    var kopf = h("header", "detail-kopf");
+    kopf.appendChild(h("p", "detail-ref", "Route"));
+    kopf.appendChild(h("h2", "detail-titel", route.name));
+    div.appendChild(kopf);
     if (route.beschreibung) div.appendChild(h("p", null, route.beschreibung));
     var knoten = {};
     (norm.karte.knoten || []).forEach(function (kn) { knoten[kn.id] = kn; });
     var kapitelMap = {};
     norm.kapitel.forEach(function (k) { kapitelMap[k.id] = k; });
+    var ol = h("ol");
+    ol.style.listStyle = "none";
+    ol.style.padding = "0";
     (route.knoten || []).forEach(function (kid, idx) {
       var kn = knoten[kid];
       var kap = kn ? kapitelMap[kn.kapitelId] : null;
       if (!kap) return;
       var li = h("li", "routen-schritt" + (App.aktivesKapitel === kap.id ? " is-aktiv" : ""));
-      var b = h("button", null, (idx + 1) + ". " + kap.ref + " " + kap.titel);
+      var b = h("button", null);
+      var nr = h("span", "routen-schritt-nr", String(idx + 1) + ".");
+      b.appendChild(nr);
+      b.appendChild(document.createTextNode(kap.ref + " " + kap.titel));
       b.addEventListener("click", function () { App.selectKapitel(kap.id); });
       li.appendChild(b);
-      div.appendChild(li);
+      ol.appendChild(li);
     });
+    div.appendChild(ol);
     pane.appendChild(div);
   }
 
