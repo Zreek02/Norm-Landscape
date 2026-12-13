@@ -84,6 +84,7 @@ minimal gehaltene Beispiel-Norm mit drei Kapiteln als Vorlage.
 - **Normfarbe**: Kopfleiste, Markenzeichen und Akzente übernehmen die Farbe der aktiven Norm.
 - **Sticky-Detailpanel**: Das Detailpanel scrollt unabhängig und bleibt beim Kartennavigieren sichtbar; auf Mobile stapelt es unter der Karte.
 - Bedienung vollständig per Tastatur (Tabs, Knoten mit Tab/Enter, sichtbare Fokusränder).
+- **Detailpanel nach Wichtigkeit**: Kernaussage, Anforderungen und Zusammenspiele stehen immer oben und offen; Empfehlungen, Nachweise, Auditfragen, KPIs und typische Fehler klappen über „Empfehlungen, Nachweise & Co.“ erst auf Klick auf (beim Drucken öffnen sie sich automatisch).
 
 ## Status (Abnahme)
 
