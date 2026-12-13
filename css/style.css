@@ -313,3 +313,86 @@ details.detail-gruppe-weiteres[open] > .detail-abschnitt { border-left-color: va
 .netz-kachel { transition: stroke-width var(--transition); }
 .knoten:hover .netz-kachel, .knoten:focus .netz-kachel { stroke-width: 5; }
 .netz-name { font-size: 16px; font-weight: 800; paint-order: stroke; stroke: #0f172a; stroke-width: 0; pointer-events: none; }
+
+/* === Smoothing-Pass: Motion & Mikro-Interaktionen === */
+
+:root {
+  --transition: 180ms cubic-bezier(0.2, 0.7, 0.3, 1);
+  --transition-weich: 320ms cubic-bezier(0.22, 0.8, 0.28, 1);
+}
+
+body { -webkit-font-smoothing: antialiased; }
+
+/* Buttons, Tabs, Chips: federnde Hover/Press-Zustände */
+.norm-tab, .ansicht-tab, .routen-chip, .ctrl-btn, .detail-kopf-tools button, .suche-treffer button, .baum-eintrag button, .zusammenspiel-liste button, .routen-schritt button {
+  transition: background var(--transition), color var(--transition),
+    transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+.norm-tab:hover, .routen-chip:hover, .ctrl-btn:hover { transform: translateY(-1px); }
+.norm-tab:active, .routen-chip:active, .ctrl-btn:active, .ansicht-tab:active { transform: translateY(1px); }
+.routen-chip:hover { box-shadow: 0 2px 0 var(--farbe-route); background: #eef4ff; }
+.routen-chip.is-aktiv:hover { background: var(--farbe-route); color: #fff; box-shadow: none; }
+.baum-eintrag button:hover, .zusammenspiel-liste button:hover, .routen-schritt button:hover { padding-left: 0.75rem; }
+
+/* Kartenknoten: sanftes Aus-/Einblenden und berührungsartiges Feedback */
+.knoten { transition: opacity 220ms ease; }
+.knoten-kreis { transition: fill var(--transition), stroke-width var(--transition), transform var(--transition-weich); transform-box: fill-box; transform-origin: center; }
+.knoten:hover .knoten-kreis, .knoten:focus .knoten-kreis { transform: scale(1.12); }
+.kante { transition: stroke 200ms ease, opacity 260ms ease, stroke-width 180ms ease; }
+.kante-label { transition: opacity 180ms ease; }
+.kante-label[hidden] { display: none; }
+.kante-label:not([hidden]) { animation: label-einblenden 220ms ease both; }
+@keyframes label-einblenden { from { opacity: 0; } to { opacity: 1; } }
+.zone-rect { transition: opacity 260ms ease; }
+
+/* Detailpanel: Inhalte gleiten sanft ein (bei jedem Kapitelwechsel) */
+.detail-kopf { animation: panel-einblenden 300ms var(--transition-weich) both; }
+.detail-inhalt { animation: panel-einblenden 360ms 40ms var(--transition-weich) both; }
+@keyframes panel-einblenden {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.detail-pane { scroll-behavior: smooth; }
+
+/* Accordions weich öffnen */
+details .detail-abschnitt { animation: abschnitt-oeffnen 260ms ease both; }
+@keyframes abschnitt-oeffnen {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.detail-summary::after { transition: transform var(--transition); }
+details[open] > .detail-summary::after { transform: rotate(0deg); }
+
+/* Suche: Treffer gleiten ein */
+.suche-treffer { animation: treffer-einblenden 200ms ease both; transform-origin: top; }
+@keyframes treffer-einblenden {
+  from { opacity: 0; transform: scaleY(0.96) translateY(-4px); }
+  to { opacity: 1; transform: scaleY(1) translateY(0); }
+}
+
+/* Oberflächen: weichere Tiefe statt harter Linienlastigkeit */
+.site-header { background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%); }
+.detail-kopf { box-shadow: 0 1px 0 rgba(15, 23, 42, 0.04); }
+.suche-treffer { border-left: 3px solid var(--norm-farbe); }
+.karten-legende .legende-chip { transition: transform var(--transition); }
+.karten-legende .legende-chip:hover { transform: translateY(-1px); }
+
+/* Karte: sanfter Cursor-Wechsel, kein Ruckeln beim Ziehen */
+.karte-container { touch-action: none; }
+.karte-container svg { transition: none; }
+
+/* Toast gleitet weich */
+.toast { animation: toast-weich 240ms var(--transition-weich) both; }
+@keyframes toast-weich {
+  from { opacity: 0; transform: translate(-50%, 12px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+/* Respekt für Nutzer, die Bewegung reduzieren möchten */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

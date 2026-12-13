@@ -6,6 +6,29 @@
   var BREITE = 1000, HOEHE = 800;
 
   var ansicht = { x: 0, y: 0, f: 1 };
+  var zielF = 1, zoomRaf = null;
+
+  function kurvenStuetz(a, b) {
+    var mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+    var dx = b.x - a.x, dy = b.y - a.y;
+    var len = Math.sqrt(dx * dx + dy * dy) || 1;
+    var biege = Math.min(34, len * 0.14);
+    return { x: mx + (-dy / len) * biege, y: my + (dx / len) * biege };
+  }
+
+  function kurve(a, b) {
+    var c = kurvenStuetz(a, b);
+    return "M" + a.x + " " + a.y + " Q" + c.x + " " + c.y + " " + b.x + " " + b.y;
+  }
+
+  function kurvenPunkt(a, b, t) {
+    var c = kurvenStuetz(a, b);
+    var u = 1 - t;
+    return {
+      x: u * u * a.x + 2 * u * t * c.x + t * t * b.x,
+      y: u * u * a.y + 2 * u * t * c.y + t * t * b.y
+    };
+  }
 
   function el(name, attrs, text) {
     var e = document.createElementNS(NS, name);
@@ -145,7 +168,7 @@
     kanten.forEach(function (k) {
       var a = knoten[k.von], b = knoten[k.zu];
       if (!a || !b) return;
-      var kante = el("path", { d: "M" + a.x + " " + a.y + " L" + b.x + " " + b.y, class: "kante" });
+      var kante = el("path", { d: kurve(a, b), class: "kante" });
       var typ = kantenTyp(k.label);
       kante.setAttribute("stroke", typ.farbe);
       kante.dataset.von = k.von;
@@ -164,8 +187,8 @@
 
       var idx = labels.length;
       var anteil = 0.5 + ((idx % 3) - 1) * 0.16;
-      var lx = a.x + (b.x - a.x) * anteil;
-      var ly = a.y + (b.y - a.y) * anteil - 6;
+      var punkt = kurvenPunkt(a, b, anteil);
+      var lx = punkt.x, ly = punkt.y - 7;
       var label = el("text", { x: lx, y: ly,
         class: "kante-label" + (istRoute && route ? " is-route" : "") }, k.label || "");
       label.dataset.von = k.von;
@@ -224,7 +247,7 @@
     box.appendChild(svg);
 
     renderLegende(kanten);
-    App.resetAnsicht(svg);
+    wendeAnsichtAn(svg);
     initInteraktion(box, svg, kanten, knoten);
   };
 
@@ -331,18 +354,35 @@
     });
 
     function zoome(faktor) {
-      ansicht.f = Math.min(4, Math.max(0.6, ansicht.f * faktor));
-      wendeAnsichtAn(svg);
+      zielF = Math.min(4, Math.max(0.6, zielF * faktor));
+      if (!zoomRaf) {
+        zoomRaf = requestAnimationFrame(function schritt() {
+          ansicht.f += (zielF - ansicht.f) * 0.22;
+          if (Math.abs(zielF - ansicht.f) < 0.004) {
+            ansicht.f = zielF;
+            zoomRaf = null;
+          } else {
+            zoomRaf = requestAnimationFrame(schritt);
+          }
+          wendeAnsichtAn(svg);
+        });
+      }
     }
     App.zoomKarte = zoome;
 
     document.getElementById("zoom-rein").addEventListener("click", function () { zoome(1.25); });
     document.getElementById("zoom-raus").addEventListener("click", function () { zoome(0.8); });
     document.getElementById("zoom-reset").addEventListener("click", function () {
+      zielF = 1;
       App.resetAnsicht(svg);
       if (typeof App.toast === "function") App.toast("Ansicht zurückgesetzt");
     });
   }
+
+  window.addEventListener("norm-geladen", function () {
+    zielF = 1;
+    ansicht = { x: 0, y: 0, f: 1 };
+  });
 
   window.addEventListener("kapitel-gewaehlt", function (ev) {
     App.renderKarte(ev.detail.norm, ev.detail.kapitel ? ev.detail.kapitel.id : null,
