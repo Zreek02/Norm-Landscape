@@ -1,0 +1,263 @@
+{
+  "id": "grundbausteine",
+  "titel": "Grundbausteine der Managementnormen",
+  "einleitung": "Fast alle Managementnormen (ISO 9001, 14001, 45001, 27001, 22301 …) folgen der Harmonized Structure (HS, ehemals High-Level Structure): identische Kapitel 4–10, gleiche PDCA-Logik, nahezu gleichlautende Pflichten. Wer mehrere Normen umsetzt, muss vieles nicht doppelt tun – sondern je Baustein ein integriertes Dokument führen, das alle Normen gleichzeitig erfüllt. ISO 31000 liefert dabei die Risikologik, auf die alle HS-Normen in Kap. 6.1 zurückgreifen.",
+  "bausteine": [
+    {
+      "id": "kontext",
+      "name": "Kontext & interessierte Parteien",
+      "hlsRefs": "HS 4.1–4.2",
+      "farbe": "#0e7490",
+      "kurz": "Jede Norm verlangt: interne/externe Themen bestimmen, interessierte Parteien und deren Erwartungen ermitteln, Pflichten ableiten. Der Inhalt ist fast identisch – nur der Blickwinkel ändert sich (Qualität, Umwelt, Sicherheit, Datenschutz, Kontinuität).",
+      "wasTun": [
+        "Eine Analyse je Organisationseinheit statt je Norm schreiben",
+        "Themen sammeln und je Norm verschlagworten (Q/U/S/D/BC)",
+        "Erwartungen der Parteien erfassen und als Pflichten (Gesetze, Verträge) einstufen",
+        "Jährliche Überprüfung, zusätzlich bei Gesetzes- oder Marktänderungen"
+      ],
+      "dokument": {
+        "name": "Integrierte Kontext- und Stakeholder-Analyse",
+        "beschreibung": "Ein Dokument für alle Normen: je Thema/Partei Spalten für die betroffenen Disziplinen und die abgeleiteten Pflichten.",
+        "inhalte": [
+          "Themenliste mit Bewertung (intern/extern, Relevanz je Norm)",
+          "Stakeholder-Register mit Erwartungen und Pflichtenstatus",
+          "Rechts- und Pflichtenregister mit Fristen und Verantwortlichen",
+          "Prüf- und Aktualisierungsvermerk (Datum, Auslöser)"
+        ]
+      },
+      "normRefs": {
+        "iso9001": "4.1–4.2",
+        "iso27001": "4.1–4.2",
+        "iso14001": "4.1–4.2",
+        "iso45001": "4.1–4.2",
+        "iso27701": "4.1–4.2",
+        "iso22301": "4.1–4.2",
+        "iso31000": "6.3 Umfang, Kontext und Kriterien"
+      }
+    },
+    {
+      "id": "umfang",
+      "name": "Anwendungsbereich & Managementsystem",
+      "hlsRefs": "HS 4.3–4.4",
+      "farbe": "#0f766e",
+      "kurz": "Der Anwendungsbereich (Grenzen, Standorte, Tätigkeiten) und das Managementsystem selbst sind dokumentiert festzulegen – bei mehreren Normen als ein integriertes Managementsystem (IMS) mit einer Prozesslandkarte.",
+      "wasTun": [
+        "Einen gemeinsamen Anwendungsbereich für alle Normen definieren (gleiche Standorte/Prozesse)",
+        "Begründungen für bewusste Ausschlüsse je Norm dokumentieren",
+        "Prozesse und Wechselwirkungen einmal beschreiben, Normenbezug verschlagworten",
+        "IMS-Steuerung: ein Verantwortlicher, eine Systembewertung"
+      ],
+      "dokument": {
+        "name": "Integriertes Managementsystem-Handbuch (IMS-Handbuch)",
+        "beschreibung": "Ein Handbuch mit je Norm einem Kurzkapitel und einer gemeinsamen Prozesslandkarte – statt je Norm ein eigenes Manual.",
+        "inhalte": [
+          "Anwendungsbereiche je Norm (konsolidiert)",
+          "Prozesslandkarte mit Normen-Kennzeichnung je Prozess",
+          "Liste der Verfahrensanweisungen mit Normenbezug",
+          "IMS-Organigramm und Steuerung (Review-Turnus)"
+        ]
+      },
+      "normRefs": {
+        "iso9001": "4.3–4.4",
+        "iso27001": "4.3–4.4",
+        "iso14001": "4.3–4.4",
+        "iso45001": "4.3–4.4",
+        "iso27701": "4.3–4.4",
+        "iso22301": "4.3–4.4",
+        "iso31000": "5.2–5.4 Rahmenwerk"
+      }
+    },
+    {
+      "id": "fuehrung",
+      "name": "Führung, Politik & Rollen",
+      "hlsRefs": "HS 5.1–5.3",
+      "farbe": "#9d174d",
+      "kurz": "Die oberste Leitung ist verantwortlich: Engagement nachweisen, eine Politik als Zielrahmen festlegen, Rollen und Befugnisse definieren. Alle Normen fordern dieselben Nachweise – nur die Zielrichtung der Politik ist je Norm unterschiedlich.",
+      "wasTun": [
+        "Eine integrierte Leitungspolitik mit Abschnitten je Norm beschließen",
+        "Managementsystem als fester Tagesordnungspunkt der Leitungssitzungen",
+        "Eine RACI-Matrix über alle Normenrollen (QMB, UMB, SB, BCM-Verantwortlicher, DSB …)",
+        "Vertretungen und Befugnisse (inkl. Notfallentscheidung) regeln"
+      ],
+      "dokument": {
+        "name": "Integrierte Politik & zentrale Verantwortlichkeitsmatrix",
+        "beschreibung": "Eine unterschriebene Politik mit je Norm einem Absatz plus einer RACI-Matrix für alle Normenrollen in einem Dokument.",
+        "inhalte": [
+          "Politiktext mit Zielrahmen je Norm",
+          "RACI-Matrix inkl. Vertretungs- und Befugnisregelung",
+          "Protokollnachweis der Leitungsbeteiligung (Sitzungen, Übungen, Bewertungen)",
+          "Jahresprüfvermerk der Politik"
+        ]
+      },
+      "normRefs": {
+        "iso9001": "5.1–5.3",
+        "iso27001": "5.1–5.3",
+        "iso14001": "5.1–5.3",
+        "iso45001": "5.1–5.3",
+        "iso27701": "5.1–5.3",
+        "iso22301": "5.1–5.3",
+        "iso31000": "5.1 Leitung und Verpflichtung"
+      }
+    },
+    {
+      "id": "planung",
+      "name": "Risiken, Chancen & Ziele",
+      "hlsRefs": "HS 6.1–6.3",
+      "farbe": "#0891b2",
+      "kurz": "Der Kern jedes Managementsystems: Risiken und Chancen bestimmen, bewerten und behandeln (nach der Logik der ISO 31000), daraus messbare Ziele mit Maßnahmen und Verantwortlichen ableiten. Eine Quelle für alle Normen – nur die Risikoart unterscheidet sich.",
+      "wasTun": [
+        "Ein Risikoregister mit je Risiko einer Disziplin-Kennzeichnung (Q/U/S/IT/D/BC) führen",
+        "Einheitliche Skalen und Kriterien für alle Normen festlegen (an ISO 31000, Kap. 6.3 orientiert)",
+        "Maßnahmen einmal bewerten, aber je Norm kennzeichnen, welche Anforderung sie erfüllt",
+        "Zielkaskade mit Kennzahlen je Norm, quartalsweises Controlling"
+      ],
+      "dokument": {
+        "name": "Integriertes Risikoregister & Ziel-/Maßnahmenliste",
+        "beschreibung": "Ein Register für alle Risikodisziplinen mit Spalten je Norm und einer gemeinsamen Ziel-/Maßnahmenliste – erfüllt gleichzeitig 6.1 aller HLS-Normen und den Prozess der ISO 31000.",
+        "inhalte": [
+          "Risikoeinträge mit Ursache, Szenario, Bewertung, Disziplin-Tag",
+          "Behandlungsplan mit Optionenvergleich (31000, 6.5)",
+          "Ziele mit Kennzahl, Verantwortlichem, Termin und Ist-Stand",
+          "Restrisiko-Akzeptanzen mit Leitungsfreigabe"
+        ]
+      },
+      "normRefs": {
+        "iso9001": "6.1–6.3",
+        "iso27001": "6.1–6.3",
+        "iso14001": "6.1–6.3",
+        "iso45001": "6.1–6.3",
+        "iso27701": "6.1–6.3",
+        "iso22301": "6.1–6.3, 8.2 BIA",
+        "iso31000": "6.4–6.5 Bewertung & Behandlung"
+      }
+    },
+    {
+      "id": "unterstuetzung",
+      "name": "Unterstützung: Ressourcen, Kompetenz, Bewusstsein, Kommunikation, Dokumente",
+      "hlsRefs": "HS 7.1–7.5",
+      "farbe": "#b45309",
+      "kurz": "Alle Normen fordern dieselben fünf Unterstützungsklauseln: Ressourcen bereitstellen, Kompetenzen sicherstellen, Bewusstsein schaffen, Kommunikation planen und dokumentierte Information lenken. Schulungen und Dokumente lassen sich perfekt integrieren.",
+      "wasTun": [
+        "Eine Kompetenzmatrix für alle Normenrollen, eine Schulungsplanung je Jahr",
+        "Unterweisungen bündeln (eine Veranstaltung, mehrere Normeninhalte)",
+        "Eine Kommunikationsmatrix je Zielgruppe mit Normenbezug",
+        "Ein zentrales Dokumentenmanagementsystem mit Versionierung, Prüf- und Verfügbarkeitsregelung (22301: auch offline!)"
+      ],
+      "dokument": {
+        "name": "Kombinierte Kompetenzmatrix & zentrale Dokumentenlenkung",
+        "beschreibung": "Eine Kompetenzmatrix für alle Rollen, ein Schulungskalender für alle Normen und ein Dokumentenregister, das jede Vorschrift ihrem Normenkapitel zuordnet.",
+        "inhalte": [
+          "Kompetenzmatrix mit Schulungs- und Fachkundenachweisen",
+          "Jahres-Schulungsplan mit Unterweisungsnachweisen",
+          "Kommunikationsmatrix (Zielgruppe, Kanal, Frequenz, Verantwortlicher)",
+          "Dokumentenregister mit Version, Prüffrist, Normenbezug"
+        ]
+      },
+      "normRefs": {
+        "iso9001": "7.1–7.5",
+        "iso27001": "7.1–7.5",
+        "iso14001": "7.1–7.5",
+        "iso45001": "7.1–7.5",
+        "iso27701": "7.1–7.5",
+        "iso22301": "7.1–7.5",
+        "iso31000": "6.2 Kommunikation & Konsultation, 6.7 Aufzeichnung"
+      }
+    },
+    {
+      "id": "betrieb",
+      "name": "Betrieb & Steuerung, Notfallvorsorge",
+      "hlsRefs": "HS 8.1–8.2",
+      "farbe": "#6d28d9",
+      "kurz": "Klausel 8 ist der normspezifischste Teil (Produktion, Aspekte, Gefährdungen, Kontrollen, Kontinuität) – aber die Steuerungslogik und die Notfallvorsorge überlappen stark: 14001 (8.2), 45001 (8.2), 22301 (8.4) und 27001 (Sicherheitsvorfälle) lassen sich in kombinierten Notfallplänen bündeln.",
+      "wasTun": [
+        "Betriebssteuerung mit Kennzahlen je Prozess, Normenbezug dokumentieren",
+        "Kritische Lieferanten einmal identifizieren und mit BC-/Sicherheitsklauseln versehen",
+        "Notfallpläne szenariobasiert kombinieren (Brand, IT-Ausfall, Lieferantenausfall, Seuche)",
+        "Alarmierungs- und Eskalationswege einheitlich regeln"
+      ],
+      "dokument": {
+        "name": "Kombinierte Notfall- und Störfallplanung",
+        "beschreibung": "Ein Notfallhandbuch je Szenario statt je Norm: jede Maßnahme ist markiert, welche Norm sie erfüllt (14001 8.2 / 45001 8.2 / 22301 8.4 / 27001 Anhang A).",
+        "inhalte": [
+          "Szenarienliste mit Auslösekriterien und Eskalationsstufen",
+          "Alarmierungslisten mit Erreichbarkeiten und Stellvertretern",
+          "Maßnahmen-Checklisten je Szenario mit Normenbezug",
+          "Offline-Verfügbarkeit (Notfallmappe, Cloud-Kopie)"
+        ]
+      },
+      "normRefs": {
+        "iso9001": "8.1, 8.7 (Steuerung, fehlerhafte Ausgaben)",
+        "iso27001": "8.1, Anhang A (Maßnahmen)",
+        "iso14001": "8.1–8.2",
+        "iso45001": "8.1–8.2",
+        "iso27701": "8.1, Anhang A/B",
+        "iso22301": "8.1–8.5",
+        "iso31000": "6.5 Risikobehandlung"
+      }
+    },
+    {
+      "id": "bewertung",
+      "name": "Überwachung, Audit & Managementbewertung",
+      "hlsRefs": "HS 9.1–9.3",
+      "farbe": "#4d7c0f",
+      "kurz": "Auch die Bewertungslogik ist identisch: messen (9.1), intern auditieren (9.2), die Leitung bewertet das System (9.3). Mit einem integrierten Auditprogramm und einer gemeinsamen Managementbewertung halbieren sich Aufwand und Terminkollisionen.",
+      "wasTun": [
+        "Ein Auditprogramm mit allen Normen in einem Jahresplan",
+        "Auditoren übergreifend qualifizieren (eine Schulung deckt mehrere Normen ab)",
+        "Kennzahlen-Cockpit mit je Norm einer Ansicht (Q/U/S/IT/BC)",
+        "Eine Managementbewertung pro Jahr mit IMS-Tagesordnung und je Norm Ergebnisprotokoll"
+      ],
+      "dokument": {
+        "name": "Integriertes Auditprogramm & gemeinsame Managementbewertung",
+        "beschreibung": "Ein Jahres-Auditplan über alle Normen und ein einziges Bewertungsprotokoll mit je Norm einem Abschnitt – Eingangs- und Ausgangsdaten einmal definiert.",
+        "inhalte": [
+          "Jahres-Auditplan (Prozesse, Normen, Auditor, Termin)",
+          "Auditchecklisten mit Normenbezug",
+          "KPI-Cockpit mit Soll-Werten je Norm",
+          "Bewertungsprotokoll: Beschlüsse, Maßnahmen, Verantwortliche, Termine"
+        ]
+      },
+      "normRefs": {
+        "iso9001": "9.1–9.3",
+        "iso27001": "9.1–9.3",
+        "iso14001": "9.1–9.3",
+        "iso45001": "9.1–9.3",
+        "iso27701": "9.1–9.3",
+        "iso22301": "9.1–9.3",
+        "iso31000": "6.6 Überwachung und Überprüfung, 5.5 Bewertung des Rahmenwerks"
+      }
+    },
+    {
+      "id": "verbesserung",
+      "name": "Verbesserung & Korrekturmaßnahmen",
+      "hlsRefs": "HS 10.1–10.3",
+      "farbe": "#ea580c",
+      "kurz": "Zum Schluss fordern alle Normen dasselbe: Chancen zur Verbesserung nutzen, Nichtkonformitäten korrigieren, Ursachen analysieren, Wirksamkeit prüfen und den KVP belegen. Ein zentrales Register verhindert, dass je Norm ein separates Maßnahmen-Chaos entsteht.",
+      "wasTun": [
+        "Alle Abweichungen (aus Audits, Übungen, Vorfällen, Beschwerden) in ein zentrales Register",
+        "Je Eintrag Normenbezug verschlagworten (Abweichung zählt für alle betroffenen Normen)",
+        "Ursachenanalyse einmal je Fall (z. B. 5-Why/8D), Wirksamkeitsprüfung mit Termin",
+        "KVP-Nachweis über Kennzahlen im Managementbericht"
+      ],
+      "dokument": {
+        "name": "Zentrales Verbesserungs- und Korrekturregister",
+        "beschreibung": "Eine Quelle für alle Korrektur- und Verbesserungsmaßnahmen aller Normen – mit Normenbezug, Ursache, Maßnahme, Wirksamkeitsprüfung und Status.",
+        "inhalte": [
+          "Maßnahmenliste mit Normenbezug und Status",
+          "Ursachenanalysen und Korrekturmaßnahmen je Fall",
+          "Wirksamkeitsprüfung mit Datum und Ergebnis",
+          "Auswertung für Managementbewertung und KVP-Nachweis"
+        ]
+      },
+      "normRefs": {
+        "iso9001": "10.1–10.3",
+        "iso27001": "10.1–10.2",
+        "iso14001": "10.1–10.3",
+        "iso45001": "10.1–10.3",
+        "iso27701": "10.1–10.2",
+        "iso22301": "10.1–10.3",
+        "iso31000": "5.6 Verbesserung des Rahmenwerks"
+      }
+    }
+  ]
+}
