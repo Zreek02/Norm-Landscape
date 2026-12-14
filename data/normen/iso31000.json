@@ -1,0 +1,519 @@
+{
+  "id": "iso31000",
+  "name": "ISO 31000",
+  "fassung": "2018 – Risikomanagement, Leitlinien (Grundsätze, Rahmenwerk, Prozess)",
+  "farbe": "#b91c1c",
+  "einleitung": "ISO 31000 gibt Leitlinien für Risikomanagement aller Art: Strategie, Projekte, Betrieb, Sicherheit, Finanz und Reputation. Sie ist nicht zertifizierbar, sondern beschreibt Grundsätze (Kap. 4), ein Rahmenwerk (Kap. 5) und den Risikoprozess (Kap. 6). Alle Managementsystemnormen (9001, 14001, 27001, 22301 …) bauen auf dieser Risikologik auf.",
+  "kapitel": [
+    {
+      "id": "kapitel-4",
+      "ref": "4",
+      "titel": "Grundsätze des Risikomanagements",
+      "zone": "G",
+      "kernaussage": "Risikomanagement muss integriert, strukturiert, umfassend, maßgeschneidert, inklusiv, dynamisch, auf bester verfügbarer Information basierend und kulturell verankert sein – und fortlaufend verbessert werden. Diese acht-plus-eins Grundsätze sind der Maßstab für die Gestaltung des Rahmenwerks und des Prozesses.",
+      "anforderungen": [
+        "Grundsätze auf die eigene Organisation übertragen",
+        "Risikomanagement in alle Tätigkeiten integrieren",
+        "menschliche und kulturelle Faktoren einbeziehen"
+      ],
+      "umsetzung": [
+        "Leitbild Risikomanagement mit Grundsätzen und Beispielen",
+        "Risiko-Kultur über Schulung und sichtbare Entscheidungen stärken",
+        "Grundsätze jährlich mit der Strategie abgleichen"
+      ],
+      "nachweise": [
+        "Risikomanagement-Leitbild",
+        "Minuten zur Risiko-Kultur (Leitungssitzungen)"
+      ],
+      "auditfragen": [
+        "Welcher Grundsatz prägt Ihr Risikomanagement am stärksten?",
+        "Wo ist Risikomanagement noch eine isolierte Übung?"
+      ],
+      "kpis": [
+        "Risikomanagement in 100 % der strategischen Gremien etabliert"
+      ],
+      "fehler": [
+        "Grundsätze zitiert, aber nicht in Prozesse übersetzt",
+        "Risikomanagement nur jährlich zum Audit"
+      ]
+    },
+    {
+      "id": "kapitel-5-1",
+      "ref": "5.1",
+      "titel": "Allgemeines – Leitung und Verpflichtung",
+      "zone": "R",
+      "kernaussage": "Die oberste Leitung muss sicherstellen, dass Risikomanagement in alle Tätigkeiten der Organisation integriert ist. Verpflichtung zeigt sich in angepassten Rahmenwerk-Elementen, Ressourcen, klaren Verantwortlichkeiten und der Zuweisung von Befugnissen. Ohne sichtbares Engagement der Leitung bleibt Risikomanagement Papier.",
+      "anforderungen": [
+        "Rahmenwerk auf die Organisation zuschneiden",
+        "Ressourcen bereitstellen",
+        "Verantwortung und Befugnisse zuweisen"
+      ],
+      "umsetzung": [
+        "Risikomanagement als Tagesordnungspunkt der Leitung",
+        "Risikoverantwortliche in allen Bereichen benennen",
+        "Budget für Risikomaßnahmen sicherstellen"
+      ],
+      "nachweise": [
+        "Protokolle der Leitungssitzungen",
+        "Verantwortlichkeitsmatrix Risikomanagement"
+      ],
+      "auditfragen": [
+        "Wann traf die Leitung ihre letzte risikobasierte Entscheidung?",
+        "Welche Mittel stellt die Leitung bereit?"
+      ],
+      "kpis": [
+        "Risiken in 100 % der Leitungssitzungen behandelt"
+      ],
+      "fehler": [
+        "Delegation an eine Person ohne Rückkanal zur Leitung",
+        "kein Budget für Risikomaßnahmen"
+      ]
+    },
+    {
+      "id": "kapitel-5-2",
+      "ref": "5.2",
+      "titel": "Integration",
+      "zone": "R",
+      "kernaussage": "Risikomanagement ist in Strukturen, Prozesse und Entscheidungen der Organisation einzubauen – nicht parallel dazu zu betreiben. Integration bedeutet, dass jede relevante Entscheidung (Projekte, Veränderungen, Verträge) ihre Risikobewertung mitbringt.",
+      "anforderungen": [
+        "Risikomanagement in Organisationsstrukturen verankern",
+        "in Entscheidungsprozesse integrieren",
+        "Wechselwirkungen zwischen Risiken berücksichtigen"
+      ],
+      "umsetzung": [
+        "Risikobewertung als Pflichtschritt in Projekt- und Change-Prozessen",
+        "Risikoregister je Bereich statt einer zentralen Inselliste",
+        "Schnittstellen zu bestehenden Managementsystemen (IMS) nutzen"
+      ],
+      "nachweise": [
+        "Prozessbeschreibungen mit Risiko-Schritten",
+        "bereichsbezogene Risikoregister"
+      ],
+      "auditfragen": [
+        "Wo in Ihren Prozessen steht der Risiko-Schritt?",
+        "Wie vermeiden Sie Doppelbewertungen im IMS?"
+      ],
+      "kpis": [
+        "100 % der Projekte mit dokumentierter Risikobewertung"
+      ],
+      "fehler": [
+        "paralleles Risikoregister ohne Prozessbezug",
+        "Bewertung erst nach der Entscheidung"
+      ]
+    },
+    {
+      "id": "kapitel-5-3",
+      "ref": "5.3",
+      "titel": "Gestaltung des Rahmenwerks",
+      "zone": "R",
+      "kernaussage": "Bei der Gestaltung sind Kontext der Organisation, Ziele des Rahmenwerks und Rollen zu verstehen. Das Rahmenwerk beschreibt Risikomanagement-Philosophie, Verantwortlichkeiten, Ressourcen, Prozesse und Einbettung in Entscheidungen – maßgeschneidert statt kopiert.",
+      "anforderungen": [
+        "externen und internen Kontext verstehen",
+        "Ziele des Rahmenwerks festlegen",
+        "Rahmenwerk dokumentieren und abstimmen"
+      ],
+      "umsetzung": [
+        "Kontextanalyse nach Organisation, Kultur und Stakeholdern",
+        "Rahmenwerk-Dokument mit Philosophie, Rollen und Prozessen",
+        "Abstimmung mit anderen Managementsystemen"
+      ],
+      "nachweise": [
+        "Rahmenwerk-Dokumentation",
+        "Kontextanalyse"
+      ],
+      "auditfragen": [
+        "Woran messen Sie den Erfolg Ihres Rahmenwerks?",
+        "Wie passt das Rahmenwerk zu Ihrer Kultur?"
+      ],
+      "kpis": [
+        "Rahmenwerk-Ziele zu 100 % definiert"
+      ],
+      "fehler": [
+        "Vorlagen fremder Organisationen unverändert übernommen",
+        "Ziele des Rahmenwerks nie benannt"
+      ]
+    },
+    {
+      "id": "kapitel-5-4",
+      "ref": "5.4",
+      "titel": "Umsetzung des Rahmenwerks",
+      "zone": "R",
+      "kernaussage": "Bei der Umsetzung sind Pläne umzusetzen, Verantwortlichkeiten und Schulungen durchzuführen, Werkzeuge bereitzustellen und Entscheidungen mit Risikobewertung zu treffen. Das Rahmenwerk wird lebendig, wenn Entscheidungsträger es täglich nutzen.",
+      "anforderungen": [
+        "Umsetzungsplan erstellen und ausführen",
+        "Schulungen und Verantwortlichkeiten etablieren",
+        "Werkzeuge bereitstellen"
+      ],
+      "umsetzung": [
+        "Umsetzungs-Roadmap mit Meilensteinen",
+        "Risiko-Schulungen je Zielgruppe",
+        "Vorlagen für Risikoanalyse und -behandlung ausrollen"
+      ],
+      "nachweise": [
+        "Umsetzungsplan und Fortschrittsberichte",
+        "Schulungsnachweise"
+      ],
+      "auditfragen": [
+        "Welcher Teil des Rahmenwerks ist noch nicht umgesetzt?",
+        "Welche Werkzeuge nutzen die Führungskräfte?"
+      ],
+      "kpis": [
+        "Umsetzungsgrad des Rahmenwerks >= 90 %"
+      ],
+      "fehler": [
+        "Plan ohne Fortschrittsverfolgung",
+        "Werkzeuge vorhanden, aber nicht genutzt"
+      ]
+    },
+    {
+      "id": "kapitel-5-5",
+      "ref": "5.5",
+      "titel": "Bewertung des Rahmenwerks",
+      "zone": "R",
+      "kernaussage": "In regelmäßigen Abständen ist zu bewerten, ob das Rahmenwerk geeignet ist und zur Erreichung der Ziele beiträgt: Wirksamkeit, Effizienz und Fortschritt sind gegen die Ziele zu messen. Erkenntnisse fließen in Verbesserungen.",
+      "anforderungen": [
+        "Wirksamkeit des Rahmenwerks bewerten",
+        "Effizienz und Fortschritt messen",
+        "Ergebnisse der Leitung zuführen"
+      ],
+      "umsetzung": [
+        "Jährliche Rahmenwerk-Bewertung mit Kennzahlen",
+        "Reifegrad-Assessment Risikomanagement",
+        "Bericht an die Leitung mit Empfehlungen"
+      ],
+      "nachweise": [
+        "Bewertungsbericht",
+        "Reifegrad-Erhebung"
+      ],
+      "auditfragen": [
+        "Woran erkennen Sie, dass Ihr Rahmenwerk wirkt?",
+        "Was hat die letzte Bewertung verändert?"
+      ],
+      "kpis": [
+        "Bewertung jährlich mit Maßnahmen je Abweichung"
+      ],
+      "fehler": [
+        "Bewertung ohne Konsequenzen",
+        "nur Selbstauskunft ohne Kennzahlen"
+      ]
+    },
+    {
+      "id": "kapitel-5-6",
+      "ref": "5.6",
+      "titel": "Verbesserung des Rahmenwerks",
+      "zone": "R",
+      "kernaussage": "Das Rahmenwerk ist fortlaufend zu verbessern: bewusst, geplant oder anlassgetrieben. Bewertungs-Erkenntnisse, Vorfälle, neue Risiken und externe Entwicklungen (Normen, Rechtslage, Technologie) treiben die Weiterentwicklung. Verbesserung schließt zurück an Integration und Gestaltung.",
+      "anforderungen": [
+        "kontinuierliche Verbesserung des Rahmenwerks sicherstellen",
+        "Erkenntnisse einbeziehen",
+        "Anpassungen priorisieren und umsetzen"
+      ],
+      "umsetzung": [
+        "Verbesserungsliste mit Priorisierung",
+        "Lessons Learned aus Vorfällen ins Rahmenwerk",
+        "Normen- und Rechtsbeobachtung"
+      ],
+      "nachweise": [
+        "Verbesserungsliste und Statusberichte",
+        "Lessons-Learned-Protokolle"
+      ],
+      "auditfragen": [
+        "Welche Verbesserung stammt aus einem Vorfall?",
+        "Wie priorisieren Sie Verbesserungen?"
+      ],
+      "kpis": [
+        "100 % der Bewertungserkenntnisse mit Maßnahme"
+      ],
+      "fehler": [
+        "Verbesserung nur auf dem Papier",
+        "Rahmenwerk nach Erstumsetzung nie angepasst"
+      ]
+    },
+    {
+      "id": "kapitel-6-2",
+      "ref": "6.2",
+      "titel": "Kommunikation und Konsultation",
+      "zone": "A",
+      "kernaussage": "Während des gesamten Prozesses sind Entscheidenden und Interessenträgern relevante Informationen zu geben und einzuholen. Kommunikation hilft, verschiedene Ansichten zu verstehen und Ziele der Interessenträger im Prozess zu berücksichtigen; Konsultation holt Fachwissen und Perspektiven ein.",
+      "anforderungen": [
+        "interne und externe Interessenträger einbinden",
+        "Informationen bedarfsgerecht austauschen",
+        "frühzeitig im Prozess konsultieren"
+      ],
+      "umsetzung": [
+        "Kommunikationsmatrix zu Risiken (wer, wann, wie)",
+        "Risiko-Workshops mit Fachbereichen",
+        "Eskalationswege für neue Risiken"
+      ],
+      "nachweise": [
+        "Kommunikationsmatrix",
+        "Workshop-Protokolle"
+      ],
+      "auditfragen": [
+        "Wer wird bei neuen Risiken zuerst informiert?",
+        "Wie gelangen Fachmeinungen in die Analyse?"
+      ],
+      "kpis": [
+        "Relevante Interessenträger zu 100 % in der Matrix"
+      ],
+      "fehler": [
+        "Risiken nur intern betrachtet",
+        "Konsultation erst nach der Bewertung"
+      ]
+    },
+    {
+      "id": "kapitel-6-3",
+      "ref": "6.3",
+      "titel": "Umfang, Kontext und Kriterien",
+      "zone": "A",
+      "kernaussage": "Für jeden Risikoprozess ist der Umfang festzulegen: Zweck, Ziele, relevante interne und externe Themen, interessierte Parteien sowie Risikokriterien. Risikokriterien sind Basis für Bewertung und Entscheidung: Art, Konsequenzen, Wahrscheinlichkeiten, Akzeptanzniveaus und Kombinationen.",
+      "anforderungen": [
+        "Zweck, Ziele und Umfang definieren",
+        "internen und externen Kontext bestimmen",
+        "Risikokriterien festlegen und abstimmen"
+      ],
+      "umsetzung": [
+        "Prozess-Auftrag je Bewertung mit Umfang und Beteiligten",
+        "Kriterienkatalog mit Skalen für Eintritt und Auswirkung",
+        "Akzeptanzniveaus mit der Leitung verabschieden"
+      ],
+      "nachweise": [
+        "Scoping-Dokument",
+        "Kriterienkatalog mit Freigabe"
+      ],
+      "auditfragen": [
+        "Wie leiten Sie Ihre Risikokriterien ab?",
+        "Wann greift eine Eskalation an die Leitung?"
+      ],
+      "kpis": [
+        "Kriterienkatalog jährlich geprüft"
+      ],
+      "fehler": [
+        "Umfang so eng, dass Nachbarrisiken fehlen",
+        "Skalen ohne definierte Akzeptanzgrenze"
+      ]
+    },
+    {
+      "id": "kapitel-6-4",
+      "ref": "6.4",
+      "titel": "Risikobewertung (Identifikation, Analyse, Bewertung)",
+      "zone": "A",
+      "kernaussage": "Die Risikobewertung umfasst die Identifikation (was, wo, wann, wie und warum können Risiken entstehen), die Analyse (Ursachen, Quellen, Konsequenzen, Wahrscheinlichkeit, Wirksamkeit bestehender Maßnahmen) und die Bewertung gegen die Kriterien: wird das Risiko behandelt oder akzeptiert? Sie sollte iterativ, kollaborativ und ggf. szenariobasiert erfolgen.",
+      "anforderungen": [
+        "Risiken systematisch identifizieren",
+        "Ursachen, Konsequenzen und Wahrscheinlichkeiten analysieren",
+        "Risiken gegen Kriterien bewerten und priorisieren"
+      ],
+      "umsetzung": [
+        "Risikoregister mit Ursache, Szenario, Auswirkung",
+        "Bewertungsmatrix (Eintritt × Auswirkung) mit Skalen",
+        "Workshops je Prozess, Projekt und Veränderung",
+        "Bestehende Maßnahmen bei der Analyse mitbewerten"
+      ],
+      "nachweise": [
+        "Risikoregister",
+        "Bewertungsmatrizen und Szenarien"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie Vollständigkeit der Identifikation sicher?",
+        "Warum ist dieses Risiko akzeptiert?"
+      ],
+      "kpis": [
+        "100 % identifizierten Risiken bewertet und priorisiert"
+      ],
+      "fehler": [
+        "nur Chancen-Risiken ohne Ursachenanalyse",
+        "Bewertung ohne bestehende Maßnahmen im Blick"
+      ]
+    },
+    {
+      "id": "kapitel-6-5",
+      "ref": "6.5",
+      "titel": "Risikobehandlung",
+      "zone": "B",
+      "kernaussage": "Für jedes zu behandelnde Risiko sind Optionen zu prüfen: vermeiden, durch Änderung von Entscheidungen das Risiko eingrenzen, Risiken übernehmen oder erhöhen, das Risiko beseitigen, Ursachen und Konsequenzen verändern, mit Dritten teilen (z. B. Versicherung). Die gewählte Option ist zu begründen und als Behandlungsplan mit Verantwortlichkeit umzusetzen.",
+      "anforderungen": [
+        "Behandlungsoptionen identifizieren und bewerten",
+        "Entscheidung begründen und dokumentieren",
+        "Behandlungspläne mit Verantwortlichen und Terminen umsetzen"
+      ],
+      "umsetzung": [
+        "Maßnahmenplan je Risiko mit Optionenvergleich",
+        "Restrisiko nach Behandlung dokumentieren",
+        "Verbleibende Risiken der Leitung zur Akzeptanz vorlegen"
+      ],
+      "nachweise": [
+        "Behandlungspläne",
+        "Akzeptanzentscheidungen der Leitung"
+      ],
+      "auditfragen": [
+        "Warum haben Sie diese Behandlungsoption gewählt?",
+        "Wie groß ist das Restrisiko und wer trägt es?"
+      ],
+      "kpis": [
+        "Behandlungsmaßnahmen fristgerecht >= 90 %"
+      ],
+      "fehler": [
+        "nur Option „Vermeiden“ geprüft",
+        "Maßnahmen ohne Wirksamkeitskontrolle"
+      ]
+    },
+    {
+      "id": "kapitel-6-6",
+      "ref": "6.6",
+      "titel": "Überwachung und Überprüfung",
+      "zone": "B",
+      "kernaussage": "Risiken, ihre Behandlungspläne und der gesamte Prozess sind zu überwachen: sind Annahmen noch gültig, wirken die Maßnahmen, ändern sich Kontext und Risikoprofil? Überprüfungsergebnisse sind zu dokumentieren und führen ggf. zurück in Bewertung und Behandlung.",
+      "anforderungen": [
+        "Risiken und Maßnahmen regelmäßig überwachen",
+        "Änderungen des Risikoprofils erkennen",
+        "Ergebnisse dokumentieren und einspeisen"
+      ],
+      "umsetzung": [
+        "Risiko-Kennzahlen im Cockpit (u. a. überfällige Maßnahmen)",
+        "Regelmäßige Risikoreviews je Bereich",
+        "Trigger für Neubewertung (Vorfall, Änderung, Frist)"
+      ],
+      "nachweise": [
+        "Review-Protokolle",
+        "Risiko-Cockpit-Berichte"
+      ],
+      "auditfragen": [
+        "Wie merken Sie, dass eine Annahme nicht mehr gilt?",
+        "Wann wurde ein Risiko zuletzt neu bewertet?"
+      ],
+      "kpis": [
+        "Risikoreviews je Bereich mindestens quartalsweise"
+      ],
+      "fehler": [
+        "Register nach Erstellung nie aktualisiert",
+        "Überwachung ohne Trigger-Ereignisse"
+      ]
+    },
+    {
+      "id": "kapitel-6-7",
+      "ref": "6.7",
+      "titel": "Aufzeichnung und Berichterstattung",
+      "zone": "B",
+      "kernaussage": "Der Risikomanagementprozess und seine Ergebnisse sind aufzuzeichnen und an Entscheidende wie Interessenträger zu berichten – im Lauf des Prozesses und zum Abschluss. Aufzeichnung schafft Lernhistorie, Nachvollziehbarkeit und Grundlage für Verbesserungen; Berichte adressieren Zielgruppen verständlich.",
+      "anforderungen": [
+        "Prozess und Ergebnisse aufzeichnen",
+        "angemessen an Zielgruppen berichten",
+        "Aufzeichnungen für spätere Bewertungen verfügbar halten"
+      ],
+      "umsetzung": [
+        "Standard-Risikobericht für Leitung und Gremien",
+        "Ablage- und Aufbewahrungsregelung für Risikodokumente",
+        "Zielgruppenspezifische Aufbereitung (Basis, Board, Auditor)"
+      ],
+      "nachweise": [
+        "Risikoberichte",
+        "Aufzeichnungen je Risikoprozess-Durchlauf"
+      ],
+      "auditfragen": [
+        "Was berichten Sie der Leitung und in welchem Turnus?",
+        "Wo finden Sie die Bewertung von vor zwei Jahren?"
+      ],
+      "kpis": [
+        "Risikobericht quartalsweise an die Leitung"
+      ],
+      "fehler": [
+        "Berichte ohne Aussagen für Entscheidungen",
+        "Aufzeichnungen lückenhaft oder unfindbar"
+      ]
+    }
+  ],
+  "karte": {
+    "zonen": [
+      {
+        "id": "G",
+        "name": "Grundsätze (Kap. 4)",
+        "farbe": "#b91c1c",
+        "fuellung": "#fee2e2",
+        "rect": [20, 20, 460, 150]
+      },
+      {
+        "id": "R",
+        "name": "Rahmenwerk (Kap. 5)",
+        "farbe": "#9d174d",
+        "fuellung": "#fce7f3",
+        "rect": [20, 190, 460, 380]
+      },
+      {
+        "id": "A",
+        "name": "Risikobewertung (Kap. 6.2–6.4)",
+        "farbe": "#0e7490",
+        "fuellung": "#cffafe",
+        "rect": [500, 20, 480, 270]
+      },
+      {
+        "id": "B",
+        "name": "Behandlung & Überwachung (Kap. 6.5–6.7)",
+        "farbe": "#4d7c0f",
+        "fuellung": "#ecfccb",
+        "rect": [500, 310, 480, 260]
+      }
+    ],
+    "knoten": [
+      { "id": "grundsaetze", "kapitelId": "kapitel-4", "zone": "G" },
+      { "id": "leitung", "kapitelId": "kapitel-5-1", "zone": "R" },
+      { "id": "integration", "kapitelId": "kapitel-5-2", "zone": "R" },
+      { "id": "gestaltung", "kapitelId": "kapitel-5-3", "zone": "R" },
+      { "id": "umsetzung", "kapitelId": "kapitel-5-4", "zone": "R" },
+      { "id": "bewertung", "kapitelId": "kapitel-5-5", "zone": "R" },
+      { "id": "verbesserung", "kapitelId": "kapitel-5-6", "zone": "R" },
+      { "id": "kommunikation", "kapitelId": "kapitel-6-2", "zone": "A" },
+      { "id": "kontext", "kapitelId": "kapitel-6-3", "zone": "A" },
+      { "id": "risikobewertung", "kapitelId": "kapitel-6-4", "zone": "A" },
+      { "id": "behandlung", "kapitelId": "kapitel-6-5", "zone": "B" },
+      { "id": "ueberwachung", "kapitelId": "kapitel-6-6", "zone": "B" },
+      { "id": "berichte", "kapitelId": "kapitel-6-7", "zone": "B" }
+    ],
+    "kanten": [
+      { "von": "grundsaetze", "zu": "gestaltung", "label": "Grundsätze prägen die Gestaltung des Rahmenwerks" },
+      { "von": "grundsaetze", "zu": "kommunikation", "label": "Grundsatz inklusiv verlangt Einbindung der Interessenträger" },
+      { "von": "leitung", "zu": "integration", "label": "Leitung verankert Risikomanagement in Strukturen" },
+      { "von": "integration", "zu": "gestaltung", "label": "Integration bestimmt Zweck und Ziele des Rahmenwerks" },
+      { "von": "gestaltung", "zu": "umsetzung", "label": "Gestaltung wird über den Umsetzungsplan lebendig" },
+      { "von": "umsetzung", "zu": "bewertung", "label": "Umsetzungsergebnisse speisen die Rahmenwerk-Bewertung" },
+      { "von": "bewertung", "zu": "verbesserung", "label": "Bewertung deckt Verbesserungsbedarf auf" },
+      { "von": "verbesserung", "zu": "gestaltung", "label": "Verbesserung passt das Rahmenwerk erneut an (PDCA)" },
+      { "von": "kommunikation", "zu": "kontext", "label": "Konsultation liefert Kontext und Perspektiven" },
+      { "von": "kontext", "zu": "risikobewertung", "label": "Umfang und Kriterien rahmen die Bewertung" },
+      { "von": "risikobewertung", "zu": "behandlung", "label": "Bewertete Risiken führen zu Behandlungsoptionen" },
+      { "von": "behandlung", "zu": "ueberwachung", "label": "Behandlungsmaßnahmen werden überwacht" },
+      { "von": "ueberwachung", "zu": "risikobewertung", "label": "Überwachung erkennt Neubewertungsbedarf" },
+      { "von": "ueberwachung", "zu": "berichte", "label": "Überwachungsergebnisse werden berichtet" },
+      { "von": "berichte", "zu": "bewertung", "label": "Risikoberichte fließen in die Bewertung der Leitung" },
+      { "von": "risikobewertung", "zu": "kommunikation", "label": "Bewertungsergebnisse werden kommuniziert" }
+    ],
+    "routen": [
+      {
+        "id": "risikoprozess",
+        "name": "Risikoprozess-Reise",
+        "beschreibung": "Vom Kontext über Kommunikation und Bewertung zur Behandlung, Überwachung und Berichterstattung.",
+        "knoten": ["kommunikation", "kontext", "risikobewertung", "behandlung", "ueberwachung", "berichte"],
+        "paare": [
+          ["kommunikation", "kontext"],
+          ["kontext", "risikobewertung"],
+          ["risikobewertung", "behandlung"],
+          ["behandlung", "ueberwachung"],
+          ["ueberwachung", "berichte"]
+        ]
+      },
+      {
+        "id": "rahmenwerk",
+        "name": "Rahmenwerk-Reise (PDCA)",
+        "beschreibung": "Von der Verpflichtung der Leitung über Gestaltung und Umsetzung zur Bewertung und Verbesserung.",
+        "knoten": ["leitung", "integration", "gestaltung", "umsetzung", "bewertung", "verbesserung"],
+        "paare": [
+          ["leitung", "integration"],
+          ["integration", "gestaltung"],
+          ["gestaltung", "umsetzung"],
+          ["umsetzung", "bewertung"],
+          ["bewertung", "verbesserung"]
+        ]
+      }
+    ]
+  }
+}

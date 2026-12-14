@@ -13,7 +13,7 @@
   };
   window.App = App;
 
-  App.VERSION = "2026-12-13 / Mobile-Fix: kein Horizontal-Overflow mehr, vertikales Wischen scrollt die Seite";
+  App.VERSION = "2026-12-14 / Risiko & BCM: ISO 31000 und ISO 22301 ergänzt (Mobile-Fix bleibt)";
 
   App.toast = function (text) {
     var t = document.getElementById("toast");
@@ -227,7 +227,9 @@
     iso27001: [680, 170],
     iso27701: [760, 500],
     iso14001: [180, 580],
-    iso45001: [470, 660]
+    iso45001: [470, 660],
+    iso31000: [880, 730],
+    iso22301: [860, 340]
   };
 
   App.renderNetz = function () {

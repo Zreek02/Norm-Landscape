@@ -1,0 +1,945 @@
+{
+  "id": "iso22301",
+  "name": "ISO 22301",
+  "fassung": "2019 – Business Continuity Management System (BCMS), Harmonized Structure (Kap. 4–10)",
+  "farbe": "#0369a1",
+  "einleitung": "ISO 22301 fordert ein Managementsystem für Betriebliche Kontinuität (BCMS): Die Organisation muss kritische Prozesse kennen (BIA), Betriebskontinuitätsstrategien festlegen, Notfallpläne und -verfahren vorhalten, sie üben und verbessern. Ziel ist, die fortlaufende Bereitstellung von Produkten und Dienstleistungen bei Störungen auf akzeptablem, vorab definiertem Niveau zu sichern.",
+  "kapitel": [
+    {
+      "id": "kapitel-4-1",
+      "ref": "4.1",
+      "titel": "Kontext der Organisation",
+      "zone": "L",
+      "kernaussage": "Interne und externe Themen sind zu bestimmen, die die Fähigkeit beeinflussen, die beabsichtigten Ergebnisse des BCMS zu erreichen – z. B. Abhängigkeiten von Lieferanten, IT-Diensten, Standorten, Rechtsrahmen und Bedrohungsszenarien. Der Kontext ist Eingang für Risikoanalyse (6.1) und BIA (8.2).",
+      "anforderungen": [
+        "interne und externe Themen bestimmen",
+        "Überwachung und Aktualisierung festlegen"
+      ],
+      "umsetzung": [
+        "Kontextanalyse mit Blick auf kritische Abhängigkeiten",
+        "Szenario-Liste typischer Störfälle (IT, Lieferkette, Gebäude, Personal)",
+        "Jährliche Überprüfung bei Änderungen"
+      ],
+      "nachweise": [
+        "Kontextanalyse",
+        "Szenarienliste"
+      ],
+      "auditfragen": [
+        "Welche Störfall-Szenarien sind für Sie relevant?",
+        "Wann wurde der Kontext zuletzt geprüft?"
+      ],
+      "kpis": [
+        "Kontextanalyse jährlich aktualisiert"
+      ],
+      "fehler": [
+        "Kontext ohne Abhängigkeitsbetrachtung",
+        "Szenarien nie mit dem BIA abgeglichen"
+      ]
+    },
+    {
+      "id": "kapitel-4-2",
+      "ref": "4.2",
+      "titel": "Interessierte Parteien",
+      "zone": "L",
+      "kernaussage": "Interessierte Parteien sind zu bestimmen, deren relevante Erfordernisse und Erwartungen das BCMS betreffen; diejenigen, die zu Pflichten werden, sind zu berücksichtigen. Kunden, Aufsichtsbehörden, Versicherer und kritische Lieferanten stehen typischerweise oben.",
+      "anforderungen": [
+        "interessierte Parteien bestimmen",
+        "relevante Erfordernisse und Erwartungen ermitteln",
+        "Pflichten ableiten und berücksichtigen"
+      ],
+      "umsetzung": [
+        "Stakeholderliste mit Anforderungen an Verfügbarkeit und Wiederanlauf",
+        "Pflichten (z. B. Meldepflichten, Vertragszusagen) dokumentieren",
+        "Abstimmung mit Rechts- und Vertragsregister"
+      ],
+      "nachweise": [
+        "Stakeholderanalyse",
+        "Liste der Pflichten"
+      ],
+      "auditfragen": [
+        "Welche Kundenzusage greift bei einer Störung?",
+        "Welche Behörde muss bei welchem Vorfall informiert werden?"
+      ],
+      "kpis": [
+        "100 % der Pflichten im Register mit Verantwortlichem"
+      ],
+      "fehler": [
+        "Parteien erfasst, Pflichten nicht abgeleitet",
+        "Meldepflichten unbekannt"
+      ]
+    },
+    {
+      "id": "kapitel-4-3",
+      "ref": "4.3",
+      "titel": "Anwendungsbereich",
+      "zone": "L",
+      "kernaussage": "Der Anwendungsbereich des BCMS ist als dokumentierte Information festzulegen: Grenzen und Anwendbarkeit sind zu bestimmen und die interne und externe Problematik (aus 4.1/4.2) zu berücksichtigen. Der Bereich muss alle kritischen Prozesse und Standorte umfassen, deren Ausfall die Kontinuität gefährdet.",
+      "anforderungen": [
+        "Grenzen und Anwendbarkeit festlegen",
+        "als dokumentierte Information verfügbar machen",
+        "kritische Prozesse nicht ausschließen"
+      ],
+      "umsetzung": [
+        "Anwendungsbereich je Standort und Prozess mit Begründung",
+        "Abstimmung mit Leitung und Zertifizierungsstelle"
+      ],
+      "nachweise": [
+        "dokumentierter Anwendungsbereich"
+      ],
+      "auditfragen": [
+        "Warum dieser Bereich – und was fehlt bewusst?",
+        "Deckt der Bereich alle kritischen Prozesse ab?"
+      ],
+      "kpis": [
+        "Anwendungsbereich vollständig dokumentiert"
+      ],
+      "fehler": [
+        "Standorte oder Tochterfirmen ohne Begründung ausgeschlossen",
+        "Bereich ohne Abgleich mit dem BIA"
+      ]
+    },
+    {
+      "id": "kapitel-4-4",
+      "ref": "4.4",
+      "titel": "Betriebskontinuitäts-Managementsystem",
+      "zone": "L",
+      "kernaussage": "Das BCMS ist aufzubauen, aufrechtzuerhalten und fortlaufend zu verbessern – einschließlich der Prozesse, die es braucht. Interdependenzen zwischen kritischen Prozessen, Ressourcen und Interessenträgern sind im Gesamtsystem zu berücksichtigen.",
+      "anforderungen": [
+        "Prozesse des BCMS bestimmen und steuern",
+        "Wechselwirkungen festlegen",
+        "Wirksamkeit sicherstellen"
+      ],
+      "umsetzung": [
+        "Prozesslandkarte BCMS",
+        "Verfahrensanweisungen mit Verantwortlichen",
+        "regelmäßige Systembewertung"
+      ],
+      "nachweise": [
+        "Prozesslandkarte",
+        "Verfahrensliste"
+      ],
+      "auditfragen": [
+        "Wie steuern Sie das BCMS als Ganzes?",
+        "Wo greifen BIA und Risikoanalyse ineinander?"
+      ],
+      "kpis": [
+        "100 % der Kernprozesse mit Verantwortlichem"
+      ],
+      "fehler": [
+        "Pläne vorhanden, System nicht gesteuert",
+        "keine definierten Schnittstellen"
+      ]
+    },
+    {
+      "id": "kapitel-5-1",
+      "ref": "5.1",
+      "titel": "Führung und Verantwortung",
+      "zone": "L",
+      "kernaussage": "Die oberste Leitung muss ihre Verantwortung für das BCMS durch Engagement nachweisen: Politik und Ziele festlegen, Ressourcen bereitstellen, BC-Prinzipien verankern und sicherstellen, dass das System in alle Tätigkeiten der Organisation integriert ist. Sichtbare Teilnahme an Übungen ist ein starkes Signal.",
+      "anforderungen": [
+        "Führungsverantwortung für das BCMS übernehmen",
+        "Politik und Ziele festlegen",
+        "Integration in alle Tätigkeiten sicherstellen"
+      ],
+      "umsetzung": [
+        "BC als fester Tagesordnungspunkt der Leitung",
+        "Teilnahme der Leitung an Übungen und Nachbesprechungen",
+        "Budget für Kontinuitätsmaßnahmen"
+      ],
+      "nachweise": [
+        "Protokolle der Leitungssitzungen",
+        "Übungsprotokolle mit Leitungsbeteiligung"
+      ],
+      "auditfragen": [
+        "Wie weist die Leitung Engagement nach?",
+        "Wann nahm die Leitung zuletzt an einer Übung teil?"
+      ],
+      "kpis": [
+        "BC-Thema in 100 % der Leitungssitzungen"
+      ],
+      "fehler": [
+        "Engagement nur in der Präambel der Politik",
+        "kein BC-Budget"
+      ]
+    },
+    {
+      "id": "kapitel-5-2",
+      "ref": "5.2",
+      "titel": "BC-Politik",
+      "zone": "L",
+      "kernaussage": "Die Leitung muss eine Politik festlegen, die einen Rahmen für BC-Ziele bietet, Verpflichtungen enthält, die Kontinuitätsprinzipien und Erfordernisse der Parteien zu erfüllen und das System fortlaufend zu verbessern. Die Politik ist zu kommunizieren und allen Beteiligten zugänglich zu machen.",
+      "anforderungen": [
+        "Politik mit Rahmen für Ziele festlegen",
+        "Kontinuitätsprinzipien und Pflichten erfüllen",
+        "kommunizieren und aufrechterhalten"
+      ],
+      "umsetzung": [
+        "Einseitige BC-Politik, von der Leitung unterschrieben",
+        "Aushang, Intranet, Onboarding",
+        "Jahresprüfung der Politik"
+      ],
+      "nachweise": [
+        "aktuelle BC-Politik",
+        "Kommunikationsnachweis"
+      ],
+      "auditfragen": [
+        "Enthält die Politik den Rahmen für Ziele?",
+        "Wo finden Beschäftigte die Politik im Ernstfall?"
+      ],
+      "kpis": [
+        "Politik jährlich geprüft"
+      ],
+      "fehler": [
+        "Politik nicht im Betrieb bekannt",
+        "Politik ohne Zielbezug"
+      ]
+    },
+    {
+      "id": "kapitel-5-3",
+      "ref": "5.3",
+      "titel": "Rollen, Verantwortlichkeiten, Befugnisse",
+      "zone": "L",
+      "kernaussage": "Rollen, Verantwortlichkeiten und Befugnisse für das BCMS sind festzulegen, zu dokumentieren und zu kommunizieren. Neben dem BC-Verantwortlichen sind insbesondere die Rollen im Notfall zu klären: Einsatzleitung, Kommunikation, Vertretungen und Entscheidungsbefugnisse bei Ausfällen.",
+      "anforderungen": [
+        "Rollen und Befugnisse festlegen und dokumentieren",
+        "kommunizieren",
+        "Notfallrollen mit Vertretungen besetzen"
+      ],
+      "umsetzung": [
+        "RACI-Matrix BCMS inkl. Notfallrollen",
+        "Einsatzleitung mit Stellvertretung und Entscheidungskompetenz",
+        "Erreichbarkeits- und Vertretungsregelung"
+      ],
+      "nachweise": [
+        "Verantwortlichkeitsmatrix",
+        "Notfallrollenverzeichnis"
+      ],
+      "auditfragen": [
+        "Wer entscheidet im Ernstfall, wenn die Leitung nicht erreichbar ist?",
+        "Wer vertritt den BC-Verantwortlichen?"
+      ],
+      "kpis": [
+        "100 % der Notfallrollen mit Vertretung"
+      ],
+      "fehler": [
+        "Rollen ohne Befugnisse",
+        "keine Vertretungen für Schlüsselrollen"
+      ]
+    },
+    {
+      "id": "kapitel-6-1",
+      "ref": "6.1",
+      "titel": "Risiken und Chancen",
+      "zone": "P",
+      "kernaussage": "Bei Planung des BCMS sind Risiken und Chancen zu bestimmen und Maßnahmen zu planen: Risiken, die die Kontinuitätsziele gefährden (z. B. Single Points of Failure), und Chancen für bessere Kontinuität (z. B. Cloud-Redundanz). Die BC-Risikobewertung (8.2.3) baut darauf auf.",
+      "anforderungen": [
+        "Risiken und Chancen für das BCMS bestimmen",
+        "Maßnahmen planen und bewerten",
+        "Wirksamkeit prüfen"
+      ],
+      "umsetzung": [
+        "BC-Risikoregister mit Bedrohungsszenarien",
+        "Maßnahmenplan gegen Single Points of Failure",
+        "Abstimmung mit dem Risikomanagement der Organisation"
+      ],
+      "nachweise": [
+        "BC-Risikoregister",
+        "Maßnahmenplan"
+      ],
+      "auditfragen": [
+        "Welches Risiko akzeptieren Sie bewusst – und warum?",
+        "Wie fließt die ISO-31000-Logik in Ihre Bewertung ein?"
+      ],
+      "kpis": [
+        "100 % der Risiken mit bewerteter Maßnahme oder Akzeptanz"
+      ],
+      "fehler": [
+        "Risiken ohne Maßnahmenbewertung",
+        "keine Verbindung zwischen Register und BIA"
+      ]
+    },
+    {
+      "id": "kapitel-6-2",
+      "ref": "6.2",
+      "titel": "BC-Ziele und Planung",
+      "zone": "P",
+      "kernaussage": "Messbare BC-Ziele sind für relevante Funktionen und Ebenen festzulegen, konsistent mit der Politik. Jedes Ziel braucht Maßnahmen, Ressourcen, Verantwortliche, Zeitrahmen und Bewertungskriterien; die Erreichung wird überwacht und dokumentiert.",
+      "anforderungen": [
+        "messbare BC-Ziele festlegen",
+        "Maßnahmen, Ressourcen, Verantwortung und Zeitplan planen",
+        "Erreichung überwachen und dokumentieren"
+      ],
+      "umsetzung": [
+        "Zielkaskade je Bereich (z. B. RTO-Einhaltung, Übungsquote)",
+        "Quartalscontrolling der Ziele",
+        "Ziele mit Kennzahlen im Managementbericht"
+      ],
+      "nachweise": [
+        "Zieldokumentation",
+        "Controlling-Berichte"
+      ],
+      "auditfragen": [
+        "Wie leitet sich dieses BC-Ziel aus der Politik ab?",
+        "Wie überwachen Sie den Fortschritt?"
+      ],
+      "kpis": [
+        "100 % der Ziele mit Verantwortlichem und Termin",
+        "Zielerreichung >= 80 %"
+      ],
+      "fehler": [
+        "Ziele ohne Messgröße",
+        "keine Fortschrittskontrolle"
+      ]
+    },
+    {
+      "id": "kapitel-7-1",
+      "ref": "7.1",
+      "titel": "Ressourcen",
+      "zone": "U",
+      "kernaussage": "Die für Aufbau, Aufrechterhaltung und Verbesserung des BCMS benötigten Ressourcen sind zu bestimmen und bereitzustellen: Personal, Notfallausrüstung, Ersatzstandorte, IT-Redundanz und Finanzmittel für Notfälle. Notfallressourcen sind regelmäßigen Funktionsprüfungen zu unterziehen.",
+      "anforderungen": [
+        "benötigte Ressourcen bestimmen und bereitstellen",
+        "Notfallressourcen funktionsfähig halten"
+      ],
+      "umsetzung": [
+        "Ressourcenliste (Ersatzarbeitsplätze, Notstrom, Kommunikationsmittel)",
+        "Budget für Notfallvorsorge und Wiederanlauf",
+        "regelmäßige Funktionsprüfungen der Notfalltechnik"
+      ],
+      "nachweise": [
+        "Ressourcenliste",
+        "Prüfprotokolle Notfalltechnik"
+      ],
+      "auditfragen": [
+        "Wie viele Mitarbeiter können am Ersatzstandort arbeiten?",
+        "Wann wurde die Notstromversorgung zuletzt geprüft?"
+      ],
+      "kpis": [
+        "Notfallressourcen zu 100 % geprüft und einsatzbereit"
+      ],
+      "fehler": [
+        "Ersatzstandort nur auf dem Papier",
+        "Ausrüstung nie funktionsgeprüft"
+      ]
+    },
+    {
+      "id": "kapitel-7-2",
+      "ref": "7.2",
+      "titel": "Kompetenz",
+      "zone": "U",
+      "kernaussage": "Benötigte Kompetenzen für das BCMS sind festzulegen; Beteiligte sind zu schulen oder Maßnahmen zu ergreifen, Nachweise sind zu führen. Notfallrollen erfordern spezielle Schulung und regelmäßige Auffrischung.",
+      "anforderungen": [
+        "Kompetenzen festlegen",
+        "Schulungen sicherstellen",
+        "Nachweise führen"
+      ],
+      "umsetzung": [
+        "Kompetenzmatrix BC inkl. Notfallrollen",
+        "Schulungsplan mit Auffrischungsintervallen",
+        "Wirksamkeitsprüfung über Übungen"
+      ],
+      "nachweise": [
+        "Kompetenzmatrix",
+        "Schulungsnachweise"
+      ],
+      "auditfragen": [
+        "Wann wurde die Einsatzleitung zuletzt geschult?",
+        "Wie prüfen Sie die Wirksamkeit der Schulung?"
+      ],
+      "kpis": [
+        "100 % der Notfallrollen mit gültigem Schulungsnachweis"
+      ],
+      "fehler": [
+        "Schulungen ohne Auffrischung",
+        "Notfallrollen ungeschult"
+      ]
+    },
+    {
+      "id": "kapitel-7-3",
+      "ref": "7.3",
+      "titel": "Bewusstsein",
+      "zone": "U",
+      "kernaussage": "Alle Beschäftigten müssen die BC-Politik kennen, ihren Beitrag zur Wirksamkeit des BCMS verstehen und die Folgen eines Nichterfüllens kennen. Bewusstsein entsteht durch Unterweisungen, Übungen und sichtbare Notfallanleitungen.",
+      "anforderungen": [
+        "Politik und Ziele bekannt machen",
+        "Beiträge und Folgen vermitteln",
+        "Verständnis prüfen"
+      ],
+      "umsetzung": [
+        "Unterweisung mit Kurztest",
+        "Aushänge mit Notfall-Erstanweisungen",
+        "Übungen mit anschließender Feedbackrunde"
+      ],
+      "nachweise": [
+        "Unterweisungsnachweise",
+        "Feedback-Notizen"
+      ],
+      "auditfragen": [
+        "Was tun Sie, wenn der Serverraum brennt?",
+        "Wo finden Sie die Notfallanweisung im Ernstfall?"
+      ],
+      "kpis": [
+        "Unterweisungsquote 100 %"
+      ],
+      "fehler": [
+        "Einmal-Unterweisung ohne Auffrischung",
+        "kein Verständnisnachweis"
+      ]
+    },
+    {
+      "id": "kapitel-7-4",
+      "ref": "7.4",
+      "titel": "Kommunikation",
+      "zone": "U",
+      "kernaussage": "Interne und externe Kommunikation zum BCMS ist zu planen: Was, wann, mit wem, wie. Im Störfall sind Ersatzkanäle vorzuhalten, wenn die üblichen Kanäle ausfallen. Meldepflichten gegenüber Behörden und Information von Kunden sind geregelt.",
+      "anforderungen": [
+        "Kommunikation intern und extern planen",
+        "Ersatzkanäle für den Störfall vorhalten",
+        "Meldepflichten regeln"
+      ],
+      "umsetzung": [
+        "Kommunikationsmatrix (Zielgruppe, Kanal, Frequenz)",
+        "Notfall-Kommunikationsplan mit alternativen Kanälen",
+        "vorbereitete Störfall-Meldungen (Presse, Kunden, Behörden)"
+      ],
+      "nachweise": [
+        "Kommunikationsmatrix",
+        "Notfall-Kommunikationsplan"
+      ],
+      "auditfragen": [
+        "Wie informieren Sie Kunden, wenn E-Mail und Telefon ausfallen?",
+        "Wer spricht im Ernstfall nach außen?"
+      ],
+      "kpis": [
+        "Erstinformation nach Störfall innerhalb von 60 Minuten"
+      ],
+      "fehler": [
+        "keine Ersatzkanäle",
+        "nicht geregelt, wer extern kommuniziert"
+      ]
+    },
+    {
+      "id": "kapitel-7-5",
+      "ref": "7.5",
+      "titel": "Dokumentierte Information",
+      "zone": "U",
+      "kernaussage": "Das BCMS benötigt dokumentierte Information: Politik, Ziele, BIA, Risikoanalyse, BC-Pläne, Übungsberichte und Aufzeichnungen. Notfalldokumente müssen im Störfall verfügbar sein – gedruckt, offline oder an einem alternativen Ort; Versionierung und Schutz sind zu regeln.",
+      "anforderungen": [
+        "benötigte dokumentierte Information bestimmen",
+        "Erstellung, Aktualisierung und Steuerung regeln",
+        "Verfügbarkeit im Störfall sicherstellen"
+      ],
+      "umsetzung": [
+        "Dokumentenliste BCMS mit Versionierung",
+        "Offline-Kopien der Notfallpläne (Notfallmappe, Cloud)",
+        "Zugriffsschutz und Prüffristen"
+      ],
+      "nachweise": [
+        "Dokumentenliste",
+        "Verteilungs- und Verfügbarkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wo liegt der BC-Plan, wenn das Intranet nicht erreichbar ist?",
+        "Wie stellen Sie Aktualität sicher?"
+      ],
+      "kpis": [
+        "100 % der Notfalldokumente offline verfügbar"
+      ],
+      "fehler": [
+        "Pläne nur im ausfallenden Intranet",
+        "veraltete Versionen im Umlauf"
+      ]
+    },
+    {
+      "id": "kapitel-8-1",
+      "ref": "8.1",
+      "titel": "Betriebliche Planung und Steuerung",
+      "zone": "B",
+      "kernaussage": "Die geplanten Prozesse des BCMS sind umzusetzen und zu steuern; Änderungen sind kontrolliert durchzuführen. Ausgelagerte Prozesse, die die Kontinuität beeinflussen, sind zu steuern (Anbietermanagement für kritische Dienstleister).",
+      "anforderungen": [
+        "BC-Prozesse umsetzen und steuern",
+        "Änderungen kontrolliert durchführen",
+        "ausgelagerte kritische Prozesse steuern"
+      ],
+      "umsetzung": [
+        "Prozesssteuerung mit Kennzahlen",
+        "Änderungsmanagement für BC-Pläne",
+        "Klauseln zur Kontinuität in Lieferantenverträgen"
+      ],
+      "nachweise": [
+        "Steuerungsnachweise",
+        "Lieferantenvereinbarungen mit BC-Klauseln"
+      ],
+      "auditfragen": [
+        "Wie überwachen Sie die Kontinuitätsfähigkeit Ihres Cloud-Anbieters?",
+        "Wie laufen Änderungen an den BC-Plänen ab?"
+      ],
+      "kpis": [
+        "100 % der kritischen Lieferanten mit BC-Vereinbarung"
+      ],
+      "fehler": [
+        "kritische Lieferanten ohne Kontinuitätsanforderung",
+        "Änderungen ohne Aktualisierung der Pläne"
+      ]
+    },
+    {
+      "id": "kapitel-8-2",
+      "ref": "8.2",
+      "titel": "BIA und Risikobewertung",
+      "zone": "B",
+      "kernaussage": "Die Auswirkungsanalyse (BIA) identifiziert kritische Prozesse, deren Unterbrechungsfolgen, Wiederanlaufzeit (RTO), maximale tolerierbare Ausfallzeit (MTPD) und Bedarfe an Ressourcen. Die BC-Risikobewertung analysiert Wahrscheinlichkeit und Auswirkung von Störfallszenarien. BIA und Risikoanalyse bilden das Fundament der Strategien (8.3).",
+      "anforderungen": [
+        "kritische Prozesse und Abhängigkeiten analysieren (BIA)",
+        "RTO, MTPD und Ressourcenbedarf je Prozess bestimmen",
+        "Risiken bewerten (Wahrscheinlichkeit, Auswirkung)"
+      ],
+      "umsetzung": [
+        "BIA-Workshops mit Prozessverantwortlichen",
+        "Priorisierung: kritische Prozesse mit Zeit- und Ressourcenangaben",
+        "Szenariobasierte Risikoanalyse (Feuer, IT-Ausfall, Lieferantenausfall, Pandemie)"
+      ],
+      "nachweise": [
+        "BIA-Dokumentation",
+        "BC-Risikoregister"
+      ],
+      "auditfragen": [
+        "Wie lange darf Ihr kritischster Prozess maximal stillstehen?",
+        "Wann wurde das BIA zuletzt validiert?"
+      ],
+      "kpis": [
+        "BIA mindestens alle 12 Monate aktualisiert"
+      ],
+      "fehler": [
+        "RTO ohne Begründung aus der Luft gegriffen",
+        "BIA nie mit der Realität (Vorfall, Übung) abgeglichen"
+      ]
+    },
+    {
+      "id": "kapitel-8-3",
+      "ref": "8.3",
+      "titel": "BC-Strategien und Lösungen",
+      "zone": "B",
+      "kernaussage": "Basierend auf BIA und Risikobewertung sind Betriebskontinuitätsstrategien und -lösungen zu bestimmen, auszuwählen und umzusetzen: Ersatzstandorte, Redundanz, alternative Lieferanten, Home-Office-Fähigkeit. Die Lösungen müssen die ermittelten RTO- und Ressourcenanforderungen erfüllen und mit den Interessenträgern abgestimmt sein.",
+      "anforderungen": [
+        "Strategieoptionen identifizieren und auswählen",
+        "Lösungen implementieren, die RTO und Ressourcenbedarf erfüllen",
+        "Auswahl begründen und dokumentieren"
+      ],
+      "umsetzung": [
+        "Strategiepapier je kritischem Prozess (Standby, Redundanz, Vereinbarung)",
+        "Ressourcenverifikation der gewählten Lösungen (Kapazitätstest)",
+        "Abstimmung mit IT, Einkauf und Fachbereichen"
+      ],
+      "nachweise": [
+        "Strategiedokumentation",
+        "Kapazitätsnachweise der Lösungen"
+      ],
+      "auditfragen": [
+        "Warum diese Strategie für diesen Prozess?",
+        "Reicht die Ersatzlösung, um die MTPD einzuhalten?"
+      ],
+      "kpis": [
+        "100 % kritischer Prozesse mit umgesetzter Strategie"
+      ],
+      "fehler": [
+        "Strategien gewählt, aber nie implementiert",
+        "Kapazität der Ersatzlösung nie getestet"
+      ]
+    },
+    {
+      "id": "kapitel-8-4",
+      "ref": "8.4",
+      "titel": "BC-Pläne und Verfahren",
+      "zone": "B",
+      "kernaussage": "Die Organisation muss BC-Pläne und -verfahren vorhalten: Notfallreaktionsverfahren mit Eskalation und Alarmierung, Kommunikationsverfahren und Pläne zur Aufrechterhaltung und Wiederanlauf der kritischen Prozesse. Die Pläne definieren Rollen, Verantwortliche, Ansprechpartner und ausgelöste Aktionen – klar, verständlich und im Ernstfall sofort verfügbar.",
+      "anforderungen": [
+        "Reaktions- und Eskalationsverfahren festlegen",
+        "Pläne für Aufrechterhaltung und Wiederanlauf erstellen",
+        "Rollen, Verantwortliche und Aktionen je Plan definieren"
+      ],
+      "umsetzung": [
+        "BC-Notfallhandbuch mit klaren Aktionsschritten",
+        "Alarmierungslisten mit Erreichbarkeiten und Stellvertretungen",
+        "Verfahren je Szenario (Auslösung, Verantwortliche, Checklisten)"
+      ],
+      "nachweise": [
+        "BC-Pläne und Verfahren",
+        "Alarmierungslisten"
+      ],
+      "auditfragen": [
+        "Wer darf den Notfallplan auslösen?",
+        "Was ist der erste Schritt bei Ausfall des Kernsystems?"
+      ],
+      "kpis": [
+        "Pläne innerhalb von 5 Minuten verfügbar"
+      ],
+      "fehler": [
+        "Pläne ohne klare Auslösekriterien",
+        "Telefonlisten veraltet"
+      ]
+    },
+    {
+      "id": "kapitel-8-5",
+      "ref": "8.5",
+      "titel": "Übungsprogramm",
+      "zone": "B",
+      "kernaussage": "Das BCMS ist durch ein Übungsprogramm zu validieren: Die Übungen decken die BC-Strategien, Pläne und Verfahren ab, werden geplant, dokumentiert und ausgewertet. Erkenntnisse fließen in die Verbesserung der Pläne (10). Ein Programm ohne Übungen ist ein Papierwolf.",
+      "anforderungen": [
+        "Übungsprogramm festlegen (Art, Frequenz, Umfang)",
+        "Übungen durchführen und dokumentieren",
+        "Erkenntnisse in Pläne und Verfahren einspeisen"
+      ],
+      "umsetzung": [
+        "Jahresübungsplan (Tabletop, Evakuierung, IT-Failover)",
+        "Szenariobasierte Übungen mit realistischem Zeitdruck",
+        "Nachbesprechung mit Maßnahmenliste"
+      ],
+      "nachweise": [
+        "Übungsplan",
+        "Übungsberichte und Maßnahmen"
+      ],
+      "auditfragen": [
+        "Wann war die letzte Übung und was haben Sie geändert?",
+        "Üben Sie nur Tabletop oder auch den realen Failover?"
+      ],
+      "kpis": [
+        "mind. 1 Übungsprogramm-Teil je Halbjahr",
+        "100 % der Übungserkenntnisse mit Maßnahmen"
+      ],
+      "fehler": [
+        "Übungen nur auf dem Plan, nie durchgeführt",
+        "Übungsberichte ohne Konsequenzen"
+      ]
+    },
+    {
+      "id": "kapitel-9-1",
+      "ref": "9.1",
+      "titel": "Überwachung und Messung",
+      "zone": "W",
+      "kernaussage": "Das BCMS ist zu überwachen und zu messen: Welche Kennzahlen zeigen Wirksamkeit? Typische Messungen: Zielerreichung, Übungsquoten, Aktualität des BIA, Verfügbarkeit von Notfallressourcen. Ergebnisse fließen in Audits (9.2) und die Managementbewertung (9.3).",
+      "anforderungen": [
+        "Was gemessen wird und wie festlegen",
+        "kennzahlenbasierte Überwachung etablieren",
+        "Ergebnisse auswerten und bewerten"
+      ],
+      "umsetzung": [
+        "BC-Kennzahlen-Cockpit (RTO-Einhaltung, Übungsquote, Verfallsdaten)",
+        "regelmäßige Berichte an die Leitung",
+        "Messmethoden und Verantwortliche je Kennzahl"
+      ],
+      "nachweise": [
+        "Kennzahlen-Cockpit",
+        "Messberichte"
+      ],
+      "auditfragen": [
+        "Woran messen Sie, dass Ihre Kontinuität funktioniert?",
+        "Welche Kennzahl verschlechterte sich zuletzt?"
+      ],
+      "kpis": [
+        "Kennzahlen quartalsweise berichtet"
+      ],
+      "fehler": [
+        "keine Kennzahlen über Übungs- und Systemwirksamkeit",
+        "Messung ohne Auswertung"
+      ]
+    },
+    {
+      "id": "kapitel-9-2",
+      "ref": "9.2",
+      "titel": "Internes Audit",
+      "zone": "W",
+      "kernaussage": "Interne Audits sind nach einem Plan durchzuführen, der die Wichtigkeit der Prozesse, Ergebnisse früherer Audits und Änderungen berücksichtigt. Auditor:innen müssen objektiv und unparteiisch sein; Abweichungen werden korrigiert und die Wirksamkeit der Korrekturen geprüft.",
+      "anforderungen": [
+        "Auditprogramm festlegen",
+        "Auditoren objektiv und unparteiisch einsetzen",
+        "Korrekturen prüfen und Wirksamkeit bewerten"
+      ],
+      "umsetzung": [
+        "Jahres-Auditplan inkl. BC-Prozesse",
+        "Checklisten zu BIA, Plänen, Übungen",
+        "Auditor-Schulung und Unabhängigkeit"
+      ],
+      "nachweise": [
+        "Auditprogramm und -berichte",
+        "Korrekturaktionen"
+      ],
+      "auditfragen": [
+        "Wann war das letzte BC-interne Audit?",
+        "Was war die letzte Nichtkonformität und wie wurde sie behoben?"
+      ],
+      "kpis": [
+        "Auditplan-Einhaltung 100 %",
+        "keine wiederholte Abweichung"
+      ],
+      "fehler": [
+        "Audits mit Checkliste abgehakt, ohne Vor-Ort-Prüfung",
+        "Auditor prüft eigenen Bereich"
+      ]
+    },
+    {
+      "id": "kapitel-9-3",
+      "ref": "9.3",
+      "titel": "Managementbewertung",
+      "zone": "W",
+      "kernaussage": "Die oberste Leitung muss das BCMS in geplanten Abständen bewerten, um fortdauernde Eignung, Angemessenheit und Wirksamkeit sicherzustellen. Eingangsdaten: BIA, Risikoanalyse, Übungs- und Vorfallsergebnisse, Audits, Ressourcen; Ausgang: Verbesserungsentscheidungen, Ressourcenbedarf, geänderte Ziele.",
+      "anforderungen": [
+        "Bewertung in geplanten Abständen durchführen",
+        "definierte Eingangs- und Ausgangsinformationen berücksichtigen",
+        "Ergebnisse dokumentieren"
+      ],
+      "umsetzung": [
+        "Jahresagenda Managementbewertung mit BC-Pflichtpunkten",
+        "Einbeziehung von Übungs- und Störfallerfahrungen",
+        "Beschlussprotokoll mit Maßnahmen und Verantwortlichen"
+      ],
+      "nachweise": [
+        "Protokoll der Managementbewertung",
+        "Maßnahmenliste"
+      ],
+      "auditfragen": [
+        "Welche Entscheidung fiel aus den Übungsergebnissen?",
+        "Wann und mit welchen Eingangsdaten bewertete die Leitung?"
+      ],
+      "kpis": [
+        "Bewertung jährlich mit dokumentierten Beschlüssen"
+      ],
+      "fehler": [
+        "Bewertung ohne Übungsergebnisse",
+        "Beschlüsse ohne Verantwortliche und Termine"
+      ]
+    },
+    {
+      "id": "kapitel-10-1",
+      "ref": "10.1",
+      "titel": "Chancen und Verbesserungen",
+      "zone": "V",
+      "kernaussage": "Wenn Chancen für Verbesserung des BCMS erkannt werden (aus Übungen, Vorfällen, Audits, Bewertung), sind Maßnahmen zu planen und umzusetzen. Ziel ist ein BCMS, das mit der Organisation mitwächst und neue Bedrohungen früh berücksichtigt.",
+      "anforderungen": [
+        "Verbesserungsmöglichkeiten erkennen",
+        "Maßnahmen planen und umsetzen",
+        "Wirksamkeit belegen"
+      ],
+      "umsetzung": [
+        "Lessons Learned aus Übungen und Störfällen",
+        "Verbesserungsliste mit Priorisierung und Status",
+        "Benchmark gegen Vorfälle und Branchen-Erfahrungen"
+      ],
+      "nachweise": [
+        "Verbesserungsliste",
+        "Lessons-Learned-Protokolle"
+      ],
+      "auditfragen": [
+        "Welche Verbesserung stammt aus dem letzten Störfall?",
+        "Wie priorisieren Sie Verbesserungen?"
+      ],
+      "kpis": [
+        "100 % der Erkenntnisse mit Maßnahme"
+      ],
+      "fehler": [
+        "Erkenntnisse ohne Maßnahmen",
+        "Verbesserung nur nach echten Notfällen"
+      ]
+    },
+    {
+      "id": "kapitel-10-2",
+      "ref": "10.2",
+      "titel": "Nichtkonformität und Korrekturmaßnahmen",
+      "zone": "V",
+      "kernaussage": "Bei einer Nichtkonformität (z. B. verpasste Übung, nicht eingehaltenes RTO) ist diese zu reagieren, die Ursachen zu ermitteln und Korrekturmaßnahmen zu ergreifen. Die Wirksamkeit ist zu prüfen; bei Bedarf sind das BCMS und die Pläne zu ändern.",
+      "anforderungen": [
+        "auf Nichtkonformität reagieren und Ursachen ermitteln",
+        "Korrekturmaßnahmen ergreifen und Wirksamkeit prüfen",
+        "bei Bedarf BCMS und Pläne ändern"
+      ],
+      "umsetzung": [
+        "8D- oder PDCA-Korrekturprozess mit Ursachenanalyse",
+        "Wirksamkeitsprüfung mit Kennzahl nach Frist",
+        "Aktualisierung der Pläne und Dokumente"
+      ],
+      "nachweise": [
+        "Nichtkonformitätsberichte",
+        "Korrektur- und Wirksamkeitsnachweise"
+      ],
+      "auditfragen": [
+        "Warum trat diese Abweichung erneut auf?",
+        "Woran sehen Sie, dass die Maßnahme wirkt?"
+      ],
+      "kpis": [
+        "Wiederholungsquote von Nichtkonformitäten = 0"
+      ],
+      "fehler": [
+        "Symptome behoben, Ursachen unbehandelt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-10-3",
+      "ref": "10.3",
+      "titel": "Fortlaufende Verbesserung",
+      "zone": "V",
+      "kernaussage": "Die Organisation muss die fortlaufende Eignung des BCMS sicherstellen und es kontinuierlich verbessern – getrieben durch Kennzahlen, Übungen, Vorfälle, Audits und Managementbewertung. Der Verbesserungskreislauf schließt zurück an BIA, Risikobewertung und Strategien.",
+      "anforderungen": [
+        "fortlaufende Verbesserung des BCMS sicherstellen",
+        "Ergebnisse aller Bewertungseingänge einbeziehen",
+        "Reifegrad des BCMS weiterentwickeln"
+      ],
+      "umsetzung": [
+        "Jahresverbesserungsplan mit Reifegrad-Zielen",
+        "Regelmäßiger Abgleich von BIA und Strategien mit der Realität",
+        "KVP-Maßnahmen mit Kennzahl im Cockpit"
+      ],
+      "nachweise": [
+        "Verbesserungsplan",
+        "Reifegrad-Assessments"
+      ],
+      "auditfragen": [
+        "Wie hat sich Ihr BCMS in den letzten zwei Jahren verbessert?",
+        "Was ist der nächste Reifegrad-Schritt?"
+      ],
+      "kpis": [
+        "Reifegrad-Steigerung je Jahr nachweisbar"
+      ],
+      "fehler": [
+        "Stagnation nach Zertifizierung",
+        "keine Verbindung zu BIA und Strategie"
+      ]
+    }
+  ],
+  "karte": {
+    "zonen": [
+      {
+        "id": "L",
+        "name": "Leitung & Kontext (Kap. 4-5)",
+        "farbe": "#0e7490",
+        "fuellung": "#cffafe",
+        "rect": [20, 20, 460, 300]
+      },
+      {
+        "id": "P",
+        "name": "Planung (Kap. 6)",
+        "farbe": "#0f766e",
+        "fuellung": "#ccfbf1",
+        "rect": [20, 340, 460, 160]
+      },
+      {
+        "id": "U",
+        "name": "Unterstützung (Kap. 7)",
+        "farbe": "#b45309",
+        "fuellung": "#fef3c7",
+        "rect": [20, 520, 460, 230]
+      },
+      {
+        "id": "B",
+        "name": "Betrieb & Bewältigung (Kap. 8)",
+        "farbe": "#9d174d",
+        "fuellung": "#fce7f3",
+        "rect": [500, 20, 480, 360]
+      },
+      {
+        "id": "W",
+        "name": "Bewertung (Kap. 9)",
+        "farbe": "#4d7c0f",
+        "fuellung": "#ecfccb",
+        "rect": [500, 400, 480, 180]
+      },
+      {
+        "id": "V",
+        "name": "Verbesserung (Kap. 10)",
+        "farbe": "#6d28d9",
+        "fuellung": "#ede9fe",
+        "rect": [500, 600, 480, 160]
+      }
+    ],
+    "knoten": [
+      { "id": "kontext", "kapitelId": "kapitel-4-1", "zone": "L" },
+      { "id": "parteien", "kapitelId": "kapitel-4-2", "zone": "L" },
+      { "id": "umfang", "kapitelId": "kapitel-4-3", "zone": "L" },
+      { "id": "bcms", "kapitelId": "kapitel-4-4", "zone": "L" },
+      { "id": "leitung", "kapitelId": "kapitel-5-1", "zone": "L" },
+      { "id": "politik", "kapitelId": "kapitel-5-2", "zone": "L" },
+      { "id": "rollen", "kapitelId": "kapitel-5-3", "zone": "L" },
+      { "id": "risiken", "kapitelId": "kapitel-6-1", "zone": "P" },
+      { "id": "ziele", "kapitelId": "kapitel-6-2", "zone": "P" },
+      { "id": "ressourcen", "kapitelId": "kapitel-7-1", "zone": "U" },
+      { "id": "kompetenz", "kapitelId": "kapitel-7-2", "zone": "U" },
+      { "id": "bewusstsein", "kapitelId": "kapitel-7-3", "zone": "U" },
+      { "id": "kommunikation", "kapitelId": "kapitel-7-4", "zone": "U" },
+      { "id": "dokumentation", "kapitelId": "kapitel-7-5", "zone": "U" },
+      { "id": "betrieb", "kapitelId": "kapitel-8-1", "zone": "B" },
+      { "id": "bia", "kapitelId": "kapitel-8-2", "zone": "B" },
+      { "id": "strategien", "kapitelId": "kapitel-8-3", "zone": "B" },
+      { "id": "plaene", "kapitelId": "kapitel-8-4", "zone": "B" },
+      { "id": "uebungen", "kapitelId": "kapitel-8-5", "zone": "B" },
+      { "id": "messung", "kapitelId": "kapitel-9-1", "zone": "W" },
+      { "id": "audit", "kapitelId": "kapitel-9-2", "zone": "W" },
+      { "id": "bewertung", "kapitelId": "kapitel-9-3", "zone": "W" },
+      { "id": "chancen", "kapitelId": "kapitel-10-1", "zone": "V" },
+      { "id": "korrektur", "kapitelId": "kapitel-10-2", "zone": "V" },
+      { "id": "kvp", "kapitelId": "kapitel-10-3", "zone": "V" }
+    ],
+    "kanten": [
+      { "von": "kontext", "zu": "parteien", "label": "Kontextthemen bestimmen relevante Parteien" },
+      { "von": "parteien", "zu": "umfang", "label": "Pflichten der Parteien begrenzen den Anwendungsbereich" },
+      { "von": "umfang", "zu": "bcms", "label": "Der Anwendungsbereich definiert das BCMS" },
+      { "von": "leitung", "zu": "politik", "label": "Die Leitung setzt den Rahmen der BC-Politik" },
+      { "von": "politik", "zu": "ziele", "label": "Die Politik gibt den Rahmen für die BC-Ziele vor" },
+      { "von": "kontext", "zu": "risiken", "label": "Kontextthemen werden zu BC-Risiken und Chancen" },
+      { "von": "risiken", "zu": "ziele", "label": "Bewertete Risiken führen zu messbaren Zielen" },
+      { "von": "leitung", "zu": "ressourcen", "label": "Die Leitung stellt Notfallressourcen bereit" },
+      { "von": "kompetenz", "zu": "bewusstsein", "label": "Schulungen stärken das BC-Bewusstsein" },
+      { "von": "bewusstsein", "zu": "kommunikation", "label": "Bewusste Beschäftigte tragen die Kommunikation" },
+      { "von": "kommunikation", "zu": "dokumentation", "label": "Kommunikation wird dokumentiert" },
+      { "von": "risiken", "zu": "bia", "label": "BC-Risikobewertung ist Teil der BIA und Risikobewertung" },
+      { "von": "betrieb", "zu": "bia", "label": "Betriebliche Prozesse liefern die BIA-Eingangsdaten" },
+      { "von": "bia", "zu": "strategien", "label": "RTO und Bedarfe bestimmen die Strategien" },
+      { "von": "strategien", "zu": "plaene", "label": "Strategien werden in Pläne und Verfahren übersetzt" },
+      { "von": "plaene", "zu": "uebungen", "label": "Pläne werden im Übungsprogramm validiert" },
+      { "von": "uebungen", "zu": "messung", "label": "Übungsergebnisse speisen die Überwachung" },
+      { "von": "messung", "zu": "audit", "label": "Kennzahlen sind Audit-Eingangsdaten" },
+      { "von": "messung", "zu": "bewertung", "label": "Kennzahlen fließen in die Managementbewertung" },
+      { "von": "audit", "zu": "bewertung", "label": "Auditergebnisse gehen in die Bewertung der Leitung" },
+      { "von": "bewertung", "zu": "chancen", "label": "Die Bewertung deckt Verbesserungsmöglichkeiten auf" },
+      { "von": "uebungen", "zu": "korrektur", "label": "Übungsabweichungen werden korrigiert" },
+      { "von": "korrektur", "zu": "kvp", "label": "Korrekturmaßnahmen speisen den KVP" },
+      { "von": "kvp", "zu": "bia", "label": "Der KVP verbessert BIA und Risikobewertung zurück" }
+    ],
+    "routen": [
+      {
+        "id": "pdca",
+        "name": "PDCA-Reise",
+        "beschreibung": "Vom Kontext über Risiken und Ziele durch den Betrieb bis zu Bewertung und Verbesserung.",
+        "knoten": ["kontext", "risiken", "ziele", "betrieb", "messung", "bewertung", "kvp"],
+        "paare": [
+          ["kontext", "risiken"],
+          ["risiken", "ziele"],
+          ["ziele", "betrieb"],
+          ["betrieb", "messung"],
+          ["messung", "bewertung"],
+          ["bewertung", "kvp"]
+        ]
+      },
+      {
+        "id": "notfall",
+        "name": "Notfall-Reise",
+        "beschreibung": "Von der BIA über Strategien und Pläne bis zur Übung – der Weg der Störfallvorsorge.",
+        "knoten": ["bia", "strategien", "plaene", "uebungen"],
+        "paare": [
+          ["bia", "strategien"],
+          ["strategien", "plaene"],
+          ["plaene", "uebungen"]
+        ]
+      },
+      {
+        "id": "mitarbeiter",
+        "name": "Mitarbeiter-Reise",
+        "beschreibung": "Von der Politik über Kompetenz und Bewusstsein bis zur Kommunikation im Ernstfall.",
+        "knoten": ["politik", "kompetenz", "bewusstsein", "kommunikation"],
+        "paare": [
+          ["politik", "kompetenz"],
+          ["kompetenz", "bewusstsein"],
+          ["bewusstsein", "kommunikation"]
+        ]
+      }
+    ]
+  }
+}

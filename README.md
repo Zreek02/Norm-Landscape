@@ -115,6 +115,8 @@ minimal gehaltene Beispiel-Norm mit drei Kapiteln als Vorlage.
 - **Deep-Link mit Fokus**: Ein Einstieg über `#iso27001/kapitel-x` öffnet nicht nur das Detail, sondern zentriert die Karte sanft auf das Kapitel.
 - **Vollständiger Reset**: „Ansicht zurücksetzen“ stellt Kamera, Ebenen-Filter, Suche, Vergleich und Auswahl in den Ausgangszustand.
 
+- **ISO 31000 (Risikomanagement)**: Leitlinien-Norm (nicht zertifizierbar) mit 13 Kapiteln – Grundsätze (Kap. 4), Rahmenwerk (5.1–5.6) und Risikoprozess (6.2–6.7). 4 Zonen, 16 Kanten, 2 Routen (Risikoprozess-Reise, Rahmenwerk-Reise). Liefert die Risikologik für die 6.1-Bewertungen aller HLS-Normen.
+- **ISO 22301 (Business Continuity)**: Betriebskontinuitäts-Managementsystem nach Harmonized Structure mit 25 Kapiteln (4.1–10.3), inkl. BIA & Risikobewertung (8.2), BC-Strategien (8.3), Pläne & Verfahren (8.4), Übungsprogramm (8.5). 6 Zonen, 24 Kanten, 3 Routen (u. a. Notfall-Reise).
 - **ISO 14001 vollständig**: Umweltmanagementsystem nach Harmonized Structure mit 22 Kapiteln (4.1–10.3), Zonen (Leitung & Kontext, Umweltaspekte & Planung, Unterstützung, Betrieb, Bewertung, Verbesserung), 22 Kanten und 3 Routen (u. a. PDCA-Reise). Die Kapitel-IDs der alten 3-Kapitel-Version sind unverändert – bestehende Deep-links funktionieren weiter.
 - **Deep-Link-Konvention**: Kapitel-IDs (`kapitel-6-1` usw.) bleiben bei Inhaltsänderungen stabil; nur bei inhaltlichen Umbauten einer Norm können sich Hashes ändern – Titel und Refs dürfen sich ändern, IDs nicht.
 - **Robuste Fehlerbehandlung**: Lade- und Fehlermeldungen erscheinen als Toast im Layout statt als blockierendes `alert()`; im Norm-Netz gilt auf Touch-Geräten wie in der Gebäude-Karte die Zwei-Stufen-Tipp-Logik (erster Tipp fokussiert Beziehungen, zweiter öffnet).
