@@ -49,3 +49,12 @@
 
 /* Fokus-Ring in Gruen */
 :focus-visible { outline-color: #15803d; }
+
+/* Neue Komponenten (2026 UX-Pass) im DOSIS-Gruen */
+.palette-trigger { background: #0f3d22; border-color: #166534; color: #d9f2e2; }
+.palette-trigger:hover { background: #15803d; color: #ffffff; }
+.palette-eintrag.is-aktiv { box-shadow: inset 2px 0 0 #15803d; }
+.detail-merk-btn.is-aktiv { background: #15803d; border-color: #15803d; }
+.zoom-badge { border-color: #bbf7d0; }
+.karten-minimap { border-color: #bbf7d0; }
+.karten-minimap .minimap-viewport { fill: rgba(21, 128, 61, 0.14); stroke: #15803d; }

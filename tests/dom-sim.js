@@ -106,7 +106,8 @@ var ids = {};
 ["suche", "suche-treffer", "kpi-btn", "route-autoplay", "route-prev", "route-next", "route-toggle",
  "route-close", "route-tempo", "route-status", "route-leiste", "vergleich-select", "build-stand",
  "norm-tabs", "karten-legende", "map-steuerung", "routen-chips", "karte-container", "cluster-container",
- "cluster-canvas", "netz-container", "baum-container", "detail", "toast", "ansicht-reset", "pane", "norm-einleitung", "ebenen-chips"
+ "cluster-canvas", "netz-container", "baum-container", "detail", "toast", "ansicht-reset", "pane", "norm-einleitung", "ebenen-chips",
+ "palette-trigger"
 ].forEach(function (id) { ids[id] = new Element("div"); });
 ids["cluster-canvas"] = new Element("canvas");
 ids["cluster-canvas"].clientWidth = 1000; ids["cluster-canvas"].clientHeight = 600;
@@ -151,7 +152,20 @@ var document = {
 document.body.appendChild = function (c) { c.parentNode = this; this.children.push(c); return c; };
 
 var windowListeneren = {};
+var HISTORIE = [];
+function speicherStub() {
+  var daten = {};
+  return {
+    getItem: function (k) { return Object.prototype.hasOwnProperty.call(daten, k) ? daten[k] : null; },
+    setItem: function (k, v) { daten[k] = String(v); },
+    removeItem: function (k) { delete daten[k]; },
+    clear: function () { daten = {}; }
+  };
+}
+
 var window = {
+  sessionStorage: speicherStub(),
+  localStorage: speicherStub(),
   addEventListener: function (t, f) { (windowListeneren[t] = windowListeneren[t] || []).push(f); },
   removeEventListener: function () {},
   dispatchEvent: function (ev) {
@@ -163,7 +177,7 @@ var window = {
   location: { hash: "" },
   requestAnimationFrame: function (f) { return ECHT_SET_TIMEOUT(f, 0); },
   innerWidth: 1400, innerHeight: 900, devicePixelRatio: 1,
-  history: { replaceState: function () {} }
+  history: { replaceState: function () {}, pushState: function () { HISTORIE.push(1); } }
 };
 window.document = document;
 
@@ -196,7 +210,12 @@ global.matchMedia = window.matchMedia;
 global.requestAnimationFrame = window.requestAnimationFrame;
 global.innerWidth = 1400; global.innerHeight = 900; global.devicePixelRatio = 1;
 
-global.location = window.location; global.history = window.history = { replaceState: function () {} };
+global.location = window.location; global.history = window.history = {
+  replaceState: function (s, t, url) { if (url !== undefined) location.hash = url; },
+  pushState: function (s, t, url) { if (url !== undefined) location.hash = url; HISTORIE.push(url); }
+};
+global.sessionStorage = window.sessionStorage;
+global.localStorage = window.localStorage;
 global.HTMLElement = Element; global.SVGElement = Element; global.alert = function (m) { console.log("ALERT:", m); };
 
 var FEHLER = [];
@@ -205,7 +224,7 @@ function praefix() {
   global.clearTimeout = ECHT_CLEAR_TIMEOUT;
 }
 
-["js/app.js", "js/map.js", "js/detail.js", "js/cluster.js"].forEach(function (f) {
+["js/app.js", "js/map.js", "js/detail.js", "js/cluster.js", "js/palette.js"].forEach(function (f) {
   var src = fs.readFileSync(path.join(ROOT, f), "utf8");
   try { (0, eval)(src); console.log("geladen:", f); }
   catch (e) { FEHLER.push(f + ": " + e.message + "\n" + e.stack.split("\n").slice(0, 4).join("\n")); }
@@ -222,7 +241,7 @@ function assert(cond, msg) { if (!cond) { FEHLER.push("ASSERT: " + msg); console
 
   assert(App.normen && Object.keys(App.normen).length === 5, "5 Normen geladen");
   assert(App.aktiveNorm, "aktive Norm gesetzt");
-  assert(App.VERSION && App.VERSION.indexOf("Mobile-Fix") !== -1, "VERSION aktualisiert: " + (App.VERSION || ""));
+  assert(App.VERSION && App.VERSION.indexOf("UX-Pass") !== -1, "VERSION aktualisiert: " + (App.VERSION || ""));
 
   /* Kapitelbaum: details-Elemente */
   var zonen = querySelectorAll("baum-zone");
@@ -365,6 +384,31 @@ function assert(cond, msg) { if (!cond) { FEHLER.push("ASSERT: " + msg); console
   assert(!App.aktivesKapitel, "Reset hebt Kapitel-Auswahl auf");
   assert(!App.suchFilter, "Reset leert den Suchfilter");
   assert(App.karte.ebene === "alles", "Reset stellt Ebene auf Gesamt");
+
+  /* === UX-Pass: Minimap, Lesezeichen, Palette, History === */
+  var overlay = querySelectorAll("karten-overlay");
+  assert(overlay.length === 1, "Minimap/Zoom-Overlay in der Karte gerendert");
+  var viewport = querySelectorAll("minimap-viewport");
+  assert(viewport.length === 1, "Minimap-Viewport-Rechteck vorhanden");
+  var badge = querySelectorAll("zoom-badge");
+  assert(badge.length === 1, "Zoom-Badge vorhanden");
+
+  App.selectRoute(null);
+  HISTORIE.length = 0;
+  App.selectKapitel(App.aktiveNorm.kapitel[0].id);
+  assert(HISTORIE.length >= 1, "History pushState bei Kapitelwahl: " + HISTORIE.length);
+
+  var norm0 = App.aktiveNorm, kap0 = norm0.kapitel[0];
+  assert(App.merkenUmschalten(norm0.id, kap0.id) === true, "Lesezeichen setzen");
+  assert(App.istGemerkt(norm0.id, kap0.id) === true, "Lesezeichen gelesen");
+  assert(App.merkenUmschalten(norm0.id, kap0.id) === false, "Lesezeichen entfernen");
+  assert(!App.istGemerkt(norm0.id, kap0.id), "Lesezeichen weg");
+
+  assert(typeof window.paletteOeffnen === "function", "Palette-Funktion vorhanden");
+  window.paletteOeffnen();
+  assert(window.paletteOffen === true, "Palette oeffnet");
+  window.paletteSchliessen();
+  assert(window.paletteOffen === false, "Palette schliesst");
 
   console.log("\n" + (FEHLER.length ? "FEHLER:\n" + FEHLER.join("\n---\n") : "SIMULATION OK"));
   process.exit(FEHLER.length ? 1 : 0);

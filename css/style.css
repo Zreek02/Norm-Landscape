@@ -1,14 +1,29 @@
 :root {
+  /* Semantische Design-Tokens */
   --farbe-text: #111827;
   --farbe-mild: #64748b;
   --farbe-linie: #cbd5e1;
+  --farbe-linie-weich: #e2e8f0;
+  --farbe-oberflaeche: #ffffff;
   --farbe-akzent: #1e293b;
   --farbe-route: #1d4ed8;
   --farbe-hervor: #ea580c;
-  --farbe-grund: #f8fafc;
+  --farbe-grund: #f1f5f9;
   --farbe-kopf: #0f172a;
   --norm-farbe: #1e40af;
-  --radius: 0;
+
+  /* Formen & Tiefe */
+  --radius: 8px;
+  --radius-klein: 5px;
+  --radius-gross: 12px;
+  --schatten-1: 0 1px 3px rgba(15, 23, 42, 0.07), 0 1px 2px rgba(15, 23, 42, 0.05);
+  --schatten-2: 0 6px 16px rgba(15, 23, 42, 0.10), 0 2px 4px rgba(15, 23, 42, 0.06);
+  --schatten-3: 0 18px 38px rgba(15, 23, 42, 0.18);
+
+  /* Spacing-Skala (4er-Raster) */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px;
+  --sp-4: 16px; --sp-6: 24px; --sp-8: 32px;
+
   --transition: 140ms ease;
 }
 
@@ -16,10 +31,16 @@
 html, body { margin: 0; padding: 0; max-width: 100%; overflow-x: hidden; }
 
 body {
-  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
   color: var(--farbe-text);
   background: var(--farbe-grund);
   line-height: 1.55;
+  letter-spacing: 0.005em;
+}
+
+.knoten-ref, .raum-ref, .baum-ref, .treffer-ref, .routen-schritt-nr,
+.detail-ref, .versions-zeile, .routen-chip, .ctrl-btn {
+  font-variant-numeric: tabular-nums;
 }
 
 .skip-link { position: absolute; left: -9999px; background: #fff; padding: 0.5rem 1rem; z-index: 200; border: 2px solid var(--farbe-akzent); }
@@ -620,4 +641,113 @@ details.baum-zone > .baum-liste { animation: baum-auf 180ms ease-out; }
   /* Detailinhalt mit luftigeren Abstaenden */
   .detail-kopf, .detail-abschnitt, .detail-gruppe-weiteres { padding-left: .9rem; padding-right: .9rem; }
   .route-leiste { left: .5rem; right: .5rem; transform: none; width: auto; }
+}
+
+/* === 2026 Design-Pass: Tiefe, Fokus, Komfort === */
+
+/* Weiche Oberflaechen mit Schatten statt reiner Linien */
+.detail-kopf { box-shadow: var(--schatten-1); border-bottom-width: 3px; }
+.toast { border-radius: var(--radius-gross); box-shadow: var(--schatten-3); }
+.route-leiste { border-radius: var(--radius-gross); box-shadow: var(--schatten-3); }
+.route-btn { border-radius: var(--radius-klein) !important; }
+.karten-legende-details { border-radius: var(--radius); box-shadow: var(--schatten-1); }
+.suche-treffer { border-radius: var(--radius); box-shadow: var(--schatten-2); }
+.ansicht-tabs, .norm-tabs { border-radius: var(--radius); overflow: hidden; }
+.routen-chip, .ctrl-btn, .ebenen-btn { border-radius: var(--radius-klein); }
+.brand-marke { border-radius: var(--radius); box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+.detail-kopf-tools button { border-radius: var(--radius-klein); }
+.detail-summary-gross { border-radius: var(--radius-klein); }
+.zusammenspiel-liste li { border-radius: var(--radius-klein); box-shadow: var(--schatten-1); }
+.baum-liste { border-radius: 0 0 var(--radius) var(--radius); box-shadow: var(--schatten-1); }
+.baum-zone-titel { border-radius: var(--radius) var(--radius) 0 0; }
+
+/* Fokus-Ring mit Glow statt purer Kontur */
+:focus-visible { outline: 2px solid var(--norm-farbe); outline-offset: 2px; box-shadow: 0 0 0 4px color-mix(in srgb, var(--norm-farbe) 22%, transparent); }
+
+/* Merken-Button (Lesezeichen) im Detailkopf */
+.detail-merk-btn.is-aktiv { background: var(--norm-farbe); color: #fff; border-color: var(--norm-farbe); }
+.detail-merk-btn svg { width: 14px; height: 14px; vertical-align: -2px; margin-right: 4px; fill: none; stroke: currentColor; stroke-width: 2; }
+.detail-merk-btn.is-aktiv svg { fill: currentColor; }
+.merkliste { padding: 0 1.25rem 1.5rem; }
+.merkliste h3 { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em; color: var(--farbe-mild); }
+.merkliste button {
+  display: flex; gap: 0.6rem; width: 100%; text-align: left; border: 0; background: #fff;
+  padding: 0.45rem 0.6rem; font-size: 0.92rem; cursor: pointer; border-radius: var(--radius-klein);
+  box-shadow: var(--schatten-1); margin-bottom: 0.35rem;
+  transition: background var(--transition), transform var(--transition);
+}
+.merkliste button:hover { background: #eef2f7; transform: translateX(2px); }
+.merkliste .merk-ref { font-weight: 700; min-width: 3rem; color: var(--norm-farbe); }
+
+/* Minimap + Zoom-Anzeige im Kartencontainer */
+.karten-overlay { position: absolute; right: 12px; bottom: 12px; z-index: 20; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.zoom-badge {
+  font-size: 0.75rem; font-weight: 700; color: var(--farbe-text);
+  background: rgba(255, 255, 255, 0.92); border: 1px solid var(--farbe-linie-weich);
+  border-radius: 999px; padding: 0.15rem 0.6rem; box-shadow: var(--schatten-1);
+  font-variant-numeric: tabular-nums;
+}
+.karten-minimap {
+  width: 148px; border-radius: var(--radius); overflow: hidden;
+  background: rgba(255, 255, 255, 0.94); border: 1px solid var(--farbe-linie-weich);
+  box-shadow: var(--schatten-2); cursor: pointer;
+}
+.karten-minimap svg { display: block; width: 100%; height: auto; }
+.karten-minimap .minimap-zone { fill: #e2e8f0; stroke: #94a3b8; stroke-width: 1; }
+.karten-minimap .minimap-viewport { fill: rgba(30, 64, 175, 0.14); stroke: var(--norm-farbe); stroke-width: 1.5; }
+
+/* Command-Palette (Strg/Cmd+K) */
+.palette-hintergrund {
+  position: fixed; inset: 0; z-index: 400; background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(3px); display: flex; align-items: flex-start; justify-content: center;
+  padding: 12vh 1rem 1rem; animation: palette-fade 140ms ease both;
+}
+@keyframes palette-fade { from { opacity: 0; } to { opacity: 1; } }
+.palette {
+  width: 100%; max-width: 560px; background: #fff; border-radius: var(--radius-gross);
+  box-shadow: var(--schatten-3); overflow: hidden;
+  animation: palette-rein 180ms cubic-bezier(0.22, 0.8, 0.28, 1) both;
+}
+@keyframes palette-rein { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: none; } }
+.palette input {
+  width: 100%; border: 0; border-bottom: 1px solid var(--farbe-linie-weich);
+  padding: 0.85rem 1.1rem; font-size: 1rem; outline: none;
+}
+.palette-input-wrap { display: flex; align-items: center; gap: 0.6rem; padding: 0 0.4rem 0 1.1rem; }
+.palette-input-wrap svg { width: 16px; height: 16px; stroke: var(--farbe-mild); fill: none; stroke-width: 2; flex: 0 0 auto; }
+.palette-liste { max-height: 46vh; overflow-y: auto; padding: 0.4rem; }
+.palette-gruppe {
+  font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em;
+  color: var(--farbe-mild); padding: 0.5rem 0.6rem 0.2rem;
+}
+.palette-eintrag {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 0.6rem; width: 100%;
+  border: 0; background: none; text-align: left; padding: 0.5rem 0.6rem; font-size: 0.93rem;
+  cursor: pointer; border-radius: var(--radius-klein);
+  transition: background var(--transition);
+}
+.palette-eintrag .palette-hinweis { font-size: 0.75rem; color: var(--farbe-mild); white-space: nowrap; }
+.palette-eintrag:hover, .palette-eintrag.is-aktiv { background: #eef2f7; }
+.palette-eintrag.is-aktiv { box-shadow: inset 2px 0 0 var(--norm-farbe); }
+.palette-fuss {
+  display: flex; gap: 1rem; padding: 0.45rem 0.9rem; font-size: 0.72rem; color: var(--farbe-mild);
+  border-top: 1px solid var(--farbe-linie-weich); background: var(--farbe-grund);
+}
+.palette-fuss kbd {
+  font-family: inherit; background: #fff; border: 1px solid var(--farbe-linie);
+  border-radius: 4px; padding: 0 0.3rem; font-size: 0.68rem;
+}
+.palette-trigger {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  border: 1px solid #334155; background: #1e293b; color: #cbd5e1;
+  padding: 0.4rem 0.7rem; font-size: 0.82rem; cursor: pointer; border-radius: var(--radius-klein);
+  white-space: nowrap; transition: background var(--transition), color var(--transition);
+}
+.palette-trigger:hover { background: #334155; color: #fff; }
+.palette-trigger kbd {
+  font-family: inherit; font-size: 0.68rem; border: 1px solid #475569; border-radius: 4px; padding: 0 0.28rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .palette-hintergrund, .palette, .palette-fade { animation: none; }
 }

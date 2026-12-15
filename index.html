@@ -8,6 +8,9 @@
 <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/dosis.css">
 <link rel="stylesheet" href="css/print.css" media="print">
+<meta name="theme-color" content="#14532d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 </head>
 <body data-ansicht="karte">
 <a class="skip-link" href="#detail">Zum Detailbereich springen</a>
@@ -27,6 +30,10 @@
       <input type="search" id="suche" placeholder="Suchen (z. B. Wirksamkeit) – Escape schließt" aria-label="Kapitel durchsuchen (Titel, Kernaussage, KPIs, Auditfragen)">
       <div id="suche-treffer" class="suche-treffer" role="listbox" aria-label="Suchtreffer" hidden></div>
     </div>
+    <button type="button" id="palette-trigger" class="palette-trigger" aria-label="Befehlspalette öffnen (Strg+K)">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      Schnellzugriff <kbd>Strg K</kbd>
+    </button>
   </div>
 </header>
 
@@ -69,12 +76,12 @@
 </div>
 
 <div id="route-leiste" class="route-leiste" hidden>
-    <button type="button" id="route-prev" class="route-btn" aria-label="Vorheriger Schritt">&#9664;</button>
+    <button type="button" id="route-prev" class="route-btn" aria-label="Vorheriger Schritt"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     <span id="route-status" class="route-status">-</span>
     <button type="button" id="route-toggle" class="route-btn route-btn-breit">Abspielen</button>
     <button type="button" id="route-tempo" class="route-btn route-btn-breit" aria-label="Geschwindigkeit">1x</button>
-    <button type="button" id="route-next" class="route-btn" aria-label="Nächster Schritt">&#9654;</button>
-    <button type="button" id="route-close" class="route-btn route-ende" aria-label="Route beenden">&#10005;</button>
+    <button type="button" id="route-next" class="route-btn" aria-label="Nächster Schritt"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button type="button" id="route-close" class="route-btn route-ende" aria-label="Route beenden"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
 
   <div id="toast" class="toast" role="status" hidden></div>
@@ -84,6 +91,7 @@
   <p class="versions-zeile">Build <span id="build-stand">–</span> · Hosting in jedem Unterordner möglich (alle Pfade relativ)</p>
 </footer>
 
+<script src="js/palette.js"></script>
 <script src="js/app.js"></script>
 <script src="js/map.js"></script>
 <script src="js/detail.js"></script>

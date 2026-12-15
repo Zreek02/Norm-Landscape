@@ -11,6 +11,23 @@
   var zielF = 1, zoomRaf = null;
   var letzterStand = null;
   var routeSegmente = [];
+  var overlay = null, minimapSvg = null, minimapViewport = null, zoomBadge = null;
+  var minimapLayout = null, aktuelleNormId = null, zoomSpeicherTimer = null;
+
+  function zoomSpeichern(normId, stand) {
+    clearTimeout(zoomSpeicherTimer);
+    zoomSpeicherTimer = setTimeout(function () {
+      try { window.sessionStorage.setItem("normen-atlas-zoom-" + normId, JSON.stringify(stand)); }
+      catch (e) { /* Storage optional */ }
+    }, 300);
+  }
+
+  function zoomLesen(normId) {
+    try {
+      var roh = window.sessionStorage.getItem("normen-atlas-zoom-" + normId);
+      return roh ? JSON.parse(roh) : null;
+    } catch (e) { return null; }
+  }
 
   function routeSegmenteAktualisieren(svg) {
     if (!svg) return;
@@ -22,7 +39,9 @@
       seg.classList.toggle("route-kommend", i > idx);
     });
     var geher = svg.querySelectorAll(".route-geher")[0];
-    if (geher && routeSegmente.length) {
+    var reduzierteBewegung = App.reduzierteBewegung && App.reduzierteBewegung();
+    if (geher) geher.style.display = reduzierteBewegung ? "none" : "";
+    if (geher && !reduzierteBewegung && routeSegmente.length) {
       var d = routeSegmente[Math.min(idx, routeSegmente.length - 1)];
       if (d) {
         geher.innerHTML = "";
@@ -162,12 +181,26 @@
 
   var zielX = 0, zielY = 0, kameraRaf = null;
 
+  function minimapAktualisieren() {
+    if (!zoomBadge) return;
+    zoomBadge.textContent = Math.round(ansicht.f * 100) + "% Zoom";
+    if (minimapViewport && minimapLayout) {
+      var hoehe = minimapLayout.hoehe || 800;
+      minimapViewport.setAttribute("x", ansicht.x);
+      minimapViewport.setAttribute("y", ansicht.y);
+      minimapViewport.setAttribute("width", BREITE / ansicht.f);
+      minimapViewport.setAttribute("height", hoehe / ansicht.f);
+    }
+  }
+
   function wendeAnsichtAn(svg, layout) {
     var hoehe = layout ? layout.hoehe : 800;
     svg.setAttribute("viewBox", ansicht.x + " " + ansicht.y + " " + (BREITE / ansicht.f) + " " + (hoehe / ansicht.f));
     /* Semantischer Zoom: weiter raus = Raumtitel ausblenden */
     var weit = ansicht.f < 0.8;
     if (svg.classList) svg.classList.toggle("ist-weit", weit);
+    minimapAktualisieren();
+    if (aktuelleNormId) zoomSpeichern(aktuelleNormId, ansicht);
   }
 
   function kameraTick(svg, layout) {
@@ -185,6 +218,13 @@
 
   function fliegeZu(svg, layout, x, y, f) {
     zielX = x; zielY = y; zielF = f;
+    if (App.reduzierteBewegung && App.reduzierteBewegung()) {
+      ansicht = { x: x, y: y, f: f };
+      zielX = x; zielY = y;
+      wendeAnsichtAn(svg, layout);
+      kameraRaf = null;
+      return;
+    }
     if (!kameraRaf) kameraRaf = requestAnimationFrame(function () { kameraTick(svg, layout); });
   }
   App.fliegeZu = fliegeZu;
@@ -486,6 +526,9 @@
 
     zustandAnwenden(svg, norm, aktivesKapitel, route, knotenZuKapitel);
     box.appendChild(svg);
+    aktuelleNormId = norm.id;
+    minimapLayout = layout;
+    minimapBauen(box, layout, svg);
 
     renderLegende(kanten);
     wendeAnsichtAn(svg, layout);
@@ -494,6 +537,47 @@
       knotenZuKapitel: knotenZuKapitel, layout: layout };
     initInteraktion(box, svg, layout, kanten, knotenZuKapitel);
   };
+
+  function minimapBauen(box, layout, svg) {
+    if (overlay && overlay.parentNode === box) box.removeChild(overlay);
+    overlay = document.createElement("div");
+    overlay.className = "karten-overlay";
+
+    zoomBadge = document.createElement("span");
+    zoomBadge.className = "zoom-badge";
+    zoomBadge.setAttribute("aria-hidden", "true");
+    overlay.appendChild(zoomBadge);
+
+    minimapSvg = document.createElementNS(NS, "svg");
+    minimapSvg.setAttribute("viewBox", "0 0 " + BREITE + " " + (layout.hoehe || 800));
+    minimapSvg.setAttribute("role", "img");
+    minimapSvg.setAttribute("aria-label", "Minimap: anklicken, um den Karten-Ausschnitt zu verschieben");
+    minimapSvg.setAttribute("class", "karten-minimap");
+    (layout.fluegel || []).forEach(function (fl) {
+      var r = document.createElementNS(NS, "rect");
+      r.setAttribute("class", "minimap-zone");
+      r.setAttribute("x", RAND);
+      r.setAttribute("y", fl.y);
+      r.setAttribute("width", BREITE - 2 * RAND);
+      r.setAttribute("height", Math.max(4, fl.h - 8));
+      minimapSvg.appendChild(r);
+    });
+    minimapViewport = document.createElementNS(NS, "rect");
+    minimapViewport.setAttribute("class", "minimap-viewport");
+    minimapSvg.appendChild(minimapViewport);
+    minimapSvg.addEventListener("click", function (ev) {
+      var b = minimapSvg.getBoundingClientRect ? minimapSvg.getBoundingClientRect() : null;
+      if (!b || !b.width) return;
+      var relX = (ev.clientX - b.left) / b.width;
+      var relY = (ev.clientY - b.top) / b.height;
+      var gx = relX * BREITE - (BREITE / ansicht.f) / 2;
+      var gy = relY * (layout.hoehe || 800) - ((layout.hoehe || 800) / ansicht.f) / 2;
+      fliegeZu(svg, layout, Math.max(0, gx), Math.max(0, gy), ansicht.f);
+    });
+    overlay.appendChild(minimapSvg);
+    box.appendChild(overlay);
+    minimapAktualisieren();
+  }
 
   function renderLegende(kanten) {
     var box = document.getElementById("karten-legende");
@@ -651,6 +735,11 @@
 
     function zoome(faktor) {
       zielF = Math.min(4, Math.max(0.6, zielF * faktor));
+      if (App.reduzierteBewegung && App.reduzierteBewegung()) {
+        ansicht.f = zielF;
+        wendeAnsichtAn(svg, layout);
+        return;
+      }
       if (!zoomRaf) {
         zoomRaf = requestAnimationFrame(function schritt() {
           ansicht.f += (zielF - ansicht.f) * 0.22;
@@ -677,9 +766,17 @@
     });
   }
 
-  window.addEventListener("norm-geladen", function () {
+  window.addEventListener("norm-geladen", function (ev) {
     zielF = 1;
     ansicht = { x: 0, y: 0, f: 1 };
+    var gespeichert = ev.detail && ev.detail.norm ? zoomLesen(ev.detail.norm.id) : null;
+    if (gespeichert && typeof gespeichert.f === "number") {
+      ansicht = { x: gespeichert.x || 0, y: gespeichert.y || 0, f: Math.min(4, Math.max(0.6, gespeichert.f)) };
+      zielF = ansicht.f;
+      if (letzterStand && letzterStand.svg) {
+        window.dispatchEvent(new CustomEvent("karte-ansicht-reset"));
+      }
+    }
   });
   window.addEventListener("kapitel-gewaehlt", function (ev) {
     vorschauKapitel = null;

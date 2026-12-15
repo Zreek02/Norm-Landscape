@@ -13,7 +13,62 @@
   };
   window.App = App;
 
-  App.VERSION = "2026-12-13 / Mobile-Fix: kein Horizontal-Overflow mehr, vertikales Wischen scrollt die Seite";
+  App.VERSION = "2026-12-14 / UX-Pass: Command-Palette (Strg+K), Zurueck-Navigation, Minimap, Lesezeichen, PWA, Design-Tokens";
+
+  App.reduzierteBewegung = function () {
+    return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  };
+
+  /* Sichere Storage-Helfer (werfen z. B. im file://- oder Testkontext) */
+  function storageLies(speicher, schluessel) {
+    try { var roh = speicher.getItem(schluessel); return roh ? JSON.parse(roh) : null; }
+    catch (e) { return null; }
+  }
+  function storageSchreib(speicher, schluessel, wert) {
+    try { speicher.setItem(schluessel, JSON.stringify(wert)); } catch (e) { /* ignorieren */ }
+  }
+
+  /* === Sitzungs-Persistenz: Norm, Ansicht, Einstellungen === */
+  var SPEICHER_SITZUNG = "normen-atlas-sitzung";
+
+  function sitzungSpeichern() {
+    storageSchreib(window.sessionStorage, SPEICHER_SITZUNG, {
+      norm: App.aktiveNorm ? App.aktiveNorm.id : null,
+      ansicht: App.ansicht,
+      kpis: App.karte.kpis,
+      ebene: App.karte.ebene,
+      vergleich: App.vergleichsNorm
+    });
+  }
+
+  function sitzungLesen() {
+    return storageLies(window.sessionStorage, SPEICHER_SITZUNG);
+  }
+
+  /* === Lesezeichen: gemerkte Kapitel (localStorage) === */
+  var SPEICHER_MERKZETTEL = "normen-atlas-merkzettel";
+
+  App.merkzettel = function () {
+    return storageLies(window.localStorage, SPEICHER_MERKZETTEL) || [];
+  };
+
+  App.istGemerkt = function (normId, kapitelId) {
+    return App.merkzettel().some(function (m) {
+      return m.normId === normId && m.kapitelId === kapitelId;
+    });
+  };
+
+  App.merkenUmschalten = function (normId, kapitelId) {
+    var liste = App.merkzettel();
+    var neu = liste.filter(function (m) {
+      return !(m.normId === normId && m.kapitelId === kapitelId);
+    });
+    var entfernt = neu.length !== liste.length;
+    if (!entfernt) neu.push({ normId: normId, kapitelId: kapitelId });
+    storageSchreib(window.localStorage, SPEICHER_MERKZETTEL, neu);
+    window.dispatchEvent(new CustomEvent("merkzettel-geaendert", { detail: { normId: normId, kapitelId: kapitelId, gemerkt: !entfernt } }));
+    return !entfernt;
+  };
 
   App.toast = function (text) {
     var t = document.getElementById("toast");
@@ -78,6 +133,7 @@
     renderRouten(norm);
     renderEbenen(norm);
     renderBaum(norm);
+    sitzungSpeichern();
 
     App.selectKapitel(kapitelId || null);
     window.dispatchEvent(new CustomEvent("norm-geladen", { detail: { norm: norm } }));
@@ -204,6 +260,7 @@
 
   App.ansichtWechseln = function (ansicht) {
     App.ansicht = ansicht;
+    sitzungSpeichern();
     document.body.dataset.ansicht = ansicht;
     document.getElementById("karte-container").hidden = ansicht !== "karte";
     document.getElementById("karten-legende").hidden = ansicht !== "karte";
@@ -342,11 +399,13 @@
   App.vergleichsNorm = null;
   App.vergleichSetzen = function (normId) {
     App.vergleichsNorm = normId || null;
+    sitzungSpeichern();
     window.dispatchEvent(new CustomEvent("vergleich-geaendert", { detail: { normId: App.vergleichsNorm } }));
   };
 
   App.kpisAn = function (an) {
     App.karte.kpis = !!an;
+    sitzungSpeichern();
     var btn = document.getElementById("kpi-btn");
     if (btn) btn.setAttribute("aria-pressed", an ? "true" : "false");
     window.dispatchEvent(new CustomEvent("kpis-geaendert", { detail: { an: !!an } }));
@@ -386,10 +445,10 @@
     if (routeId) parts.push("route", routeId);
     else if (kapitelId) parts.push(kapitelId);
     var neu = "#" + parts.join("/");
-    if (location.hash !== neu) {
-      App.hashStill = true;
-      history.replaceState(null, "", neu);
-    }
+    if (location.hash === neu) return;
+    var ersetzen = App.routeLaueft || !history.pushState || !location.hash;
+    if (ersetzen) history.replaceState(null, "", neu);
+    else history.pushState(null, "", neu);
   }
 
   function parseHash() {
@@ -483,6 +542,7 @@
           x.setAttribute("aria-pressed", x === b ? "true" : "false");
         });
         window.dispatchEvent(new CustomEvent("ebene-geaendert", { detail: { ebene: eb.id } }));
+        sitzungSpeichern();
         App.toast("Ebene: " + (eb.id === "alles" ? "Gesamtnetz" : (eb.id === "ms" ? "Managementsystem (HS 4\u201310)" : "Annex A (Ma\u00dfnahmen)")));
       });
       box.appendChild(b);
@@ -617,6 +677,11 @@
     var build = document.getElementById("build-stand");
     if (build) build.textContent = App.VERSION;
 
+    if (typeof navigator !== "undefined" && "serviceWorker" in navigator &&
+        (location.protocol === "https:" || location.hostname === "localhost")) {
+      navigator.serviceWorker.register("sw.js").catch(function () { /* offline optional */ });
+    }
+
     document.querySelectorAll(".ansicht-tab").forEach(function (tab) {
       tab.addEventListener("click", function () {
         App.ansichtWechseln(tab.getAttribute("data-ansicht"));
@@ -699,7 +764,13 @@
     });
 
     window.addEventListener("hashchange", function () {
-      if (App.hashStill) { App.hashStill = false; return; }
+      var p = parseHash();
+      if (p) {
+        App.showNorm(p.norm, p.kapitel, p.route);
+        if (p.kapitel) window.dispatchEvent(new CustomEvent("deep-link-fokus", { detail: { kapitelId: p.kapitel } }));
+      }
+    });
+    window.addEventListener("popstate", function () {
       var p = parseHash();
       if (p) {
         App.showNorm(p.norm, p.kapitel, p.route);
@@ -709,10 +780,17 @@
 
     App.toast("Normen werden geladen \u2026");
     App.loadManifest().then(function () {
+      var gespeichert = sitzungLesen();
       var p = parseHash();
       if (p) {
         App.showNorm(p.norm, p.kapitel, p.route);
         if (p.kapitel) window.dispatchEvent(new CustomEvent("deep-link-fokus", { detail: { kapitelId: p.kapitel } }));
+      } else if (gespeichert && gespeichert.norm && App.getNorm(gespeichert.norm)) {
+        if (gespeichert.kpis) App.karte.kpis = true;
+        if (gespeichert.ebene) App.karte.ebene = gespeichert.ebene;
+        if (gespeichert.vergleich && App.getNorm(gespeichert.vergleich)) App.vergleichsNorm = gespeichert.vergleich;
+        App.showNorm(gespeichert.norm, null, null);
+        if (gespeichert.ansicht) App.ansichtWechseln(gespeichert.ansicht);
       } else {
         var erste = Object.keys(App.normen)[0];
         if (erste) App.showNorm(erste, null, null);

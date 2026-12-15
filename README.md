@@ -149,3 +149,16 @@ Alle Abnahmekriterien erfüllt:
 ## Lizenz
 
 MIT, siehe [LICENSE](LICENSE).
+
+## UX-Pass 2026 (State of the Art)
+
+- **Design-Tokens**: Semantische CSS-Variablen (`--farbe-oberflaeche`, `--schatten-1/2/3`, 4er-Spacing-Skala), sanfte 8-px-Radien statt 0-px-Kanten, weiche Schichten statt Linienlastigkeit, Inter/system-ui-Schrift mit tabellarischen Ziffern fuer Kapitelnummern.
+- **Command-Palette (Strg/Cmd+K)**: Button "Schnellzugriff" im Kopf; durchsucht Normen, Kapitel der aktiven Norm, Routen, Ansichten, Aktionen und gemerkte Kapitel; Bedienung per Pfeiltasten/Enter/Esc (js/palette.js).
+- **Zurueck-Navigation**: Kapitel-/Normwahl schreibt echte History-Einträge (pushState) – der Browser-Zurueck-Button funktioniert erwartbar; waehrend einer laufenden Route wird nur ersetzt, um History-Spam zu vermeiden.
+- **Minimap & Zoom-Anzeige**: Overlay unten rechts in der Gebaeude-Karte mit Zoom-Prozent-Badge und Minimap (Zonen-Umriss + sichtbarer Ausschnitt); Klick auf die Minimap verschiebt die Kamera dorthin.
+- **Sitzungs-Persistenz**: Aktive Norm, Ansicht, KPI-Schalter, Ebenen-Filter, Vergleich und Karten-Zoom (je Norm) ueberleben ein Seiten-Neuladen (sessionStorage, ohne Speicher-Abort bei file://).
+- **Lesezeichen**: Kapitel lassen sich per "Merken"-Button im Detailkopf merken (localStorage); die Merkliste erscheint im leeren Detailpanel und in der Command-Palette.
+- **PWA**: manifest.webmanifest + SVG-Icon + Service Worker (sw.js) – installierbar und offline nutzbar; Registrierung nur auf https/localhost.
+- **prefers-reduced-motion in JS**: Kamera-Fluege und Zoom snapsen direkt, der Route-Geher wird ausgeblendet (CSS-Animationen waren bereits abgedeckt).
+- **Inline-SVG-Icons** statt Unicode-Zeichen (◀ ▶ ✕) in der Route-Leiste; theme-color-Meta in DOSIS-Gruen.
+- **Lighthouse CI** (.github/workflows/lighthouse.yml + lighthouserc.json): Budgets Performance >= 0.8, Accessibility/Best-Practices/SEO >= 0.9 bei jedem Push/PR.
