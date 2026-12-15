@@ -1,0 +1,19 @@
+{
+  "name": "Normen-Atlas – Interaktive Landkarte der Managementnormen",
+  "short_name": "Normen-Atlas",
+  "description": "Kapitel, Kontrollen und ihre Zusammenspiele auf einen Blick – pro Norm eine Landkarte mit Zonen, Knoten und Verbindungen.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#00dbc3",
+  "lang": "de",
+  "icons": [
+    {
+      "src": "img/logo-dosis.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

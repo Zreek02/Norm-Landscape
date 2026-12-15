@@ -8,15 +8,18 @@
 <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/dosis.css">
 <link rel="stylesheet" href="css/print.css" media="print">
+<meta name="theme-color" content="#00dbc3">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/logo-dosis.svg" type="image/svg+xml">
 </head>
 <body data-ansicht="karte">
 <a class="skip-link" href="#detail">Zum Detailbereich springen</a>
 
 <header class="site-header">
   <div class="brand">
-    <span class="brand-marke" aria-hidden="true">NA</span>
+    <img class="brand-logo" src="img/logo-dosis.svg" alt="DOSIS Consulting" width="44" height="44">
     <div class="brand-text">
-      <h1 class="site-title">Normen-Atlas</h1>
+      <h1 class="site-title">Normen-Atlas <span class="brand-von">von DOSIS Consulting</span></h1>
       <p class="site-subtitle" id="norm-einleitung">Interaktive Landkarte der Managementnormen</p>
     </div>
   </div>
@@ -27,6 +30,10 @@
       <input type="search" id="suche" placeholder="Suchen (z. B. Wirksamkeit) – Escape schließt" aria-label="Kapitel durchsuchen (Titel, Kernaussage, KPIs, Auditfragen)">
       <div id="suche-treffer" class="suche-treffer" role="listbox" aria-label="Suchtreffer" hidden></div>
     </div>
+    <button type="button" id="palette-trigger" class="palette-trigger" aria-label="Befehlspalette öffnen (Strg+K)">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      Schnellzugriff <kbd>Strg K</kbd>
+    </button>
   </div>
 </header>
 
@@ -38,12 +45,12 @@
         <button type="button" class="ansicht-tab" data-ansicht="baum" aria-pressed="false">Kapitelbaum</button>
         <button type="button" class="ansicht-tab" data-ansicht="cluster" aria-pressed="false">Cluster-Karte</button>
         <button type="button" class="ansicht-tab" data-ansicht="netz" aria-pressed="false">Norm-Netz</button>
+        <button type="button" class="ansicht-tab" data-ansicht="schnitt" aria-pressed="false">Zusammenschau</button>
         <button type="button" class="ansicht-tab" data-ansicht="bausteine" aria-pressed="false">Grundbausteine</button>
       </nav>
       <div class="map-steuerung" id="map-steuerung">
         <div class="routen-chips" id="routen-chips" aria-label="Routen über die Landkarte"></div>
         <div class="ebenen-chips" id="ebenen-chips" hidden aria-label="Ebenen-Filter: Managementsystem oder Annex A"></div>
-        <button type="button" id="route-autoplay" class="ctrl-btn" hidden>Route abspielen</button>
         <div class="steuerung-ansicht" role="group" aria-label="Ansichts-Einstellungen">
           <select id="vergleich-select" class="ctrl-btn vergleich-select" aria-label="HLS-Normenvergleich"></select>
           <button type="button" id="kpi-btn" class="ctrl-btn" aria-pressed="false">KPIs einblenden</button>
@@ -63,6 +70,7 @@
     <div id="netz-container" class="karte-container netz-container" hidden></div>
     <div id="bausteine-container" class="karte-container bausteine-container" hidden></div>
     <div id="baum-container" class="baum-container" hidden></div>
+    <div id="schnitt-container" class="schnitt-container" hidden></div>
   </section>
 
   <aside class="detail-pane" id="detail" aria-label="Kapiteldetails" aria-live="polite">
@@ -70,22 +78,15 @@
   </aside>
 </div>
 
-<div id="route-leiste" class="route-leiste" hidden>
-    <button type="button" id="route-prev" class="route-btn" aria-label="Vorheriger Schritt">&#9664;</button>
-    <span id="route-status" class="route-status">-</span>
-    <button type="button" id="route-toggle" class="route-btn route-btn-breit">Abspielen</button>
-    <button type="button" id="route-tempo" class="route-btn route-btn-breit" aria-label="Geschwindigkeit">1x</button>
-    <button type="button" id="route-next" class="route-btn" aria-label="Nächster Schritt">&#9654;</button>
-    <button type="button" id="route-close" class="route-btn route-ende" aria-label="Route beenden">&#10005;</button>
-  </div>
-
   <div id="toast" class="toast" role="status" hidden></div>
 
 <footer class="site-footer">
+  <p class="footer-marke"><img src="img/logo-dosis.svg" alt="" width="20" height="20"> Normen-Atlas – ein Projekt von <strong>DOSIS Consulting</strong> (daszeugs.com)</p>
   <p>Inhalte sind freie Zusammenfassungen, kein offizieller Normtext. Maßgeblich ist ausschließlich die bei DIN Media (bis 2024 Beuth-Verlag) erworbene Norm.</p>
   <p class="versions-zeile">Build <span id="build-stand">–</span> · Hosting in jedem Unterordner möglich (alle Pfade relativ)</p>
 </footer>
 
+<script src="js/palette.js"></script>
 <script src="js/app.js"></script>
 <script src="js/map.js"></script>
 <script src="js/detail.js"></script>
