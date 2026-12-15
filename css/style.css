@@ -58,6 +58,11 @@ body {
   border-bottom: 4px solid var(--norm-farbe);
 }
 .brand { display: flex; align-items: center; gap: 0.75rem; }
+.brand-logo {
+  width: 44px; height: 44px; border-radius: var(--radius);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25); flex: 0 0 auto; display: block;
+}
+.brand-von { font-size: 0.72rem; font-weight: 600; color: #94a3b8; letter-spacing: 0.02em; white-space: nowrap; }
 .brand-marke {
   display: inline-flex; align-items: center; justify-content: center;
   width: 44px; height: 44px; background: var(--norm-farbe); color: #fff;
@@ -275,6 +280,9 @@ body {
   padding: 0.8rem 1.25rem; font-size: 0.82rem; color: var(--farbe-mild); background: #fff;
 }
 .site-footer p { margin: 0; }
+.footer-marke { display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.25rem; }
+.footer-marke img { border-radius: 4px; }
+.footer-marke strong { color: var(--farbe-text); }
 
 :focus-visible { outline: 3px solid var(--farbe-akzent); outline-offset: 2px; }
 
@@ -604,6 +612,8 @@ details.baum-zone > .baum-liste { animation: baum-auf 180ms ease-out; }
   .site-header { padding: .55rem .75rem .5rem; gap: .6rem; }
   .site-subtitle { display: none; }
   .brand-marke { width: 34px; height: 34px; font-size: .9rem; }
+  .brand-logo { width: 34px; height: 34px; }
+  .brand-von { display: none; }
   .site-title { font-size: 1.05rem; }
   .header-controls { flex: 1 1 100%; min-width: 0; }
 

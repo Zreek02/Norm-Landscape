@@ -108,9 +108,8 @@
 
   App.getNorm = function (id) { return App.normen[id] || null; };
 
-  function normFarbeSetzen() {
-    document.documentElement.style.setProperty("--norm-farbe", "#4f46e5");
-  }
+  /* --norm-farbe bewusst NICHT per JS setzen:
+     die Theme-Datei entscheidet (style.css = Indigo-Basis, dosis.css = DOSIS-Gruen). */
 
   App.showNorm = function (normId, kapitelId, routeId) {
     App.autoplayStop();
@@ -124,7 +123,6 @@
     App.aktiveNorm = norm;
     App.karte.route = routeId || null;
     App.kpisAn(App.karte.kpis);
-    normFarbeSetzen();
 
     document.getElementById("norm-einleitung").textContent = norm.einleitung;
     document.title = "Normen-Atlas – " + norm.name;

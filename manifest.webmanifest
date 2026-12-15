@@ -10,7 +10,7 @@
   "lang": "de",
   "icons": [
     {
-      "src": "icons/icon.svg",
+      "src": "img/logo-dosis.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"

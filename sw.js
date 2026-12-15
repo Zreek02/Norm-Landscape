@@ -3,7 +3,7 @@ var CACHE_NAME = "normen-atlas-v1";
 var KERN_DATEIEN = [
   "./", "./index.html", "./css/style.css", "./css/dosis.css", "./css/print.css",
   "./js/app.js", "./js/map.js", "./js/detail.js", "./js/cluster.js", "./js/palette.js",
-  "./manifest.webmanifest", "./icons/icon.svg",
+  "./manifest.webmanifest", "./img/logo-dosis.svg",
   "./data/normen/manifest.json", "./data/normen/verbindungen.json"
 ];
 

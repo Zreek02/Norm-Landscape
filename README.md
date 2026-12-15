@@ -162,3 +162,8 @@ MIT, siehe [LICENSE](LICENSE).
 - **prefers-reduced-motion in JS**: Kamera-Fluege und Zoom snapsen direkt, der Route-Geher wird ausgeblendet (CSS-Animationen waren bereits abgedeckt).
 - **Inline-SVG-Icons** statt Unicode-Zeichen (◀ ▶ ✕) in der Route-Leiste; theme-color-Meta in DOSIS-Gruen.
 - **Lighthouse CI** (.github/workflows/lighthouse.yml + lighthouserc.json): Budgets Performance >= 0.8, Accessibility/Best-Practices/SEO >= 0.9 bei jedem Push/PR.
+
+## DOSIS-Branding (css/dosis.css + img/)
+
+- **Logo**: `img/logo-dosis.svg` (Marke mit Dosensymbol, auch Favicon/PWA-Icon) und `img/wortmarke-dosis.svg` (Marke + Wortlaut) – im Kopf und Footer der Seite eingebunden.
+- **Farb-System**: drei Gruen-Stufen (#0f3d22/#14532d dunkel, #15803d primaer, #bbf7d0/#d9f2e2 hell) plus Bernstein-Akzent; `--norm-farbe` wird nicht mehr per JS auf Indigo ueberschrieben – die Theme-Datei entscheidet (style.css = Indigo-Basis, dosis.css = DOSIS-Gruen).
