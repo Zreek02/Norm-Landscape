@@ -7,13 +7,11 @@
     ansicht: "karte",
     karte: { kpis: false, route: null, ebene: "alles" },
     aktivesKapitel: null,
-    verbindungen: { kanten: [] },
-    routeLaueft: false,
-    _autoplayTimer: null
+    verbindungen: { kanten: [] }
   };
   window.App = App;
 
-  App.VERSION = "2026-12-14 / UX-Pass: Command-Palette (Strg+K), Zurueck-Navigation, Minimap, Lesezeichen, PWA, Design-Tokens";
+  App.VERSION = "2026-12-15 / Zoom-Pass: Zoom auf den Cursor, Zoom-Buttons, statische Routen ohne Animation, View Transitions, dvh-Units";
 
   App.reduzierteBewegung = function () {
     return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -112,7 +110,6 @@
      die Theme-Datei entscheidet (style.css = Indigo-Basis, dosis.css = DOSIS-Gruen). */
 
   App.showNorm = function (normId, kapitelId, routeId) {
-    App.autoplayStop();
     var norm = App.getNorm(normId);
     if (!norm) {
       var erste = Object.keys(App.normen)[0];
@@ -141,11 +138,16 @@
     App.aktivesKapitel = kapitelId || null;
     var norm = App.aktiveNorm;
     var kapitel = kapitelId ? findKapitel(norm, kapitelId) : null;
-    window.dispatchEvent(new CustomEvent("kapitel-gewaehlt", {
-      detail: { norm: norm, kapitel: kapitel, route: App.karte.route }
-    }));
-    renderBaum(norm);
-    setHash(norm.id, kapitelId, App.karte.route);
+    var zustandAnzeigen = function () {
+      window.dispatchEvent(new CustomEvent("kapitel-gewaehlt", {
+        detail: { norm: norm, kapitel: kapitel, route: App.karte.route }
+      }));
+      renderBaum(norm);
+      setHash(norm.id, kapitelId, App.karte.route);
+    };
+    /* View Transitions API: sanfter Kapitelwechsel, aeltere Browser springen direkt um */
+    if (document.startViewTransition) document.startViewTransition(zustandAnzeigen);
+    else zustandAnzeigen();
     if (kapitel && window.innerWidth && window.innerWidth < 700) {
       var pane = document.getElementById("detail");
       if (pane && pane.scrollIntoView) {
@@ -157,7 +159,6 @@
   };
 
   App.selectRoute = function (routeId) {
-    App.autoplayStop();
     App.karte.route = routeId;
     var norm = App.aktiveNorm;
     renderRouten(norm);
@@ -165,95 +166,7 @@
       detail: { norm: norm, route: routeId ? findRoute(norm, routeId) : null }
     }));
     setHash(norm.id, App.aktivesKapitel, routeId);
-    if (routeId) App.routeStart(false);
-    else App.routeEnde();
-  };
-
-  /* Interaktiver Route-Stepper: Vor/Zurück/Pause/Tempo/Ende */
-  App._routeIdx = 0;
-  App.routeTempo = 1;
-
-  function routeKnotenZuKapitel(route, idx) {
-    var norm = App.aktiveNorm;
-    var kid = route.knoten[idx];
-    var kn = (norm.karte.knoten || []).filter(function (k) { return k.id === kid; })[0];
-    return kn ? App.findKapitel(norm, kn.kapitelId) : null;
-  }
-
-  function routeSchrittAnzeigen() {
-    var route = App.karte.route ? findRoute(App.aktiveNorm, App.karte.route) : null;
-    if (!route) return;
-    var kap = routeKnotenZuKapitel(route, App._routeIdx || 0);
-    if (kap) App.selectKapitel(kap.id);
-    var status = document.getElementById("route-status");
-    var toggle = document.getElementById("route-toggle");
-    if (status) status.textContent = "Schritt " + ((App._routeIdx || 0) + 1) + " / " + route.knoten.length +
-      (kap ? ": " + kap.ref + " " + kap.titel : "");
-    if (toggle) toggle.textContent = App.routeLaueft ? "Pause" : "Abspielen";
-  }
-
-  function routeTimer() {
-    clearTimeout(App._autoplayTimer);
-    App._autoplayTimer = setTimeout(function () {
-      var route = App.karte.route ? findRoute(App.aktiveNorm, App.karte.route) : null;
-      if (!App.routeLaueft || !route) return;
-      if ((App._routeIdx || 0) + 1 >= route.knoten.length) {
-        App.routeLaueft = false;
-        App.toast("Route abgeschlossen: " + route.name);
-        routeSchrittAnzeigen();
-        return;
-      }
-      App._routeIdx = (App._routeIdx || 0) + 1;
-      routeSchrittAnzeigen();
-      routeTimer();
-    }, 1600 / (App.routeTempo || 1));
-  }
-
-  App.routeStart = function (autostart) {
-    var route = App.karte.route ? findRoute(App.aktiveNorm, App.karte.route) : null;
-    if (!route || !route.knoten || !route.knoten.length) return;
-    App._routeIdx = 0;
-    App.routeLaueft = !!autostart;
-    var bar = document.getElementById("route-leiste");
-    if (bar) bar.hidden = false;
-    routeSchrittAnzeigen();
-    if (App.routeLaueft) routeTimer();
-  };
-
-  App.routeGehe = function (delta) {
-    var route = App.karte.route ? findRoute(App.aktiveNorm, App.karte.route) : null;
-    if (!route) return;
-    App.routeLaueft = false;
-    clearTimeout(App._autoplayTimer);
-    App._routeIdx = Math.min(route.knoten.length - 1, Math.max(0, (App._routeIdx || 0) + delta));
-    routeSchrittAnzeigen();
-  };
-
-  App.routeUmschalten = function () {
-    if (App.routeLaueft) {
-      App.routeLaueft = false;
-      clearTimeout(App._autoplayTimer);
-      routeSchrittAnzeigen();
-    } else {
-      App.routeLaueft = true;
-      routeSchrittAnzeigen();
-      routeTimer();
-    }
-  };
-
-  App.routeEnde = function () {
-    App.routeLaueft = false;
-    clearTimeout(App._autoplayTimer);
-    var bar = document.getElementById("route-leiste");
-    if (bar) bar.hidden = true;
-  };
-
-  App.autoplayStart = function () { App.routeStart(true); };
-  App.autoplayStop = function () {
-    App.routeLaueft = false;
-    clearTimeout(App._autoplayTimer);
-    var toggle = document.getElementById("route-toggle");
-    if (toggle) toggle.textContent = "Abspielen";
+    App.toast(routeId ? "Route gew\u00e4hlt: " + findRoute(norm, routeId).name : "Route verlassen");
   };
 
   App.ansichtWechseln = function (ansicht) {
@@ -444,7 +357,7 @@
     else if (kapitelId) parts.push(kapitelId);
     var neu = "#" + parts.join("/");
     if (location.hash === neu) return;
-    var ersetzen = App.routeLaueft || !history.pushState || !location.hash;
+    var ersetzen = !history.pushState || !location.hash;
     if (ersetzen) history.replaceState(null, "", neu);
     else history.pushState(null, "", neu);
   }
@@ -499,9 +412,7 @@
   function renderRouten(norm) {
     var box = document.getElementById("routen-chips");
     box.innerHTML = "";
-    var autoplayBtn = document.getElementById("route-autoplay");
     var routen = norm.karte.routen || [];
-    autoplayBtn.hidden = !App.karte.route || !routen.length;
     routen.forEach(function (r) {
       var b = document.createElement("button");
       b.type = "button";
@@ -697,11 +608,7 @@
     });
     document.addEventListener("keydown", function (ev) {
       if (ev.key === "Escape") {
-        var leiste = document.getElementById("route-leiste");
-        if (leiste && !leiste.hidden) {
-          App.routeEnde();
-          App.toast("Route beendet");
-        } else if (App.aktivesKapitel) {
+        if (App.aktivesKapitel) {
           App.selectKapitel(null);
           App.toast("Kapitel-Detailansicht geschlossen");
         }
@@ -722,25 +629,6 @@
       App.toast(App.karte.kpis ? "KPI-Badges eingeblendet" : "KPI-Badges ausgeblendet");
     });
 
-    document.getElementById("route-autoplay").addEventListener("click", function () {
-      if (App.routeLaueft) App.autoplayStop();
-      else App.autoplayStart();
-    });
-    document.getElementById("route-prev").addEventListener("click", function () { App.routeGehe(-1); });
-    document.getElementById("route-next").addEventListener("click", function () { App.routeGehe(1); });
-    document.getElementById("route-toggle").addEventListener("click", function () { App.routeUmschalten(); });
-    document.getElementById("route-close").addEventListener("click", function () {
-      App.routeEnde();
-      window.dispatchEvent(new CustomEvent("kamera-heim"));
-      App.toast("Route beendet");
-    });
-    document.getElementById("route-tempo").addEventListener("click", function () {
-      App.routeTempo = App.routeTempo === 1 ? 1.5 : (App.routeTempo === 1.5 ? 2 : 1);
-      var btn = document.getElementById("route-tempo");
-      if (btn) btn.textContent = App.routeTempo + "x";
-      App.toast("Route-Tempo: " + App.routeTempo + "x");
-      if (App.routeLaueft) routeTimer();
-    });
     document.getElementById("vergleich-select").addEventListener("change", function (ev) {
       App.vergleichSetzen(ev.target.value || null);
       if (ev.target.value) App.toast("HLS-Vergleich mit " + App.normen[ev.target.value].name +
@@ -748,7 +636,6 @@
     });
 
     window.addEventListener("ansicht-zurueckgesetzt", function () {
-      if (App.routeLaueft) App.routeEnde();
       if (App.aktivesKapitel) App.selectKapitel(null);
       var suchfeld = document.getElementById("suche");
       if (suchfeld && suchfeld.value) { suchfeld.value = ""; suche(""); }

@@ -49,7 +49,6 @@
       <div class="map-steuerung" id="map-steuerung">
         <div class="routen-chips" id="routen-chips" aria-label="Routen über die Landkarte"></div>
         <div class="ebenen-chips" id="ebenen-chips" hidden aria-label="Ebenen-Filter: Managementsystem oder Annex A"></div>
-        <button type="button" id="route-autoplay" class="ctrl-btn" hidden>Route abspielen</button>
         <div class="steuerung-ansicht" role="group" aria-label="Ansichts-Einstellungen">
           <select id="vergleich-select" class="ctrl-btn vergleich-select" aria-label="HLS-Normenvergleich"></select>
           <button type="button" id="kpi-btn" class="ctrl-btn" aria-pressed="false">KPIs einblenden</button>
@@ -74,15 +73,6 @@
     <p class="detail-hinweis">Wähle ein Kapitel in der Landkarte oder im Kapitelbaum aus, um Details zu sehen. Fahre mit der Maus über einen Knoten, um seine Verbindungen anzuzeigen.</p>
   </aside>
 </div>
-
-<div id="route-leiste" class="route-leiste" hidden>
-    <button type="button" id="route-prev" class="route-btn" aria-label="Vorheriger Schritt"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <span id="route-status" class="route-status">-</span>
-    <button type="button" id="route-toggle" class="route-btn route-btn-breit">Abspielen</button>
-    <button type="button" id="route-tempo" class="route-btn route-btn-breit" aria-label="Geschwindigkeit">1x</button>
-    <button type="button" id="route-next" class="route-btn" aria-label="Nächster Schritt"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-    <button type="button" id="route-close" class="route-btn route-ende" aria-label="Route beenden"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  </div>
 
   <div id="toast" class="toast" role="status" hidden></div>
 

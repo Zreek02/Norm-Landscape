@@ -241,7 +241,7 @@ function assert(cond, msg) { if (!cond) { FEHLER.push("ASSERT: " + msg); console
 
   assert(App.normen && Object.keys(App.normen).length === 5, "5 Normen geladen");
   assert(App.aktiveNorm, "aktive Norm gesetzt");
-  assert(App.VERSION && App.VERSION.indexOf("UX-Pass") !== -1, "VERSION aktualisiert: " + (App.VERSION || ""));
+  assert(App.VERSION && App.VERSION.indexOf("Zoom-Pass") !== -1, "VERSION aktualisiert: " + (App.VERSION || ""));
 
   /* Kapitelbaum: details-Elemente */
   var zonen = querySelectorAll("baum-zone");
@@ -282,26 +282,16 @@ function assert(cond, msg) { if (!cond) { FEHLER.push("ASSERT: " + msg); console
   var aktiv = querySelectorAll("crumb-aktiv");
   assert(aktiv.length === 1 && aktiv[0].textContent.indexOf(norm.kapitel[2].ref) !== -1, "Breadcrumb zeigt aktives Kapitel: " + (aktiv[0] && aktiv[0].textContent.slice(0, 40)));
 
-  /* Route: Start, Tempo, Schritte, Esc */
+  /* Route: statischer Laufweg + Schritteliste im Detailpanel, kein animierter Stepper */
   App.selectRoute((norm.karte.routen[0] || {}).id);
   await warte(30);
-  assert(ids["route-leiste"].hidden === false, "Route-Leiste sichtbar");
-  var tempoBtn = ids["route-tempo"];
-  assert(!!tempoBtn, "route-tempo Button existiert (via ID)");
-  var tempoListener = (tempoBtn.listeners["click"] || []);
-  assert(tempoListener.length === 1, "route-tempo hat Click-Listener");
-  tempoBtn.dispatchEvent({ type: "click", target: tempoBtn });
-  assert(App.routeTempo === 1.5, "Tempo nach 1. Klick = 1.5, ist " + App.routeTempo);
-  tempoBtn.dispatchEvent({ type: "click", target: tempoBtn });
-  assert(App.routeTempo === 2, "Tempo nach 2. Klick = 2, ist " + App.routeTempo);
-  tempoBtn.dispatchEvent({ type: "click", target: tempoBtn });
-  assert(App.routeTempo === 1, "Tempo nach 3. Klick = 1, ist " + App.routeTempo);
-
-  /* Esc beendet Route */
-  assert(ids["route-leiste"].hidden === false, "Route läuft noch vor Esc");
-  document.dispatchEvent({ type: "keydown", key: "Escape" });
-  await warte(30);
-  assert(ids["route-leiste"].hidden === true, "Esc beendet Route");
+  assert(App.karte.route === (norm.karte.routen[0] || {}).id, "Route ausgewaehlt");
+  var laufweg = querySelectorAll("route-seg");
+  assert(laufweg.length > 0, "Route: statischer Laufweg gezeichnet (" + laufweg.length + ")");
+  var schritte = querySelectorAll("routen-schritt");
+  assert(schritte.length > 0, "Route: Schritteliste im Detailpanel (" + schritte.length + ")");
+  var geher = querySelectorAll("route-geher");
+  assert(geher.length === 0, "Kein animierter Route-Geher mehr");
 
   /* Esc schließt Kapitel */
   assert(App.aktivesKapitel, "Kapitel ausgewählt");
@@ -358,23 +348,13 @@ function assert(cond, msg) { if (!cond) { FEHLER.push("ASSERT: " + msg); console
   window.dispatchEvent({ type: "deep-link-fokus", detail: { kapitelId: App.aktiveNorm.kapitel[0].id } });
   assert(flugZaehler === 1, "Deep-Link-Fokus loest einen Kamera-Flug aus");
 
-  /* Route: Kamera folgt den Schritten */
+  /* Route aktiv: Kamera folgt der Kapitelwahl */
   App.selectRoute((App.aktiveNorm.karte.routen[0] || {}).id);
   await warte(20);
   flugZaehler = 0;
-  App.routeStart(true);
-  await warte(80);
-  var nextBtn = ids["route-next"];
-  nextBtn.dispatchEvent({ type: "click", target: nextBtn });
+  App.selectKapitel(App.aktiveNorm.kapitel[0].id);
   await warte(20);
-  assert(flugZaehler >= 1, "Kamera folgt dem Routenschritt (Fluege: " + flugZaehler + ")");
-
-  /* Route-Ende (X): Kamera heim */
-  flugZaehler = 0;
-  ids["route-close"].dispatchEvent({ type: "click", target: ids["route-close"] });
-  await warte(20);
-  assert(ids["route-leiste"].hidden === true, "Route-Leiste nach X zu");
-  assert(flugZaehler >= 1, "Kamera-Heim nach Route-Ende (Fluege: " + flugZaehler + ")");
+  assert(flugZaehler >= 1, "Kamera folgt der Kapitelwahl in der Route (Fluege: " + flugZaehler + ")");
 
   /* Vollstaendiger Reset ueber Ansicht-zuruecksetzen */
   App.selectKapitel(App.aktiveNorm.kapitel[3].id);
@@ -392,6 +372,8 @@ function assert(cond, msg) { if (!cond) { FEHLER.push("ASSERT: " + msg); console
   assert(viewport.length === 1, "Minimap-Viewport-Rechteck vorhanden");
   var badge = querySelectorAll("zoom-badge");
   assert(badge.length === 1, "Zoom-Badge vorhanden");
+  var zoomKniffe = querySelectorAll("zoom-btn");
+  assert(zoomKniffe.length === 2, "Zoom-Buttons (+/-) vorhanden: " + zoomKniffe.length);
 
   App.selectRoute(null);
   HISTORIE.length = 0;

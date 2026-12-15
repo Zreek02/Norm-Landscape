@@ -81,9 +81,7 @@
 .suche-treffer { border-left-color: #fc9300; border-top-color: #fc9300; }
 .treffer-ref { color: #009595; }
 
-/* Route-Leiste: Tuerkis-Kapsel mit Orange-Akzent */
-.route-leiste { background: #006458; }
-.route-btn:hover { background: #fc9300; color: #000000; }
+/* Toast in DOSIS-Farben */
 #toast { background: #006458; border-left-color: #fc9300; }
 
 /* Norm-Netz: Kacheln im Teal mit Tuerkis-Text */
@@ -97,6 +95,9 @@
 /* Fokus-Ringe: Teal im Inhalt, Orange auf Tuerkis */
 :focus-visible { outline-color: #009595; }
 .site-header :focus-visible { outline-color: #fc9300; }
+
+/* Zoom-Buttons im Teal/Orange-Look */
+.zoom-btn:hover { background: #e7fbf8; border-color: #009595; color: #006458; }
 
 /* Neue Komponenten (UX-Pass) in Markenfarben */
 .palette-eintrag.is-aktiv { box-shadow: inset 2px 0 0 #fc9300; }

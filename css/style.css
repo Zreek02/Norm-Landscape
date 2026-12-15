@@ -184,9 +184,7 @@ body {
 .kante.is-hover { stroke: var(--farbe-hervor); stroke-width: 3; }
 .kante.is-aktiv { stroke: var(--farbe-hervor); stroke-width: 3.5; }
 .kante.is-route { stroke: var(--farbe-route); stroke-width: 3.5; }
-.kante.is-route-stopp { stroke-dasharray: 6 6; animation: kante-puls 1s linear infinite; }
 .kante.is-dim { opacity: 0.15; }
-@keyframes kante-puls { to { stroke-dashoffset: -12; } }
 .kante-label { font-size: 10px; fill: var(--farbe-hervor); text-anchor: middle; font-weight: 700; }
 .kante-label.is-route { fill: var(--farbe-route); }
 .kante-label[hidden] { display: none; }
@@ -443,10 +441,8 @@ details[open] > .detail-summary::after { transform: rotate(0deg); }
 
 .route-laufweg {
   fill: none; stroke: var(--farbe-route); stroke-width: 4;
-  stroke-dasharray: 10 8; animation: laufweg 1.1s linear infinite;
+  stroke-dasharray: 10 8;
 }
-@keyframes laufweg { to { stroke-dashoffset: -18; } }
-.route-geher { fill: var(--farbe-route); }
 
 .netz-unterzeile { font-size: 12px; }
 .netz-knoten { cursor: pointer; }
@@ -461,25 +457,6 @@ details[open] > .detail-summary::after { transform: rotate(0deg); }
 .versions-zeile { margin-top: 0.3rem; font-size: 0.75rem; color: #94a3b8; }
 .versions-zeile span { font-weight: 700; color: #64748b; }
 
-/* === Route-Stepper (schwebende Leiste) === */
-.route-leiste {
-  position: fixed; bottom: 1.1rem; left: 50%; transform: translateX(-50%);
-  display: flex; align-items: center; gap: 0; z-index: 280;
-  background: var(--farbe-kopf); color: #fff; padding: 0;
-  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.35);
-  animation: toast-weich 220ms var(--transition-weich) both;
-  max-width: min(92vw, 640px);
-}
-.route-btn {
-  border: 0; background: transparent; color: #e2e8f0; padding: 0.6rem 0.8rem;
-  font-size: 0.95rem; cursor: pointer;
-  transition: background var(--transition), color var(--transition);
-}
-.route-btn:hover { background: #334155; color: #fff; }
-.route-btn-breit { font-weight: 700; border-left: 1px solid #334155; border-right: 1px solid #334155; }
-.route-ende:hover { background: #b91c1c; color: #fff; }
-.route-status { padding: 0.6rem 0.9rem; font-size: 0.85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
 /* === HLS-Vergleich === */
 .vergleich-select {
   appearance: none; -webkit-appearance: none;
@@ -489,7 +466,6 @@ details[open] > .detail-summary::after { transform: rotate(0deg); }
 .raum.is-spezifisch .raum-flaeche { stroke: #f59e0b; stroke-width: 3.5; stroke-dasharray: 7 4; }
 
 @media (max-width: 700px) {
-  .route-status { max-width: 40vw; }
   .vergleich-select { max-width: 150px; }
 }
 
@@ -501,11 +477,8 @@ body { font-variant-numeric: tabular-nums; }
 /* Breitere unsichtbare Trefferfläche für Kantenzugehörigkeit */
 .kante-treffer { stroke: transparent; stroke-width: 12; fill: none; pointer-events: stroke; cursor: help; }
 
-/* Route: Pfad-Zustände erledigt / aktuell / kommend */
-.route-seg { fill: none; stroke-width: 4; opacity: .9; }
-.route-seg.route-erledigt { stroke-dasharray: none; }
-.route-seg.route-aktuell { stroke-width: 5; animation: kante-puls 1s linear infinite; }
-.route-seg.route-kommend { stroke-dasharray: 8 8; opacity: .35; }
+/* Route: statischer Laufweg, kein animierter Geher */
+.route-seg { fill: none; stroke-width: 4.5; opacity: 0.95; }
 
 /* Semantic Zoom: Raumtitel nur im nahen Zoom */
 .ist-weit .raum-titel { display: none; }
@@ -545,13 +518,6 @@ details.baum-zone > .baum-liste { animation: baum-auf 180ms ease-out; }
 /* Ausgeblendete Ebenen: Raum, Kante, Trefferflaeche, Label */
 .raum.is-aus, .kante.is-aus, .kante-treffer.is-aus { display: none; }
 .kante-label.is-aus { display: none !important; }
-
-/* === Route-Leiste auf schmalen Viewporten === */
-@media (max-width: 640px) {
-  .route-leiste { flex-wrap: wrap; justify-content: center; gap: .35rem; padding: .5rem .75rem; }
-  .route-btn-breit { min-width: 0; }
-  .route-status { flex-basis: 100%; text-align: center; }
-}
 
 /* === Design-Pass: Blueprint, Toolbar-Raenge, Legende, Treffer-Gruppen === */
 
@@ -650,7 +616,6 @@ details.baum-zone > .baum-liste { animation: baum-auf 180ms ease-out; }
 
   /* Detailinhalt mit luftigeren Abstaenden */
   .detail-kopf, .detail-abschnitt, .detail-gruppe-weiteres { padding-left: .9rem; padding-right: .9rem; }
-  .route-leiste { left: .5rem; right: .5rem; transform: none; width: auto; }
 }
 
 /* === 2026 Design-Pass: Tiefe, Fokus, Komfort === */
@@ -658,8 +623,6 @@ details.baum-zone > .baum-liste { animation: baum-auf 180ms ease-out; }
 /* Weiche Oberflaechen mit Schatten statt reiner Linien */
 .detail-kopf { box-shadow: var(--schatten-1); border-bottom-width: 3px; }
 .toast { border-radius: var(--radius-gross); box-shadow: var(--schatten-3); }
-.route-leiste { border-radius: var(--radius-gross); box-shadow: var(--schatten-3); }
-.route-btn { border-radius: var(--radius-klein) !important; }
 .karten-legende-details { border-radius: var(--radius); box-shadow: var(--schatten-1); }
 .suche-treffer { border-radius: var(--radius); box-shadow: var(--schatten-2); }
 .ansicht-tabs, .norm-tabs { border-radius: var(--radius); overflow: hidden; }
@@ -761,3 +724,35 @@ details.baum-zone > .baum-liste { animation: baum-auf 180ms ease-out; }
 @media (prefers-reduced-motion: reduce) {
   .palette-hintergrund, .palette, .palette-fade { animation: none; }
 }
+
+/* === Zoom-Pass 2026: Karten-Komfort === */
+
+/* Zoom-Buttons im Karten-Overlay */
+.zoom-knoepfe { display: flex; flex-direction: column; gap: 4px; }
+.zoom-btn {
+  width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--farbe-linie-weich); background: rgba(255, 255, 255, 0.94);
+  color: var(--farbe-text); font-size: 1.05rem; font-weight: 700; cursor: pointer;
+  border-radius: var(--radius-klein); box-shadow: var(--schatten-1);
+  transition: background var(--transition), transform var(--transition);
+}
+.zoom-btn:hover { background: #eef2f7; transform: translateY(-1px); }
+.zoom-btn:active { transform: translateY(1px); }
+
+/* View Transitions API: weicher Kapitelwechsel im Detailpanel */
+#detail { view-transition-name: detail-kapitel; }
+::view-transition-old(detail-kapitel), ::view-transition-new(detail-kapitel) {
+  animation-duration: 200ms;
+  animation-timing-function: cubic-bezier(0.22, 0.8, 0.28, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(detail-kapitel), ::view-transition-new(detail-kapitel) { animation: none; }
+}
+
+/* Mobile Viewport-Hoehe (dvh) statt vh: keine springenden Panels bei Browser-Leisten */
+@supports (height: 100dvh) {
+  .detail-pane { max-height: calc(100dvh - var(--header-hoch, 132px)); }
+}
+
+/* Overscroll: Karten-Container fressen kein Seiten-Scrollen mehr weg */
+.karte-container, .cluster-container, .palette-liste, .detail-pane { overscroll-behavior: contain; }

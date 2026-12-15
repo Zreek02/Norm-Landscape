@@ -21,7 +21,7 @@ python3 -m http.server 8000
 # dann im Browser: http://localhost:8000
 ```
 
-Regressionstest ohne Browser (Fake-DOM-Simulation, prüft Bootstrap, Netz-Progressive-Disclosure, Breadcrumb, Route-Tempo und Esc-Logik):
+Regressionstest ohne Browser (Fake-DOM-Simulation, prüft Bootstrap, Netz-Progressive-Disclosure, Breadcrumb, statische Routen und Esc-Logik):
 
 ```bash
 node tests/dom-sim.js
@@ -97,7 +97,7 @@ minimal gehaltene Beispiel-Norm mit drei Kapiteln als Vorlage.
 
 - **Pan & Zoom ohne Buttons**: Karte mit der Maus oder einem Finger ziehen, mit dem Mausrad, Doppeltklick (Shift+Doppeltklick verkleinert) oder Zwei-Finger-Pinch zoomen, Pfeiltasten navigieren.
 - **Hover-Vorschau**: Maus über einen Knoten zeigt sofort dessen Verbindungen und Kantentexte, ohne Klick.
-- **Routen-Autoplay**: Route wählen, dann „Route abspielen“ – die Schritte laufen automatisch mit animierten Wegkanten durch.
+- **Routen (statisch)**: Route wählen – der Laufweg wird als ruhiger, klarer Pfad hervorgehoben, die Schritte stehen klickbar im Detailpanel. Kein Autoplay, keine Animation.
 - **KPI-Schicht**: Button „KPIs einblenden“ setzt Badges auf alle Knoten mit Messgrößen.
 - **Suche**: Taste `/` springt ins Suchfeld, `Escape` schließt die Treffer; Suche filtert über Titel, Kernaussage, KPIs und Auditfragen aller Normen.
 - **Einheitliches Farb-Schema**: UI-Akzent ist normübergreifend Indigo (#4f46e5); Flügel/Zonen folgen einer festen Bedeutungs-Palette (Leitung, Planung, Unterstützung, Betrieb, Bewertung, Verbesserung, Physisch, Technologie …) in allen Ansichten inklusive Kapitelbaum.
@@ -106,7 +106,7 @@ minimal gehaltene Beispiel-Norm mit drei Kapiteln als Vorlage.
 - **Farbcodierte Verbindungen in den Landkarten**: Kantentypen (Risiko & Chancen, Ziele & Messung, Nachweise & Prüfungen, Schutz & Zugriff, Verbesserung & Menschen, Anforderungen & Verträge, Prozessfluss) haben feste Farben; die Legende unter der Werkzeugleiste erklärt sie.
 - **Interaktiver Route-Stepper**: Beim Wählen einer Route erscheint eine schwebende Leiste mit ◀ Vor / ▶ Zurück / Pause / Abspielen / ✕ Beenden und Schrittanzeige („Schritt 2 / 7: 6.1 Risiken…“) – Lernen im eigenen Tempo statt passiver Animation.
 - **HLS-Normenvergleich**: Auswahl „Vergleich mit …“ in der Werkzeugleiste markiert in Gebäude- und Cluster-Karte gemeinsame High-Level-Structure-Klauseln (grüner Rand) und normspezifische Klauseln (bernstein, gestrichelt), z. B. ISO 9001 vs. ISO/IEC 27001.
-- **Route mit Tempo & Pfad-Zuständen**: Die schwebende Route-Leiste bietet zusätzlich ein Tempo (1x / 1.5x / 2x); auf der Karte ist der zurückgelegte Pfad durchgehend, der aktuelle Schritt pulsierend hervorgehoben und kommende Schritte gestrichelt angedeutet. Manuelles Ziehen oder Zoomen pausiert das Autoplay.
+- **Zoomen & Scrollen (Zoom-Pass 2026)**: Mausrad zoomt auf den Punkt unter dem Cursor (kein Springgen mehr zum Zentrum), Plus/Minus-Buttons und Tasten +/- in der Karte, Minimap-Klick verschiebt den Ausschnitt, Overscroll-Kontainment verhindert Scroll-Verlust an Kartenrändern.
 - **Breadcrumb & Esc**: Das Detailpanel zeigt oben einen Breadcrumb (Normen-Atlas › Norm › Zone › Kapitel) mit Sprüngen zurück; die Esc-Taste beendet die laufende Route oder schließt die Kapitel-Detailansicht.
 - **Lesbarkeit auf der Karte**: Semantischer Zoom blendet Raumtitel erst im Nahbereich ein; Kantentexte haben breite unsichtbare Trefferflächen (leichtes Hover-Highlight auch dünner Linien); im KPI-Modus dimmen Hintergrundlinien; Norm-Ziffern und KPIs stehen in tabellarischen Ziffern (kein Springen der Spalten).
 - **Kollabierbarer Kapitelbaum**: Zonen im Kapitelbaum sind ein-/ausklappbar; die Zone des aktiven Kapitels öffnet automatisch.
@@ -119,11 +119,11 @@ minimal gehaltene Beispiel-Norm mit drei Kapiteln als Vorlage.
 - **Deep-Link-Konvention**: Kapitel-IDs (`kapitel-6-1` usw.) bleiben bei Inhaltsänderungen stabil; nur bei inhaltlichen Umbauten einer Norm können sich Hashes ändern – Titel und Refs dürfen sich ändern, IDs nicht.
 - **Robuste Fehlerbehandlung**: Lade- und Fehlermeldungen erscheinen als Toast im Layout statt als blockierendes `alert()`; im Norm-Netz gilt auf Touch-Geräten wie in der Gebäude-Karte die Zwei-Stufen-Tipp-Logik (erster Tipp fokussiert Beziehungen, zweiter öffnet).
 
-- **Design-Pass**: Blueprint-Raster hinter der Karte, Flügel mit Farbstreifen und farbigem Zonentitel statt Vollflächen-Balken, Toolbar in zwei Rängen (Routen/Ebenen links, Ansichts-Einstellungen rechts mit Trennlinie), einklappbare Legende, Kanten im Norm-Netz als Farbverläufe von Normfarbe zu Normfarbe, Route-Geher in der Farbe der aktuellen Zone mit Puls, nach Norm gruppierte Suchtreffer, kompakter Detailkopf (Breadcrumb statt Doppelzeile) und dunkler UI-Werkzeugton – das Norm-Indigo bleibt exklusiv für die Norm-Identität.
+- **Design-Pass**: Blueprint-Raster hinter der Karte, Flügel mit Farbstreifen und farbigem Zonentitel statt Vollflächen-Balken, Toolbar in zwei Rängen (Routen/Ebenen links, Ansichts-Einstellungen rechts mit Trennlinie), einklappbare Legende, Kanten im Norm-Netz als Farbverläufe von Normfarbe zu Normfarbe, nach Norm gruppierte Suchtreffer, kompakter Detailkopf (Breadcrumb statt Doppelzeile) und dunkler UI-Werkzeugton – das Norm-Indigo bleibt exklusiv für die Norm-Identität.
 
 - **Mobile-Pass (<= 700px)**: Norm-Tabs und Ansicht-Tabs als horizontale Scrollleisten statt Umbruch-Blöcken, Route-/Ebenen-Chips scrollbar, Ansichts-Einstellungen als eigene Zeile, Touch-Ziele mit 44 px Mindesthöhe, kompakte Karte (52 vh) – und nach dem Tippen auf einen Raum scrollt die Seite automatisch zum Detailpanel (respektiert `prefers-reduced-motion`).
 
-- **DOSIS-Theme (css/dosis.css)**: Override-Theme in der DOSIS-Consulting-Farbe (Gruen): Kopfleiste im Marken-Farbverlauf, Norm-Tabs, Suche, Chips, Buttons, Route-Leiste, Toast, Fokus-Ringe und Netz-Kacheln in Gruen-Toenen. Wer das urspruengliche Indigo-Design zurueck will, entfernt einfach den `dosis.css`-Link in der index.html.
+- **DOSIS-Theme (css/dosis.css)**: Override-Theme in der DOSIS-Consulting-Farbe (Gruen): Kopfleiste in Tuerkis (#00dbc3) mit oranger Markenlinie, aktive Elemente in Orange (#fc9300), Struktur in Teal (#009595), schwarze Schrift auf Tuerkis. Wer das urspruengliche Indigo-Design zurueck will, entfernt einfach den `dosis.css`-Link in der index.html.
 
 - **Norm-Netz mit Progressive Disclosure**: Standardmäßig ruhiges Bild – erst beim Überfahren (oder Fokussieren) einer Norm-Kachel werden deren Beziehungen scharf gestellt und beschriftet, alle anderen Linien dimmen.
 
@@ -159,11 +159,19 @@ MIT, siehe [LICENSE](LICENSE).
 - **Sitzungs-Persistenz**: Aktive Norm, Ansicht, KPI-Schalter, Ebenen-Filter, Vergleich und Karten-Zoom (je Norm) ueberleben ein Seiten-Neuladen (sessionStorage, ohne Speicher-Abort bei file://).
 - **Lesezeichen**: Kapitel lassen sich per "Merken"-Button im Detailkopf merken (localStorage); die Merkliste erscheint im leeren Detailpanel und in der Command-Palette.
 - **PWA**: manifest.webmanifest + SVG-Icon + Service Worker (sw.js) – installierbar und offline nutzbar; Registrierung nur auf https/localhost.
-- **prefers-reduced-motion in JS**: Kamera-Fluege und Zoom snapsen direkt, der Route-Geher wird ausgeblendet (CSS-Animationen waren bereits abgedeckt).
-- **Inline-SVG-Icons** statt Unicode-Zeichen (◀ ▶ ✕) in der Route-Leiste; theme-color-Meta in DOSIS-Gruen.
+- **prefers-reduced-motion in JS**: Kamera-Fluege und Zoom snapsen direkt (Routen sind ohnehin statisch).
+- **Inline-SVG-Icons**, theme-color-Meta in DOSIS-Tuerkis, **View Transitions API** fuer weiche Kapitelwechsel, **100dvh-Units** statt vh fuer mobile Viewport-Hoehen.
 - **Lighthouse CI** (.github/workflows/lighthouse.yml + lighthouserc.json): Budgets Performance >= 0.8, Accessibility/Best-Practices/SEO >= 0.9 bei jedem Push/PR.
 
 ## DOSIS-Branding (css/dosis.css + img/)
 
 - **Logo**: `img/logo-dosis.svg` (orange Kapsel auf Tuerkis, auch Favicon/PWA-Icon) und `img/wortmarke-dosis.svg` (Marke + Wortlaut) – im Kopf und Footer der Seite eingebunden.
 - **Farb-System (aus dem original DOSIS-Banner gemessen)**: Tuerkis #00dbc3 (Kopf/Flaechen), Orange #fc9300 (Marke, aktive Buttons/Chips, Detail-Akzente), Teal #009595/#006458 (Kontrast, Links, Fokus), schwarze Schrift auf Tuerkis; `--norm-farbe` wird nicht mehr per JS auf Indigo ueberschrieben – die Theme-Datei entscheidet (style.css = Indigo-Basis, dosis.css = DOSIS-Markenfarben).
+
+## Zoom-Pass 2026 (Developer-Techniken)
+
+- **Zoom auf den Cursor**: `wheel`/Doppelklick halten den Punkt unter dem Zeiger ruhig (wie Google Maps) statt zum Zentrum zu zoomen; Plus/Minus-Buttons im Karten-Overlay und Tasten +/-.
+- **Statische Routen**: animierter Geher, Puls-Laufweg, Route-Leiste und Autoplay entfernt; der Laufweg ist ein ruhiger Pfad, die Schritteliste steht klickbar im Detailpanel.
+- **View Transitions API**: Kapitelwechsel im Detailpanel weichen ueber (Progressive Enhancement, aeltere Browser springen direkt um).
+- **Moderne CSS-Techniken**: `100dvh`, `overscroll-behavior: contain`, `color-mix()`, `@supports`, Container-taugliche Design-Tokens.
+- **Service-Worker-Cache** auf v2 gestossen (Asset-Aenderungen).

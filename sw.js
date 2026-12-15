@@ -1,5 +1,5 @@
 /* Service Worker: Offline-Faehigkeit fuer den Normen-Atlas (Cache-first, Version ueber CACHE_NAME) */
-var CACHE_NAME = "normen-atlas-v1";
+var CACHE_NAME = "normen-atlas-v2";
 var KERN_DATEIEN = [
   "./", "./index.html", "./css/style.css", "./css/dosis.css", "./css/print.css",
   "./js/app.js", "./js/map.js", "./js/detail.js", "./js/cluster.js", "./js/palette.js",

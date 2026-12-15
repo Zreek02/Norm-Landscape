@@ -29,40 +29,12 @@
     } catch (e) { return null; }
   }
 
-  function routeSegmenteAktualisieren(svg) {
+  /* Routen sind statisch: gehighlighteter Laufweg, keine animierten Geher */
+  function routeSegmenteMarkieren(svg) {
     if (!svg) return;
-    var idx = App._routeIdx || 0;
     svg.querySelectorAll(".route-seg").forEach(function (seg) {
-      var i = parseInt(seg.dataset.idx, 10);
-      seg.classList.toggle("route-erledigt", i < idx);
-      seg.classList.toggle("route-aktuell", i === idx);
-      seg.classList.toggle("route-kommend", i > idx);
+      seg.classList.add("route-aktiv");
     });
-    var geher = svg.querySelectorAll(".route-geher")[0];
-    var reduzierteBewegung = App.reduzierteBewegung && App.reduzierteBewegung();
-    if (geher) geher.style.display = reduzierteBewegung ? "none" : "";
-    if (geher && !reduzierteBewegung && routeSegmente.length) {
-      var d = routeSegmente[Math.min(idx, routeSegmente.length - 1)];
-      if (d) {
-        geher.innerHTML = "";
-        var kap = (App.aktiveNorm && App.aktivesKapitel) ? App.findKapitel(App.aktiveNorm, App.aktivesKapitel) : null;
-        if (kap) {
-          var zone = (App.aktiveNorm.karte.zonen || []).filter(function (z) { return z.id === kap.zone; })[0];
-          if (zone) geher.setAttribute("fill", App.zonenStil(zone.name).farbe);
-        }
-        var puls = document.createElementNS(NS, "animate");
-        puls.setAttribute("attributeName", "r");
-        puls.setAttribute("values", "5;7.5;5");
-        puls.setAttribute("dur", "1.2s");
-        puls.setAttribute("repeatCount", "indefinite");
-        geher.appendChild(puls);
-        var motion = document.createElementNS(NS, "animateMotion");
-        motion.setAttribute("dur", "2.4s");
-        motion.setAttribute("repeatCount", "indefinite");
-        motion.setAttribute("path", d);
-        geher.appendChild(motion);
-      }
-    }
   }
 
   /* === Einheitliches, normübergreifendes Farb-Schema === */
@@ -315,7 +287,6 @@
       var kapA = kapitelText(norm, ka), kapB = kapitelText(norm, kb);
       p.classList.toggle("is-aus", !!((kapA && !ebeneSichtbar(kapA)) || (kapB && !ebeneSichtbar(kapB))));
       p.classList.toggle("is-route", !!(istRoute && route));
-      p.classList.toggle("is-route-stopp", !!(istRoute && route && App.routeLaueft));
       p.classList.toggle("is-aktiv", !!(istAktiv && !route));
       p.classList.toggle("is-dim", !!((aktivesKapitel && !istAktiv) || (route && !istRoute)));
     });
@@ -334,7 +305,7 @@
       var kapA = kapitelText(norm, ka), kapB = kapitelText(norm, kb);
       l.classList.toggle("is-aus", !!((kapA && !ebeneSichtbar(kapA)) || (kapB && !ebeneSichtbar(kapB))));
     });
-    routeSegmenteAktualisieren(svg);
+    routeSegmenteMarkieren(svg);
   }
 
   App.renderKarte = function (norm, aktivesKapitel, routeId, kpisAn) {
@@ -430,7 +401,7 @@
       var istAktiv = aktivesKapitel && (ka === aktivesKapitel || kb === aktivesKapitel);
       var istDim = (aktivesKapitel && !istAktiv) || (route && !istRoute);
 
-      if (istRoute && route) { pfad.classList.add("is-route"); if (App.routeLaueft) pfad.classList.add("is-route-stopp"); }
+      if (istRoute && route) { pfad.classList.add("is-route"); }
       if (istAktiv && !route) pfad.classList.add("is-aktiv");
       if (istDim) pfad.classList.add("is-dim");
 
@@ -519,9 +490,7 @@
         svg.appendChild(seg);
         routeSegmente.push(wegSeg.d);
       }
-      var geher = el("circle", { r: 6, class: "route-geher" });
-      svg.appendChild(geher);
-      routeSegmenteAktualisieren(svg);
+      routeSegmenteMarkieren(svg);
     }
 
     zustandAnwenden(svg, norm, aktivesKapitel, route, knotenZuKapitel);
@@ -547,6 +516,21 @@
     zoomBadge.className = "zoom-badge";
     zoomBadge.setAttribute("aria-hidden", "true");
     overlay.appendChild(zoomBadge);
+
+    var zoomKnopfReihe = document.createElement("div");
+    zoomKnopfReihe.className = "zoom-knoepfe";
+    [["+", "Hineinzoomen", 1.35], ["\u2212", "Herauszoomen", 1 / 1.35]].forEach(function (k) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "zoom-btn";
+      b.setAttribute("aria-label", k[1]);
+      b.textContent = k[0];
+      b.addEventListener("click", function () {
+        if (typeof App.zoomKarte === "function") App.zoomKarte(k[2]);
+      });
+      zoomKnopfReihe.appendChild(b);
+    });
+    overlay.appendChild(zoomKnopfReihe);
 
     minimapSvg = document.createElementNS(NS, "svg");
     minimapSvg.setAttribute("viewBox", "0 0 " + BREITE + " " + (layout.hoehe || 800));
@@ -604,12 +588,6 @@
   }
 
   function initInteraktion(box, svg, layout, kanten, knotenZuKapitel) {
-    function routePausierenBeiEingriff() {
-      if (App.routeLaueft && typeof App.routeUmschalten === "function") {
-        App.routeUmschalten();
-        if (typeof App.toast === "function") App.toast("Route pausiert \u2013 bediene die Karte frei");
-      }
-    }
     function zeige(hash) {
       svg.querySelectorAll(".kante").forEach(function (p) {
         p.classList.toggle("is-hover", !!(hash[p.dataset.kapitelA] || hash[p.dataset.kapitelB]));
@@ -650,7 +628,6 @@
     box.addEventListener("mousedown", function (ev) {
       if (ev.target.closest && ev.target.closest(".raum")) return;
       ziehen = true;
-      routePausierenBeiEingriff();
       box.classList.add("wird-gezogen");
       start = { x: ev.clientX, y: ev.clientY };
       startAnsicht = { x: ansicht.x, y: ansicht.y };
@@ -669,13 +646,12 @@
 
     box.addEventListener("wheel", function (ev) {
       ev.preventDefault();
-      routePausierenBeiEingriff();
-      zoome(ev.deltaY < 0 ? 1.15 : 1 / 1.15);
+      zoome(ev.deltaY < 0 ? 1.15 : 1 / 1.15, ev.clientX, ev.clientY);
     }, { passive: false });
 
     box.addEventListener("dblclick", function (ev) {
       if (ev.target.closest && ev.target.closest(".raum")) return;
-      zoome(ev.shiftKey ? 1 / 1.6 : 1.6);
+      zoome(ev.shiftKey ? 1 / 1.6 : 1.6, ev.clientX, ev.clientY);
     });
 
     var touchStart = null;
@@ -726,6 +702,8 @@
     box.addEventListener("keydown", function (ev) {
       var schritt = 60;
       var neu = false;
+      if (ev.key === "+" || ev.key === "=") { ev.preventDefault(); zoome(1.25); return; }
+      if (ev.key === "-" || ev.key === "_") { ev.preventDefault(); zoome(1 / 1.25); return; }
       if (ev.key === "ArrowLeft") { ansicht.x += schritt; neu = true; }
       else if (ev.key === "ArrowRight") { ansicht.x -= schritt; neu = true; }
       else if (ev.key === "ArrowUp") { ansicht.y += schritt; neu = true; }
@@ -733,16 +711,40 @@
       if (neu) { ev.preventDefault(); wendeAnsichtAn(svg, layout); }
     });
 
-    function zoome(faktor) {
+    var zoomAnker = null;
+
+    /* Zoom auf den Cursor: der Punkt unter der Maus bleibt ruhig (Standard bei Google Maps & Co.) */
+    function zoome(faktor, clientX, clientY) {
       zielF = Math.min(4, Math.max(0.6, zielF * faktor));
+      var hoehe = layout ? layout.hoehe : 800;
+      zoomAnker = null;
+      if (clientX !== undefined && svg.getBoundingClientRect) {
+        var rect = svg.getBoundingClientRect();
+        if (rect && rect.width && rect.height) {
+          zoomAnker = {
+            relX: (clientX - rect.left) / rect.width,
+            relY: (clientY - rect.top) / rect.height,
+            x: ansicht.x + ((clientX - rect.left) / rect.width) * (BREITE / ansicht.f),
+            y: ansicht.y + ((clientY - rect.top) / rect.height) * (hoehe / ansicht.f)
+          };
+        }
+      }
       if (App.reduzierteBewegung && App.reduzierteBewegung()) {
         ansicht.f = zielF;
+        if (zoomAnker) {
+          ansicht.x = zoomAnker.x - zoomAnker.relX * BREITE / ansicht.f;
+          ansicht.y = zoomAnker.y - zoomAnker.relY * hoehe / ansicht.f;
+        }
         wendeAnsichtAn(svg, layout);
         return;
       }
       if (!zoomRaf) {
         zoomRaf = requestAnimationFrame(function schritt() {
           ansicht.f += (zielF - ansicht.f) * 0.22;
+          if (zoomAnker) {
+            ansicht.x = zoomAnker.x - zoomAnker.relX * BREITE / ansicht.f;
+            ansicht.y = zoomAnker.y - zoomAnker.relY * (layout ? layout.hoehe : 800) / ansicht.f;
+          }
           if (Math.abs(zielF - ansicht.f) < 0.004) {
             ansicht.f = zielF;
             zoomRaf = null;
@@ -782,8 +784,7 @@
     vorschauKapitel = null;
     App.renderKarte(ev.detail.norm, ev.detail.kapitel ? ev.detail.kapitel.id : null,
       App.karte.route, App.karte.kpis);
-    var leiste = document.getElementById("route-leiste");
-    var routeAktiv = App.routeLaueft || (leiste && !leiste.hidden);
+    var routeAktiv = !!App.karte.route;
     if (routeAktiv && ev.detail.kapitel && letzterStand && letzterStand.layout) {
       var rr = letzterStand.layout.raumPos[ev.detail.kapitel.id];
       if (rr) App.fliegeZu(letzterStand.svg, letzterStand.layout, rr.cx, rr.cy, Math.max(ansicht.f, 1.05));
