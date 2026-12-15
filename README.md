@@ -125,6 +125,9 @@ minimal gehaltene Beispiel-Norm mit drei Kapiteln als Vorlage.
 
 - **DOSIS-Theme (css/dosis.css)**: Override-Theme in der DOSIS-Consulting-Farbe (Gruen): Kopfleiste im Marken-Farbverlauf, Norm-Tabs, Suche, Chips, Buttons, Route-Leiste, Toast, Fokus-Ringe und Netz-Kacheln in Gruen-Toenen. Wer das urspruengliche Indigo-Design zurueck will, entfernt einfach den `dosis.css`-Link in der index.html.
 
+- **Zusammenschau**: Themen, die in mehreren Normen vorkommen (Risikomanagement, Ziele & Planung, Kompetenz & Bewusstsein, Dokumentierte Information, Interne Audits, Managementbewertung, Verbesserung …), pro Thema mit allen passenden Kapiteln je Norm – inklusive Anzahl (z. B. „5 Normen · 9 Kapitel“). Ein Klick auf ein Kapitel öffnet die Gebäude-Karte der jeweiligen Norm, wählt das Kapitel aus und fliegt die Kamera dorthin.
+- **KPI-Modus sinnvoll**: Das Badge am Raum zeigt jetzt die Anzahl der KPIs (z. B. „2“) statt eines statischen Texts; der Maus-Über-Hover über dem Raum listet die konkreten Kennzahlen.
+
 - **Norm-Netz mit Progressive Disclosure**: Standardmäßig ruhiges Bild – erst beim Überfahren (oder Fokussieren) einer Norm-Kachel werden deren Beziehungen scharf gestellt und beschriftet, alle anderen Linien dimmen.
 
 - **Touch-Zwei-Stufen**: Auf Touchgeräten (pointer: coarse) hebt der erste Tipp auf einen Raum/Punkt dessen Verbindungen hervor (mit Hinweis), der zweite Tipp öffnet die Details – kein „Hover-Stein des Anstoßes“ mehr auf Tablets.

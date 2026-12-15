@@ -621,3 +621,28 @@ details.baum-zone > .baum-liste { animation: baum-auf 180ms ease-out; }
   .detail-kopf, .detail-abschnitt, .detail-gruppe-weiteres { padding-left: .9rem; padding-right: .9rem; }
   .route-leiste { left: .5rem; right: .5rem; transform: none; width: auto; }
 }
+
+/* === Zusammenschau: Themen ueber alle Normen === */
+.schnitt-container { padding: 1.2rem 1.4rem 2rem; max-width: 60rem; }
+.schnitt-kopf h2 { margin: 0 0 .3rem; font-size: 1.25rem; }
+.schnitt-kopf p { margin: 0 0 1.2rem; color: var(--farbe-mild); font-size: .9rem; }
+.schnitt-thema {
+  border: 1px solid #e2e8f0; background: #ffffff;
+  padding: .8rem 1rem .9rem; margin-bottom: .9rem;
+}
+.schnitt-thema h3 { margin: 0; font-size: 1.02rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: .6rem; }
+.schnitt-zaehler { font-size: .72rem; font-weight: 600; color: var(--farbe-mild); letter-spacing: .03em; }
+.schnitt-beschreibung { margin: .25rem 0 .6rem; color: #475569; font-size: .86rem; }
+.schnitt-norm-zeile { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; margin-bottom: .4rem; }
+.schnitt-norm-name {
+  border-left: 4px solid #4f46e5; padding-left: .45rem;
+  font-size: .78rem; font-weight: 700; color: #0f172a; min-width: 8.5rem;
+}
+.schnitt-kapitel {
+  background: #f8fafc; border: 1px solid #e2e8f0; cursor: pointer;
+  padding: .35rem .6rem; font: inherit; font-size: .8rem; color: #334155;
+  transition: border-color var(--transition), background var(--transition);
+  text-align: left;
+}
+.schnitt-kapitel:hover { border-color: var(--farbe-akzent); background: #eef2ff; }
+.schnitt-ref { font-weight: 800; margin-right: .35rem; color: var(--farbe-akzent); }

@@ -106,7 +106,7 @@ var ids = {};
 ["suche", "suche-treffer", "kpi-btn", "route-autoplay", "route-prev", "route-next", "route-toggle",
  "route-close", "route-tempo", "route-status", "route-leiste", "vergleich-select", "build-stand",
  "norm-tabs", "karten-legende", "map-steuerung", "routen-chips", "karte-container", "cluster-container",
- "cluster-canvas", "netz-container", "baum-container", "detail", "toast", "ansicht-reset", "pane", "norm-einleitung", "ebenen-chips"
+ "cluster-canvas", "netz-container", "baum-container", "schnitt-container", "detail", "toast", "ansicht-reset", "pane", "norm-einleitung", "ebenen-chips"
 ].forEach(function (id) { ids[id] = new Element("div"); });
 ids["cluster-canvas"] = new Element("canvas");
 ids["cluster-canvas"].clientWidth = 1000; ids["cluster-canvas"].clientHeight = 600;
@@ -222,7 +222,7 @@ function assert(cond, msg) { if (!cond) { FEHLER.push("ASSERT: " + msg); console
 
   assert(App.normen && Object.keys(App.normen).length === 5, "5 Normen geladen");
   assert(App.aktiveNorm, "aktive Norm gesetzt");
-  assert(App.VERSION && App.VERSION.indexOf("Mobile-Fix") !== -1, "VERSION aktualisiert: " + (App.VERSION || ""));
+  assert(App.VERSION && App.VERSION.indexOf("Zusammenschau") !== -1, "VERSION aktualisiert: " + (App.VERSION || ""));
 
   /* Kapitelbaum: details-Elemente */
   var zonen = querySelectorAll("baum-zone");
@@ -365,6 +365,31 @@ function assert(cond, msg) { if (!cond) { FEHLER.push("ASSERT: " + msg); console
   assert(!App.aktivesKapitel, "Reset hebt Kapitel-Auswahl auf");
   assert(!App.suchFilter, "Reset leert den Suchfilter");
   assert(App.karte.ebene === "alles", "Reset stellt Ebene auf Gesamt");
+
+  /* === Phase 13: Zusammenschau + KPI-Badge === */
+  App.ansichtWechseln("schnitt");
+  await warte(20);
+  var themen = querySelectorAll("schnitt-thema");
+  assert(themen.length >= 8, "Zusammenschau: " + themen.length + " Themen gerendert");
+  var schnittBtns = querySelectorAll("schnitt-kapitel");
+  assert(schnittBtns.length > 40, "Zusammenschau: " + schnittBtns.length + " Kapitel-Buttons");
+  var risiko = querySelectorAll("schnitt-beschreibung");
+  assert(risiko.some(function (d) { return d.textContent.indexOf("Risiken und Chancen") !== -1; }), "Zusammenschau: Risikomanagement-Thema vorhanden");
+
+  /* Klick springt in die Norm und waehlt das Kapitel */
+  var ersterSchnitt = schnittBtns[0];
+  var normDavor = App.aktiveNorm.id;
+  ersterSchnitt.dispatchEvent({ type: "click", target: ersterSchnitt });
+  await warte(30);
+  assert(App.ansicht === "karte", "Zusammenschau-Klick wechselt zur Gebäude-Karte");
+  assert(!!App.aktivesKapitel, "Zusammenschau-Klick wählt ein Kapitel aus");
+
+  /* KPI-Modus: Badge zeigt Anzahl statt Text */
+  App.kpisAn(true);
+  await warte(20);
+  var badge = querySelectorAll("kpi-badge");
+  assert(badge.length > 0, "KPI-Modus: " + badge.length + " Badges sichtbar");
+  assert(badge.every(function (b) { return /^\d+$/.test(b.textContent); }), "KPI-Badge zeigt Zahlen");
 
   console.log("\n" + (FEHLER.length ? "FEHLER:\n" + FEHLER.join("\n---\n") : "SIMULATION OK"));
   process.exit(FEHLER.length ? 1 : 0);

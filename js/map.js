@@ -445,8 +445,11 @@
         raum.appendChild(el("text", { x: r.x + r.w - 16, y: r.y + 15, class: "routen-nummer" }, String(routeNummer[k.id])));
       }
       if (kpisAn && k.kpis && k.kpis.length) {
-        raum.appendChild(el("rect", { x: r.x + r.w - 40, y: r.y + 4, width: 30, height: 14, class: "kpi-badge-bg" }));
-        raum.appendChild(el("text", { x: r.x + r.w - 25, y: r.y + 12, class: "kpi-badge" }, "KPI"));
+        raum.appendChild(el("rect", { x: r.x + r.w - 34, y: r.y + 4, width: 28, height: 14, class: "kpi-badge-bg" }));
+        raum.appendChild(el("text", { x: r.x + r.w - 20, y: r.y + 15, class: "kpi-badge" }, String(k.kpis.length)));
+        var tipp = el("title");
+        tipp.textContent = "KPIs (" + k.ref + "): " + k.kpis.join(" | ");
+        raum.appendChild(tipp);
       }
 
       function oeffnen() {
