@@ -1,20 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" role="img" aria-label="DOSIS Consulting">
-  <defs>
-    <linearGradient id="wortmarke-bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#166534"/>
-      <stop offset="1" stop-color="#14532d"/>
-    </linearGradient>
-  </defs>
-  <rect x="10" y="10" width="180" height="180" rx="40" fill="url(#wortmarke-bg)"/>
-  <g stroke="#bbf7d0" stroke-width="9" stroke-linecap="round" fill="none" opacity="0.55">
-    <path d="M44 55v22a34 34 0 0 0 34 34"/>
-    <path d="M104 38h22a34 34 0 0 1 34 34"/>
-    <path d="M116 148l-22-11"/>
+  <rect x="10" y="10" width="180" height="180" rx="40" fill="#00dbc3"/>
+  <g transform="rotate(18 100 100)">
+    <rect x="37" y="69" width="106" height="42" rx="21" fill="#fc9300"/>
+    <path d="M90 69 v42" stroke="#00dbc3" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="62" cy="90" r="6" fill="#00dbc3" opacity="0.55"/>
+    <circle cx="118" cy="90" r="6" fill="#00dbc3" opacity="0.55"/>
   </g>
-  <path d="M100 60c-18 21-28 35-28 49a28 28 0 0 0 56 0c0-14-10-28-28-49z" fill="#ffffff"/>
-  <path d="M100 88c-8 11-13 19-13 26a13 13 0 0 0 26 0c0-7-5-15-13-26z" fill="#bbf7d0"/>
   <g font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-weight="800">
-    <text x="215" y="105" font-size="72" fill="#14532d" letter-spacing="2">DOSIS</text>
-    <text x="217" y="145" font-size="28" fill="#15803d" letter-spacing="8">CONSULTING</text>
+    <text x="215" y="102" font-size="74" fill="#000000" letter-spacing="2">DOSIS</text>
+    <text x="218" y="142" font-size="26" fill="#009595" letter-spacing="9">CONSULTING</text>
   </g>
 </svg>

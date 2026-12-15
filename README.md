@@ -165,5 +165,5 @@ MIT, siehe [LICENSE](LICENSE).
 
 ## DOSIS-Branding (css/dosis.css + img/)
 
-- **Logo**: `img/logo-dosis.svg` (Marke mit Dosensymbol, auch Favicon/PWA-Icon) und `img/wortmarke-dosis.svg` (Marke + Wortlaut) – im Kopf und Footer der Seite eingebunden.
-- **Farb-System**: drei Gruen-Stufen (#0f3d22/#14532d dunkel, #15803d primaer, #bbf7d0/#d9f2e2 hell) plus Bernstein-Akzent; `--norm-farbe` wird nicht mehr per JS auf Indigo ueberschrieben – die Theme-Datei entscheidet (style.css = Indigo-Basis, dosis.css = DOSIS-Gruen).
+- **Logo**: `img/logo-dosis.svg` (orange Kapsel auf Tuerkis, auch Favicon/PWA-Icon) und `img/wortmarke-dosis.svg` (Marke + Wortlaut) – im Kopf und Footer der Seite eingebunden.
+- **Farb-System (aus dem original DOSIS-Banner gemessen)**: Tuerkis #00dbc3 (Kopf/Flaechen), Orange #fc9300 (Marke, aktive Buttons/Chips, Detail-Akzente), Teal #009595/#006458 (Kontrast, Links, Fokus), schwarze Schrift auf Tuerkis; `--norm-farbe` wird nicht mehr per JS auf Indigo ueberschrieben – die Theme-Datei entscheidet (style.css = Indigo-Basis, dosis.css = DOSIS-Markenfarben).
