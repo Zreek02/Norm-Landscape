@@ -1,0 +1,234 @@
+{
+  "id": "iso27018",
+  "name": "ISO/IEC 27018",
+  "fassung": "2014 – Schutz personenbezogener Daten in öffentlichen Clouds (Praxiskodex, ergänzt ISO/IEC 27002)",
+  "farbe": "#be185d",
+  "einleitung": "ISO/IEC 27018 ist der Praxiskodex für Anbieter öffentlicher Clouds, die personenbezogene Daten (PII) verarbeiten: Sie ergänzt ISO/IEC 27002 um kontrollen zum Datenschutz, insbesondere zur Transparenz gegenüber der betroffenen Person und zur Einwilligung. Kunden können die Einhaltung vom Anbieter verlangen; Anbieter weisen sie per Zertifizierung nach. (Basierend auf der 27002:2013-Struktur; ergänzt ISO/IEC 27701 als Cloud-spezifische Ausprägung.)",
+  "kapitel": [
+    {
+      "id": "kapitel-4",
+      "ref": "4",
+      "titel": "Ziel, Struktur & Datenschutz-Grundsätze für Cloud",
+      "zone": "C",
+      "kernaussage": "Der Kodex richtet sich an Cloud-Anbieter, die als Auftragsverarbeiter auftreten. Grundannahmen: Der Anbieter verarbeitet PII nur gemäß Weisung des Kunden; Betroffene sind zu informieren; die Nutzung der Daten für Werbung/Marketing durch den Anbieter ist ohne ausdrückliche Einwilligung unzulässig. Er ergänzt 27002 um Datenschutz-Kategorien (Consent, Zweckbindung, Transparenz).",
+      "anforderungen": [
+        "Rolle als Auftragsverarbeiter klar definieren",
+        "Zweckbindung und Einwilligungsgrundsätze umsetzen",
+        "Transparenz gegenüber Betroffenen sicherstellen"
+      ],
+      "umsetzung": [
+        "Auftragsverarbeitungsvertrag (AVV) mit Weisungsregelung",
+        "Verzeichnis der Verarbeitungstätigkeiten je Dienst",
+        "öffentliche Datenschutzerklärung mit Cloud-Details"
+      ],
+      "nachweise": [
+        "AVV",
+        "Verarbeitungsverzeichnis"
+      ],
+      "auditfragen": [
+        "Verarbeiten Sie personenbezogene Daten ohne Weisung?",
+        "Wie informieren Sie Betroffene über die Cloud-Nutzung?"
+      ],
+      "kpis": [
+        "100 % der Verarbeitungen zweckgebunden dokumentiert"
+      ],
+      "fehler": [
+        "Eigennutzung von Kundendaten (Marketing)",
+        "unklare Rollen (Verantwortlicher vs. Auftragsverarbeiter)"
+      ]
+    },
+    {
+      "id": "kapitel-5-7",
+      "ref": "5–7",
+      "titel": "Richtlinien, Organisation & Personal",
+      "zone": "C",
+      "kernaussage": "Datenschutz ist in Sicherheitsrichtlinien zu verankern (5); die Organisation muss Datenschutzrollen und Verantwortlichkeiten festlegen (6.1); Mitarbeiter sind vor, während und nach der Beschäftigung zu verpflichten (7) – inkl. Vertraulichkeit und Sensibilisierung für PII.",
+      "anforderungen": [
+        "Datenschutz in Richtlinien verankern",
+        "Datenschutzverantwortlichkeiten festlegen",
+        "Personal verpflichten und schulen"
+      ],
+      "umsetzung": [
+        "Datenschutz-Abschnitt je Richtlinie",
+        "Rollenmatrix (DSB, Prozesseigner, Technik)",
+        "Vertraulichkeitserklärungen und PII-Schulungen"
+      ],
+      "nachweise": [
+        "Richtlinien mit Datenschutz-Abschnitt",
+        "Schulungsnachweise"
+      ],
+      "auditfragen": [
+        "Wer ist für Datenschutz in Ihrem Cloud-Betrieb verantwortlich?",
+        "Wie schulen Sie Mitarbeiter im Umgang mit PII?"
+      ],
+      "kpis": [
+        "Schulungsquote Datenschutz 100 %"
+      ],
+      "fehler": [
+        "Datenschutz allein beim DSB abgestellt",
+        "Vertraulichkeit nur auf dem Papier"
+      ]
+    },
+    {
+      "id": "kapitel-8-10",
+      "ref": "8–10",
+      "titel": "Datenbestände, Zugriffe & Kryptografie",
+      "zone": "D",
+      "kernaussage": "PII ist als eigenes Asset zu inventarisieren und zu klassifizieren (8); Zugriffe sind strikt auf das nötige Maß zu begrenzen, mit besonderen Kontrollen für den Cloud-Betrieb (9); Kryptografie schützt PII at rest und in transit – inklusive der Frage, wer Schlüssel hält (10).",
+      "anforderungen": [
+        "PII-Bestände inventarisieren und klassifizieren",
+        "Zugriffe minimal, protokolliert, geprüft",
+        "Verschlüsselung mit geregelter Schlüsselverwaltung"
+      ],
+      "umsetzung": [
+        "PII-Inventar je Dienst und Datenkategorie",
+        "Rollen- und Rechtematrix mit periodischem Review",
+        "Standardverschlüsselung, Schlüsselhaltung dokumentiert"
+      ],
+      "nachweise": [
+        "PII-Inventar",
+        "Rechte-Reviews, Verschlüsselungskonzept"
+      ],
+      "auditfragen": [
+        "Wo speichern Sie welche personenbezogenen Daten?",
+        "Wer kann auf PII zugreifen und wie wird das geprüft?"
+      ],
+      "kpis": [
+        "Rechte-Review vierteljährlich, 100 % der PII-Zugriffe protokolliert"
+      ],
+      "fehler": [
+        "überhöhte Zugriffe (Alle können alles)",
+        "Schlüssel beim unbekannten Dritten"
+      ]
+    },
+    {
+      "id": "kapitel-12",
+      "ref": "12",
+      "titel": "Betriebssicherheit & Datenqualität",
+      "zone": "T",
+      "kernaussage": "Der Betrieb schützt PII über Verfahren, Malware-Schutz, Backups, Protokollierung und Schwachstellenmanagement (12) – ergänzt um die Forderung: PII nicht zur Betriebs-/Wartungsstatistik verwenden. Backup- und Löschfristen folgen den Vorgaben des Kunden bzw. der Aufbewahrungspflichten.",
+      "anforderungen": [
+        "Betriebsverfahren zum Schutz von PII etablieren",
+        "PII nicht für Eigenzwecke nutzen",
+        "Backups und Löschungen nach Vorgabe steuern"
+      ],
+      "umsetzung": [
+        "Lösch- und Aufbewahrungsregeln je Datenkategorie",
+        "getrennte Testdaten (kein produktives PII im Test)",
+        "Protokollierung des PII-Zugriffs"
+      ],
+      "nachweise": [
+        "Betriebsverfahren, Löschprotokolle",
+        "Protokolle der PII-Zugriffe"
+      ],
+      "auditfragen": [
+        "Wie lange bewahren Sie PII auf und wem gehört die Entscheidung?",
+        "Nutzen Sie produktive Daten für Statistiken?"
+      ],
+      "kpis": [
+        "Löschungen fristgerecht 100 %"
+      ],
+      "fehler": [
+        "PII in Testsystemen",
+        "Aufbewahrung ohne Löschkonzept"
+      ]
+    },
+    {
+      "id": "kapitel-14-16",
+      "ref": "14–16",
+      "titel": "Rückgabe, Mitteilung & Vorfälle mit PII",
+      "zone": "K",
+      "kernaussage": "Systemerwerb und Entwicklung berücksichtigen PII (14); Datenverarbeitung mit Dritten ist geregelt (15); Vorfälle mit PII-Bezug (z. B. Verlust) sind zu melden und zu dokumentieren (16): Der Anbieter informiert den Kunden, damit dieser seine Meldepflichten (z. B. DSGVO 72 h) erfüllen kann.",
+      "anforderungen": [
+        "Datenschutzanforderungen in Entwicklung/Erwerb",
+        "Unterauftragsverarbeiter regeln",
+        "PII-Vorfälle melden und zusammenwirken"
+      ],
+      "umsetzung": [
+        "Privacy-by-Design-Checkliste je Projekt",
+        "Liste der Subunternehmer mit AVV-Kette",
+        "Meldeprozess mit Fristen und Übung"
+      ],
+      "nachweise": [
+        "Subunternehmerliste und AVVs",
+        "Melde- und Vorfallprotokolle"
+      ],
+      "auditfragen": [
+        "Wie schnell erfahren Sie als Kunde von einem PII-Vorfall beim Anbieter?",
+        "Wer sind Ihre Subunternehmer und wie sind sie gebunden?"
+      ],
+      "kpis": [
+        "Meldung an Kunden < 24 h nach Feststellung"
+      ],
+      "fehler": [
+        "unbekannte Subunternehmer",
+        "Verspätete Meldung gefährdet 72-h-Frist der Kunden"
+      ]
+    },
+    {
+      "id": "kapitel-18",
+      "ref": "17–18",
+      "titel": "Kontinuität & Datenschutz-Compliance",
+      "zone": "K",
+      "kernaussage": "Die Betriebskontinuität sichert auch die PII (17): Recovery mit intakten Schutzmaßnahmen. Compliance (18): Einhaltung gesetzlicher, vertraglicher und regulatorischer Datenschutzanforderungen laufend prüfen – idealerweise per unabhängiger Zertifizierung, die Kunden als Nachweis dienen kann.",
+      "anforderungen": [
+        "Kontinuitätspläne inkl. PII-Schutz",
+        "Rechtsregister Datenschutz führen",
+        "unabhängige Nachweise erbringen"
+      ],
+      "umsetzung": [
+        "Recovery-Test inkl. Zugriffs-/Protokollfunktion",
+        "Rechtsregister (DSGVO, nationale Gesetze, Verträge)",
+        "Zertifizierung/Überwachungsaudits"
+      ],
+      "nachweise": [
+        "Recovery-Testprotokolle",
+        "Compliance-/Zertifizierungsnachweise"
+      ],
+      "auditfragen": [
+        "Wie bleibt Datenschutz im Notbetrieb gewährleistet?",
+        "Wann fand die letzte Datenschutz-Compliance-Prüfung statt?"
+      ],
+      "kpis": [
+        "Compliance-Review jährlich"
+      ],
+      "fehler": [
+        "Notbetrieb ohne Datenschutzkontrollen",
+        "Compliance nur behauptet, nie nachgewiesen"
+      ]
+    }
+  ],
+  "karte": {
+    "zonen": [
+      { "id": "C", "name": "Kodex & Organisation (Kap. 4–7)", "farbe": "#be185d", "fuellung": "#fce7f3", "rect": [20, 20, 460, 260] },
+      { "id": "D", "name": "Daten & Zugriffe (Kap. 8–10)", "farbe": "#0e7490", "fuellung": "#cffafe", "rect": [20, 300, 460, 260] },
+      { "id": "T", "name": "Technischer Betrieb (Kap. 12)", "farbe": "#4d7c0f", "fuellung": "#ecfccb", "rect": [500, 20, 480, 200] },
+      { "id": "K", "name": "Vorfälle, Kontinuität & Compliance (Kap. 14–18)", "farbe": "#9d174d", "fuellung": "#fce7f3", "rect": [500, 240, 480, 320] }
+    ],
+    "knoten": [
+      { "id": "kodex", "kapitelId": "kapitel-4", "zone": "C" },
+      { "id": "organisation", "kapitelId": "kapitel-5-7", "zone": "C" },
+      { "id": "daten", "kapitelId": "kapitel-8-10", "zone": "D" },
+      { "id": "betrieb", "kapitelId": "kapitel-12", "zone": "T" },
+      { "id": "vorfälle", "kapitelId": "kapitel-14-16", "zone": "K" },
+      { "id": "compliance", "kapitelId": "kapitel-18", "zone": "K" }
+    ],
+    "kanten": [
+      { "von": "kodex", "zu": "organisation", "label": "Der Kodex fordert verankerte Datenschutzrollen" },
+      { "von": "organisation", "zu": "daten", "label": "Rollen legen den Umgang mit PII fest" },
+      { "von": "daten", "zu": "betrieb", "label": "Klassifizierung bestimmt den betrieblichen Schutz" },
+      { "von": "betrieb", "zu": "vorfälle", "label": "PII-bezogene Ereignisse laufen ins Vorfallmanagement" },
+      { "von": "vorfälle", "zu": "compliance", "label": "Vorfälle prüfen und speisen die Compliance-Überwachung" },
+      { "von": "compliance", "zu": "kodex", "label": "Compliance-Erkenntnisse verbessern den Kodex (KVP)" }
+    ],
+    "routen": [
+      {
+        "id": "pii",
+        "name": "PII-Schutz-Reise",
+        "beschreibung": "Vom Kodex über Organisation und Daten zum Betrieb und Ernstfall.",
+        "knoten": ["kodex", "organisation", "daten", "betrieb", "vorfälle"],
+        "paare": [["kodex","organisation"],["organisation","daten"],["daten","betrieb"],["betrieb","vorfälle"]]
+      }
+    ]
+  }
+}

@@ -1,0 +1,304 @@
+{
+  "id": "iso27031",
+  "name": "ISO/IEC 27031",
+  "fassung": "2011 – Leitlinien zur ICT-Bereitschaft für Betriebskontinuität (IRBC)",
+  "farbe": "#7c2d12",
+  "einleitung": "ISO/IEC 27031 übersetzt Betriebskontinuität auf die ICT-Ebene (ICT Readiness for Business Continuity, IRBC): Wie stellt die Organisation sicher, dass kritische IT-Services die Verfügbarkeitsanforderungen des BCM erfüllen? Sie ist ein Leitfaden (nicht zertifizierbar) und die konkrete Umsetzungshilfe zu ISO 22301 (8.2–8.4) und ISO/IEC 27001 Kontrolle A.5.30.",
+  "kapitel": [
+    {
+      "id": "kapitel-5-1",
+      "ref": "5.1–5.3",
+      "titel": "Rolle, Prinzipien & Elemente von IRBC",
+      "zone": "R",
+      "kernaussage": "IRBC ist der Teil des BCM, der die Bereitschaft der ICT sicherstellt. Prinzipien: Fokus auf kritische Services, Ausrichtung an Geschäftsanforderungen, ganzheitlicher Lebenszyklus. Elemente sind Strategie, Umsetzung, Überprüfung und Verbesserung der ICT-Bereitschaft.",
+      "anforderungen": [
+        "IRBC als Teil des BCM positionieren",
+        "kritische Services und Prioritäten kennen",
+        "Lebenszyklus (PDCA) anwenden"
+      ],
+      "umsetzung": [
+        "IRBC-Mandat durch die Leitung beschließen (5.7)",
+        "Verantwortliche für ICT-Kontinuität benennen",
+        "Abgrenzung zu ITSM und BCM dokumentieren"
+      ],
+      "nachweise": [
+        "IRBC-Mandat",
+        "Rollenbeschreibung ICT-Kontinuität"
+      ],
+      "auditfragen": [
+        "Wie ist IRBC in Ihrem BCM verankert?",
+        "Wer verantwortet die ICT-Bereitschaft?"
+      ],
+      "kpis": [
+        "IRBC-Mandat vorhanden und aktuell"
+      ],
+      "fehler": [
+        "IT-Notfallplan isoliert vom BCM",
+        "kein benannter Verantwortlicher"
+      ]
+    },
+    {
+      "id": "kapitel-6-3",
+      "ref": "6.3",
+      "titel": "Anforderungen definieren: kritische ICT-Services & Lücken",
+      "zone": "P",
+      "kernaussage": "Aus der Business Impact Analyse (ISO 22301, 8.2.2) sind die kritischen ICT-Services abzuleiten: je Service RTO, RPO und Priorität. Anschließend ist die Lücke zwischen aktueller ICT-Bereitschaft und den Anforderungen zu bestimmen – das ist der Steuerungshebel für Investitionen.",
+      "anforderungen": [
+        "kritische ICT-Services aus dem BIA ableiten",
+        "RTO/RPO je Service festlegen",
+        "Gap-Analyse zwischen Ist und Anforderung durchführen"
+      ],
+      "umsetzung": [
+        "Servicekatalog mit RTO/RPO und Business-Priorität",
+        "Abhängigkeitsanalyse (Anwendungen, Infrastruktur, Lieferanten)",
+        "Lückenbericht mit Maßnahmen und Kosten"
+      ],
+      "nachweise": [
+        "ICT-Servicekatalog mit RTO/RPO",
+        "Gap-Analyse-Bericht"
+      ],
+      "auditfragen": [
+        "Welcher Service muss zuerst wiederkommen – und woher wissen Sie das?",
+        "Welche Lücke ist aktuell am größten?"
+      ],
+      "kpis": [
+        "100 % der kritischen Services mit RTO/RPO"
+      ],
+      "fehler": [
+        "RTOs ohne Herleitung aus dem BIA",
+        "Lücken bekannt, aber nicht priorisiert"
+      ]
+    },
+    {
+      "id": "kapitel-6-4",
+      "ref": "6.4–6.5",
+      "titel": "IRBC-Strategieoptionen & Freigabe",
+      "zone": "P",
+      "kernaussage": "Strategieoptionen reichen von akzeptieren, mitigieren (Resilienz erhöhen) bis transferieren (Auslagerung/Cloud). Die Auswahl folgt Kosten, Nutzen und Risikoappetit; das Ergebnis ist von der Leitung freizugeben (Sign-off) und in die BC-Strategie zu integrieren.",
+      "anforderungen": [
+        "Optionen bewerten und auswählen",
+        "Kosten-Nutzen und Risikoappetit berücksichtigen",
+        "Leitungsfreigabe dokumentieren"
+      ],
+      "umsetzung": [
+        "Optionenpapier je kritischem Service",
+        "Redundanz-/Failover-Konzepte bewerten",
+        "Freigabe-Protokoll der Leitung"
+      ],
+      "nachweise": [
+        "Strategiepapier",
+        "Sign-off-Protokoll"
+      ],
+      "auditfragen": [
+        "Warum diese Strategie für diesen Service?",
+        "Wer hat die Strategie freigegeben?"
+      ],
+      "kpis": [
+        "100 % kritischen Services mit freigegebener Strategie"
+      ],
+      "fehler": [
+        "Strategie ohne Kostenbetrachtung",
+        "kein dokumentierter Sign-off"
+      ]
+    },
+    {
+      "id": "kapitel-6-7",
+      "ref": "6.6–6.7",
+      "titel": "Resilienz steigern & Leistungskriterien",
+      "zone": "P",
+      "kernaussage": "Resilienz bedeutet, Störungen abzufedern bevor sie zum Ausfall werden: Härtung, Redundanz, Elastizität. Leistungskriterien machen die ICT-Bereitschaft messbar (z. B. maximale Wiederanlaufzeit, Wiederherstellungszuverlässigkeit) und sind für Übungen und Audits heranzuziehen.",
+      "anforderungen": [
+        "Resilienzmaßnahmen planen und umsetzen",
+        "Leistungskriterien je Service definieren",
+        "Kriterien in Übungen und Audits nutzen"
+      ],
+      "umsetzung": [
+        "Hochverfügbarkeits-Architekturen für Top-Services",
+        "Kriterienkatalog mit Soll-Werten",
+        "Messverfahren je Kriterium festlegen"
+      ],
+      "nachweise": [
+        "Resilienz-Konzepte",
+        "Kriterienkatalog mit Messergebnissen"
+      ],
+      "auditfragen": [
+        "Woran messen Sie die ICT-Bereitschaft?",
+        "Welche Resilienzmaßnahme war zuletzt wirksam?"
+      ],
+      "kpis": [
+        "Soll-Werte für 100 % der kritischen Services definiert"
+      ],
+      "fehler": [
+        "Kriterien ohne Messung",
+        "Redundanz nur auf dem Papier"
+      ]
+    },
+    {
+      "id": "kapitel-7-2",
+      "ref": "7.2",
+      "titel": "Umsetzung: Menschen, Einrichtungen, Technologie, Daten, Prozesse, Lieferanten",
+      "zone": "U",
+      "kernaussage": "Die Strategie wird über sechs Elemente umgesetzt: Awareness/Skills (7.2.1), Einrichtungen (7.2.2), Technologie (7.2.3), Daten (7.2.4), Prozesse (7.2.5) und Lieferanten (7.2.6). Die Wiederanlaufkonzepte sind je Element zu gestalten und im Vorfallmanagement zu verankern (7.3).",
+      "anforderungen": [
+        "je Element Wiederanlaufmaßnahmen definieren",
+        "Incident Response mit IRBC verzahnen",
+        "Lieferanten in die Umsetzung einbinden"
+      ],
+      "umsetzung": [
+        "Ersatzarbeitsplätze und Notfallkommunikation vorhalten",
+        "Backup-/Restore-Runbooks je Service",
+        "SLA und Mitwirkungspflichten in Lieferantenverträgen"
+      ],
+      "nachweise": [
+        "Runbooks",
+        "Lieferanten-SLA mit Continuity-Klauseln"
+      ],
+      "auditfragen": [
+        "Wo stehen Ihre Wiederanlauf-Runbooks?",
+        "Welche Verpflichtungen haben Lieferanten im Ernstfall?"
+      ],
+      "kpis": [
+        "Runbooks für 100 % der kritischen Services"
+      ],
+      "fehler": [
+        "Wiederanlauf nur technisch gedacht (Menschen vergessen)",
+        "Cloud ohne vertragliche Ausfallunterstützung"
+      ]
+    },
+    {
+      "id": "kapitel-7-4",
+      "ref": "7.4",
+      "titel": "IRBC-Pläne & Dokumente",
+      "zone": "U",
+      "kernaussage": "Die IRBC-Pläne (inkl. ICT Response and Recovery Plan) dokumentieren Auslösekriterien, Eskalation, Verantwortliche, Maßnahmen und Kommunikationswege. Pläne müssen im Störfall verfügbar sein (auch offline) und kontrolliert versioniert werden (7.6).",
+      "anforderungen": [
+        "Planstruktur mit Auslösekriterien und Eskalation",
+        "Verfügbarkeit im Störfall sicherstellen",
+        "Dokumentenkontrolle und Datensicherung der Pläne"
+      ],
+      "umsetzung": [
+        "Notfallhandbuch ICT mit Checklisten je Szenario",
+        "Offline-Kopien und Druckversion",
+        "Versionskontrolle mit Prüffristen"
+      ],
+      "nachweise": [
+        "IRBC-Pläne",
+        "Dokumentenlenkungsnachweise"
+      ],
+      "auditfragen": [
+        "Was ist der erste Schritt beim Ausfall des Kernsystems?",
+        "Wie stellen Sie die Aktualität der Pläne sicher?"
+      ],
+      "kpis": [
+        "Pläne jährlich geprüft"
+      ],
+      "fehler": [
+        "Pläne nur im ausfallenden Netz erreichbar",
+        "veraltete Telefonlisten"
+      ]
+    },
+    {
+      "id": "kapitel-7-5",
+      "ref": "7.5",
+      "titel": "Awareness, Kompetenz & Training",
+      "zone": "U",
+      "kernaussage": "Alle Beteiligten müssen ihre Rollen im Ernstfall kennen: regelmäßige Trainings und Einweisungen für Einsatzteams, Fachbereiche und Lieferanten. Der Transfer von Wissen (Vertretungen, Dokumentation) ist Teil der Kompetenzsicherung.",
+      "anforderungen": [
+        "Trainingsprogramm für alle IRBC-Rollen",
+        "Vertretungen und Wissenssicherung",
+        "Wirksamkeit der Trainings prüfen"
+      ],
+      "umsetzung": [
+        "Jahres-Trainingsplan mit Szenarien",
+        "Paarprinzip und Vertretungsregelung",
+        "Erfolgskontrolle über Übungen"
+      ],
+      "nachweise": [
+        "Trainingsnachweise",
+        "Vertretungsplan"
+      ],
+      "auditfragen": [
+        "Wann war das letzte Recovery-Training?",
+        "Wer vertritt den Einsatzleiter?"
+      ],
+      "kpis": [
+        "100 % der IRBC-Rollen jährlich trainiert"
+      ],
+      "fehler": [
+        "Training nur für die IT-Abteilung",
+        "Wissen bei Einzelpersonen"
+      ]
+    },
+    {
+      "id": "kapitel-8",
+      "ref": "8",
+      "titel": "Überwachen, Üben & Wiederherstellen",
+      "zone": "W",
+      "kernaussage": "Die IRBC-Fähigkeit ist regelmäßig zu überprüfen: Übungen mit steigendem Realismus (Tabletop bis Live-Failover), Verfahrenstests und Bewertungen (9.1.2 der 22301). Erkenntnisse fließen zurück in Strategie, Pläne und Training; Wiederherstellung ist zu dokumentieren und zu validieren.",
+      "anforderungen": [
+        "regelmäßige Übungen und Tests",
+        "Ergebnisse auswerten und Maßnahmen ableiten",
+        "Wiederanlauf validieren und dokumentieren"
+      ],
+      "umsetzung": [
+        "Jahresübungsplan (mind. 1 Live-Test kritischer Services)",
+        "Nachbesprechung mit Maßnahmenliste",
+        "Validierungsbericht je Übung"
+      ],
+      "nachweise": [
+        "Übungsberichte",
+        "Maßnahmenlisten mit Status"
+      ],
+      "auditfragen": [
+        "Wann lief der letzte echte Failover und was ging schief?",
+        "Was haben Sie danach geändert?"
+      ],
+      "kpis": [
+        "mind. 1 Übung je Halbjahr",
+        "100 % der Übungserkenntnisse mit Maßnahme"
+      ],
+      "fehler": [
+        "nur Tabletop, nie echter Wiederanlauf",
+        "Übungsberichte ohne Konsequenzen"
+      ]
+    }
+  ],
+  "karte": {
+    "zonen": [
+      { "id": "R", "name": "Rolle & Prinzipien (Kap. 5)", "farbe": "#7c2d12", "fuellung": "#fef3c7", "rect": [20, 20, 460, 160] },
+      { "id": "P", "name": "Planung & Strategie (Kap. 6)", "farbe": "#0f766e", "fuellung": "#ccfbf1", "rect": [20, 200, 460, 280] },
+      { "id": "U", "name": "Umsetzung (Kap. 7)", "farbe": "#b45309", "fuellung": "#fef3c7", "rect": [500, 20, 480, 300] },
+      { "id": "W", "name": "Überprüfung & Übung (Kap. 8)", "farbe": "#4d7c0f", "fuellung": "#ecfccb", "rect": [500, 340, 480, 240] }
+    ],
+    "knoten": [
+      { "id": "rolle", "kapitelId": "kapitel-5-1", "zone": "R" },
+      { "id": "anforderungen", "kapitelId": "kapitel-6-3", "zone": "P" },
+      { "id": "strategie", "kapitelId": "kapitel-6-4", "zone": "P" },
+      { "id": "resilienz", "kapitelId": "kapitel-6-7", "zone": "P" },
+      { "id": "umsetzung", "kapitelId": "kapitel-7-2", "zone": "U" },
+      { "id": "plaene", "kapitelId": "kapitel-7-4", "zone": "U" },
+      { "id": "training", "kapitelId": "kapitel-7-5", "zone": "U" },
+      { "id": "uebung", "kapitelId": "kapitel-8", "zone": "W" }
+    ],
+    "kanten": [
+      { "von": "rolle", "zu": "anforderungen", "label": "Das Mandat definiert, welche Services kritisch sind" },
+      { "von": "anforderungen", "zu": "strategie", "label": "Lücken und RTO/RPO treiben die Strategiewahl" },
+      { "von": "strategie", "zu": "resilienz", "label": "Die Strategie legt Resilienzmaßnahmen fest" },
+      { "von": "resilienz", "zu": "umsetzung", "label": "Resilienz wird über die sechs Elemente umgesetzt" },
+      { "von": "umsetzung", "zu": "plaene", "label": "Maßnahmen münden in Pläne und Runbooks" },
+      { "von": "umsetzung", "zu": "training", "label": "Umsetzung braucht trainierte Menschen" },
+      { "von": "training", "zu": "uebung", "label": "Trainings werden in Übungen erprobt" },
+      { "von": "plaene", "zu": "uebung", "label": "Pläne sind Gegenstand der Übungen" },
+      { "von": "uebung", "zu": "strategie", "label": "Übungserkenntnisse verbessern die Strategie (PDCA)" }
+    ],
+    "routen": [
+      {
+        "id": "irbc",
+        "name": "IRBC-Reise (PDCA)",
+        "beschreibung": "Von der Rolle über Anforderungen und Strategie zur Umsetzung, Übung und zurück.",
+        "knoten": ["rolle", "anforderungen", "strategie", "umsetzung", "plaene", "uebung"],
+        "paare": [["rolle","anforderungen"],["anforderungen","strategie"],["strategie","umsetzung"],["umsetzung","plaene"],["plaene","uebung"]]
+      }
+    ]
+  }
+}

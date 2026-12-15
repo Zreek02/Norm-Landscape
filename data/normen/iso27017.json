@@ -1,0 +1,235 @@
+{
+  "id": "iso27017",
+  "name": "ISO/IEC 27017",
+  "fassung": "2015 – Cloud-Services: Praxiskodex für Informationssicherheits-Kontrollen (ergänzt ISO/IEC 27002)",
+  "farbe": "#a21caf",
+  "einleitung": "ISO/IEC 27017 ergänzt den ISO/IEC 27002-Maßnahmenkatalog um Cloud-spezifische Kontrollen und Umsetzungshinweise für Cloud-Anbieter (CSP) und Cloud-Kunden (CSC). Sie klärt die Rollenverteilung: Welche Kontrolle obliegt dem Anbieter, welche dem Kunden? Besondere Cloud-Kontrollen behandeln u. a. Aufteilung der Rollen, Asset-Verwaltung im Cloud-Kontext, Virtualisierungsumgebungen, Admin-Zugriff des Personals des Anbieters und Trennung der Mandanten-Umgebungen. (Leitfaden, basiert auf der 27002:2013-Struktur.)",
+  "kapitel": [
+    {
+      "id": "kapitel-4",
+      "ref": "4",
+      "titel": "Cloud-spezifische Konzepte & Rollenverteilung",
+      "zone": "C",
+      "kernaussage": "Cloud-Services erzeugen geteilte Verantwortung: Der Anbieter betreibt die Infrastruktur, der Kunde bleibt für seine Daten, Zugriffe und Konfiguration verantwortlich. Die Norm beschreibt die Beziehungen CSP–CSC und verlangt, dass beide Seiten die Aufteilung der Sicherheitspflichten explizit regeln (Vertrag, Shared-Responsibility-Modell).",
+      "anforderungen": [
+        "Verantwortungsteilung CSP/CSC vertraglich regeln",
+        "Risiken der Cloud-Nutzung bewerten",
+        "Anbieterauswahl und -überwachung dokumentieren"
+      ],
+      "umsetzung": [
+        "Shared-Responsibility-Matrix je Dienstmodell (IaaS/PaaS/SaaS)",
+        "Cloud-Risikobewertung vor Freigabe",
+        "Anbieterprüfung (Zertifikate, Audits, SLA)"
+      ],
+      "nachweise": [
+        "Verantwortungsmatrix",
+        "Anbieter-Sicherheitsnachweise"
+      ],
+      "auditfragen": [
+        "Welche Kontrollen bleiben bei Ihnen in der Cloud?",
+        "Wie prüfen Sie die Sicherheitsleistung des Anbieters?"
+      ],
+      "kpis": [
+        "100 % der Cloud-Dienste mit Verantwortungsmatrix"
+      ],
+      "fehler": [
+        "Verantwortung pauschal dem Anbieter zugeschoben",
+        "Schatten-IT ohne Bewertung"
+      ]
+    },
+    {
+      "id": "kapitel-6",
+      "ref": "6.1–6.2",
+      "titel": "Cloud-Richtlinien, Rollen & Fernarbeit",
+      "zone": "C",
+      "kernaussage": "Cloud-spezifische Kontrollen: Nur benanntes Personal des Anbieters darf auf Kundeninformationen zugreifen (mit Protokollierung); Richtlinien und Rollen für Cloud-Governance sind festzulegen; mobile Nutzung und Fernarbeit auf Cloud-Ressourcen ist zu regeln.",
+      "anforderungen": [
+        "Administratorzugriffe des Anbieters regeln und protokollieren",
+        "Cloud-Governance-Richtlinie erstellen",
+        "mobilen/fernen Zugriff auf Cloud-Dienste steuern"
+      ],
+      "umsetzung": [
+        "4-Augen-Regel und Protokollierung für Provider-Zugriffe",
+        "Cloud-Nutzungsrichtlinie (zulässige Dienste, Datenklassen)",
+        "MDM und MFA für mobile Zugriffe"
+      ],
+      "nachweise": [
+        "Cloud-Richtlinie",
+        "Zugriffsprotokolle des Anbieters"
+      ],
+      "auditfragen": [
+        "Wer kann bei Ihrem Anbieter Ihre Daten sehen – und wie erfahren Sie davon?",
+        "Was regelt Ihre Cloud-Richtlinie für mobile Endgeräte?"
+      ],
+      "kpis": [
+        "100 % der Cloud-Admin-Zugriffe protokolliert"
+      ],
+      "fehler": [
+        "unbekannte Hintertüren des Anbieters",
+        "private Geräte ohne Kontrolle"
+      ]
+    },
+    {
+      "id": "kapitel-8",
+      "ref": "8.1–8.3",
+      "titel": "Asset-Verwaltung, Klassifizierung & Datenträger in der Cloud",
+      "zone": "D",
+      "kernaussage": "Auch in der Cloud gilt: Vermögenswerte sind zu inventarisieren, Klassifizierung vor der Cloud-Speicherung festzulegen und Datenträger-Handhabung zu regeln – ergänzt um Cloud-spezifische Kontrollen wie die sichere Löschung bei Vertragsende und die Trennung der Daten von anderen Mandanten.",
+      "anforderungen": [
+        "Cloud-Assets inventarisieren (inkl. virtuelle Ressourcen)",
+        "Klassifizierung vor Cloud-Speicherung prüfen",
+        "sichere Löschung und Mandantentrennung vereinbaren"
+      ],
+      "umsetzung": [
+        "Cloud-Inventar (Dienste, Instanzen, Speicherorte)",
+        "Datenklassen-Freigabeliste je Cloud-Dienst",
+        "Exit- und Löschkonzept mit Nachweisforderung"
+      ],
+      "nachweise": [
+        "Cloud-Asset-Inventar",
+        "Lösch-/Exit-Vereinbarung"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Löschung Ihrer Daten beim Austritt sicher?",
+        "Wo liegen Ihre Daten und wer kann darauf zugreifen?"
+      ],
+      "kpis": [
+        "100 % der Dienste mit dokumentiertem Datenort und Löschkonzept"
+      ],
+      "fehler": [
+        "kein Exit-Plan",
+        "Datenlöschung dem Anbieter blind vertraut"
+      ]
+    },
+    {
+      "id": "kapitel-9-10",
+      "ref": "9–10",
+      "titel": "Zugriff & Kryptografie in Cloud-Umgebungen",
+      "zone": "D",
+      "kernaussage": "Zugriffssteuerung in der Cloud (Identitätsföderation, Rechte je Dienstmodell) und kryptografische Kontrollen: Verschlüsselung in transit/at rest, Schlüsselverwaltung (ideal: kundenseitig, HSM/KMS) sowie Virtualisierungs- und Mandantentrennung als besondere Cloud-Kontrollen.",
+      "anforderungen": [
+        "Identitäts- und Zugriffssteuerung für Cloud-Dienste",
+        "Verschlüsselung und Schlüsselverwaltung regeln",
+        "Virtualisierungs-/Mandantentrennung beim Anbieter prüfen"
+      ],
+      "umsetzung": [
+        "SSO mit zentralem IdP, MFA-Pflicht",
+        "Bring-Your-Own-Key wo möglich",
+        "Architektur-Nachweise des Anbieters zur Isolation"
+      ],
+      "nachweise": [
+        "Zugriffskonzept Cloud",
+        "Verschlüsselungs- und Schlüsselkonzept"
+      ],
+      "auditfragen": [
+        "Wer verwaltet Ihre Schlüssel – und was passiert bei Verlust?",
+        "Wie ist die Trennung von anderen Mandanten nachgewiesen?"
+      ],
+      "kpis": [
+        "MFA-Abdeckung 100 % für Cloud-Zugänge"
+      ],
+      "fehler": [
+        "Schlüssel allein beim Anbieter",
+        "Trennung nur vom Anbieter behauptet"
+      ]
+    },
+    {
+      "id": "kapitel-12-14",
+      "ref": "11–14",
+      "titel": "Betriebssicherheit, Netzwerk & Entwicklung in der Cloud",
+      "zone": "T",
+      "kernaussage": "Betriebssicherheit: Verfahren, Schutz vor Schadsoftware, Backups, Protokollierung, Software-Steuerung und Schwachstellenmanagement sind in geteilter Verantwortung zu betreiben (11–12); Netzwerksicherheit und Übertragung (13); sichere Entwicklung und Testdaten für Cloud-Anwendungen (14).",
+      "anforderungen": [
+        "Betriebsverfahren je Verantwortungsseite festlegen",
+        "Sicherheitsanforderungen an Netz- und Entwicklungsumgebungen",
+        "Monitoring und Schwachstellenmanagement mit SLA"
+      ],
+      "umsetzung": [
+        "RACI je Betriebstätigkeit (CSP/CSC)",
+        "Netzsegmentierung auch in der Cloud (VPC, Subnetze)",
+        "Sicherer SDLC für Cloud-Anwendungen"
+      ],
+      "nachweise": [
+        "RACI-Betriebsmatrix",
+        "SLA/Vereinbarungen zu Monitoring und Patching"
+      ],
+      "auditfragen": [
+        "Wer patcht was in Ihrem Cloud-Stack?",
+        "Wie überwachen Sie die laufende Umgebung?"
+      ],
+      "kpis": [
+        "Patch-SLAs je Ebene dokumentiert und eingehalten"
+      ],
+      "fehler": [
+        "Lücken im Shared-Responsibility-Raster",
+        "Cloud-Netze als eine große flache Zone"
+      ]
+    },
+    {
+      "id": "kapitel-16-17",
+      "ref": "15–17",
+      "titel": "Lieferanten, Vorfälle & Kontinuität beim Cloud-Anbieter",
+      "zone": "K",
+      "kernaussage": "Der Cloud-Anbieter selbst ist Lieferant: Vereinbarungen sind zu treffen (15), Vorfallmanagement des Anbieters ist einzubinden (16) und die Betriebskontinuität – inkl. Ausfall oder Insolvenz des Anbieters, Rückgabe der Daten und Disaster Recovery des Anbieters – ist zu regeln (17).",
+      "anforderungen": [
+        "Sicherheits- und Meldevereinbarungen mit dem Anbieter",
+        "gemeinsames Vorfallmanagement (Benachrichtigungsfristen)",
+        "Continuity des Anbieters (Ausfall, Exit, Portabilität) regeln"
+      ],
+      "umsetzung": [
+        "Incident-Notification-Klausel mit Frist (< 24 h)",
+        "Notfallplan für Cloud-Ausfall (Fallback-Dienste)",
+        "Portabilität und Datenexportierbarkeit regelmäßig testen"
+      ],
+      "nachweise": [
+        "Vereinbarungen (SLA, Meldefristen)",
+        "Exit-/Notfallplan Cloud"
+      ],
+      "auditfragen": [
+        "Wie schnell informiert Sie der Anbieter über Vorfälle?",
+        "Was machen Sie, wenn der Dienst 48 Stunden ausfällt?"
+      ],
+      "kpis": [
+        "Datenexport testweise mindestens jährlich geprüft"
+      ],
+      "fehler": [
+        "keine Meldefristen im Vertrag",
+        "Abhängigkeit ohne Fallback (Vendor-Lock-in)"
+      ]
+    }
+  ],
+  "karte": {
+    "zonen": [
+      { "id": "C", "name": "Cloud-Rahmen & Governance (Kap. 4–6)", "farbe": "#a21caf", "fuellung": "#fae8ff", "rect": [20, 20, 460, 260] },
+      { "id": "D", "name": "Daten & Zugriffe (Kap. 8–10)", "farbe": "#0e7490", "fuellung": "#cffafe", "rect": [20, 300, 460, 260] },
+      { "id": "T", "name": "Technischer Betrieb (Kap. 11–14)", "farbe": "#4d7c0f", "fuellung": "#ecfccb", "rect": [500, 20, 480, 260] },
+      { "id": "K", "name": "Kontinuität & Vorfälle (Kap. 15–17)", "farbe": "#9d174d", "fuellung": "#fce7f3", "rect": [500, 300, 480, 260] }
+    ],
+    "knoten": [
+      { "id": "rahmen", "kapitelId": "kapitel-4", "zone": "C" },
+      { "id": "richtlinien", "kapitelId": "kapitel-6", "zone": "C" },
+      { "id": "daten", "kapitelId": "kapitel-8", "zone": "D" },
+      { "id": "zugriff", "kapitelId": "kapitel-9-10", "zone": "D" },
+      { "id": "betrieb", "kapitelId": "kapitel-12-14", "zone": "T" },
+      { "id": "vorfälle", "kapitelId": "kapitel-16-17", "zone": "K" }
+    ],
+    "kanten": [
+      { "von": "rahmen", "zu": "richtlinien", "label": "Die Rollenverteilung begründet die Cloud-Governance" },
+      { "von": "richtlinien", "zu": "zugriff", "label": "Governance legt Identitäts- und Zugriffsregeln fest" },
+      { "von": "rahmen", "zu": "daten", "label": "Verantwortungsteilung bestimmt Umgang mit Daten" },
+      { "von": "daten", "zu": "zugriff", "label": "Klassifizierung bestimmt Schutz (inkl. Kryptografie)" },
+      { "von": "zugriff", "zu": "betrieb", "label": "Zugriffsregeln gelten im gesamten Betrieb" },
+      { "von": "betrieb", "zu": "vorfälle", "label": "Betriebsereignisse laufen ins Vorfallmanagement" },
+      { "von": "vorfälle", "zu": "rahmen", "label": "Vorfall-Erkenntnisse verändern Vereinbarungen (KVP)" }
+    ],
+    "routen": [
+      {
+        "id": "cloud-einführung",
+        "name": "Cloud-Einführungs-Reise",
+        "beschreibung": "Von Rollenklärung über Daten und Zugriffe bis zum Betrieb und Ernstfall.",
+        "knoten": ["rahmen", "richtlinien", "daten", "zugriff", "betrieb", "vorfälle"],
+        "paare": [["rahmen","richtlinien"],["richtlinien","daten"],["daten","zugriff"],["zugriff","betrieb"],["betrieb","vorfälle"]]
+      }
+    ]
+  }
+}

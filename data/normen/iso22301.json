@@ -1,9 +1,9 @@
 {
   "id": "iso22301",
   "name": "ISO 22301",
-  "fassung": "2019 – Business Continuity Management System (BCMS), Harmonized Structure (Kap. 4–10)",
+  "fassung": "2012 – Betriebskontinuität (BCMS), deutsche Fassung DIN EN ISO 22301:2014-12, Harmonized Structure (Kap. 4–10)",
   "farbe": "#0369a1",
-  "einleitung": "ISO 22301 fordert ein Managementsystem für Betriebliche Kontinuität (BCMS): Die Organisation muss kritische Prozesse kennen (BIA), Betriebskontinuitätsstrategien festlegen, Notfallpläne und -verfahren vorhalten, sie üben und verbessern. Ziel ist, die fortlaufende Bereitstellung von Produkten und Dienstleistungen bei Störungen auf akzeptablem, vorab definiertem Niveau zu sichern.",
+  "einleitung": "ISO 22301 fordert ein Managementsystem für Betriebliche Kontinuität (BCMS): Die Organisation muss kritische Prozesse kennen (Business Impact Analyse), Betriebskontinuitätsstrategien festlegen, Maßnahmen und Pläne zur Aufrechterhaltung der Betriebsfähigkeit vorhalten, sie üben und prüfen. Ziel ist, die fortlaufende Bereitstellung von Produkten und Dienstleistungen bei Störfällen auf akzeptablem, vorab definiertem Niveau zu sichern. (Fassung 2012; die Nachfolgefassung 2019 verfeinert Details, ohne die Grundlogik zu ändern.)",
   "kapitel": [
     {
       "id": "kapitel-4-1",
@@ -133,7 +133,7 @@
     {
       "id": "kapitel-5-1",
       "ref": "5.1",
-      "titel": "Führung und Verantwortung",
+      "titel": "Führung und Selbstverpflichtung",
       "zone": "L",
       "kernaussage": "Die oberste Leitung muss ihre Verantwortung für das BCMS durch Engagement nachweisen: Politik und Ziele festlegen, Ressourcen bereitstellen, BC-Prinzipien verankern und sicherstellen, dass das System in alle Tätigkeiten der Organisation integriert ist. Sichtbare Teilnahme an Übungen ist ein starkes Signal.",
       "anforderungen": [
@@ -165,7 +165,39 @@
     {
       "id": "kapitel-5-2",
       "ref": "5.2",
-      "titel": "BC-Politik",
+      "titel": "Selbstverpflichtung der Leitung",
+      "zone": "L",
+      "kernaussage": "Die oberste Leitung weist ihre Selbstverpflichtung nach, indem sie die Ressourcen für Aufbau, Umsetzung, Aufrechterhaltung und Verbesserung des BCMS bereitstellt, Kontinuitätsmanagement in die Geschäftsprozesse integriert und sicherstellt, dass das System die beabsichtigten Ergebnisse erreicht. Sichtbare Teilnahme an Übungen und Bewertungen ist ein starkes Signal.",
+      "anforderungen": [
+        "Ressourcen für das BCMS bereitstellen",
+        "BC-Anforderungen in Geschäftsprozesse integrieren",
+        "Wirksamkeit des BCMS sicherstellen"
+      ],
+      "umsetzung": [
+        "BC-Budget und Personalplan festlegen",
+        "BC-Themen in der Leitungssitzung verankern",
+        "Teilnahme der Leitung an Übungen und Nachbesprechungen"
+      ],
+      "nachweise": [
+        "Ressourcen-/Budgetplan",
+        "Übungsprotokolle mit Leitungsbeteiligung"
+      ],
+      "auditfragen": [
+        "Welche Ressourcen stellt die Leitung bereit?",
+        "Wie ist BC in die Geschäftsprozesse integriert?"
+      ],
+      "kpis": [
+        "BC-Budget eingehalten"
+      ],
+      "fehler": [
+        "Ressourcenzusage nur mündlich",
+        "keine Integration in die Abläufe"
+      ]
+    },
+    {
+      "id": "kapitel-5-3",
+      "ref": "5.3",
+      "titel": "Leitlinien (BC-Politik)",
       "zone": "L",
       "kernaussage": "Die Leitung muss eine Politik festlegen, die einen Rahmen für BC-Ziele bietet, Verpflichtungen enthält, die Kontinuitätsprinzipien und Erfordernisse der Parteien zu erfüllen und das System fortlaufend zu verbessern. Die Politik ist zu kommunizieren und allen Beteiligten zugänglich zu machen.",
       "anforderungen": [
@@ -195,9 +227,9 @@
       ]
     },
     {
-      "id": "kapitel-5-3",
-      "ref": "5.3",
-      "titel": "Rollen, Verantwortlichkeiten, Befugnisse",
+      "id": "kapitel-5-4",
+      "ref": "5.4",
+      "titel": "Funktionen, Verantwortlichkeiten, Befugnisse",
       "zone": "L",
       "kernaussage": "Rollen, Verantwortlichkeiten und Befugnisse für das BCMS sind festzulegen, zu dokumentieren und zu kommunizieren. Neben dem BC-Verantwortlichen sind insbesondere die Rollen im Notfall zu klären: Einsatzleitung, Kommunikation, Vertretungen und Entscheidungsbefugnisse bei Ausfällen.",
       "anforderungen": [
@@ -549,7 +581,7 @@
     {
       "id": "kapitel-8-4",
       "ref": "8.4",
-      "titel": "BC-Pläne und Verfahren",
+      "titel": "Einführung und Umsetzung von BC-Maßnahmen",
       "zone": "B",
       "kernaussage": "Die Organisation muss BC-Pläne und -verfahren vorhalten: Notfallreaktionsverfahren mit Eskalation und Alarmierung, Kommunikationsverfahren und Pläne zur Aufrechterhaltung und Wiederanlauf der kritischen Prozesse. Die Pläne definieren Rollen, Verantwortliche, Ansprechpartner und ausgelöste Aktionen – klar, verständlich und im Ernstfall sofort verfügbar.",
       "anforderungen": [
@@ -581,7 +613,7 @@
     {
       "id": "kapitel-8-5",
       "ref": "8.5",
-      "titel": "Übungsprogramm",
+      "titel": "Übungen und Überprüfungen",
       "zone": "B",
       "kernaussage": "Das BCMS ist durch ein Übungsprogramm zu validieren: Die Übungen decken die BC-Strategien, Pläne und Verfahren ab, werden geplant, dokumentiert und ausgewertet. Erkenntnisse fließen in die Verbesserung der Pläne (10). Ein Programm ohne Übungen ist ein Papierwolf.",
       "anforderungen": [
@@ -711,39 +743,7 @@
     {
       "id": "kapitel-10-1",
       "ref": "10.1",
-      "titel": "Chancen und Verbesserungen",
-      "zone": "V",
-      "kernaussage": "Wenn Chancen für Verbesserung des BCMS erkannt werden (aus Übungen, Vorfällen, Audits, Bewertung), sind Maßnahmen zu planen und umzusetzen. Ziel ist ein BCMS, das mit der Organisation mitwächst und neue Bedrohungen früh berücksichtigt.",
-      "anforderungen": [
-        "Verbesserungsmöglichkeiten erkennen",
-        "Maßnahmen planen und umsetzen",
-        "Wirksamkeit belegen"
-      ],
-      "umsetzung": [
-        "Lessons Learned aus Übungen und Störfällen",
-        "Verbesserungsliste mit Priorisierung und Status",
-        "Benchmark gegen Vorfälle und Branchen-Erfahrungen"
-      ],
-      "nachweise": [
-        "Verbesserungsliste",
-        "Lessons-Learned-Protokolle"
-      ],
-      "auditfragen": [
-        "Welche Verbesserung stammt aus dem letzten Störfall?",
-        "Wie priorisieren Sie Verbesserungen?"
-      ],
-      "kpis": [
-        "100 % der Erkenntnisse mit Maßnahme"
-      ],
-      "fehler": [
-        "Erkenntnisse ohne Maßnahmen",
-        "Verbesserung nur nach echten Notfällen"
-      ]
-    },
-    {
-      "id": "kapitel-10-2",
-      "ref": "10.2",
-      "titel": "Nichtkonformität und Korrekturmaßnahmen",
+      "titel": "Abweichungen und Korrekturmaßnahmen",
       "zone": "V",
       "kernaussage": "Bei einer Nichtkonformität (z. B. verpasste Übung, nicht eingehaltenes RTO) ist diese zu reagieren, die Ursachen zu ermitteln und Korrekturmaßnahmen zu ergreifen. Die Wirksamkeit ist zu prüfen; bei Bedarf sind das BCMS und die Pläne zu ändern.",
       "anforderungen": [
@@ -773,15 +773,15 @@
       ]
     },
     {
-      "id": "kapitel-10-3",
-      "ref": "10.3",
-      "titel": "Fortlaufende Verbesserung",
+      "id": "kapitel-10-2",
+      "ref": "10.2",
+      "titel": "Ständige Verbesserung",
       "zone": "V",
-      "kernaussage": "Die Organisation muss die fortlaufende Eignung des BCMS sicherstellen und es kontinuierlich verbessern – getrieben durch Kennzahlen, Übungen, Vorfälle, Audits und Managementbewertung. Der Verbesserungskreislauf schließt zurück an BIA, Risikobewertung und Strategien.",
+      "kernaussage": "Das BCMS ist fortlaufend zu verbessern: Erkenntnisse aus Übungen, Störfällen, Audits, der Managementüberprüfung (9.3) und Bewertung der Verfahren (9.1.2) sind einzubeziehen. Chancen für Verbesserungen sind zu nutzen; der Reifegrad des Systems ist kontinuierlich weiterzuentwickeln – mit Rückkopplung zu BIA, Strategien und Plänen.",
       "anforderungen": [
         "fortlaufende Verbesserung des BCMS sicherstellen",
-        "Ergebnisse aller Bewertungseingänge einbeziehen",
-        "Reifegrad des BCMS weiterentwickeln"
+        "Ergebnisse aller Bewertungen einbeziehen",
+        "Chancen zur Verbesserung nutzen"
       ],
       "umsetzung": [
         "Jahresverbesserungsplan mit Reifegrad-Zielen",
@@ -812,132 +812,427 @@
         "name": "Leitung & Kontext (Kap. 4-5)",
         "farbe": "#0e7490",
         "fuellung": "#cffafe",
-        "rect": [20, 20, 460, 300]
+        "rect": [
+          20,
+          20,
+          460,
+          300
+        ]
       },
       {
         "id": "P",
         "name": "Planung (Kap. 6)",
         "farbe": "#0f766e",
         "fuellung": "#ccfbf1",
-        "rect": [20, 340, 460, 160]
+        "rect": [
+          20,
+          340,
+          460,
+          160
+        ]
       },
       {
         "id": "U",
         "name": "Unterstützung (Kap. 7)",
         "farbe": "#b45309",
         "fuellung": "#fef3c7",
-        "rect": [20, 520, 460, 230]
+        "rect": [
+          20,
+          520,
+          460,
+          230
+        ]
       },
       {
         "id": "B",
         "name": "Betrieb & Bewältigung (Kap. 8)",
         "farbe": "#9d174d",
         "fuellung": "#fce7f3",
-        "rect": [500, 20, 480, 360]
+        "rect": [
+          500,
+          20,
+          480,
+          360
+        ]
       },
       {
         "id": "W",
         "name": "Bewertung (Kap. 9)",
         "farbe": "#4d7c0f",
         "fuellung": "#ecfccb",
-        "rect": [500, 400, 480, 180]
+        "rect": [
+          500,
+          400,
+          480,
+          180
+        ]
       },
       {
         "id": "V",
         "name": "Verbesserung (Kap. 10)",
         "farbe": "#6d28d9",
         "fuellung": "#ede9fe",
-        "rect": [500, 600, 480, 160]
+        "rect": [
+          500,
+          600,
+          480,
+          160
+        ]
       }
     ],
     "knoten": [
-      { "id": "kontext", "kapitelId": "kapitel-4-1", "zone": "L" },
-      { "id": "parteien", "kapitelId": "kapitel-4-2", "zone": "L" },
-      { "id": "umfang", "kapitelId": "kapitel-4-3", "zone": "L" },
-      { "id": "bcms", "kapitelId": "kapitel-4-4", "zone": "L" },
-      { "id": "leitung", "kapitelId": "kapitel-5-1", "zone": "L" },
-      { "id": "politik", "kapitelId": "kapitel-5-2", "zone": "L" },
-      { "id": "rollen", "kapitelId": "kapitel-5-3", "zone": "L" },
-      { "id": "risiken", "kapitelId": "kapitel-6-1", "zone": "P" },
-      { "id": "ziele", "kapitelId": "kapitel-6-2", "zone": "P" },
-      { "id": "ressourcen", "kapitelId": "kapitel-7-1", "zone": "U" },
-      { "id": "kompetenz", "kapitelId": "kapitel-7-2", "zone": "U" },
-      { "id": "bewusstsein", "kapitelId": "kapitel-7-3", "zone": "U" },
-      { "id": "kommunikation", "kapitelId": "kapitel-7-4", "zone": "U" },
-      { "id": "dokumentation", "kapitelId": "kapitel-7-5", "zone": "U" },
-      { "id": "betrieb", "kapitelId": "kapitel-8-1", "zone": "B" },
-      { "id": "bia", "kapitelId": "kapitel-8-2", "zone": "B" },
-      { "id": "strategien", "kapitelId": "kapitel-8-3", "zone": "B" },
-      { "id": "plaene", "kapitelId": "kapitel-8-4", "zone": "B" },
-      { "id": "uebungen", "kapitelId": "kapitel-8-5", "zone": "B" },
-      { "id": "messung", "kapitelId": "kapitel-9-1", "zone": "W" },
-      { "id": "audit", "kapitelId": "kapitel-9-2", "zone": "W" },
-      { "id": "bewertung", "kapitelId": "kapitel-9-3", "zone": "W" },
-      { "id": "chancen", "kapitelId": "kapitel-10-1", "zone": "V" },
-      { "id": "korrektur", "kapitelId": "kapitel-10-2", "zone": "V" },
-      { "id": "kvp", "kapitelId": "kapitel-10-3", "zone": "V" }
+      {
+        "id": "kontext",
+        "kapitelId": "kapitel-4-1",
+        "zone": "L"
+      },
+      {
+        "id": "parteien",
+        "kapitelId": "kapitel-4-2",
+        "zone": "L"
+      },
+      {
+        "id": "umfang",
+        "kapitelId": "kapitel-4-3",
+        "zone": "L"
+      },
+      {
+        "id": "bcms",
+        "kapitelId": "kapitel-4-4",
+        "zone": "L"
+      },
+      {
+        "id": "leitung",
+        "kapitelId": "kapitel-5-1",
+        "zone": "L"
+      },
+      {
+        "id": "politik",
+        "kapitelId": "kapitel-5-3",
+        "zone": "L"
+      },
+      {
+        "id": "rollen",
+        "kapitelId": "kapitel-5-4",
+        "zone": "L"
+      },
+      {
+        "id": "risiken",
+        "kapitelId": "kapitel-6-1",
+        "zone": "P"
+      },
+      {
+        "id": "ziele",
+        "kapitelId": "kapitel-6-2",
+        "zone": "P"
+      },
+      {
+        "id": "ressourcen",
+        "kapitelId": "kapitel-7-1",
+        "zone": "U"
+      },
+      {
+        "id": "kompetenz",
+        "kapitelId": "kapitel-7-2",
+        "zone": "U"
+      },
+      {
+        "id": "bewusstsein",
+        "kapitelId": "kapitel-7-3",
+        "zone": "U"
+      },
+      {
+        "id": "kommunikation",
+        "kapitelId": "kapitel-7-4",
+        "zone": "U"
+      },
+      {
+        "id": "dokumentation",
+        "kapitelId": "kapitel-7-5",
+        "zone": "U"
+      },
+      {
+        "id": "betrieb",
+        "kapitelId": "kapitel-8-1",
+        "zone": "B"
+      },
+      {
+        "id": "bia",
+        "kapitelId": "kapitel-8-2",
+        "zone": "B"
+      },
+      {
+        "id": "strategien",
+        "kapitelId": "kapitel-8-3",
+        "zone": "B"
+      },
+      {
+        "id": "plaene",
+        "kapitelId": "kapitel-8-4",
+        "zone": "B"
+      },
+      {
+        "id": "uebungen",
+        "kapitelId": "kapitel-8-5",
+        "zone": "B"
+      },
+      {
+        "id": "messung",
+        "kapitelId": "kapitel-9-1",
+        "zone": "W"
+      },
+      {
+        "id": "audit",
+        "kapitelId": "kapitel-9-2",
+        "zone": "W"
+      },
+      {
+        "id": "bewertung",
+        "kapitelId": "kapitel-9-3",
+        "zone": "W"
+      },
+      {
+        "id": "chancen",
+        "kapitelId": "kapitel-10-1",
+        "zone": "V"
+      },
+      {
+        "id": "korrektur",
+        "kapitelId": "kapitel-10-2",
+        "zone": "V"
+      },
+      {
+        "id": "kvp",
+        "kapitelId": "kapitel-10-2",
+        "zone": "V"
+      },
+      {
+        "id": "verpflichtung",
+        "kapitelId": "kapitel-5-2",
+        "zone": "L"
+      }
     ],
     "kanten": [
-      { "von": "kontext", "zu": "parteien", "label": "Kontextthemen bestimmen relevante Parteien" },
-      { "von": "parteien", "zu": "umfang", "label": "Pflichten der Parteien begrenzen den Anwendungsbereich" },
-      { "von": "umfang", "zu": "bcms", "label": "Der Anwendungsbereich definiert das BCMS" },
-      { "von": "leitung", "zu": "politik", "label": "Die Leitung setzt den Rahmen der BC-Politik" },
-      { "von": "politik", "zu": "ziele", "label": "Die Politik gibt den Rahmen für die BC-Ziele vor" },
-      { "von": "kontext", "zu": "risiken", "label": "Kontextthemen werden zu BC-Risiken und Chancen" },
-      { "von": "risiken", "zu": "ziele", "label": "Bewertete Risiken führen zu messbaren Zielen" },
-      { "von": "leitung", "zu": "ressourcen", "label": "Die Leitung stellt Notfallressourcen bereit" },
-      { "von": "kompetenz", "zu": "bewusstsein", "label": "Schulungen stärken das BC-Bewusstsein" },
-      { "von": "bewusstsein", "zu": "kommunikation", "label": "Bewusste Beschäftigte tragen die Kommunikation" },
-      { "von": "kommunikation", "zu": "dokumentation", "label": "Kommunikation wird dokumentiert" },
-      { "von": "risiken", "zu": "bia", "label": "BC-Risikobewertung ist Teil der BIA und Risikobewertung" },
-      { "von": "betrieb", "zu": "bia", "label": "Betriebliche Prozesse liefern die BIA-Eingangsdaten" },
-      { "von": "bia", "zu": "strategien", "label": "RTO und Bedarfe bestimmen die Strategien" },
-      { "von": "strategien", "zu": "plaene", "label": "Strategien werden in Pläne und Verfahren übersetzt" },
-      { "von": "plaene", "zu": "uebungen", "label": "Pläne werden im Übungsprogramm validiert" },
-      { "von": "uebungen", "zu": "messung", "label": "Übungsergebnisse speisen die Überwachung" },
-      { "von": "messung", "zu": "audit", "label": "Kennzahlen sind Audit-Eingangsdaten" },
-      { "von": "messung", "zu": "bewertung", "label": "Kennzahlen fließen in die Managementbewertung" },
-      { "von": "audit", "zu": "bewertung", "label": "Auditergebnisse gehen in die Bewertung der Leitung" },
-      { "von": "bewertung", "zu": "chancen", "label": "Die Bewertung deckt Verbesserungsmöglichkeiten auf" },
-      { "von": "uebungen", "zu": "korrektur", "label": "Übungsabweichungen werden korrigiert" },
-      { "von": "korrektur", "zu": "kvp", "label": "Korrekturmaßnahmen speisen den KVP" },
-      { "von": "kvp", "zu": "bia", "label": "Der KVP verbessert BIA und Risikobewertung zurück" }
+      {
+        "von": "kontext",
+        "zu": "parteien",
+        "label": "Kontextthemen bestimmen relevante Parteien"
+      },
+      {
+        "von": "parteien",
+        "zu": "umfang",
+        "label": "Pflichten der Parteien begrenzen den Anwendungsbereich"
+      },
+      {
+        "von": "umfang",
+        "zu": "bcms",
+        "label": "Der Anwendungsbereich definiert das BCMS"
+      },
+      {
+        "von": "leitung",
+        "zu": "verpflichtung",
+        "label": "Die Leitung verpflichtet sich und stellt Mittel bereit"
+      },
+      {
+        "von": "politik",
+        "zu": "ziele",
+        "label": "Die Politik gibt den Rahmen für die BC-Ziele vor"
+      },
+      {
+        "von": "kontext",
+        "zu": "risiken",
+        "label": "Kontextthemen werden zu BC-Risiken und Chancen"
+      },
+      {
+        "von": "risiken",
+        "zu": "ziele",
+        "label": "Bewertete Risiken führen zu messbaren Zielen"
+      },
+      {
+        "von": "leitung",
+        "zu": "ressourcen",
+        "label": "Die Leitung stellt Notfallressourcen bereit"
+      },
+      {
+        "von": "kompetenz",
+        "zu": "bewusstsein",
+        "label": "Schulungen stärken das BC-Bewusstsein"
+      },
+      {
+        "von": "bewusstsein",
+        "zu": "kommunikation",
+        "label": "Bewusste Beschäftigte tragen die Kommunikation"
+      },
+      {
+        "von": "kommunikation",
+        "zu": "dokumentation",
+        "label": "Kommunikation wird dokumentiert"
+      },
+      {
+        "von": "risiken",
+        "zu": "bia",
+        "label": "BC-Risikobewertung ist Teil der BIA und Risikobewertung"
+      },
+      {
+        "von": "betrieb",
+        "zu": "bia",
+        "label": "Betriebliche Prozesse liefern die BIA-Eingangsdaten"
+      },
+      {
+        "von": "bia",
+        "zu": "strategien",
+        "label": "RTO und Bedarfe bestimmen die Strategien"
+      },
+      {
+        "von": "strategien",
+        "zu": "plaene",
+        "label": "Strategien werden in Pläne und Verfahren übersetzt"
+      },
+      {
+        "von": "plaene",
+        "zu": "uebungen",
+        "label": "Pläne werden im Übungsprogramm validiert"
+      },
+      {
+        "von": "uebungen",
+        "zu": "messung",
+        "label": "Übungsergebnisse speisen die Überwachung"
+      },
+      {
+        "von": "messung",
+        "zu": "audit",
+        "label": "Kennzahlen sind Audit-Eingangsdaten"
+      },
+      {
+        "von": "messung",
+        "zu": "bewertung",
+        "label": "Kennzahlen fließen in die Managementbewertung"
+      },
+      {
+        "von": "audit",
+        "zu": "bewertung",
+        "label": "Auditergebnisse gehen in die Bewertung der Leitung"
+      },
+      {
+        "von": "bewertung",
+        "zu": "chancen",
+        "label": "Die Bewertung deckt Verbesserungsmöglichkeiten auf"
+      },
+      {
+        "von": "uebungen",
+        "zu": "korrektur",
+        "label": "Übungsabweichungen werden korrigiert"
+      },
+      {
+        "von": "korrektur",
+        "zu": "kvp",
+        "label": "Korrekturmaßnahmen speisen den KVP"
+      },
+      {
+        "von": "kvp",
+        "zu": "bia",
+        "label": "Der KVP verbessert BIA und Risikobewertung zurück"
+      },
+      {
+        "von": "verpflichtung",
+        "zu": "politik",
+        "label": "Aus der Verpflichtung entstehen die Leitlinien"
+      },
+      {
+        "von": "verpflichtung",
+        "zu": "rollen",
+        "label": "Die Verpflichtung begründet Rollen und Befugnisse"
+      }
     ],
     "routen": [
       {
         "id": "pdca",
         "name": "PDCA-Reise",
         "beschreibung": "Vom Kontext über Risiken und Ziele durch den Betrieb bis zu Bewertung und Verbesserung.",
-        "knoten": ["kontext", "risiken", "ziele", "betrieb", "messung", "bewertung", "kvp"],
+        "knoten": [
+          "kontext",
+          "risiken",
+          "ziele",
+          "betrieb",
+          "messung",
+          "bewertung",
+          "kvp"
+        ],
         "paare": [
-          ["kontext", "risiken"],
-          ["risiken", "ziele"],
-          ["ziele", "betrieb"],
-          ["betrieb", "messung"],
-          ["messung", "bewertung"],
-          ["bewertung", "kvp"]
+          [
+            "kontext",
+            "risiken"
+          ],
+          [
+            "risiken",
+            "ziele"
+          ],
+          [
+            "ziele",
+            "betrieb"
+          ],
+          [
+            "betrieb",
+            "messung"
+          ],
+          [
+            "messung",
+            "bewertung"
+          ],
+          [
+            "bewertung",
+            "kvp"
+          ]
         ]
       },
       {
         "id": "notfall",
         "name": "Notfall-Reise",
         "beschreibung": "Von der BIA über Strategien und Pläne bis zur Übung – der Weg der Störfallvorsorge.",
-        "knoten": ["bia", "strategien", "plaene", "uebungen"],
+        "knoten": [
+          "bia",
+          "strategien",
+          "plaene",
+          "uebungen"
+        ],
         "paare": [
-          ["bia", "strategien"],
-          ["strategien", "plaene"],
-          ["plaene", "uebungen"]
+          [
+            "bia",
+            "strategien"
+          ],
+          [
+            "strategien",
+            "plaene"
+          ],
+          [
+            "plaene",
+            "uebungen"
+          ]
         ]
       },
       {
         "id": "mitarbeiter",
         "name": "Mitarbeiter-Reise",
         "beschreibung": "Von der Politik über Kompetenz und Bewusstsein bis zur Kommunikation im Ernstfall.",
-        "knoten": ["politik", "kompetenz", "bewusstsein", "kommunikation"],
+        "knoten": [
+          "politik",
+          "kompetenz",
+          "bewusstsein",
+          "kommunikation"
+        ],
         "paare": [
-          ["politik", "kompetenz"],
-          ["kompetenz", "bewusstsein"],
-          ["bewusstsein", "kommunikation"]
+          [
+            "politik",
+            "kompetenz"
+          ],
+          [
+            "kompetenz",
+            "bewusstsein"
+          ],
+          [
+            "bewusstsein",
+            "kommunikation"
+          ]
         ]
       }
     ]

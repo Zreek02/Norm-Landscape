@@ -175,7 +175,8 @@ function ladeDaten() {
   fetches["data/bausteine.json"] = JSON.parse(fs.readFileSync(path.join(dir, "bausteine.json"), "utf8"));
   fetches["manifest.json"] = fetches["data/normen/manifest.json"];
   fetches["data/normen/verbindungen.json"].kanten.forEach(function () {});
-  ["iso9001", "iso27001", "iso14001", "iso45001", "iso27701", "iso31000", "iso22301"].forEach(function (id) {
+  ["iso9001", "iso27001", "iso27002", "iso27004", "iso14001", "iso45001", "iso27701",
+   "iso22301", "iso27031", "iso27032", "iso27017", "iso27018", "iso31000", "iso31010"].forEach(function (id) {
     fetches["data/normen/" + id + ".json"] = JSON.parse(fs.readFileSync(path.join(dir, "normen/" + id + ".json"), "utf8"));
     fetches[id + ".json"] = fetches["data/normen/" + id + ".json"];
   });
@@ -221,9 +222,9 @@ function assert(cond, msg) { if (!cond) { FEHLER.push("ASSERT: " + msg); console
   await warte(50);
   await warte(50);
 
-  assert(App.normen && Object.keys(App.normen).length === 7, "7 Normen geladen");
+  assert(App.normen && Object.keys(App.normen).length === 14, "14 Normen geladen");
   assert(App.aktiveNorm, "aktive Norm gesetzt");
-  assert(App.VERSION && App.VERSION.indexOf("Mobile-Fix") !== -1, "VERSION aktualisiert: " + (App.VERSION || ""));
+  assert(App.VERSION && App.VERSION.indexOf("2026-12-15") !== -1, "VERSION aktualisiert: " + (App.VERSION || ""));
 
   /* Kapitelbaum: details-Elemente */
   var zonen = querySelectorAll("baum-zone");
@@ -237,7 +238,7 @@ function assert(cond, msg) { if (!cond) { FEHLER.push("ASSERT: " + msg); console
   await warte(30);
   var kanten = querySelectorAll("netz-kante");
   var labels = querySelectorAll("netz-label");
-  assert(kanten.length === 17, "Netz: 17 Kanten, gefunden " + kanten.length);
+  assert(kanten.length === 28, "Netz: 28 Kanten, gefunden " + kanten.length);
   assert(labels.length > 0, "Netz: " + labels.length + " Labels vorhanden");
   assert(labels.every(function (l) { return l.hidden; }), "Netz-Labels standardmaessig versteckt");
   var kachel = querySelectorAll("netz-kachel")[0];

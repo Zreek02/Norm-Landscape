@@ -13,7 +13,7 @@
   };
   window.App = App;
 
-  App.VERSION = "2026-12-14 / Risiko & BCM: ISO 31000 und ISO 22301 ergänzt (Mobile-Fix bleibt)";
+  App.VERSION = "2026-12-15 / ISO-2700x-Familie & 31010 ergänzt, 22301 auf Fassung 2012/2014, 9001 auf 2026";
 
   App.toast = function (text) {
     var t = document.getElementById("toast");
@@ -313,7 +313,14 @@
     iso14001: [180, 580],
     iso45001: [470, 660],
     iso31000: [880, 730],
-    iso22301: [860, 340]
+    iso22301: [860, 340],
+    iso27002: [1060, 110],
+    iso27004: [1060, 290],
+    iso27031: [1060, 470],
+    iso27032: [1060, 650],
+    iso27017: [180, 760],
+    iso27018: [470, 790],
+    iso31010: [1060, 800]
   };
 
   App.renderNetz = function () {
@@ -326,7 +333,7 @@
       if (t !== undefined) e.textContent = t;
       return e;
     }
-    var svg = el("svg", { viewBox: "0 0 1000 800", role: "img",
+    var svg = el("svg", { viewBox: "0 0 1250 850", role: "img",
       "aria-label": "Netzwerk der Normen mit farbcodierten Verbindungen" });
     var defs = el("defs", {});
     svg.appendChild(defs);

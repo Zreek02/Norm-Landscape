@@ -1,21 +1,172 @@
 {
   "kanten": [
-    { "von": "iso9001", "zu": "iso27001", "farbe": "#0891b2", "label": "Gemeinsame High-Level-Structure (Kap. 4-10) und PDCA – als integriertes Managementsystem (IMS) kombinierbar" },
-    { "von": "iso27001", "zu": "iso27701", "farbe": "#7c3aed", "label": "27701 erweitert das ISMS um Datenschutz (PIMS): neue Klauseln 5-8 plus Annex A/B" },
-    { "von": "iso9001", "zu": "iso14001", "farbe": "#16a34a", "label": "Identische HLS – Qualität und Umwelt teilen Kontext-, Risiko- und Bewertunglogik" },
-    { "von": "iso9001", "zu": "iso45001", "farbe": "#ea580c", "label": "Identische HLS – Arbeitsschutz ergänzt Qualität; auch als IMS kombinierbar" },
-    { "von": "iso14001", "zu": "iso45001", "farbe": "#0f766e", "label": "Umwelt- und Arbeitsschutz teilen die Logik von Aspekten/Gefährdungen und Rechtsregistern" },
-    { "von": "iso14001", "zu": "iso27001", "farbe": "#64748b", "label": "Gleiche HLS und PDCA – getrennte Ziele, gemeinsame Bewertungsprozesse" },
-    { "von": "iso45001", "zu": "iso27001", "farbe": "#9d174d", "label": "Beide lenken betriebliche Risiken – gemeinsame Bewertungs- und Auditprozesse möglich" },
-    { "von": "iso27701", "zu": "iso14001", "farbe": "#4d7c0f", "label": "Datenschutz und Umwelt berühren sich bei Anforderungen interessierter Parteien und Rechtsregistern" },
-    { "von": "iso31000", "zu": "iso9001", "farbe": "#1e40af", "label": "31000 liefert die Risikologik, die 9001 in Kap. 6.1 (Risiken und Chancen) zwingend fordert" },
-    { "von": "iso31000", "zu": "iso27001", "farbe": "#0891b2", "label": "Risikobewertung und -behandlung nach 31000 prägen die ISMS-Risikobehandlung (6.1.3)" },
-    { "von": "iso31000", "zu": "iso14001", "farbe": "#16a34a", "label": "Bewertung der Umweltaspekte (14001, 6.1) folgt dem Risikoprozess von 31000" },
-    { "von": "iso31000", "zu": "iso45001", "farbe": "#ea580c", "label": "Gefährdungsbeurteilung und Risikobewertung im Arbeitsschutz folgen der 31000-Prozesslogik" },
-    { "von": "iso31000", "zu": "iso22301", "farbe": "#0369a1", "label": "BC-Risikobewertung (22301, 6.1/8.2) wendet den Risikoprozess der 31000 an – kein zwingendes HS-Kapitel, aber dieselbe Logik" },
-    { "von": "iso22301", "zu": "iso27001", "farbe": "#0369a1", "label": "IT-Notfallvorsorge und Notfallpläne des BCM ergänzen die Sicherheitsvorfälle des ISMS (27001, A.5.24–A.5.28)" },
-    { "von": "iso22301", "zu": "iso9001", "farbe": "#4d7c0f", "label": "BIA und Betriebliche Kontinuität sichern die Fähigkeit zur Produktauslieferung (9001, 8.1 Steuerung von Prozessen)" },
-    { "von": "iso22301", "zu": "iso14001", "farbe": "#0f766e", "label": "Notfallvorsorge (14001, 8.2) und BCM-Pläne (22301, 8.4) teilen Szenarien und Eskalationslogik" },
-    { "von": "iso22301", "zu": "iso45001", "farbe": "#ea580c", "label": "Sicherheit und Gesundheit im Ernstfall: Einsatzteams, Alarmierung und Evakuierung überschneiden sich" }
+    {
+      "von": "iso9001",
+      "zu": "iso27001",
+      "farbe": "#0891b2",
+      "label": "Gemeinsame High-Level-Structure (Kap. 4-10) und PDCA – als integriertes Managementsystem (IMS) kombinierbar"
+    },
+    {
+      "von": "iso27001",
+      "zu": "iso27701",
+      "farbe": "#7c3aed",
+      "label": "27701 erweitert das ISMS um Datenschutz (PIMS): neue Klauseln 5-8 plus Annex A/B"
+    },
+    {
+      "von": "iso9001",
+      "zu": "iso14001",
+      "farbe": "#16a34a",
+      "label": "Identische HLS – Qualität und Umwelt teilen Kontext-, Risiko- und Bewertunglogik"
+    },
+    {
+      "von": "iso9001",
+      "zu": "iso45001",
+      "farbe": "#ea580c",
+      "label": "Identische HLS – Arbeitsschutz ergänzt Qualität; auch als IMS kombinierbar"
+    },
+    {
+      "von": "iso14001",
+      "zu": "iso45001",
+      "farbe": "#0f766e",
+      "label": "Umwelt- und Arbeitsschutz teilen die Logik von Aspekten/Gefährdungen und Rechtsregistern"
+    },
+    {
+      "von": "iso14001",
+      "zu": "iso27001",
+      "farbe": "#64748b",
+      "label": "Gleiche HLS und PDCA – getrennte Ziele, gemeinsame Bewertungsprozesse"
+    },
+    {
+      "von": "iso45001",
+      "zu": "iso27001",
+      "farbe": "#9d174d",
+      "label": "Beide lenken betriebliche Risiken – gemeinsame Bewertungs- und Auditprozesse möglich"
+    },
+    {
+      "von": "iso27701",
+      "zu": "iso14001",
+      "farbe": "#4d7c0f",
+      "label": "Datenschutz und Umwelt berühren sich bei Anforderungen interessierter Parteien und Rechtsregistern"
+    },
+    {
+      "von": "iso31000",
+      "zu": "iso9001",
+      "farbe": "#1e40af",
+      "label": "31000 liefert die Risikologik, die 9001 in Kap. 6.1 (Risiken und Chancen) zwingend fordert"
+    },
+    {
+      "von": "iso31000",
+      "zu": "iso27001",
+      "farbe": "#0891b2",
+      "label": "Risikobewertung und -behandlung nach 31000 prägen die ISMS-Risikobehandlung (6.1.3)"
+    },
+    {
+      "von": "iso31000",
+      "zu": "iso14001",
+      "farbe": "#16a34a",
+      "label": "Bewertung der Umweltaspekte (14001, 6.1) folgt dem Risikoprozess von 31000"
+    },
+    {
+      "von": "iso31000",
+      "zu": "iso45001",
+      "farbe": "#ea580c",
+      "label": "Gefährdungsbeurteilung und Risikobewertung im Arbeitsschutz folgen der 31000-Prozesslogik"
+    },
+    {
+      "von": "iso31000",
+      "zu": "iso22301",
+      "farbe": "#0369a1",
+      "label": "BC-Risikobewertung (22301, 6.1/8.2) wendet den Risikoprozess der 31000 an – kein zwingendes HS-Kapitel, aber dieselbe Logik"
+    },
+    {
+      "von": "iso22301",
+      "zu": "iso27001",
+      "farbe": "#0369a1",
+      "label": "IT-Notfallvorsorge und Notfallpläne des BCM ergänzen die Sicherheitsvorfälle des ISMS (27001, A.5.24–A.5.28)"
+    },
+    {
+      "von": "iso22301",
+      "zu": "iso9001",
+      "farbe": "#4d7c0f",
+      "label": "BIA und Betriebliche Kontinuität sichern die Fähigkeit zur Produktauslieferung (9001, 8.1 Steuerung von Prozessen)"
+    },
+    {
+      "von": "iso22301",
+      "zu": "iso14001",
+      "farbe": "#0f766e",
+      "label": "Notfallvorsorge (14001, 8.2) und BCM-Pläne (22301, 8.4) teilen Szenarien und Eskalationslogik"
+    },
+    {
+      "von": "iso22301",
+      "zu": "iso45001",
+      "farbe": "#ea580c",
+      "label": "Sicherheit und Gesundheit im Ernstfall: Einsatzteams, Alarmierung und Evakuierung überschneiden sich"
+    },
+    {
+      "von": "iso27001",
+      "zu": "iso27002",
+      "farbe": "#475569",
+      "label": "27002 ist der Umsetzungskatalog zur 27001:2022 – für jede der 93 Annex-A-Kontrollen Empfehlungen, Attribute und Themen-Richtlinien"
+    },
+    {
+      "von": "iso27001",
+      "zu": "iso27004",
+      "farbe": "#134e4a",
+      "label": "27004 liefert das Messmodell für 9.1 der 27001: Basismessgrößen, Indikatoren und Entscheidungskriterien für die ISMS-Steuerung"
+    },
+    {
+      "von": "iso27001",
+      "zu": "iso27017",
+      "farbe": "#a21caf",
+      "label": "27017 ergänzt die Kontrollen der 27002 um Cloud-Spezifika – Rollenverteilung CSP/Kunde, Mandantentrennung, Provider-Zugriffe"
+    },
+    {
+      "von": "iso27001",
+      "zu": "iso27018",
+      "farbe": "#be185d",
+      "label": "27018 ergänzt den Datenschutz-Teil: Schutz personenbezogener Daten (PII) in öffentlichen Clouds – Weisung, Einwilligung, Transparenz"
+    },
+    {
+      "von": "iso27001",
+      "zu": "iso27031",
+      "farbe": "#7c2d12",
+      "label": "27031 konkretisiert die Annex-A-Kontrollen 5.29/5.30: ICT-Bereitschaft für Betriebskontinuität bis auf Service-Ebene"
+    },
+    {
+      "von": "iso27001",
+      "zu": "iso27032",
+      "farbe": "#115e59",
+      "label": "27032 erweitert den Blick über die Organisationsgrenze: Cyberspace-Stakeholder, Bedrohungen und Kollaboration jenseits des ISMS"
+    },
+    {
+      "von": "iso22301",
+      "zu": "iso27031",
+      "farbe": "#0369a1",
+      "label": "27031 übersetzt BIA, Strategien und Pläne des BCM (22301, 8.2–8.4) auf die ICT-Ebene"
+    },
+    {
+      "von": "iso31000",
+      "zu": "iso31010",
+      "farbe": "#4c1d95",
+      "label": "31010 ist der Techniken-Katalog zur 31000: über 30 Verfahren zur Risikoidentifikation, -analyse und -bewertung"
+    },
+    {
+      "von": "iso27002",
+      "zu": "iso27017",
+      "farbe": "#475569",
+      "label": "27017 vertieft die Cloud-Kontrollen des Katalogs (basiert auf der 27002:2013-Struktur)"
+    },
+    {
+      "von": "iso27002",
+      "zu": "iso27018",
+      "farbe": "#be185d",
+      "label": "27018 vertieft den Datenschutz im Katalog: PII-Kontrollen für öffentliche Clouds"
+    },
+    {
+      "von": "iso27701",
+      "zu": "iso27018",
+      "farbe": "#7c3aed",
+      "label": "27018 konkretisiert die PIMS-Anforderungen der 27701 für die Cloud-Rolle als Auftragsverarbeiter"
+    }
   ]
 }

@@ -1,0 +1,234 @@
+{
+  "id": "iso27004",
+  "name": "ISO/IEC 27004",
+  "fassung": "2009 – Überwachung, Messung, Analyse und Bewertung der Informationssicherheit",
+  "farbe": "#134e4a",
+  "einleitung": "ISO/IEC 27004 ist der Leitfaden zur Messung der ISMS-Leistung: Sie präzisiert, was ISO/IEC 27001 in 9.1 fordert – ein Messmodell mit Basismessgrößen, abgeleiteten Messgrößen, Indikatoren und Entscheidungskriterien. Damit wird Informationssicherheit steuerbar: Kennzahlen statt Bauchgefühl. (Leitfaden, nicht zertifizierbar.)",
+  "kapitel": [
+    {
+      "id": "kapitel-5-1",
+      "ref": "5.1–5.4",
+      "titel": "Ziele & Messmodell der Sicherheitsmessung",
+      "zone": "M",
+      "kernaussage": "Ziele der Messung: Wirksamkeit von Kontrollen nachweisen, Konformität prüfen, Zielerreichung verfolgen. Das Messmodell (5.4) verbindet Basismessgrößen und Messmethoden über Messfunktionen zu abgeleiteten Größen und Indikatoren; Entscheidungskriterien machen aus einem Wert eine Aussage (gut/kritisch).",
+      "anforderungen": [
+        "Messprogramm mit Zielen etablieren (5.2)",
+        "Messmodell aufbauen: Basismessgrößen, Messfunktion, Indikator",
+        "Entscheidungskriterien je Indikator festlegen"
+      ],
+      "umsetzung": [
+        "Kennzahlinterviews mit der Leitung (Was brauchen Sie zur Steuerung?)",
+        "Messkonstrukte je Kennzahl dokumentieren",
+        "Cockpit mit Ampellogik (grün/gelb/rot)"
+      ],
+      "nachweise": [
+        "Messkonstrukt-Dokumentation",
+        "Kennzahlen-Cockpit"
+      ],
+      "auditfragen": [
+        "Wie entsteht Ihr Indikator aus den Rohdaten?",
+        "Welche Entscheidungskriterien liegen hinter der Ampel?"
+      ],
+      "kpis": [
+        "Messprogramm dokumentiert und gelebt"
+      ],
+      "fehler": [
+        "Kennzahlen ohne Messmodell (Zahlenfriedhof)",
+        "Ampeln ohne definierte Schwellwerte"
+      ]
+    },
+    {
+      "id": "kapitel-6",
+      "ref": "6",
+      "titel": "Verantwortung der Leitung & Ressourcen für das Messprogramm",
+      "zone": "M",
+      "kernaussage": "Die Leitung stellt Ressourcen für das Messprogramm bereit, sorgt für Messkompetenz (Schulung, Bewusstsein) und integriert die Messung in das Berichtswesen. Ohne Managementverantwortung versanden Kennzahlen in der IT-Abteilung.",
+      "anforderungen": [
+        "Ressourcen und Zuständigkeiten für Messung festlegen",
+        "Messkompetenz aufbauen (Schulung)",
+        "Messwerte ins Management-Reporting integrieren"
+      ],
+      "umsetzung": [
+        "Rolle ISMS-Controller/Kennzahlenverantwortlicher",
+        "Schulungsplan Messmethodik",
+        "fester Top 10-KPI-Block in der Leitungssitzung"
+      ],
+      "nachweise": [
+        "Zuständigkeitsregelung",
+        "Management-Reports"
+      ],
+      "auditfragen": [
+        "Wer verantwortet das Messprogramm?",
+        "Welche KPI sieht die Leitung und in welchem Turnus?"
+      ],
+      "kpis": [
+        "KPI-Bericht quartalsweise an die Leitung"
+      ],
+      "fehler": [
+        "Messung als IT-Nebenaufgabe",
+        "Berichte ohne Empfänger"
+      ]
+    },
+    {
+      "id": "kapitel-7",
+      "ref": "7",
+      "titel": "Entwicklung von Messgrößen & Messkonstrukten",
+      "zone": "E",
+      "kernaussage": "Aus dem Informationsbedarf (7.3) werden Objekte und Attribute ausgewählt (7.4) und Messkonstrukte entwickelt (7.5–7.6): Messgröße, Messmethode, Messfunktion, Analysemodell, Indikator und Entscheidungskriterien bis zur Datensammlung und -analyse (7.7). Beispiele: Anteil geschulter Mitarbeiter, mittlere Behebungszeit von Schwachstellen, Anzahl wiederkehrender Vorfälle.",
+      "anforderungen": [
+        "Informationsbedarf ableiten (aus Zielen, Risiken, Kontrollen)",
+        "Messkonstrukt je Kennzahl entwickeln",
+        "Datensammlung und Analyse regeln"
+      ],
+      "umsetzung": [
+        "Vorlage Messkonstrukt (Annex A der Norm)",
+        "kleine Startmenge: 5–10 aussagekräftige KPI",
+        "Datenquellen je KPI definieren (Ticket-System, Scans, Schulungsliste)"
+      ],
+      "nachweise": [
+        "Messkonstrukte je KPI",
+        "Datenquellenbeschreibung"
+      ],
+      "auditfragen": [
+        "Woraus ergibt sich diese Kennzahl?",
+        "Wie prüfen Sie die Datenqualität?"
+      ],
+      "kpis": [
+        "5–10 Kern-KPI vollständig definiert"
+      ],
+      "fehler": [
+        "zu viele KPI ohne Datenbasis",
+        "Messmethode nicht beschrieben"
+      ]
+    },
+    {
+      "id": "kapitel-8",
+      "ref": "8",
+      "titel": "Betrieb der Messung: Daten sammeln, speichern, verifizieren",
+      "zone": "E",
+      "kernaussage": "Die Messung wird in die Betriebsprozesse integriert (8.2): Daten werden regelmäßig erhoben, gespeichert und auf Plausibilität geprüft (8.3). Nur verifizierte Daten sind eine Basis für Steuerung und Audits.",
+      "anforderungen": [
+        "Messpunkte in Prozesse integrieren",
+        "Datenerhebung mit Fristen und Verantwortlichen",
+        "Datenprüfung auf Vollständigkeit und Plausibilität"
+      ],
+      "umsetzung": [
+        "automatisierte Erhebung (Scans, Tickets) vor manuellen Listen",
+        "Datenablage mit Historie",
+        "Stichprobenprüfungen der Datenqualität"
+      ],
+      "nachweise": [
+        "Erhebungspläne und Rohdaten",
+        "Prüfprotokolle"
+      ],
+      "auditfragen": [
+        "Wie läuft die Datenerhebung – manuell oder automatisiert?",
+        "Wann haben Sie die Datenqualität geprüft?"
+      ],
+      "kpis": [
+        "Datenerhebung fristgerecht >= 95 %"
+      ],
+      "fehler": [
+        "handgezählte Excel-Listen",
+        "keine Verifikation der Rohdaten"
+      ]
+    },
+    {
+      "id": "kapitel-9",
+      "ref": "9",
+      "titel": "Analyse, Ergebnisse & Berichterstattung",
+      "zone": "B",
+      "kernaussage": "Die Daten werden analysiert, Trends und Abweichungen erkannt (9.2) und die Ergebnisse zielgruppengerecht kommuniziert (9.3): Leitung braucht Aussagen und Trends, Techniker braucht Detailwerte. Ergebnisse sind Entscheidungen zuzuführen – sonst ist die Messung wertlos.",
+      "anforderungen": [
+        "Daten analysieren und Ergebnisse ableiten",
+        "zielgruppengerecht berichten",
+        "Ergebnisse in Entscheidungen und Maßnahmen überführen"
+      ],
+      "umsetzung": [
+        "Trendanalyse mit Vergleichszeiträumen",
+        "Berichtsformate je Zielgruppe",
+        "Maßnahmen ableiten bei Schwellwertüberschreitung"
+      ],
+      "nachweise": [
+        "Messberichte",
+        "abgeleitete Maßnahmen"
+      ],
+      "auditfragen": [
+        "Welche Entscheidung stützte sich zuletzt auf Messdaten?",
+        "Welche Kennzahl verschlechtert sich und warum?"
+      ],
+      "kpis": [
+        "100 % Schwellwertüberschreitungen mit Reaktion"
+      ],
+      "fehler": [
+        "Berichte ohne Lesen",
+        "Trends ignoriert"
+      ]
+    },
+    {
+      "id": "kapitel-10",
+      "ref": "10",
+      "titel": "Bewertung & Verbesserung des Messprogramms",
+      "zone": "B",
+      "kernaussage": "Das Messprogramm selbst wird bewertet und verbessert (10): Evaluierungskriterien (Nutzen, Aufwand, Datenqualität), regelmäßige Überprüfung (10.3) und Anpassung der Kennzahlen. Was niemand nutzt, wird abgeschaltet; neue Risiken erzeugen neue Kennzahlen.",
+      "anforderungen": [
+        "Evaluierungskriterien für das Messprogramm definieren",
+        "Programm regelmäßig überprüfen",
+        "Verbesserungen umsetzen (KPI-Reife weiterentwickeln)"
+      ],
+      "umsetzung": [
+        "Jährliches KPI-Review: nutzlos, nützlich, fehlend?",
+        "Neue Kennzahlen aus Vorfall- und Risikolage",
+        "Ausscheiden ungenutzer Messungen"
+      ],
+      "nachweise": [
+        "Review-Protokoll Messprogramm",
+        "Änderungshistorie der KPI"
+      ],
+      "auditfragen": [
+        "Wann haben Sie Ihre KPI-Liste zuletzt bereinigt?",
+        "Welche Kennzahl haben Sie ergänzt und warum?"
+      ],
+      "kpis": [
+        "Jährliches KPI-Review durchgeführt"
+      ],
+      "fehler": [
+        "KPI-Liste nach Erst-Zertifizierung eingefroren",
+        "Aufwand für Messung größer als Nutzen"
+      ]
+    }
+  ],
+  "karte": {
+    "zonen": [
+      { "id": "M", "name": "Modell & Verantwortung (Kap. 5–6)", "farbe": "#134e4a", "fuellung": "#ccfbf1", "rect": [20, 20, 460, 260] },
+      { "id": "E", "name": "Entwicklung & Betrieb (Kap. 7–8)", "farbe": "#b45309", "fuellung": "#fef3c7", "rect": [20, 300, 460, 300] },
+      { "id": "B", "name": "Bericht & Verbesserung (Kap. 9–10)", "farbe": "#4d7c0f", "fuellung": "#ecfccb", "rect": [500, 20, 480, 420] }
+    ],
+    "knoten": [
+      { "id": "modell", "kapitelId": "kapitel-5-1", "zone": "M" },
+      { "id": "leitung", "kapitelId": "kapitel-6", "zone": "M" },
+      { "id": "entwicklung", "kapitelId": "kapitel-7", "zone": "E" },
+      { "id": "betrieb", "kapitelId": "kapitel-8", "zone": "E" },
+      { "id": "bericht", "kapitelId": "kapitel-9", "zone": "B" },
+      { "id": "verbesserung", "kapitelId": "kapitel-10", "zone": "B" }
+    ],
+    "kanten": [
+      { "von": "modell", "zu": "entwicklung", "label": "Das Messmodell bestimmt die Messkonstrukte" },
+      { "von": "leitung", "zu": "modell", "label": "Die Leitung gibt Zweck und Ressourcen vor" },
+      { "von": "entwicklung", "zu": "betrieb", "label": "Konstrukte werden in den Betrieb überführt" },
+      { "von": "betrieb", "zu": "bericht", "label": "Verifizierte Daten speisen Analyse und Bericht" },
+      { "von": "bericht", "zu": "leitung", "label": "Ergebnisse gehen an die Leitung zurück (9.3 der 27001)" },
+      { "von": "bericht", "zu": "verbesserung", "label": "Ergebnisse verbessern das Messprogramm selbst" },
+      { "von": "verbesserung", "zu": "entwicklung", "label": "Neue Kennzahlen und Konstrukte (KVP)" }
+    ],
+    "routen": [
+      {
+        "id": "messung",
+        "name": "Mess-Reise",
+        "beschreibung": "Vom Modell über Entwicklung und Betrieb zu Bericht und Verbesserung.",
+        "knoten": ["modell", "entwicklung", "betrieb", "bericht", "verbesserung"],
+        "paare": [["modell","entwicklung"],["entwicklung","betrieb"],["betrieb","bericht"],["bericht","verbesserung"]]
+      }
+    ]
+  }
+}
