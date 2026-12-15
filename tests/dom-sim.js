@@ -106,7 +106,7 @@ var ids = {};
 ["suche", "suche-treffer", "kpi-btn", "route-autoplay", "route-prev", "route-next", "route-toggle",
  "route-close", "route-tempo", "route-status", "route-leiste", "vergleich-select", "build-stand",
  "norm-tabs", "karten-legende", "map-steuerung", "routen-chips", "karte-container", "cluster-container",
- "cluster-canvas", "netz-container", "baum-container", "schnitt-container", "detail", "toast", "ansicht-reset", "pane", "norm-einleitung", "ebenen-chips"
+ "cluster-canvas", "netz-container", "baum-container", "schnitt-container", "bausteine-container", "detail", "toast", "ansicht-reset", "pane", "norm-einleitung", "ebenen-chips"
 ].forEach(function (id) { ids[id] = new Element("div"); });
 ids["cluster-canvas"] = new Element("canvas");
 ids["cluster-canvas"].clientWidth = 1000; ids["cluster-canvas"].clientHeight = 600;
@@ -172,9 +172,10 @@ function ladeDaten() {
   var dir = path.join(ROOT, "data");
   fetches["data/normen/manifest.json"] = JSON.parse(fs.readFileSync(path.join(dir, "normen/manifest.json"), "utf8"));
   fetches["data/normen/verbindungen.json"] = JSON.parse(fs.readFileSync(path.join(dir, "normen/verbindungen.json"), "utf8"));
+  fetches["data/bausteine.json"] = JSON.parse(fs.readFileSync(path.join(dir, "bausteine.json"), "utf8"));
   fetches["manifest.json"] = fetches["data/normen/manifest.json"];
   fetches["data/normen/verbindungen.json"].kanten.forEach(function () {});
-  ["iso9001", "iso27001", "iso14001", "iso45001", "iso27701"].forEach(function (id) {
+  ["iso9001", "iso27001", "iso14001", "iso45001", "iso27701", "iso31000", "iso22301"].forEach(function (id) {
     fetches["data/normen/" + id + ".json"] = JSON.parse(fs.readFileSync(path.join(dir, "normen/" + id + ".json"), "utf8"));
     fetches[id + ".json"] = fetches["data/normen/" + id + ".json"];
   });
@@ -220,7 +221,7 @@ function assert(cond, msg) { if (!cond) { FEHLER.push("ASSERT: " + msg); console
   await warte(50);
   await warte(50);
 
-  assert(App.normen && Object.keys(App.normen).length === 5, "5 Normen geladen");
+  assert(App.normen && Object.keys(App.normen).length === 7, "7 Normen geladen");
   assert(App.aktiveNorm, "aktive Norm gesetzt");
   assert(App.VERSION && App.VERSION.indexOf("Zusammenschau") !== -1, "VERSION aktualisiert: " + (App.VERSION || ""));
 
@@ -236,7 +237,7 @@ function assert(cond, msg) { if (!cond) { FEHLER.push("ASSERT: " + msg); console
   await warte(30);
   var kanten = querySelectorAll("netz-kante");
   var labels = querySelectorAll("netz-label");
-  assert(kanten.length === 8, "Netz: 8 Kanten, gefunden " + kanten.length);
+  assert(kanten.length === 17, "Netz: 17 Kanten, gefunden " + kanten.length);
   assert(labels.length > 0, "Netz: " + labels.length + " Labels vorhanden");
   assert(labels.every(function (l) { return l.hidden; }), "Netz-Labels standardmaessig versteckt");
   var kachel = querySelectorAll("netz-kachel")[0];
@@ -251,6 +252,19 @@ function assert(cond, msg) { if (!cond) { FEHLER.push("ASSERT: " + msg); console
   assert(dim > 0, "Netz: " + dim + " Kanten gedimmt");
   kachelGruppe.dispatchEvent({ type: "mouseleave", target: kachelGruppe });
   assert(labels.every(function (l) { return l.hidden; }), "Netz: Labels nach Mouseleave wieder zu");
+
+  /* Grundbausteine: HS-Basisansicht */
+  App.ansichtWechseln("bausteine");
+  await warte(30);
+  var bausteinKarten = querySelectorAll("baustein-karte");
+  assert(bausteinKarten.length === 8, "Bausteine: 8 Karten, gefunden " + bausteinKarten.length);
+  var chips = querySelectorAll("baustein-chip");
+  assert(chips.length >= 8 * 7, "Bausteine: mind. 7 Norm-Chips je Karte, gefunden " + chips.length);
+  var ersteKarte = bausteinKarten[0];
+  var chipBtn = querySelectorAll("baustein-chip")[0];
+  assert(chipBtn && chipBtn.tagName === "BUTTON", "Baustein-Chip ist ein Button");
+  chipBtn.dispatchEvent({ type: "click", target: chipBtn });
+  assert(App.aktiveNorm && (App.aktiveNorm.id === "iso9001" || App.normen[App.aktiveNorm.id]), "Chip-Klick wechselt die Norm: " + (App.aktiveNorm && App.aktiveNorm.id));
 
   /* Karte + Kapitelwahl + Breadcrumb */
   App.ansichtWechseln("karte");
