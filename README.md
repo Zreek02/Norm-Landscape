@@ -91,6 +91,10 @@ Die Seite ist inhaltszentriert umgebaut – die Karten bleiben als Explorer-Ansi
 - **Drucken/PDF**: Button in „Norm lesen" – vor dem Druck öffnen sich alle Kapitel automatisch (sauberes Druckbild ohne Sidebar).
 - Header zeigt einen Brotkrumen („ISO 9001 (2026) · Normen-Atlas"); Vergleich/KPI/Legende erscheinen nur noch in der Karten-Ansicht; ESC schließt das mobile Menü, Klick außerhalb ebenfalls.
 
+## Live-Version
+
+Die aktuelle Version wird automatisch über GitHub Pages deployed: **https://zreek02.github.io/Norm-Landscape/** – jeder Merge nach `main` aktualisiert die Live-Seite automatisch.
+
 ## Qualität & Entwicklung
 
 Vor jedem Merge laufen drei automatische Qualitäts-Gates (lokal identisch via `npm run check`):
