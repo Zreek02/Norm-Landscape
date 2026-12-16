@@ -67,6 +67,7 @@
         var chip = el("button", "dokument-chip");
         chip.type = "button";
         chip.style.setProperty("--norm-farbe", norm.farbe);
+        chip.title = norm.name + " (" + norm.fassung.split("\u2013")[0].trim() + ")\n" + (norm.kurz || "");
         chip.appendChild(el("span", "dokument-chip-name", norm.name));
         chip.appendChild(el("span", "dokument-chip-ref", d.normRefs[normId]));
         chip.title = norm.name + " – " + d.normRefs[normId];

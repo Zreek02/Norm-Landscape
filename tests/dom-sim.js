@@ -267,12 +267,22 @@ function assert(cond, msg) { if (!cond) { FEHLER.push("ASSERT: " + msg); console
   /* Atlas 2.0: Start-/Dokument-/Matrix-Ansicht */
   App.ansichtWechseln("start");
   await warte(20);
+  /* Intuitions-Pass: Handlungseinstieg + sichtbare Kernaussagen */
+  var aktionen = querySelectorAll("start-aktion");
+  assert(aktionen.length === 4, "Start: 4 Handlungs-Kacheln (Was willst du tun?), gefunden " + aktionen.length);
+  aktionen[0].dispatchEvent({ type: "click", target: aktionen[0] });
+  await warte(20);
+  assert(App.ansicht === "lernen", "Start: Kachel 'Grundlagen lernen' oeffnet die Lernen-Ansicht (" + App.ansicht + ")");
+  App.ansichtWechseln("start");
+  await warte(20);
   var kacheln = querySelectorAll("start-kachel");
   assert(kacheln.length === 21, "Start: 21 Norm-Kacheln, gefunden " + kacheln.length);
   App.ansichtWechseln("dok");
   await warte(20);
   var dokKapitel = querySelectorAll("dok-kapitel");
   assert(dokKapitel.length === App.aktiveNorm.kapitel.length, "Dok: " + App.aktiveNorm.kapitel.length + " Kapitel-Accordions, gefunden " + dokKapitel.length);
+  var dokKurz = querySelectorAll("dok-kapitel-kurz");
+  assert(dokKurz.length === App.aktiveNorm.kapitel.length, "Dok: Kernaussagen sichtbar ohne Klick (" + dokKurz.length + ")");
   var iv = querySelectorAll("dok-iv-eintrag");
   assert(iv.length === App.aktiveNorm.kapitel.length, "Dok: Inhaltsverzeichnis vollstaendig, " + iv.length);
   App.ansichtWechseln("matrix");

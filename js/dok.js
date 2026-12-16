@@ -80,6 +80,11 @@
       kopfZ.appendChild(el("span", "dok-zone", k.zone));
       kap.appendChild(kopfZ);
 
+      /* Kernaussage immer sichtbar: scannen ohne Klicken.
+         Bei geoeffnetem Kapitel (oder Druck) versteckt sie sich, der Koerper wiederholt sie. */
+      var kurz = el("p", "dok-kapitel-kurz", k.kernaussage);
+      kap.appendChild(kurz);
+
       var koerper = el("div", "dok-kapitel-koerper");
       koerper.appendChild(el("p", "dok-kernaussage", k.kernaussage));
 

@@ -43,6 +43,27 @@
       "Starte mit der Suche, wähle eine Norm zum Lesen oder vergleiche Kapitel in der Matrix."));
     box.appendChild(hero);
 
+    /* Handlungseinstieg: Erst entscheiden, dann lesen */
+    var aktionen = el("section", "start-aktionen");
+    aktionen.appendChild(el("h3", "start-aktionen-titel", "Was willst du tun?"));
+    var aktRaster = el("div", "start-aktionen-raster");
+    [
+      { titel: "Grundlagen lernen", text: "Null auf Managementsystem in 5 Kapiteln \u2013 mit Quiz und Lernkarten.", ansicht: "lernen", cta: "Zum Lernen \u2192" },
+      { titel: "System aufbauen", text: "8 Schritte bis zum funktionierenden Managementsystem \u2013 mit Dokumenten und Aufgaben.", ansicht: "aufbau", cta: "Aufbau starten \u2192" },
+      { titel: "Norm nachschlagen", text: "Kapitel, Anforderungen, Auditfragen \u2013 alle 21 Normen als freie Zusammenfassungen.", ansicht: "dok", cta: "Norm lesen \u2192" },
+      { titel: "Zusammenh\u00e4nge sehen", text: "Wer \u00e4hnelt wem? Was verbindet die Normen? Matrix, Netz und Zusammenschau.", ansicht: "matrix", cta: "Vergleichen \u2192" }
+    ].forEach(function (a) {
+      var kachel = el("button", "start-aktion");
+      kachel.type = "button";
+      kachel.appendChild(el("strong", "start-aktion-titel", a.titel));
+      kachel.appendChild(el("span", "start-aktion-text", a.text));
+      kachel.appendChild(el("span", "start-aktion-cta", a.cta));
+      kachel.addEventListener("click", function () { App.ansichtWechseln(a.ansicht); });
+      aktRaster.appendChild(kachel);
+    });
+    aktionen.appendChild(aktRaster);
+    box.appendChild(aktionen);
+
     KATEGORIEN.forEach(function (kat) {
       var abschnitt = el("section", "start-kategorie");
       abschnitt.appendChild(el("h3", "start-kat-titel", kat.name));

@@ -1150,3 +1150,22 @@ body[data-ansicht="aufbau"] .arbeitsbereich { grid-template-columns: minmax(0, 1
 .lern-glossar-begriff { font-weight: 700; color: var(--farbe-akzent, #4f46e5); font-size: .92rem; }
 .lern-glossar-text { margin: .1rem 0 .5rem; font-size: .9rem; line-height: 1.5; }
 .lern-fehler { color: var(--farbe-mild, #475569); }
+
+/* === Intuitions-Pass: Handeln statt Lesen === */
+/* Start: Handlungseinstieg */
+.start-aktionen { margin-bottom: 1.6rem; }
+.start-aktionen-titel { margin: 0 0 .6rem; font-size: .82rem; text-transform: uppercase; letter-spacing: .07em; color: var(--farbe-mild, #475569); }
+.start-aktionen-raster { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: .7rem; }
+.start-aktion { display: flex; flex-direction: column; gap: .35rem; text-align: left; border: 2px solid var(--farbe-linie, #e2e8f0); border-radius: 12px; background: #fff; padding: .9rem 1rem; cursor: pointer; transition: border-color 120ms ease, transform 120ms ease; }
+.start-aktion:hover, .start-aktion:focus-visible { border-color: var(--farbe-akzent, #4f46e5); transform: translateY(-2px); }
+.start-aktion-titel { font-size: 1rem; }
+.start-aktion-text { font-size: .85rem; color: var(--farbe-mild, #475569); line-height: 1.45; }
+.start-aktion-cta { font-size: .84rem; font-weight: 700; color: var(--farbe-akzent, #4f46e5); margin-top: auto; }
+
+/* Norm lesen: Kernaussage immer sichtbar (scannen ohne Klicken) */
+.dok-kapitel-kurz { margin: 0; padding: 0 1rem .65rem 3.4rem; font-size: .88rem; color: var(--farbe-text, #0f172a); line-height: 1.5; }
+.dok-kapitel[open] .dok-kapitel-kurz { display: none; }
+@media print { .dok-kapitel-kurz { display: none; } }
+
+/* Sidebar: Tab-Gruppen */
+.nav-tab-gruppe { margin: .9rem 0 .25rem; padding: 0 .1rem; font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--farbe-mild, #64748b); }
