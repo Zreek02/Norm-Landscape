@@ -107,7 +107,7 @@ var ids = {};
  "route-close", "route-tempo", "route-status", "route-leiste", "vergleich-select", "build-stand",
  "norm-tabs", "karten-legende", "map-steuerung", "routen-chips", "karte-container", "cluster-container",
  "cluster-canvas", "netz-container", "baum-container", "schnitt-container", "bausteine-container", "palette-trigger", "detail", "toast", "ansicht-reset", "pane", "norm-einleitung", "ebenen-chips",
- "start-container", "dok-container", "matrix-container", "dokumente-container", "seiten-nav", "nav-toggle", "norm-gruppe-titel", "karten-legende-details"
+ "start-container", "dok-container", "matrix-container", "dokumente-container", "aufbau-container", "seiten-nav", "nav-toggle", "norm-gruppe-titel", "karten-legende-details"
 ].forEach(function (id) { ids[id] = new Element("div"); });
 ids["cluster-canvas"] = new Element("canvas");
 ids["cluster-canvas"].clientWidth = 1000; ids["cluster-canvas"].clientHeight = 600;
@@ -188,6 +188,7 @@ function ladeDaten() {
   fetches["data/normen/verbindungen.json"] = JSON.parse(fs.readFileSync(path.join(dir, "normen/verbindungen.json"), "utf8"));
   fetches["data/bausteine.json"] = JSON.parse(fs.readFileSync(path.join(dir, "bausteine.json"), "utf8"));
   fetches["data/dokumente.json"] = JSON.parse(fs.readFileSync(path.join(dir, "dokumente.json"), "utf8"));
+  fetches["data/aufbau.json"] = JSON.parse(fs.readFileSync(path.join(dir, "aufbau.json"), "utf8"));
   fetches["manifest.json"] = fetches["data/normen/manifest.json"];
   fetches["data/normen/verbindungen.json"].kanten.forEach(function () {});
   fetches["data/normen/manifest.json"].normen.forEach(function (id) {
@@ -226,7 +227,7 @@ function praefix() {
   global.clearTimeout = ECHT_CLEAR_TIMEOUT;
 }
 
-["js/state.js", "js/data.js", "js/router.js", "js/start.js", "js/dok.js", "js/matrix.js", "js/dokumente.js", "js/app.js",
+["js/state.js", "js/data.js", "js/router.js", "js/start.js", "js/dok.js", "js/matrix.js", "js/dokumente.js", "js/aufbau.js", "js/app.js",
  "js/map.js", "js/detail.js", "js/cluster.js", "js/palette.js", "js/netz.js", "js/bausteine.js", "js/schnitt.js"].forEach(function (f) {
   var src = fs.readFileSync(path.join(ROOT, f), "utf8");
   try { (0, eval)(src); console.log("geladen:", f); }
@@ -314,6 +315,23 @@ function assert(cond, msg) { if (!cond) { FEHLER.push("ASSERT: " + msg); console
   dokChip.dispatchEvent({ type: "click", target: dokChip });
   await warte(20);
   assert(App.ansicht === "dok", "Dokument-Chip oeffnet die Dokument-Ansicht (ansicht=" + App.ansicht + ")");
+
+  /* Aufbau-Wegweiser */
+  App.ansichtWechseln("aufbau");
+  await warte(20);
+  var schritte = querySelectorAll("aufbau-schritt");
+  assert(schritte.length === 8, "Aufbau: 8 Schritte, gefunden " + schritte.length);
+  var aufgaben = querySelectorAll("aufbau-aufgabe");
+  assert(aufgaben.length >= 30, "Aufbau: " + aufgaben.length + " Aufgaben (abhakbar)");
+  var aufbauChips = querySelectorAll("aufbau-norm-chip");
+  assert(aufbauChips.length > 60, "Aufbau: " + aufbauChips.length + " Norm-Chips ueber alle Schritte");
+  var ersteCheckbox = aufgaben[0].children ? aufgaben[0].children[0].children[0] : null;
+  assert(ersteCheckbox && ersteCheckbox.type === "checkbox", "Aufbau: Checkbox je Aufgabe vorhanden");
+  ersteCheckbox.checked = true;
+  ersteCheckbox.dispatchEvent({ type: "change", target: ersteCheckbox });
+  await warte(20);
+  var erledigte = querySelectorAll("aufbau-aufgabe").filter(function (a) { return a.classList.contains("ist-erledigt"); });
+  assert(erledigte.length === 1, "Aufbau: Aufgabe abgehakt -> Fortschritt sichtbar (" + erledigte.length + " erledigt)");
   App.ansichtWechseln("karte");
   await warte(20);
 assert(App.VERSION && App.VERSION.indexOf("2026-12-16") !== -1, "VERSION aktualisiert: " + (App.VERSION || ""));

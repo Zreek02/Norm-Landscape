@@ -1047,3 +1047,43 @@ body[data-ansicht="dokumente"] .arbeitsbereich { grid-template-columns: minmax(0
 /* Matrix: thematische Zellen (Leitfaden-Normen) erkennbar machen */
 .matrix-zelle.ist-thematisch { background: #f0f9ff; border-left: 2px dotted var(--norm-farbe, #4f46e5); }
 .matrix-zelle.ist-thematisch .matrix-zelle-titel { font-style: italic; }
+
+/* === Aufbau-Wegweiser (8 Schritte zum Managementsystem) === */
+body[data-ansicht="aufbau"] .detail-pane { display: none; }
+body[data-ansicht="aufbau"] .arbeitsbereich { grid-template-columns: minmax(0, 1fr); }
+.aufbau-container { max-width: 60rem; }
+.aufbau-kopf { margin-bottom: 1.3rem; }
+.aufbau-titel { margin: .4rem 0 .4rem; font-size: 1.5rem; }
+.aufbau-einleitung { margin: 0 0 1rem; color: var(--farbe-mild); line-height: 1.55; max-width: 46rem; }
+.aufbau-fortschritt { margin-bottom: 1.4rem; }
+.aufbau-fortschritt-balken { height: 10px; background: var(--farbe-kopf, #0f172a); border-radius: 999px; transition: width 240ms ease; }
+.aufbau-fortschritt-text { display: inline-block; margin-top: .35rem; font-size: .82rem; color: var(--farbe-mild); font-weight: 600; }
+.aufbau-schritt { background: #fff; border: 1px solid var(--farbe-linie); border-left: 5px solid var(--farbe-kopf, #0f172a); padding: .9rem 1.1rem .95rem; margin-bottom: .9rem; }
+.aufbau-schritt-kopf { display: flex; gap: .8rem; align-items: flex-start; margin-bottom: .6rem; }
+.aufbau-nr {
+  flex: 0 0 auto; width: 2rem; height: 2rem; display: inline-flex; align-items: center; justify-content: center;
+  background: var(--farbe-kopf, #0f172a); color: #fff; font-weight: 800; border-radius: 999px;
+}
+.aufbau-schritt-titel-gruppe { display: flex; flex-direction: column; gap: .15rem; }
+.aufbau-schritt-name { margin: 0; font-size: 1.08rem; }
+.aufbau-ziel { margin: 0; font-size: .88rem; color: var(--farbe-mild); line-height: 1.45; }
+.aufbau-aufgaben { list-style: none; margin: 0 0 .75rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); gap: .35rem .9rem; }
+.aufbau-aufgabe { display: flex; }
+.aufbau-check { display: flex; align-items: flex-start; gap: .45rem; cursor: pointer; font-size: .89rem; line-height: 1.4; }
+.aufbau-check input { width: 16px; height: 16px; margin-top: .15rem; accent-color: var(--farbe-kopf, #0f172a); flex: 0 0 auto; }
+.aufbau-aufgabe.ist-erledigt .aufbau-aufgabe-text { text-decoration: line-through; color: var(--farbe-mild); }
+.aufbau-dokumente, .aufbau-normen { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .45rem; margin-bottom: .35rem; }
+.aufbau-dokumente-titel, .aufbau-normen-titel { font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--farbe-mild); font-weight: 700; margin-right: .2rem; }
+.aufbau-dok-chip { border: 1px solid var(--farbe-linie); background: var(--farbe-grund, #f8fafc); padding: .22rem .55rem; font-size: .78rem; cursor: pointer; min-height: 32px; }
+.aufbau-dok-chip:hover { background: #e2e8f0; }
+.aufbau-norm-chip {
+  display: inline-flex; align-items: center; gap: .3rem; border: 1px solid var(--norm-farbe, #4f46e5);
+  background: none; padding: .18rem .45rem; font-size: .76rem; cursor: pointer; min-height: 32px;
+  transition: background var(--transition), color var(--transition);
+}
+.aufbau-norm-chip:hover, .aufbau-norm-chip:focus-visible { background: var(--norm-farbe, #4f46e5); color: #fff; }
+.aufbau-norm-chip:hover .aufbau-norm-ref { color: #e2e8f0; }
+.aufbau-norm-name { font-weight: 700; }
+.aufbau-norm-ref { color: var(--farbe-mild); font-variant-numeric: tabular-nums; }
+@media (max-width: 900px) { .aufbau-aufgaben { grid-template-columns: 1fr; } }
+@media print { .aufbau-container { display: none !important; } }

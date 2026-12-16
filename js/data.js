@@ -33,6 +33,15 @@
         console.warn("Dokumente uebersprungen:", e);
         App.dokumente = null;
       }));
+      proms.push(fetch("data/aufbau.json").then(function (r) {
+        if (!r.ok) throw new Error("aufbau.json nicht ladbar");
+        return r.json();
+      }).then(function (a) {
+        App.aufbau = a;
+      }).catch(function (e) {
+        console.warn("Aufbau uebersprungen:", e);
+        App.aufbau = null;
+      }));
       proms.push(fetch("data/normen/verbindungen.json").then(function (r) {
         if (!r.ok) throw new Error("verbindungen.json nicht ladbar");
         return r.json();

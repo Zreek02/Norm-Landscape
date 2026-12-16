@@ -6,6 +6,7 @@
    - Norm-JSON: Pflichtfelder, eindeutige IDs, Zone/Kapitel/Knoten/Kanten/Routen konsistent
    - verbindungen.json: nur bekannte Norm-IDs, gueltige Farbe
    - bausteine.json: nur bekannte Norm-IDs
+   - aufbau.json: Pflichtfelder je Schritt, dokumente-IDs existieren, nur bekannte Norm-IDs
    Läuft als CLI (node tools/validate.js) und als Modul (tests/unit.js). */
 
 var fs = require("fs");
@@ -111,6 +112,7 @@ function pruefeAlles() {
     });
   }
 
+  var dokIds = {};
   if (fs.existsSync(path.join(ROOT, "data/dokumente.json"))) {
     var dok = leseJSON("data/dokumente.json");
     (dok.dokumente || []).forEach(function (d, i) {
@@ -122,6 +124,26 @@ function pruefeAlles() {
       }
       Object.keys(d.normRefs || {}).forEach(function (id) {
         if (!normen[id]) fehler.push("dokumente.json " + d.id + ": unbekannte Norm " + id);
+      });
+      dokIds[d.id] = true;
+    });
+  }
+
+  if (fs.existsSync(path.join(ROOT, "data/aufbau.json"))) {
+    var auf = leseJSON("data/aufbau.json");
+    var schritte = auf.schritte || [];
+    if (!schritte.length) fehler.push("aufbau.json: keine Schritte gelistet");
+    schritte.forEach(function (s, i) {
+      var wo = "aufbau.json schritte[" + i + "]";
+      ["id", "name", "ziel", "aufgaben"].forEach(function (p) {
+        if (!s[p]) fehler.push(wo + " Pflichtfeld fehlt: " + p);
+      });
+      if (!Array.isArray(s.aufgaben) || s.aufgaben.length < 2) fehler.push(wo + ": weniger als 2 Aufgaben");
+      (s.dokumente || []).forEach(function (did) {
+        if (!dokIds[did]) fehler.push(wo + " verweist auf unbekanntes Dokument: " + did);
+      });
+      Object.keys(s.normRefs || {}).forEach(function (id) {
+        if (!normen[id]) fehler.push(wo + ": unbekannte Norm " + id);
       });
     });
   }

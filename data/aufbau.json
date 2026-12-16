@@ -1,0 +1,121 @@
+{
+  "id": "aufbau",
+  "titel": "Managementsystem aufbauen – Schritt für Schritt",
+  "einleitung": "Der Bauplan für dein integriertes Managementsystem: 8 Schritte in sinnvoller Reihenfolge. Jeder Schritt zeigt die konkreten Aufgaben, die Dokumente, die du dabei erstellst, und die Normen, die du damit gleichzeitig erfüllst. Hake ab, was erledigt ist – der Fortschritt wird lokal gespeichert.",
+  "schritte": [
+    {
+      "id": "s1-kontext",
+      "nr": 1,
+      "name": "Kontext & Interessensparteien erfassen",
+      "ziel": "Wissen, wer du bist, mit wem du es zu tun hast und welche Pflichten daraus folgen – die Basis für alles Weitere.",
+      "aufgaben": [
+        "Organisation, Standorte und Geschäftszweige strukturieren",
+        "Interne und externe Themen sammeln (Markt, Recht, Technik, Klima, Kultur)",
+        "Relevante Parteien und deren Erwartungen erfassen",
+        "Gesetzliche, behördliche und vertragliche Pflichten ableiten und ins Rechtsregister überführen"
+      ],
+      "dokumente": ["kontext-analyse", "rechtsregister"],
+      "normRefs": { "iso9001": "4.1–4.2", "iso14001": "4.1–4.2", "iso45001": "4.1–4.2", "iso27001": "4.1–4.2", "iso22301": "4.1–4.2", "iso27701": "4.1–4.2", "iso55001": "4.1–4.2", "iso42001": "4.1–4.2", "iso37001": "4.1–4.2", "iso26000": "5 (Stakeholder)" }
+    },
+    {
+      "id": "s2-umfang",
+      "nr": 2,
+      "name": "Anwendungsbereich festlegen & IMS-Handbuch aufsetzen",
+      "ziel": "Klar abgrenzen, was das Managementsystem umfasst – und den Rahmen als ein gemeinsames Handbuch dokumentieren.",
+      "aufgaben": [
+        "Grenzen je Norm festlegen (Standorte, Tätigkeiten, Organisationseinheiten)",
+        "Begründungen für Ausschlüsse dokumentieren",
+        "Prozesslandkarte erstellen und Prozesse je Norm verschlagworten",
+        "IMS-Handbuch als zentrales Dokument aufsetzen"
+      ],
+      "dokumente": ["ims-handbuch"],
+      "normRefs": { "iso9001": "4.3–4.4", "iso14001": "4.3–4.4", "iso45001": "4.3–4.4", "iso27001": "4.3–4.4", "iso22301": "4.3–4.4", "iso27701": "4.3–4.4", "iso55001": "4.3–4.4", "iso42001": "4.3–4.4", "iso37001": "4.3–4.4" }
+    },
+    {
+      "id": "s3-politik",
+      "nr": 3,
+      "name": "Politik & Rollen verankern",
+      "ziel": "Die Leitung verpflichtet sich sichtbar: eine integrierte Politik, klare Rollen und Befugnisse – von der Leitung bis zur Linie.",
+      "aufgaben": [
+        "Integrierte Politik je Norm-Abschnitt entwerfen und von der Leitung unterschreiben lassen",
+        "RACI-Matrix für alle Normenrollen erstellen (QMB, UMB, SB, ISB, DSB, BCM, AI-Verantwortliche, Compliance)",
+        "Themenbezogene Richtlinien (Zugriff, Cloud, Fernarbeit, KI) festlegen",
+        "Politik im Intranet veröffentlichen und kommunizieren"
+      ],
+      "dokumente": ["leitpolitik", "themen-richtlinien"],
+      "normRefs": { "iso9001": "5.1–5.3", "iso14001": "5.1–5.3", "iso45001": "5.1–5.3", "iso27001": "5.1–5.3", "iso22301": "5.1–5.4", "iso27701": "5.1–5.3", "iso55001": "5.1–5.3", "iso42001": "5.1–5.3", "iso37001": "5.1–5.3", "iso27002": "5.1–5.2" }
+    },
+    {
+      "id": "s4-risiken",
+      "nr": 4,
+      "name": "Risiken bewerten & Ziele ableiten",
+      "ziel": "Ein Risikoregister für alle Disziplinen und daraus messbare Ziele – das Herzstück der Planung, mit einer Quelle für alle Normen.",
+      "aufgaben": [
+        "Einheitliche Bewertungskriterien und Skalen festlegen (an ISO 31000 orientiert)",
+        "Risiken je Disziplin identifizieren und bewerten (Q/U/S/IT/D/BC/AI/Compliance)",
+        "Behandlungsmaßnahmen planen und Restrisiken freigeben lassen",
+        "Messbare Ziele mit Kennzahlen, Verantwortlichen und Terminen ableiten"
+      ],
+      "dokumente": ["risikoregister", "ziel-massnahmen"],
+      "normRefs": { "iso31000": "6.4–6.5", "iso31010": "5–6 (Techniken)", "iso27005": "5–7", "iso9001": "6.1–6.2", "iso14001": "6.1.1–6.2", "iso45001": "6.1.1–6.2", "iso27001": "6.1.2–6.2", "iso22301": "6.1–6.2, 8.2 (BIA)", "iso27701": "6.1–6.2", "iso55001": "6.1–6.2", "iso42001": "6.1–6.2", "iso37001": "6.1 (Bestechungsrisiken)" }
+    },
+    {
+      "id": "s5-kompetenz",
+      "nr": 5,
+      "name": "Kompetenzen & Dokumentation aufbauen",
+      "ziel": "Die richtigen Menschen mit den richtigen Fähigkeiten – und eine Dokumentenlenkung, die alles findbar und aktuell hält.",
+      "aufgaben": [
+        "Kompetenzmatrix je Rolle erstellen (Soll/Ist mit Nachweisen)",
+        "Jahres-Schulungsplan je Zielgruppe aufsetzen",
+        "Kommunikationsmatrix festlegen (wer, was, wann, womit)",
+        "Dokumentenregister aufbauen: Versionen, Prüffristen, Verantwortliche"
+      ],
+      "dokumente": ["kompetenzmatrix", "dokumentenregister"],
+      "normRefs": { "iso9001": "7.1–7.5", "iso14001": "7.1–7.5", "iso45001": "7.1–7.5", "iso27001": "7.1–7.5", "iso22301": "7.1–7.5", "iso27701": "7.1–7.5", "iso55001": "7.1–7.5", "iso42001": "7.1–7.5", "iso37001": "7.1–7.5" }
+    },
+    {
+      "id": "s6-betrieb",
+      "nr": 6,
+      "name": "Betrieb, Notfall & Kontinuität planen",
+      "ziel": "Die tägliche Arbeit absichern: Abläufe steuern, Krisen strukturieren, kritische Prozesse und Lieferanten im Griff behalten.",
+      "aufgaben": [
+        "Kritische Prozesse und Abhängigkeiten bestimmen (BIA mit RTO/RPO)",
+        "Kombiniertes Notfall- und Störfallhandbuch je Szenario aufsetzen",
+        "Einsatz- und Meldestrukturen für den Ernstfall festlegen",
+        "Lieferanten- und Cloud-Prüfcheckliste einführen und Verträge nachschärfen",
+        "Anlagen (falls relevant) ins Asset-Management überführen: SAMP/AMP aufsetzen"
+      ],
+      "dokumente": ["notfallhandbuch", "bc-bia-vorlagen", "liferanten-cloud-avv", "asset-management-plan"],
+      "normRefs": { "iso22301": "8.2–8.5", "iso22320": "5–7 (Ereignisführung)", "iso27031": "6.3–8 (ICT)", "iso14001": "8.1–8.2", "iso45001": "8.1–8.2", "iso27001": "8.1, A.5.24–A.5.30", "iso55001": "8.1–8.3", "iso42001": "8.1–8.3", "iso37001": "8.1–8.9" }
+    },
+    {
+      "id": "s7-messen",
+      "nr": 7,
+      "name": "Messen, überwachen & auditieren",
+      "ziel": "Was gemessen wird, wird gesteuert: ein KPI-Cockpit, ein integriertes Auditprogramm und eine gemeinsame Managementbewertung.",
+      "aufgaben": [
+        "KPI-Cockpit je Norm aufbauen (5–10 aussagekräftige Kennzahlen mit Schwellwerten)",
+        "Integriertes Auditprogramm für alle Normen planen (Jahresplan, Checklisten)",
+        "Auditor-Kompetenzen sicherstellen (Auswahl, Schulung, Unabhängigkeit)",
+        "Termin und Tagesordnung der Managementbewertung festlegen (IMS-Blick)"
+      ],
+      "dokumente": ["auditprogramm", "managementbewertung"],
+      "normRefs": { "iso19011": "5–6 (Auditprogramm & -durchführung)", "iso27004": "5–10 (Messmodell)", "iso9001": "9.1–9.3", "iso14001": "9.1–9.3", "iso45001": "9.1–9.3", "iso27001": "9.1–9.3", "iso22301": "9.1–9.3", "iso27701": "9.1–9.4", "iso55001": "9.1–9.3", "iso42001": "9.1–9.3", "iso37001": "9.1–9.3" }
+    },
+    {
+      "id": "s8-verbessern",
+      "nr": 8,
+      "name": "Verbessern & lebendig halten",
+      "ziel": "Das System schließt den Kreis: Erkenntnisse aus Audits, Vorfällen und Übungen werden zu Maßnahmen – und die speziellen Register (SoA, Datenschutz) gepflegt.",
+      "aufgaben": [
+        "Zentrales Verbesserungsregister einführen und alle Abweichungen dort sammeln",
+        "Ursachenanalysen (5-Why/8D) je Fall durchführen und Wirksamkeit prüfen",
+        "SoA pflegen (27001-Kontrollauswahl mit Begründungen)",
+        "Verarbeitungsverzeichnis Datenschutz aktuell halten",
+        "Jährlichen Review-Kalender setzen: Risiken, Ziele, SoA, Übungen"
+      ],
+      "dokumente": ["verbesserungsregister", "soa", "verarbeitungsverzeichnis"],
+      "normRefs": { "iso9001": "10.1–10.3", "iso14001": "10.1–10.3", "iso45001": "10.1–10.3", "iso27001": "10.1–10.2", "iso22301": "10.1–10.2", "iso27701": "10.1–10.2", "iso55001": "10.1–10.3", "iso42001": "10.1–10.3", "iso37001": "10.1–10.3", "iso31000": "5.6 (Rahmenwerk verbessern)" }
+    }
+  ]
+}
