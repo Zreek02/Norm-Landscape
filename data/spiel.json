@@ -404,8 +404,41 @@
     "schadenVorfall": 6,
     "bonusVorfallBeheben": 6,
     "auditSchwelle": 70,
-    "vorfallWahrscheinlichkeit": 45
+    "vorfallWahrscheinlichkeit": 45,
+    "startRuf": 50
   },
+  "termine": [
+    {
+      "id": "t-review",
+      "titel": "Management-Review (ISO 27001 Kap. 9.3)",
+      "raum": "gf",
+      "alleTage": 6,
+      "bonus": 3,
+      "ruf": 8,
+      "strafeBudget": 2000,
+      "beschreibung": "Die Geschaeftsfuehrung wartet auf die Review-Ergebnisse. Wer nicht erscheint, zahlt Konventionalstrafe - wie ein verpasster Sendetermin."
+    },
+    {
+      "id": "t-auditprep",
+      "titel": "Zertifizierungs-Vorgespraech mit Auditor (ISO 27006)",
+      "raum": "gf",
+      "alleTage": 10,
+      "bonus": 2,
+      "ruf": 10,
+      "strafeBudget": 3000,
+      "beschreibung": "Der Auditor will den Stand sehen. Termin verpasst heisst: Vertrauen verloren - Ruf leidet, Strafe faellig."
+    },
+    {
+      "id": "t-behoerde",
+      "titel": "Behoerden-Anfrage beantworten (DSGVO Art. 15)",
+      "raum": "vertrieb",
+      "alleTage": 8,
+      "bonus": 2,
+      "ruf": 6,
+      "strafeBudget": 2500,
+      "beschreibung": "Ein Betroffener will Auskunft. Ohne Antwort drohen Beschwerden bei der Aufsicht - Ruf und Budget leiden."
+    }
+  ],
   "oekonomie": {
     "startBudget": 50000,
     "betriebskostenProTag": 4000,

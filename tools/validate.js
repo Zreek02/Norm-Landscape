@@ -228,6 +228,23 @@ function pruefeAlles() {
       });
     });
     if ((sp.markt || []).length < 5) fehler.push("spiel.json: weniger als 5 Markt-Massnahmen");
+    (sp.termine || []).forEach(function (t, i) {
+      ["id", "titel", "raum", "alleTage", "bonus", "ruf", "strafeBudget", "beschreibung"].forEach(function (p) {
+        if (t[p] === undefined) fehler.push("spiel.json termine[" + i + "] Pflichtfeld fehlt: " + p);
+      });
+      var raumOk = (sp.raeume || []).some(function (r) { return r.id === t.raum; });
+      if (!raumOk) fehler.push("spiel.json termine[" + i + "]: unbekannter Raum " + t.raum);
+      if (typeof t.alleTage !== "number" || t.alleTage < 2 || t.alleTage > 12) {
+        fehler.push("spiel.json termine " + t.id + ": alleTage muss 2-12 sein");
+      }
+      if (typeof t.strafeBudget !== "number" || t.strafeBudget < 0) {
+        fehler.push("spiel.json termine " + t.id + ": strafeBudget ungueltig");
+      }
+    });
+    if ((sp.termine || []).length < 2) fehler.push("spiel.json: weniger als 2 Termine");
+    if (sp.spielregeln && sp.spielregeln.startRuf === undefined) {
+      fehler.push("spiel.json: spielregeln.startRuf fehlt");
+    }
   }
 
   if (fs.existsSync(path.join(ROOT, "data/rollen.json"))) {

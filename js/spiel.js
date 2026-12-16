@@ -8,7 +8,9 @@
      Tagende mit Zusammenfassung, Vorfaelle per Eilmeldung im Ticker.
      Audit am Tag 30 oder per GF-Review. Spielstand lokal gespeichert. */
 
-  var SPEICHER = "normen-atlas-spiel4";
+  var SPEICHER = "normen-atlas-spiel5";
+  var HIGHSCORE = "normen-atlas-highscore";
+  var ANGEBOTE_PRO_TAG = 3;
   var CANVAS_W = 900;
   var HUD_H = 54;
   var ETAGEN_H = 86;
@@ -43,12 +45,66 @@
   }
 
   function neuStand() {
-    return {
-      version: 4, status: "laeuft", tag: 1, uhr: UHR_START,
-      sicherheit: 35, raum: "halle", gegenstaende: [], erledigt: [],
+    var s = {
+      version: 5, status: "laeuft", tag: 1, uhr: UHR_START,
+      sicherheit: 35, ruf: ((App.spiel || {}).spielregeln || {}).startRuf || 50,
+      raum: "halle", gegenstaende: [], erledigt: [],
       vorfaelle: [], nachrichten: ["Tag 1: Du uebernimmst die Informationssicherheit. Viel Glueck!"],
-      budget: 50000, gekauft: []
+      budget: ((App.spiel || {}).oekonomie || {}).startBudget || 50000,
+      gekauft: [], angebote: [], termineErledigt: []
     };
+    s.angebote = marktAlle();
+    return s;
+  }
+
+  /* MadTV-Prinzip "Film-Agentur": jeden Tag nur ein Teil des Angebots verfuegbar */
+  function marktAlle() {
+    return (((App.spiel || {}).markt) || []).map(function (m) { return m.id; });
+  }
+  function angeboteBestimmen() {
+    var rest = marktAlle().filter(function (id) {
+      return stand.gekauft.indexOf(id) === -1 && stand.angebote.indexOf(id) === -1;
+    });
+    /* bisherige Angebote bleiben, bis max. ANGEBOTE_PRO_TAG, Rest wird aufgefuellt */
+    var neu = stand.angebote.filter(function (id) { return stand.gekauft.indexOf(id) === -1; });
+    neu = neu.slice(0, ANGEBOTE_PRO_TAG);
+    while (neu.length < ANGEBOTE_PRO_TAG && rest.length) {
+      var i = Math.floor(Math.random() * rest.length);
+      neu.push(rest[i]);
+      rest.splice(i, 1);
+    }
+    stand.angebote = neu;
+  }
+
+  /* MadTV-Prinzip "schlechter Ruf = teurer Zugang": Preis-Malus bei Ruf unter 50 */
+  function marktpreis(m) {
+    return Math.round(m.kosten * (1 + Math.max(0, 50 - stand.ruf) / 100));
+  }
+  function imAngebot(m) {
+    return stand.angebote.indexOf(m.id) !== -1 || stand.gekauft.indexOf(m.id) !== -1;
+  }
+
+  /* MadTV-Prinzip "Live-Sendung mit Sendetermin": Termine mit Konventionalstrafe */
+  function aktiveTermine() {
+    return (App.spiel.termine || []).filter(function (t) {
+      return stand.tag % t.alleTage === 0 &&
+        stand.termineErledigt.indexOf(t.id + ":" + stand.tag) === -1;
+    });
+  }
+  function rufAendern(delta) {
+    stand.ruf = Math.max(0, Math.min(100, stand.ruf + delta));
+  }
+
+  function terminWahrnehmen(t) {
+    stand.termineErledigt.push(t.id + ":" + stand.tag);
+    sicherheitAendern(t.bonus);
+    rufAendern(t.ruf);
+    meldung = "Termin wahrgenommen: " + t.titel + " (Sicherheit +" + t.bonus + "%, Ruf +" + t.ruf + ")";
+    nachricht("Termin erledigt: " + t.titel);
+    zeitVerbrauchen(AKTION_STUNDEN * 60);
+    speichern();
+    dialogSchliessen();
+    if (App.ansicht === "spiel") App.renderSpiel();
   }
 
   function laden() {
@@ -56,7 +112,7 @@
       var roh = window.localStorage.getItem(SPEICHER);
       if (roh) {
         var s = JSON.parse(roh);
-        if (s && s.version === 4 && s.status === "laeuft") { stand = s; return; }
+        if (s && s.version === 5 && s.status === "laeuft") { stand = s; return; }
       }
     } catch (e) { /* ignore */ }
     stand = neuStand();
@@ -124,9 +180,17 @@
     stand.budget += einnahmen - o.betriebskostenProTag - laufend;
     nachricht("Tagesbilanz: +" + euro(einnahmen) + " Einnahmen, -" + euro(o.betriebskostenProTag + laufend) +
       " Kosten (Sicherheit " + stand.sicherheit + "%)");
+    /* MadTV-Prinzip "Konventionalstrafe": verpasste Termine kosten Geld und Ruf */
+    var verpasst = aktiveTermine();
+    verpasst.forEach(function (t) {
+      stand.budget -= t.strafeBudget;
+      rufAendern(-10);
+      nachricht("KONVENTIONALSTRAFE: " + t.titel + " verpasst (-" + euro(t.strafeBudget) + ", Ruf -10)");
+    });
     if (stand.budget < o.insolvenzGrenze) {
       stand.status = "verloren";
       nachricht("INSOLVENZ: Das Budget ist auf " + euro(stand.budget) + " gefallen. Vorhang!");
+      highscoreSpeichern();
       speichern();
       dialogSchliessen();
       if (App.ansicht === "spiel") App.renderSpiel();
@@ -145,10 +209,17 @@
     stand.vorfaelle.forEach(function (v) {
       if (v.faelligTag < stand.tag) {
         sicherheitAendern(-r.schadenVorfall);
-        nachricht("Vorfall NICHT behandelt: " + v.titel + " (-" + r.schadenVorfall + "% Sicherheit)");
+        rufAendern(-5);
+        nachricht("Vorfall NICHT behandelt: " + v.titel + " (-" + r.schadenVorfall + "% Sicherheit, Ruf -5)");
       } else uebrig.push(v);
     });
     stand.vorfaelle = uebrig;
+    /* MadTV-Prinzip "Auktion": Markt-Angebot rotiert taeglich */
+    angeboteBestimmen();
+    var heutige = aktiveTermine();
+    heutige.forEach(function (t) {
+      nachricht("Termin heute: " + t.titel + " (Raum " + t.raum + ") - nicht versaumen!");
+    });
     if (stand.tag <= regeln().tage && stand.status === "laeuft" &&
         Math.random() * 100 < r.vorfallWahrscheinlichkeit) {
       var pool = App.spiel.vorfaelle.filter(function (v) {
@@ -175,12 +246,37 @@
       stand.status = "verloren";
       nachricht("AUDIT NICHT BESTANDEN (Sicherheit " + stand.sicherheit + "%).");
     }
+    highscoreSpeichern();
     speichern();
     dialogSchliessen();
     if (App.ansicht === "spiel") App.renderSpiel();
   }
 
   /* ---------------- Aktionen ---------------- */
+  /* MadTV-Prinzip "Einschaltquoten blechen": Highscore-Liste lokal speichern */
+  function scoreRechnen() {
+    return Math.round(stand.sicherheit * 1000 + Math.max(0, stand.budget) / 10 + stand.ruf * 20);
+  }
+  function highscoreSpeichern() {
+    try {
+      var roh = window.localStorage.getItem(HIGHSCORE);
+      var liste = roh ? JSON.parse(roh) : [];
+      if (!(liste instanceof Array)) liste = [];
+      liste.push({ score: scoreRechnen(), tag: stand.tag, ruf: stand.ruf,
+        sicherheit: stand.sicherheit, gewonnen: stand.status === "gewonnen" });
+      liste.sort(function (a, b) { return b.score - a.score; });
+      if (liste.length > 5) liste.length = 5;
+      window.localStorage.setItem(HIGHSCORE, JSON.stringify(liste));
+    } catch (e) { /* optional */ }
+  }
+  function highscoreLesen() {
+    try {
+      var roh = window.localStorage.getItem(HIGHSCORE);
+      var liste = roh ? JSON.parse(roh) : [];
+      return (liste instanceof Array) ? liste : [];
+    } catch (e) { return []; }
+  }
+
   function aktionFrei(a) {
     return !erledigt(a.id) && (a.braucht || []).every(hat);
   }
@@ -198,7 +294,9 @@
     if (a.gibt && !hat(a.gibt)) stand.gegenstaende.push(a.gibt);
     var gewinn = a.istVorfall ? r.bonusVorfallBeheben : r.sicherheitProAktion;
     sicherheitAendern(gewinn);
-    meldung = a.ergebnis + " (Sicherheit +" + gewinn + "%, -" + AKTION_STUNDEN + "h)";
+    rufAendern(a.ruf !== undefined ? a.ruf : 3);
+    meldung = a.ergebnis + " (Sicherheit +" + gewinn + "%, Ruf +" + (a.ruf !== undefined ? a.ruf : 3) +
+      ", -" + AKTION_STUNDEN + "h)";
     nachricht("Erledigt: " + a.titel);
     if (a.id === "a-gf-review") { audit(); return; }
     zeitVerbrauchen(AKTION_STUNDEN * 60);
@@ -210,15 +308,24 @@
   function massnahmeKaufen(m) {
     if (stand.status !== "laeuft") return;
     if (stand.gekauft.indexOf(m.id) !== -1) return;
-    if (stand.budget < m.kosten) {
-      meldung = "Zu teuer: " + m.name + " kostet " + euro(m.kosten) + ", vorhanden " + euro(stand.budget) + ".";
+    if (!imAngebot(m)) {
+      meldung = m.name + " ist heute nicht im Angebot - morgen bietet der Markt wieder anderes.";
       if (App.ansicht === "spiel") App.renderSpiel();
       return;
     }
-    stand.budget -= m.kosten;
+    var preis = marktpreis(m);
+    if (stand.budget < preis) {
+      meldung = "Zu teuer: " + m.name + " kostet " + euro(preis) + " (Ruf-Malus " +
+        (preis > m.kosten ? euro(preis - m.kosten) : "0") + "), vorhanden " + euro(stand.budget) + ".";
+      if (App.ansicht === "spiel") App.renderSpiel();
+      return;
+    }
+    stand.budget -= preis;
     stand.gekauft.push(m.id);
     sicherheitAendern(m.sicherheit);
-    meldung = m.name + " eingefuehrt: +" + m.sicherheit + "% Sicherheit, einmalig " + euro(m.kosten) +
+    rufAendern(2);
+    meldung = m.name + " eingefuehrt: +" + m.sicherheit + "% Sicherheit, einmalig " + euro(preis) +
+      (preis > m.kosten ? " (inkl. " + euro(preis - m.kosten) + " Ruf-Malus)" : "") +
       ", laufend " + euro(m.laufend) + "/Tag.";
     nachricht("Massnahme gekauft: " + m.name + " (+" + m.sicherheit + "%)");
     speichern();
@@ -229,7 +336,8 @@
     var r = regeln();
     stand.vorfaelle = stand.vorfaelle.filter(function (x) { return x.id !== v.id; });
     sicherheitAendern(r.bonusVorfallBeheben);
-    meldung = "Vorfall behandelt: " + v.titel + " (+" + r.bonusVorfallBeheben + "%)";
+    rufAendern(5);
+    meldung = "Vorfall behandelt: " + v.titel + " (+" + r.bonusVorfallBeheben + "%, Ruf +5)";
     nachricht("Vorfall geloest: " + v.titel);
     zeitVerbrauchen(AKTION_STUNDEN * 60);
     speichern();
@@ -257,8 +365,9 @@
 
   App.spielStatus = function () {
     return { status: stand.status, tag: stand.tag, uhr: stand.uhr, sicherheit: stand.sicherheit,
-      raum: stand.raum, gegenstaende: stand.gegenstaende.length, vorfaelle: stand.vorfaelle.length,
-      budget: stand.budget, gekauft: stand.gekauft.length };
+      ruf: stand.ruf, raum: stand.raum, gegenstaende: stand.gegenstaende.length,
+      vorfaelle: stand.vorfaelle.length, termine: aktiveTermine().length,
+      budget: stand.budget, gekauft: stand.gekauft.length, angebote: stand.angebote.length };
   };
   App.spielDaten = function () { return App.spiel; };
 
@@ -342,16 +451,29 @@
     var wahl = el("div", "spiel-dialog-wahl");
     (App.spiel.markt || []).filter(function (m) { return m.raum === raum.id; }).forEach(function (m) {
       var gekauft = stand.gekauft.indexOf(m.id) !== -1;
+      var angebot = imAngebot(m);
       var b = el("button", "spiel-dialog-btn ist-kauf");
       b.type = "button";
       if (gekauft) {
         b.disabled = true;
         b.textContent = "\u2713 " + m.name + " (aktiv)";
+      } else if (!angebot) {
+        b.disabled = true;
+        b.textContent = "\u23f3 " + m.name + " \u2013 heute nicht im Angebot";
+        b.title = "Der Markt bietet jeden Tag nur wenige Massnahmen an. Morgen koordiniert der Markt neu!";
       } else {
-        b.textContent = "\ud83d\udcb0 " + m.name + " \u2013 " + euro(m.kosten) + " (+" + m.sicherheit + "%, laufend " + euro(m.laufend) + "/Tag)";
+        b.textContent = "\ud83d\udcb0 " + m.name + " \u2013 " + euro(marktpreis(m)) + " (+" + m.sicherheit + "%, laufend " + euro(m.laufend) + "/Tag)";
         b.title = m.beschreibung;
         b.addEventListener("click", function () { massnahmeKaufen(m); });
       }
+      wahl.appendChild(b);
+    });
+    aktiveTermine().filter(function (t) { return t.raum === raum.id; }).forEach(function (t) {
+      var b = el("button", "spiel-dialog-btn ist-dringend");
+      b.type = "button";
+      b.textContent = "\ud83d\udcc5 " + t.titel;
+      b.title = t.beschreibung;
+      b.addEventListener("click", function () { terminWahrnehmen(t); });
       wahl.appendChild(b);
     });
     dringend.forEach(function (v) {
@@ -636,15 +758,21 @@
     ctx.font = "bold 15px sans-serif";
     ctx.fillText("Tag " + stand.tag + "/" + r.tage + " \u00b7 " + uhrText(), 14, 24);
     ctx.fillText("Sicherheit: " + stand.sicherheit + "%", 260, 24);
+    ctx.fillText("Ruf: " + stand.ruf + "/100", 540, 24);
     ctx.fillStyle = "#334155";
     ctx.fillRect(260, 32, 260, 11);
     ctx.fillStyle = stand.sicherheit >= r.auditSchwelle ? "#059669" : (stand.sicherheit < 40 ? "#dc2626" : "#f59e0b");
     ctx.fillRect(260, 32, Math.round(260 * stand.sicherheit / 100), 11);
+    /* Ruf-Balken (MadTV-Prinzip: Image entscheidet ueber Preise und Zugang) */
+    ctx.fillStyle = "#334155";
+    ctx.fillRect(540, 32, 160, 11);
+    ctx.fillStyle = stand.ruf >= 50 ? "#059669" : (stand.ruf < 25 ? "#dc2626" : "#f59e0b");
+    ctx.fillRect(540, 32, Math.round(160 * stand.ruf / 100), 11);
     ctx.fillStyle = "#94a3b8";
     ctx.font = "11px sans-serif";
-    ctx.fillText("Budget: " + euro(stand.budget) + " (laufend " + euro(laufendeKosten()) + "/Tag) \u00b7 Nachweise: " +
-      stand.gegenstaende.length + " \u00b7 Vorfaelle: " + stand.vorfaelle.length, 560, 22);
-    ctx.fillText("Pfeile/WASD laufen \u00b7 E sprechen \u00b7 Massnahmen kaufen halten die Einnahmen hoch", 560, 40);
+    ctx.fillText("Budget " + euro(stand.budget) + " \u00b7 Termine " + aktiveTermine().length +
+      " \u00b7 Vorfaelle " + stand.vorfaelle.length, 720, 24);
+    ctx.fillText("laufend " + euro(laufendeKosten()) + "/Tag \u00b7 Nachweise " + stand.gegenstaende.length, 720, 42);
     ctx.fillText("Ziel: " + r.auditSchwelle + "% bis Tag " + r.tage + " \u00b7 Einnahme: " + euro(oeko().einnahmeJeSicherheitsPunkt) + "/% Sicherheit", 14, 44);
 
     /* Ticker */
@@ -686,12 +814,14 @@
   function aktionenRendern(box, raum) {
     (App.spiel.markt || []).filter(function (m) { return m.raum === raum.id; }).forEach(function (m) {
       var gekauft = stand.gekauft.indexOf(m.id) !== -1;
+      var angebot = imAngebot(m);
       var wrap = el("div", "spiel-aktion ist-kauf" + (gekauft ? " ist-erledigt" : ""));
       var knopf = el("button", "spiel-aktion-btn");
       knopf.type = "button";
-      knopf.disabled = gekauft || stand.budget < m.kosten;
+      knopf.disabled = gekauft || !angebot || stand.budget < marktpreis(m);
       knopf.textContent = gekauft ? "\u2713 " + m.name + " (aktiv, laufend " + euro(m.laufend) + "/Tag)"
-        : "\ud83d\udcb0 " + m.name + " \u2013 " + euro(m.kosten) + " (+" + m.sicherheit + "%, laufend " + euro(m.laufend) + "/Tag)";
+        : (angebot ? "\ud83d\udcb0 " + m.name + " \u2013 " + euro(marktpreis(m)) + " (+" + m.sicherheit + "%, laufend " + euro(m.laufend) + "/Tag)"
+          : "\u23f3 " + m.name + " \u2013 heute nicht im Angebot (Morgen neu)");
       knopf.title = m.beschreibung;
       knopf.addEventListener("click", function () { massnahmeKaufen(m); });
       wrap.appendChild(knopf);
@@ -711,6 +841,18 @@
         mz.appendChild(chip);
       });
       if (mz.children.length) wrap.appendChild(mz);
+      box.appendChild(wrap);
+    });
+    aktiveTermine().filter(function (t) { return t.raum === raum.id; }).forEach(function (t) {
+      var wrap = el("div", "spiel-aktion ist-dringend");
+      var knopf = el("button", "spiel-aktion-btn");
+      knopf.type = "button";
+      knopf.textContent = "\ud83d\udcc5 " + t.titel + " (heute faellig!)";
+      knopf.title = t.beschreibung;
+      knopf.addEventListener("click", function () { terminWahrnehmen(t); });
+      wrap.appendChild(knopf);
+      wrap.appendChild(el("p", "spiel-aktion-hinweis", t.beschreibung +
+        " Verpassen kostet " + euro(t.strafeBudget) + " Konventionalstrafe und Ruf."));
       box.appendChild(wrap);
     });
     stand.vorfaelle.filter(function (v) { return v.raum === raum.id; }).forEach(function (v) {
@@ -758,6 +900,8 @@
   App.renderSpiel = function () {
     var box = document.getElementById("spiel-container");
     if (!box) return;
+    /* Angebot nachziehen, falls der Stand vor dem Daten-Laden erzeugt wurde */
+    if (!stand.angebote || !stand.angebote.length) stand.angebote = marktAlle();
     var daten = App.spiel;
     box.innerHTML = "";
     if (!daten || !daten.raeume) {
@@ -770,10 +914,13 @@
     kopf.appendChild(el("h2", "spiel-titel", daten.titel));
     kopf.appendChild(el("p", "spiel-einleitung",
       "Pfeiltasten/WASD: laufen \u00b7 im Aufzug hoch/runter \u00b7 E: sprechen \u00b7 oder Raeume anklicken. " +
-      "Jede Aufgabe kostet " + AKTION_STUNDEN + " Stunden, Vorfaelle landen im Ticker. Audit bestanden ab " + regeln().auditSchwelle + "% Sicherheit."));
+      "Jede Aufgabe kostet " + AKTION_STUNDEN + " Stunden. Verpasste Termine kosten Konventionalstrafe und Ruf, " +
+      "der Massnahmen-Markt bietet taeglich nur wenige Massnahmen an, und schlechter Ruf macht alles teurer. " +
+      "Audit bestanden ab " + regeln().auditSchwelle + "% Sicherheit."));
     kopf.appendChild(el("p", "spiel-status",
       "Tag " + stand.tag + "/" + regeln().tage + " \u00b7 " + uhrText() + " \u00b7 Sicherheit " + stand.sicherheit + "%" +
-      " \u00b7 Budget " + euro(stand.budget) + " (laufend " + euro(laufendeKosten()) + "/Tag) \u00b7 Nachweise " + stand.gegenstaende.length));
+      " \u00b7 Ruf " + stand.ruf + "/100 \u00b7 Budget " + euro(stand.budget) + " (laufend " + euro(laufendeKosten()) +
+      "/Tag) \u00b7 Nachweise " + stand.gegenstaende.length));
     var neu = el("button", "ctrl-btn spiel-neu");
     neu.type = "button";
     neu.textContent = "Neu starten";
@@ -792,10 +939,11 @@
     if (stand.status !== "laeuft") {
       var ende = el("div", "spiel-sieg" + (stand.status === "verloren" ? " ist-verloren" : ""));
       if (stand.status === "gewonnen") {
-        var score = stand.sicherheit * 1000 + Math.round(Math.max(0, stand.budget) / 10);
+        var score = scoreRechnen();
         ende.appendChild(el("h3", "spiel-sieg-titel", "\u2b50 AUDIT BESTANDEN \u2013 ISMS zertifizierungsbereit!"));
         ende.appendChild(el("p", "spiel-sieg-text",
-          "Tag " + stand.tag + " \u00b7 Sicherheit " + stand.sicherheit + "% \u00b7 Restbudget " + euro(stand.budget) +
+          "Tag " + stand.tag + " \u00b7 Sicherheit " + stand.sicherheit + "% \u00b7 Ruf " + stand.ruf +
+          "/100 \u00b7 Restbudget " + euro(stand.budget) +
           " \u00b7 Massnahmen aktiv: " + stand.gekauft.length + " \u2192 Endwertung: " + score.toLocaleString("de-DE") + " Punkte."));
       } else {
         var grund = stand.budget < oeko().insolvenzGrenze
@@ -803,6 +951,18 @@
           : "Sicherheit " + stand.sicherheit + "% (Ziel " + regeln().auditSchwelle + "%) oder Kernnachweise fehlen. Analyse: [Risikoregister/Leitpolitik pruefen].";
         ende.appendChild(el("h3", "spiel-sieg-titel", "VORHANG \u2013 nicht bestanden"));
         ende.appendChild(el("p", "spiel-sieg-text", grund + " Neustart?"));
+      }
+      var liste = highscoreLesen();
+      if (liste.length) {
+        var hsBox = el("div", "spiel-highscore");
+        hsBox.appendChild(el("h3", "spiel-highscore-titel", "\ud83c\udfc6 Highscores"));
+        liste.forEach(function (e, i) {
+          hsBox.appendChild(el("p", "spiel-highscore-zeile",
+            (i + 1) + ". " + e.score.toLocaleString("de-DE") + " Punkte \u00b7 " +
+            (e.gewonnen ? "Audit bestanden" : "nicht bestanden") + " \u00b7 Tag " + e.tag +
+            " \u00b7 Sicherheit " + e.sicherheit + "% \u00b7 Ruf " + e.ruf));
+        });
+        ende.appendChild(hsBox);
       }
       box.appendChild(ende);
     }
