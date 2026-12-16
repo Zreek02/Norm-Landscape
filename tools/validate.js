@@ -1,0 +1,136 @@
+#!/usr/bin/env node
+"use strict";
+
+/* Validiert alle Daten-Dateien des Normen-Atlas:
+   - manifest.json: jede gelistete Norm existiert
+   - Norm-JSON: Pflichtfelder, eindeutige IDs, Zone/Kapitel/Knoten/Kanten/Routen konsistent
+   - verbindungen.json: nur bekannte Norm-IDs, gueltige Farbe
+   - bausteine.json: nur bekannte Norm-IDs
+   Läuft als CLI (node tools/validate.js) und als Modul (tests/unit.js). */
+
+var fs = require("fs");
+var path = require("path");
+
+var ROOT = path.join(__dirname, "..");
+
+var FARBE_RE = /^#[0-9a-fA-F]{6}$/;
+
+function leseJSON(rel) {
+  return JSON.parse(fs.readFileSync(path.join(ROOT, rel), "utf8"));
+}
+
+function pruefeNorm(norm, fehler, quelle) {
+  function f(msg) { fehler.push(quelle + ": " + msg); }
+  ["id", "name", "fassung", "farbe", "einleitung", "kapitel", "karte"].forEach(function (k) {
+    if (norm[k] === undefined || norm[k] === null) f("Pflichtfeld fehlt: " + k);
+  });
+  if (norm.farbe && !FARBE_RE.test(norm.farbe)) f("farbe kein Hex-Format: " + norm.farbe);
+  if (!Array.isArray(norm.kapitel) || norm.kapitel.length < 3) f("weniger als 3 Kapitel");
+
+  var kapIds = {};
+  (norm.kapitel || []).forEach(function (k, i) {
+    var wo = "kapitel[" + i + "]";
+    ["id", "ref", "titel", "zone", "kernaussage"].forEach(function (p) {
+      if (!k[p]) f(wo + " Pflichtfeld fehlt: " + p);
+    });
+    ["anforderungen", "umsetzung", "nachweise", "auditfragen", "kpis", "fehler"].forEach(function (p) {
+      if (!Array.isArray(k[p]) || k[p].length === 0) f(wo + " (" + k.ref + ") leeres Array: " + p);
+    });
+    if (kapIds[k.id]) f("doppelte Kapitel-ID: " + k.id);
+    kapIds[k.id] = true;
+  });
+
+  var karte = norm.karte || {};
+  ["zonen", "knoten", "kanten", "routen"].forEach(function (p) {
+    if (!Array.isArray(karte[p])) f("karte." + p + " fehlt oder ist kein Array");
+  });
+
+  var zonen = {};
+  (karte.zonen || []).forEach(function (z) {
+    if (!z.id || !z.name) f("Zone ohne id/name: " + JSON.stringify(z).slice(0, 60));
+    if (!Array.isArray(z.rect) || z.rect.length !== 4) f("Zone " + z.id + ": rect braucht [x, y, b, h]");
+    if (z.farbe && !FARBE_RE.test(z.farbe)) f("Zone " + z.id + ": farbe kein Hex-Format");
+    zonen[z.id] = true;
+  });
+
+  var knotenIds = {};
+  (karte.knoten || []).forEach(function (n) {
+    if (!n.id) f("Knoten ohne id");
+    if (knotenIds[n.id]) f("doppelter Knoten: " + n.id);
+    knotenIds[n.id] = true;
+    if (!kapIds[n.kapitelId]) f("Knoten " + n.id + " verweist auf unbekanntes Kapitel: " + n.kapitelId);
+    if (!zonen[n.zone]) f("Knoten " + n.id + " verweist auf unbekannte Zone: " + n.zone);
+  });
+
+  (karte.kanten || []).forEach(function (e, i) {
+    if (!knotenIds[e.von]) f("kante[" + i + "].von unbekannt: " + e.von);
+    if (!knotenIds[e.zu]) f("kante[" + i + "].zu unbekannt: " + e.zu);
+    if (!e.label) f("kante[" + i + "] ohne label");
+  });
+
+  (karte.routen || []).forEach(function (r) {
+    ["id", "name", "beschreibung", "knoten", "paare"].forEach(function (p) {
+      if (!r[p]) f("Route ohne " + p + ": " + (r.id || "?"));
+    });
+    (r.knoten || []).forEach(function (k) {
+      if (!knotenIds[k]) f("Route " + r.id + ": unbekannter Knoten " + k);
+    });
+    (r.paare || []).forEach(function (p) {
+      if (!Array.isArray(p) || p.length !== 2) f("Route " + r.id + ": Paar ohne 2 Einträge");
+      else p.forEach(function (k) { if (!knotenIds[k]) f("Route " + r.id + ": Paar-Knoten unbekannt " + k); });
+    });
+  });
+}
+
+function pruefeAlles() {
+  var fehler = [];
+  var manifest = leseJSON("data/normen/manifest.json");
+  var ids = manifest.normen || [];
+  if (!ids.length) fehler.push("manifest.json: keine Normen gelistet");
+
+  var normen = {};
+  ids.forEach(function (id) {
+    var quelle = "data/normen/" + id + ".json";
+    if (!fs.existsSync(path.join(ROOT, quelle))) {
+      fehler.push("manifest listet fehlende Datei: " + quelle);
+      return;
+    }
+    var norm = leseJSON(quelle);
+    if (norm.id !== id) fehler.push(quelle + ': id "' + norm.id + '" != Dateiname "' + id + '"');
+    normen[id] = norm;
+    pruefeNorm(norm, fehler, quelle);
+  });
+
+  if (fs.existsSync(path.join(ROOT, "data/normen/verbindungen.json"))) {
+    var v = leseJSON("data/normen/verbindungen.json");
+    (v.kanten || []).forEach(function (e, i) {
+      if (!normen[e.von]) fehler.push("verbindungen.json kante[" + i + "].von unbekannt: " + e.von);
+      if (!normen[e.zu]) fehler.push("verbindungen.json kante[" + i + "].zu unbekannt: " + e.zu);
+      if (e.von === e.zu) fehler.push("verbindungen.json kante[" + i + "]: Selbstbezug " + e.von);
+      if (!e.label) fehler.push("verbindungen.json kante[" + i + "] ohne label");
+    });
+  }
+
+  if (fs.existsSync(path.join(ROOT, "data/bausteine.json"))) {
+    var b = leseJSON("data/bausteine.json");
+    (b.bausteine || []).forEach(function (st) {
+      Object.keys(st.normRefs || {}).forEach(function (id) {
+        if (!normen[id]) fehler.push("bausteine.json " + st.id + ": unbekannte Norm " + id);
+      });
+    });
+  }
+
+  return fehler;
+}
+
+module.exports = { pruefeNorm: pruefeNorm, pruefeAlles: pruefeAlles };
+
+if (require.main === module) {
+  var fehler = pruefeAlles();
+  if (fehler.length) {
+    fehler.forEach(function (e) { console.error("FEHLER: " + e); });
+    console.error("\n" + fehler.length + " Fehler gefunden.");
+    process.exit(1);
+  }
+  console.log("OK: alle Daten-Dateien valide.");
+}

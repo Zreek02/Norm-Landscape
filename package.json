@@ -1,0 +1,17 @@
+{
+  "name": "norm-landscape",
+  "private": true,
+  "description": "Normen-Atlas – interaktive Landkarte der Managementnormen (statisch, ohne Build)",
+  "scripts": {
+    "lint": "eslint js tests tools",
+    "validate": "node tools/validate.js",
+    "test": "node tests/dom-sim.js && node --test tests/unit.js",
+    "check": "npm run lint && npm run validate && npm test"
+  },
+  "devDependencies": {
+    "eslint": "^9.30.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

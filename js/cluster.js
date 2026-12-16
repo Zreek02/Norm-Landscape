@@ -75,12 +75,6 @@
       y: (canvas.clientHeight || 600) / 2 + (wy - kamera.y) * kamera.f
     };
   }
-  function welt(sx, sy) {
-    return {
-      x: kamera.x + (sx - (canvas.clientWidth || 800) / 2) / kamera.f,
-      y: kamera.y + (sy - (canvas.clientHeight || 600) / 2) / kamera.f
-    };
-  }
 
   function passendesSuchergebnis(d) {
     if (!suchFilter) return true;
