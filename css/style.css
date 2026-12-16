@@ -1470,3 +1470,22 @@ body.nav-zu .nav-wieder { display: inline-flex; }
 .spiel-raum-nav { display: flex; flex-direction: column; gap: .4rem; }
 .spiel-etage-zeile { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; }
 .spiel-links { min-width: 0; }
+
+/* Dialoge & Cutscenes als Overlay direkt auf dem Spielbild */
+.spiel-buehne { position: relative; }
+.spiel-dialog, .spiel-story, .spiel-fall, .spiel-hilfe-box {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  top: 54%; z-index: 30; width: min(680px, 94%);
+  max-height: 58%; overflow: auto; margin: 0;
+  box-shadow: 0 18px 50px rgba(2, 6, 23, .55);
+}
+@media (max-width: 780px) { .spiel-dialog, .spiel-story, .spiel-fall, .spiel-hilfe-box { top: 50%; max-height: 66%; } }
+
+/* Standalone-Modus: Nur das Browsergame auf der Seite */
+body.nur-spiel .seiten-nav { display: none !important; }
+body.nur-spiel .nav-wieder { display: none !important; }
+body.nur-spiel .site-header { display: none; }
+body.nur-spiel .app-shell { grid-template-columns: minmax(0, 1fr) !important; }
+body.nur-spiel .ansicht-container { padding: .6rem .8rem 1.5rem; max-width: 1480px; margin: 0 auto; }
+body.nur-spiel .spiel-buehne { max-width: none; }
+.spiel-exit { margin-left: auto; }

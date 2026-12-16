@@ -72,6 +72,10 @@
     App.ansicht = ansicht;
     App.sitzungSpeichern();
     document.body.dataset.ansicht = ansicht;
+    /* Standalone-Modus: In der Spiel-Ansicht existiert nur das Browsergame */
+    var nurSpiel = ansicht === "spiel";
+    if (nurSpiel) document.body.classList.add("nur-spiel");
+    else document.body.classList.remove("nur-spiel");
     document.getElementById("karte-container").hidden = ansicht !== "karte";
     document.getElementById("karten-legende").hidden = ansicht !== "karte";
     document.getElementById("map-steuerung").hidden = ansicht !== "karte";

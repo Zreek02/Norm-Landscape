@@ -503,6 +503,8 @@ function assert(cond, msg) { if (!cond) { FEHLER.push("ASSERT: " + msg); console
   assert(st0.tag === 1 && st0.uhr === 480 && st0.gegenstaende === 0, "Spiel: startet bei Tag 1, 08:00 Uhr, 0 Nachweise (uhr=" + st0.uhr + ")");
   assert(st0.budget === 50000 && st0.gekauft === 0, "Spiel: Startbudget 50.000 Euro, 0 Massnahmen gekauft (budget=" + st0.budget + ")");
   assert(st0.ruf === 50, "Spiel: Ruf-System startet bei 50/100 (ruf=" + st0.ruf + ")");
+  assert(document.body.classList.contains("nur-spiel") === true, "Spiel: Standalone-Modus aktiv (Seitenleiste/Kopf ausgeblendet)");
+  assert(querySelectorAll("spiel-exit")[0], "Spiel: Website-Exit-Button in der Toolbar");
   assert(st0.angebote === (App.spielDaten().markt || []).length, "Spiel: Tag 1 bietet alle Massnahmen an (angebote=" + st0.angebote + ")");
   assert(st0.phase === 1, "Spiel: Aufbau startet bei Phase 1 Kontext & Fuehrung (phase=" + st0.phase + ")");
   assert(querySelectorAll("spiel-phase").length === 5, "Spiel: 5 Aufbau-Phasen in der Checkliste, gefunden " + querySelectorAll("spiel-phase").length);
@@ -655,6 +657,7 @@ function assert(cond, msg) { if (!cond) { FEHLER.push("ASSERT: " + msg); console
   spielChip.dispatchEvent({ type: "click", target: spielChip });
   await warte(20);
   assert(App.ansicht === "dok", "Spiel: Norm-Chip oeffnet die Dok-Ansicht (" + App.ansicht + ")");
+  assert(document.body.classList.contains("nur-spiel") === false, "Spiel: Standalone-Modus endet beim Verlassen der Spiel-Ansicht");
 
 assert(App.VERSION && App.VERSION.indexOf("2026-12-16") !== -1, "VERSION aktualisiert: " + (App.VERSION || ""));
 assert(App.VERSION && App.VERSION.indexOf("Zusammenschau") !== -1, "VERSION aktualisiert: " + (App.VERSION || ""));

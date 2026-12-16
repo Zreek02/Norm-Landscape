@@ -1381,6 +1381,11 @@
     /* Vollbild (Standard-Browser-Game-Feature) */
     toolbar.appendChild(steuerKnopf("spiel-vollbild", "\u26f6 Vollbild",
       "Vollbild an/aus (ESC beendet)", function () { vollbildUmschalten(canvasWrap); }));
+    toolbar.appendChild(steuerKnopf("spiel-exit", "\u2716 Website",
+      "Spiel verlassen und zurueck zur Uebersicht", function () {
+        pausiert = true;
+        App.ansichtWechseln("start");
+      }));
     /* Maus-Hover: Zeiger ueber begehbaren Raeumen */
     canvas.addEventListener("mousemove", function (ev) {
       if (stand.status !== "laeuft" || !canvas.getBoundingClientRect) return;
@@ -1487,7 +1492,7 @@
       weg.textContent = "Schliessen (ESC)";
       weg.addEventListener("click", function () { hilfeOffen = false; App.renderSpiel(); });
       hilfe.appendChild(weg);
-      box.appendChild(hilfe);
+      buehne.appendChild(hilfe);
     }
 
     /* Story-Cutscene-Overlay (Kapitel mit Portrait + Text) */
@@ -1523,7 +1528,7 @@
       var fuss = el("p", "spiel-story-fuss",
         (storySzeneIndex + 1) + "/" + kapitel.szenen.length + " Szenen \u00b7 Enter = weiter");
       cut.appendChild(fuss);
-      box.appendChild(cut);
+      buehne.appendChild(cut);
     }
 
     /* Fall-Overlay (Papers-Please: Brief lesen, Option waehlen, Konsequenz erleben) */
@@ -1590,14 +1595,14 @@
         foRes.appendChild(foZu);
         fo.appendChild(foRes);
       }
-      box.appendChild(fo);
+      buehne.appendChild(fo);
     }
 
     /* Dialog-Overlay (versteckt bis Interaktion) */
     var dialog = el("div", "spiel-dialog");
     dialog.id = "spiel-dialog";
     dialog.hidden = true;
-    box.appendChild(dialog);
+    buehne.appendChild(dialog);
 
     aktiv = App.ansicht === "spiel";
     if (aktiv) zeichnen();
