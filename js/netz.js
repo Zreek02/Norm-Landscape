@@ -1,5 +1,13 @@
 (function () {
   "use strict";
+
+  /* === Normen-Welt: EINE grosse Karte mit allen Normen als Inseln ===
+     - Inseln: eine je Norm (Metadaten aus dem Manifest, lazy-sicher)
+     - Kanten: alle Verbindungen aus verbindungen.json
+     - Klick auf eine Insel = Fokus: Zoom auf die Insel, ihre Kanten
+       leuchten mit Labels, alles andere wird gedimmt, Detail-Karte oeffnet.
+     - Hover zeigt wie bisher die Kanten einer Insel. */
+
   var NETZ_POSITIONEN = {
     iso9001: [330, 300],
     iso27001: [680, 170],
@@ -25,9 +33,136 @@
     iso22320: [680, 800]
   };
 
+  var fokusNorm = null;
+  var kantenListe = [];
+  var inselnListe = [];
+  var svgZoom = null;
+  var detailKarte = null;
+  var verlassenBtn = null;
+
+  function kurzName(name) {
+    return String(name || "").replace("ISO/IEC", "ISO");
+  }
+
+  function zoomAuf(id) {
+    if (!svgZoom) return;
+    var pos = NETZ_POSITIONEN[id];
+    if (!pos) { svgZoom.setAttribute("transform", "translate(0,0) scale(1)"); return; }
+    var s = 1.45;
+    var tx = 625 - s * pos[0];
+    var ty = 500 - s * pos[1];
+    svgZoom.setAttribute("transform", "translate(" + tx + "," + ty + ") scale(" + s + ")");
+  }
+
+  function netzFokusAnwenden(id) {
+    kantenListe.forEach(function (k) {
+      var relevant = id && (k.von === id || k.zu === id);
+      k.path.classList.toggle("is-fokus", !!relevant);
+      k.path.classList.toggle("is-dim", !!id && !relevant);
+      k.labels.forEach(function (l) { l.hidden = !relevant; });
+    });
+    inselnListe.forEach(function (i) {
+      i.gruppe.classList.toggle("is-dim", !!id && i.id !== id);
+      i.gruppe.classList.toggle("is-fokus", !!id && i.id === id);
+    });
+  }
+
+  function detailFuellen(id) {
+    if (!detailKarte) return;
+    detailKarte.innerHTML = "";
+    var meta = App.normMeta[id];
+    if (!meta) return;
+    detailKarte.hidden = false;
+    detailKarte.style.setProperty("--norm-farbe", meta.farbe);
+
+    var kopf = document.createElement("header");
+    kopf.className = "welt-detail-kopf";
+    var h3 = document.createElement("h3");
+    h3.className = "welt-detail-name";
+    h3.textContent = meta.name;
+    kopf.appendChild(h3);
+    var unter = document.createElement("p");
+    unter.className = "welt-detail-unter";
+    unter.textContent = meta.fassung.split("\u2013")[0].trim() + " \u00b7 " + meta.kapitel + " Kapitel \u00b7 " + meta.zonen + " Zonen \u00b7 " + kategorieName(meta.kategorie);
+    kopf.appendChild(unter);
+    detailKarte.appendChild(kopf);
+
+    var kurz = document.createElement("p");
+    kurz.className = "welt-detail-kurz";
+    kurz.textContent = meta.kurz || "";
+    detailKarte.appendChild(kurz);
+
+    /* Zonen der Insel nachladen (lazy) und als Chips zeigen */
+    var zonenBox = document.createElement("p");
+    zonenBox.className = "welt-detail-zonen";
+    zonenBox.appendChild(document.createTextNode("Zonen: werden geladen \u2026"));
+    detailKarte.appendChild(zonenBox);
+    App.ladeNorm(id).then(function (norm) {
+      zonenBox.innerHTML = "";
+      zonenBox.appendChild(document.createTextNode("Zonen: "));
+      (norm.karte.zonen || []).forEach(function (z, i) {
+        if (i) zonenBox.appendChild(document.createTextNode(", "));
+        var span = document.createElement("span");
+        span.className = "welt-detail-zone";
+        span.textContent = z.name;
+        zonenBox.appendChild(span);
+      });
+    }).catch(function () {
+      zonenBox.innerHTML = "";
+      zonenBox.textContent = "Zonen konnten nicht geladen werden.";
+    });
+
+    /* Aktionen */
+    var aktionen = document.createElement("div");
+    aktionen.className = "welt-detail-aktionen";
+    var lesen = document.createElement("button");
+    lesen.type = "button";
+    lesen.className = "ctrl-btn";
+    lesen.textContent = "Norm lesen";
+    lesen.addEventListener("click", function () {
+      App.showNorm(id, null, null);
+      App.ansichtWechseln("dok");
+    });
+    var karte = document.createElement("button");
+    karte.type = "button";
+    karte.className = "ctrl-btn";
+    karte.textContent = "Geb\u00e4ude-Karte \u00f6ffnen";
+    karte.addEventListener("click", function () {
+      App.showNorm(id, null, null);
+      App.ansichtWechseln("karte");
+    });
+    aktionen.appendChild(lesen);
+    aktionen.appendChild(karte);
+    detailKarte.appendChild(aktionen);
+  }
+
+  function kategorieName(k) {
+    if (k === "hs") return "zertifizierbare MS-Norm";
+    if (k === "katalog") return "Katalog / Kodex";
+    return "Leitfaden";
+  }
+
+  App.netzFokus = function (id) {
+    fokusNorm = id || null;
+    netzFokusAnwenden(fokusNorm);
+    if (verlassenBtn) verlassenBtn.hidden = !fokusNorm;
+    if (fokusNorm) {
+      zoomAuf(fokusNorm);
+      detailFuellen(fokusNorm);
+    } else {
+      if (svgZoom) svgZoom.setAttribute("transform", "translate(0,0) scale(1)");
+      if (detailKarte) { detailKarte.hidden = true; detailKarte.innerHTML = ""; }
+    }
+  };
+
+  App.netzFokusNorm = function () { return fokusNorm; };
+
   App.renderNetz = function () {
     var box = document.getElementById("netz-container");
     box.innerHTML = "";
+    fokusNorm = null;
+    kantenListe = [];
+    inselnListe = [];
     var NS = "http://www.w3.org/2000/svg";
     function el(n, a, t) {
       var e = document.createElementNS(NS, n);
@@ -35,12 +170,35 @@
       if (t !== undefined) e.textContent = t;
       return e;
     }
+
+    /* Kopf mit Titel und Fokus-Verlassen */
+    var kopf = document.createElement("header");
+    kopf.className = "welt-kopf";
+    var h2 = document.createElement("h2");
+    h2.className = "welt-titel";
+    h2.textContent = "Normen-Welt: alle 21 Normen auf einer Karte";
+    kopf.appendChild(h2);
+    var hinweis = document.createElement("p");
+    hinweis.className = "welt-hinweis";
+    hinweis.textContent = "Eine Insel je Norm, Linien = Verbindungen. Klick auf eine Insel zoomt und zeigt ihre Beziehungen; Hover zeigt sie kurz.";
+    kopf.appendChild(hinweis);
+    verlassenBtn = document.createElement("button");
+    verlassenBtn.type = "button";
+    verlassenBtn.className = "ctrl-btn welt-verlassen";
+    verlassenBtn.textContent = "\u2190 Fokus verlassen (\u00dcbersicht)";
+    verlassenBtn.hidden = true;
+    verlassenBtn.addEventListener("click", function () { App.netzFokus(null); });
+    kopf.appendChild(verlassenBtn);
+    box.appendChild(kopf);
+
     var svg = el("svg", { viewBox: "0 0 1250 1000", role: "img",
-      "aria-label": "Netzwerk der Normen mit farbcodierten Verbindungen" });
+      "aria-label": "Normen-Welt: Inseln je Norm mit farbcodierten Verbindungen" });
     var defs = el("defs", {});
     svg.appendChild(defs);
+    svgZoom = el("g", { id: "welt-inhalt" });
+    svg.appendChild(svgZoom);
 
-    var netzKanten = [];
+    /* Kanten */
     (App.verbindungen.kanten || []).forEach(function (k, ki) {
       var a = NETZ_POSITIONEN[k.von], b = NETZ_POSITIONEN[k.zu];
       if (!a || !b) return;
@@ -52,17 +210,15 @@
       var gid = "netz-grad-" + ki;
       var grad = el("linearGradient", { id: gid, x1: a[0], y1: a[1], x2: b[0], y2: b[1],
         gradientUnits: "userSpaceOnUse" });
-      var stopA = el("stop", { offset: "0%", "stop-color": farbeA });
-      var stopB = el("stop", { offset: "100%", "stop-color": farbeB });
-      grad.appendChild(stopA);
-      grad.appendChild(stopB);
+      grad.appendChild(el("stop", { offset: "0%", "stop-color": farbeA }));
+      grad.appendChild(el("stop", { offset: "100%", "stop-color": farbeB }));
       defs.appendChild(grad);
       var pfad = el("path", {
         d: "M" + a[0] + " " + a[1] + " Q" + mx + " " + cy + " " + b[0] + " " + b[1],
         stroke: "url(#" + gid + ")", "stroke-width": 3, fill: "none", class: "netz-kante" });
       pfad.dataset.von = k.von;
       pfad.dataset.zu = k.zu;
-      svg.appendChild(pfad);
+      svgZoom.appendChild(pfad);
 
       var words = (k.label || "").split(" ");
       var zeilen = [], cur = "";
@@ -78,59 +234,50 @@
         var t = el("text", { x: mx, y: y, class: "kante-label netz-label", fill: k.farbe,
           "text-anchor": "middle", hidden: "hidden" }, z);
         labels.push(t);
-        svg.appendChild(t);
+        svgZoom.appendChild(t);
       });
-      netzKanten.push({ path: pfad, labels: labels, von: k.von, zu: k.zu });
+      kantenListe.push({ path: pfad, labels: labels, von: k.von, zu: k.zu });
     });
-    function netzFokus(id) {
-      netzKanten.forEach(function (k) {
-        var relevant = id && (k.von === id || k.zu === id);
-        k.path.classList.toggle("is-fokus", !!relevant);
-        k.path.classList.toggle("is-dim", !!id && !relevant);
-        k.labels.forEach(function (l) { l.hidden = !relevant; });
-      });
-    }
 
+    /* Inseln (eine je Norm) */
     Object.keys(App.normMeta).forEach(function (id) {
       var meta = App.normMeta[id];
       var pos = NETZ_POSITIONEN[id] || [500, 400];
       var x = pos[0], y = pos[1];
-      var g = el("g", { class: "knoten netz-knoten", tabindex: "0", role: "button",
-        "aria-label": meta.name + " öffnen" });
-      g.appendChild(el("rect", { x: x - 105, y: y - 30, width: 210, height: 60,
+      var g = el("g", { class: "knoten netz-knoten welt-insel", tabindex: "0", role: "button",
+        "aria-label": meta.name + " fokussieren" });
+      g.appendChild(el("rect", { x: x - 105, y: y - 34, width: 210, height: 68, rx: 12,
         fill: "#0f172a", stroke: meta.farbe, "stroke-width": 4, class: "netz-kachel" }));
-      g.appendChild(el("rect", { x: x - 105, y: y - 30, width: 8, height: 60,
+      g.appendChild(el("rect", { x: x - 105, y: y - 34, width: 8, height: 68,
         fill: meta.farbe }));
-      g.appendChild(el("text", { x: x + 8, y: y - 6, class: "netz-name", fill: "#ffffff" }, meta.name));
+      g.appendChild(el("text", { x: x + 8, y: y - 8, class: "netz-name", fill: "#ffffff" },
+        kurzName(meta.name)));
       g.appendChild(el("text", { x: x + 8, y: y + 14, class: "netz-unterzeile", fill: "#94a3b8" },
-        meta.kapitel + " Kapitel"));
-      var netzVorschau = null;
-      var IS_TOUCH = window.matchMedia ? window.matchMedia("(pointer: coarse)").matches : false;
-      function oeffnen() {
-        if (IS_TOUCH && netzVorschau !== id) {
-          netzVorschau = id;
-          netzFokus(id);
-          App.toast(meta.name + " \u2013 nochmal tippen zum \u00f6ffnen");
-          return;
-        }
-        netzVorschau = null;
-        netzFokus(null);
-        App.showNorm(id, null, null);
-        App.ansichtWechseln("karte");
-      }
-      g.addEventListener("click", oeffnen);
-      g.addEventListener("mouseenter", function () { netzFokus(id); });
-      g.addEventListener("mouseleave", function () { netzFokus(null); });
-      g.addEventListener("focus", function () { netzFokus(id); });
-      g.addEventListener("blur", function () { netzFokus(null); });
+        meta.kapitel + " Kapitel \u00b7 " + meta.zonen + " Zonen"));
+      g.appendChild(el("text", { x: x + 8, y: y + 30, class: "welt-insel-kategorie", fill: "#94a3b8" },
+        kategorieName(meta.kategorie)));
+      var istAktiv = App.aktiveNorm && App.aktiveNorm.id === id;
+      if (istAktiv) g.classList.add("is-aktiv");
+      g.addEventListener("click", function () { App.netzFokus(id); });
+      g.addEventListener("mouseenter", function () { if (!fokusNorm) netzFokusAnwenden(id); });
+      g.addEventListener("mouseleave", function () { if (!fokusNorm) netzFokusAnwenden(null); });
+      g.addEventListener("focus", function () { if (!fokusNorm) netzFokusAnwenden(id); });
+      g.addEventListener("blur", function () { if (!fokusNorm) netzFokusAnwenden(null); });
       g.addEventListener("keydown", function (ev) {
-        if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); oeffnen(); }
+        if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); App.netzFokus(id); }
       });
-      svg.appendChild(g);
+      svgZoom.appendChild(g);
+      inselnListe.push({ id: id, gruppe: g });
     });
 
-    svg.appendChild(el("text", { x: 30, y: 770, class: "zone-label", fill: "#475569" },
-      "Fahre über eine Norm-Kachel, um nur deren Beziehungen scharf zu sehen – Klick öffnet deren Gebäude-Karte."));
+    svg.appendChild(el("text", { x: 30, y: 970, class: "zone-label", fill: "#475569" },
+      "Klick auf eine Insel: Fokus mit Zoom \u2013 Fokus verlassen bringt dich zur\u00fcck zur \u00dcbersicht."));
     box.appendChild(svg);
+
+    /* Detail-Karte fuer den Fokus */
+    detailKarte = document.createElement("aside");
+    detailKarte.className = "welt-detail";
+    detailKarte.hidden = true;
+    box.appendChild(detailKarte);
   };
 })();

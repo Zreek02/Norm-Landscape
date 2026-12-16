@@ -174,20 +174,65 @@
     var nav = document.getElementById("norm-tabs");
     nav.innerHTML = "";
     renderVergleich(aktiveId);
-    Object.keys(App.normMeta).forEach(function (id) {
-      var meta = App.normMeta[id];
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "norm-tab" + (id === aktiveId ? " is-aktiv" : "");
-      b.textContent = meta.name;
-      b.setAttribute("aria-pressed", id === aktiveId ? "true" : "false");
-      b.addEventListener("click", function () {
-        App.showNorm(id, null, null);
-        App.ansichtWechseln("dok");
+    /* Normen nach Kategorie gruppieren: erst zertifizierbare HS-Normen,
+       dann Kataloge, dann Leitfaden - so findet man Normen ohne Scrollen */
+    var GRUPPEN = [
+      { kategorie: "hs", titel: "Managementsystem-Normen (HS)" },
+      { kategorie: "katalog", titel: "Kataloge & Kodizes" },
+      { kategorie: "leitfaden", titel: "Leitfäden & Methoden" }
+    ];
+    GRUPPEN.forEach(function (g) {
+      var ids = Object.keys(App.normMeta).filter(function (id) {
+        return App.normMeta[id].kategorie === g.kategorie;
       });
-      nav.appendChild(b);
+      if (!ids.length) return;
+      var kopf = document.createElement("p");
+      kopf.className = "norm-gruppe-kopf";
+      kopf.dataset.gruppe = g.kategorie;
+      kopf.textContent = g.titel + " (" + ids.length + ")";
+      nav.appendChild(kopf);
+      ids.forEach(function (id) {
+        var meta = App.normMeta[id];
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "norm-tab" + (id === aktiveId ? " is-aktiv" : "");
+        b.textContent = meta.name.replace("ISO/IEC", "ISO");
+        b.dataset.normId = id;
+        b.dataset.gruppe = g.kategorie;
+        b.title = meta.kurz || meta.name;
+        b.setAttribute("aria-pressed", id === aktiveId ? "true" : "false");
+        b.addEventListener("click", function () {
+          App.showNorm(id, null, null);
+          App.ansichtWechseln("dok");
+        });
+        nav.appendChild(b);
+      });
     });
   }
+
+  /* Norm-Filter in der Seitenleiste: versteckt nicht passende Norm-Tabs
+     und Gruppen-koepfe, wenn alle ihre Normen versteckt sind */
+  function normenFiltern(q) {
+    var t = (q || "").trim().toLowerCase()
+      .replace(/\u00e4/g, "ae").replace(/\u00f6/g, "oe").replace(/\u00fc/g, "ue").replace(/\u00df/g, "ss");
+    var tabs = document.querySelectorAll(".norm-tab");
+    var sichtbarJeGruppe = {};
+    for (var i = 0; i < tabs.length; i++) {
+      var tab = tabs[i];
+      var name = (tab.textContent || "").toLowerCase()
+        .replace(/\u00e4/g, "ae").replace(/\u00f6/g, "oe").replace(/\u00fc/g, "ue").replace(/\u00df/g, "ss");
+      var id = (tab.dataset && tab.dataset.normId) || "";
+      var passt = !t || name.indexOf(t) !== -1 || id.indexOf(t) !== -1;
+      tab.hidden = !passt;
+      if (passt) sichtbarJeGruppe[tab.dataset.gruppe] = true;
+    }
+    var koepfe = document.querySelectorAll(".norm-gruppe-kopf");
+    for (var k = 0; k < koepfe.length; k++) {
+      var gruppe = koepfe[k].dataset.gruppe;
+      koepfe[k].hidden = !sichtbarJeGruppe[gruppe];
+    }
+  }
+  App.normenFiltern = normenFiltern;
 
   function renderRouten(norm) {
     var box = document.getElementById("routen-chips");
@@ -378,6 +423,9 @@
         App.ansichtWechseln(tab.getAttribute("data-ansicht"));
       });
     });
+
+    var normFilter = document.getElementById("norm-filter");
+    if (normFilter) normFilter.addEventListener("input", function () { normenFiltern(normFilter.value); });
 
     var suchfeld = document.getElementById("suche");
     suchfeld.addEventListener("input", function () { suche(suchfeld.value); });

@@ -107,7 +107,7 @@ var ids = {};
  "route-close", "route-tempo", "route-status", "route-leiste", "vergleich-select", "build-stand",
  "norm-tabs", "karten-legende", "map-steuerung", "routen-chips", "karte-container", "cluster-container",
  "cluster-canvas", "netz-container", "baum-container", "schnitt-container", "bausteine-container", "palette-trigger", "detail", "toast", "ansicht-reset", "pane", "norm-einleitung", "ebenen-chips",
- "start-container", "dok-container", "matrix-container", "dokumente-container", "aufbau-container", "lernen-container", "tour-container", "rollen-container", "quiz-bereich", "quiz-best", "karten-bereich", "quiz-start", "seiten-nav", "nav-toggle", "norm-gruppe-titel", "karten-legende-details"
+ "start-container", "dok-container", "matrix-container", "dokumente-container", "aufbau-container", "lernen-container", "tour-container", "rollen-container", "quiz-bereich", "quiz-best", "karten-bereich", "quiz-start", "seiten-nav", "nav-toggle", "norm-gruppe-titel", "norm-filter", "karten-legende-details"
 ].forEach(function (id) { ids[id] = new Element("div"); });
 ids["cluster-canvas"] = new Element("canvas");
 ids["cluster-canvas"].clientWidth = 1000; ids["cluster-canvas"].clientHeight = 600;
@@ -504,6 +504,51 @@ assert(App.VERSION && App.VERSION.indexOf("Zoom-Pass") !== -1, "VERSION aktualis
   assert(dim > 0, "Netz: " + dim + " Kanten gedimmt");
   kachelGruppe.dispatchEvent({ type: "mouseleave", target: kachelGruppe });
   assert(labels.every(function (l) { return l.hidden; }), "Netz: Labels nach Mouseleave wieder zu");
+
+  /* Normen-Welt: Klick auf Insel = Fokus mit Zoom + Detail */
+  var inseln = querySelectorAll("welt-insel");
+  assert(inseln.length === 21, "Welt: 21 Inseln, gefunden " + inseln.length);
+  var zielInsel = inseln.filter(function (i) { return (i.attributes["aria-label"] || "").indexOf("27001") !== -1; })[0];
+  assert(zielInsel, "Welt: Insel ISO 27001 gefunden");
+  zielInsel.dispatchEvent({ type: "click", target: zielInsel });
+  await warte(20);
+  assert(App.netzFokusNorm() === "iso27001", "Welt: Fokus auf ISO 27001, ist " + App.netzFokusNorm());
+  var fokussiert = querySelectorAll("welt-insel").filter(function (i) { return i.classList.contains("is-fokus"); });
+  assert(fokussiert.length === 1, "Welt: genau 1 Insel im Fokus");
+  var sichtbarNachKlick = querySelectorAll("netz-label").filter(function (l) { return !l.hidden; }).length;
+  assert(sichtbarNachKlick > 0, "Welt: im Fokus sind " + sichtbarNachKlick + " Kanten-Labels sichtbar");
+  var verlassen = querySelectorAll("welt-verlassen")[0];
+  assert(verlassen && verlassen.hidden === false, "Welt: Fokus-verlassen-Button sichtbar");
+  var detail = querySelectorAll("welt-detail")[0];
+  assert(detail && detail.hidden === false, "Welt: Detail-Karte sichtbar");
+  var lesenBtn = querySelectorAll("welt-detail-aktionen")[0].children[0];
+  lesenBtn.dispatchEvent({ type: "click", target: lesenBtn });
+  await warte(20);
+  assert(App.ansicht === "dok" && App.aktiveNorm.id === "iso27001", "Welt: 'Norm lesen' oeffnet ISO 27001 in der Dok-Ansicht");
+  App.ansichtWechseln("netz");
+  await warte(20);
+  verlassen = querySelectorAll("welt-verlassen")[0];
+  verlassen.dispatchEvent({ type: "click", target: verlassen });
+  await warte(20);
+  assert(App.netzFokusNorm() === null, "Welt: Fokus verlassen funktioniert");
+  assert(querySelectorAll("netz-label").every(function (l) { return l.hidden; }), "Welt: nach Fokus-Verlassen sind alle Labels zu");
+
+  /* Seitenleiste: gruppierte Normen + Filter */
+  var gruppenKoepfe = querySelectorAll("norm-gruppe-kopf");
+  assert(gruppenKoepfe.length === 3, "Sidebar: 3 Norm-Gruppen (HS/Katalog/Leitfaden), gefunden " + gruppenKoepfe.length);
+  var normTabs = querySelectorAll("norm-tab");
+  assert(normTabs.length === 21, "Sidebar: 21 Norm-Tabs, gefunden " + normTabs.length);
+  var normFilter = document.getElementById("norm-filter");
+  normFilter.value = "27001";
+  normFilter.dispatchEvent({ type: "input", target: normFilter });
+  await warte(20);
+  var sichtbareTabs = normTabs.filter(function (t) { return !t.hidden; });
+  assert(sichtbareTabs.length === 1 && sichtbareTabs[0].dataset.normId === "iso27001", "Sidebar: Filter '27001' zeigt genau ISO 27001, gefunden " + sichtbareTabs.length);
+  normFilter.value = "";
+  normFilter.dispatchEvent({ type: "input", target: normFilter });
+  await warte(20);
+  sichtbareTabs = normTabs.filter(function (t) { return !t.hidden; });
+  assert(sichtbareTabs.length === 21, "Sidebar: Filter leeren zeigt alle 21 Normen wieder");
 
   /* Grundbausteine: HS-Basisansicht */
   App.ansichtWechseln("bausteine");

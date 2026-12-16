@@ -32,6 +32,7 @@
       <div id="suche-treffer" class="suche-treffer" role="listbox" aria-label="Suchtreffer" hidden></div>
     </div>
 
+    <div class="nav-scroll">
     <nav class="ansicht-tabs nav-ansichten" aria-label="Ansicht wechseln">
       <button type="button" class="ansicht-tab" data-ansicht="start" aria-pressed="true">Übersicht</button>
       <p class="nav-tab-gruppe" aria-hidden="true">Lesen &amp; Lernen</p>
@@ -43,7 +44,7 @@
       <button type="button" class="ansicht-tab" data-ansicht="matrix" aria-pressed="false">Vergleichs-Matrix</button>
       <button type="button" class="ansicht-tab" data-ansicht="schnitt" aria-pressed="false">Zusammenschau</button>
       <button type="button" class="ansicht-tab" data-ansicht="tour" aria-pressed="false">Risiko-Tour</button>
-      <button type="button" class="ansicht-tab" data-ansicht="netz" aria-pressed="false">Norm-Netz</button>
+      <button type="button" class="ansicht-tab" data-ansicht="netz" aria-pressed="false">Normen-Welt</button>
       <button type="button" class="ansicht-tab" data-ansicht="bausteine" aria-pressed="false">Grundbausteine</button>
       <button type="button" class="ansicht-tab" data-ansicht="rollen" aria-pressed="false">Rollen &amp; RACI</button>
       <p class="nav-tab-gruppe" aria-hidden="true">Visuell erkunden</p>
@@ -53,7 +54,9 @@
     </nav>
 
     <p class="nav-gruppe-titel" id="norm-gruppe-titel">Normen</p>
+    <input type="search" id="norm-filter" class="norm-filter" placeholder="Norm filtern (z. B. 27001, Risiko)" aria-label="Normen-Liste filtern">
     <nav class="norm-tabs" id="norm-tabs" aria-label="Norm auswählen"></nav>
+    </div>
 
     <div class="nav-fuss">
       <button type="button" id="palette-trigger" class="palette-trigger" aria-label="Befehlspalette öffnen (Strg+K)">

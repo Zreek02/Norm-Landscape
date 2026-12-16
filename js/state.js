@@ -10,7 +10,7 @@
   };
   window.App = App;
 
-  App.VERSION = "2026-12-16g / Atlas 2.0 mit 21 Normen · Rollen & RACI (12 Rollen, 11 Aktivitaeten) · Risiko-Tour (8 Stationen) · Lernen-Ansicht (Grundlagen, PDCA, Lernkarten, Quiz, Glossar) · ISO 27001 Annex A komplett (93 Kontrollen) + ISO 27002 mit 93 Kontrollen · Aufbau-Wegweiser (8 Schritte) · Lazy-Loading · Zoom-Pass, UX-Pass 2026, Zusammenschau, Grundbausteine, Norm lesen, Matrix, Dokumente";
+  App.VERSION = "2026-12-16h / Atlas 2.0 mit 21 Normen · Normen-Welt (eine grosse Karte mit Insel-Fokus & Zoom) + Seitenleisten-Filter & Norm-Gruppen · Rollen & RACI · Risiko-Tour · Lernen-Ansicht (Grundlagen, PDCA, Lernkarten, Quiz, Glossar) · ISO 27001 Annex A komplett (93 Kontrollen) + ISO 27002 mit 93 Kontrollen · Aufbau-Wegweiser (8 Schritte) · Lazy-Loading · Zoom-Pass, UX-Pass 2026, Zusammenschau, Grundbausteine, Norm lesen, Matrix, Dokumente";
 
 
   App.reduzierteBewegung = function () {

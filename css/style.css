@@ -1240,3 +1240,35 @@ body[data-ansicht="aufbau"] .arbeitsbereich { grid-template-columns: minmax(0, 1
 .rolle-norm-chip-name { font-weight: 700; }
 .rolle-norm-chip-ref { color: var(--farbe-mild, #64748b); font-size: .72rem; }
 .rollen-fehler { color: var(--farbe-mild, #475569); }
+
+/* === Normen-Welt (eine grosse Karte) + Seitenleisten-Filter === */
+/* Seitenleiste: fixe Marke/Suche/Fuss, eigener Scroll-Bereich fuer Listen */
+.seiten-nav { display: flex; flex-direction: column; min-height: 0; }
+.nav-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; scrollbar-width: thin; overscroll-behavior: contain; }
+.norm-filter { width: 100%; box-sizing: border-box; margin: 0 0 .5rem; padding: .4rem .55rem; border-radius: 6px; border: 1px solid #334155; background: #162132; color: #e2e8f0; font-size: .82rem; min-height: 36px; }
+.norm-filter::placeholder { color: #64748b; }
+.norm-filter:focus { outline: 2px solid #00dbc3; outline-offset: 1px; }
+.norm-gruppe-kopf { margin: .8rem 0 .2rem; padding: 0 .1rem; font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #94a3b8; }
+.norm-gruppe-kopf:first-child { margin-top: 0; }
+.norm-tab[hidden], .norm-gruppe-kopf[hidden] { display: none; }
+
+/* Normen-Welt */
+.welt-kopf { margin-bottom: .8rem; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.welt-titel { margin: 0; font-size: 1.3rem; width: 100%; }
+.welt-hinweis { margin: 0; font-size: .84rem; color: var(--farbe-mild, #475569); width: 100%; }
+.welt-verlassen { }
+.netz-knoten.welt-insel .netz-kachel { transition: filter 160ms ease; }
+.netz-knoten.welt-insel.is-dim { opacity: .28; }
+.netz-knoten.welt-insel.is-fokus .netz-kachel { filter: drop-shadow(0 0 12px rgba(79, 70, 229, .45)); stroke-width: 6; }
+.netz-knoten.welt-insel.is-aktiv .netz-kachel { stroke-dasharray: 10 6; stroke-width: 5; }
+.netz-knoten.welt-insel { cursor: pointer; transition: opacity 160ms ease; }
+.welt-insel-kategorie { font-size: 11px; }
+#welt-inhalt { transition: transform 350ms ease; }
+.welt-detail { margin-top: 1rem; border: 2px solid var(--norm-farbe, #4f46e5); border-radius: 12px; background: #fff; padding: 1rem 1.1rem; max-width: 640px; }
+.welt-detail-kopf { margin-bottom: .4rem; }
+.welt-detail-name { margin: 0 0 .15rem; font-size: 1.1rem; color: var(--norm-farbe, #4f46e5); }
+.welt-detail-unter { margin: 0; font-size: .78rem; color: var(--farbe-mild, #64748b); }
+.welt-detail-kurz { margin: 0 0 .6rem; font-size: .9rem; line-height: 1.5; }
+.welt-detail-zonen { margin: 0 0 .7rem; font-size: .84rem; line-height: 1.6; }
+.welt-detail-zone { background: #f1f5f9; border-radius: 4px; padding: .08rem .35rem; }
+.welt-detail-aktionen { display: flex; gap: .6rem; flex-wrap: wrap; }
