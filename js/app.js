@@ -13,7 +13,6 @@
 
   App.VERSION = "2026-12-15 / Zoom-Pass, UX-Pass 2026 (Palette, Minimap, Lesezeichen, PWA), Risiko & BCM (ISO 31000/22301), Grundbausteine, Zusammenschau, ISO-2700x-Familie & 31010, 22301:2012, 9001:2026";
 
-  App.VERSION = "2026-12-15 / Zoom-Pass, UX-Pass 2026 (Palette, Minimap, Lesezeichen, PWA), Risiko & BCM (ISO 31000/22301), Grundbausteine, Zusammenschau-Ansicht";
 
   App.reduzierteBewegung = function () {
     return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);

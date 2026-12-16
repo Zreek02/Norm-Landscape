@@ -77,6 +77,16 @@ Jeder Knoten verweist über `kapitelId` auf ein Kapitel; Landkarte und Texte
 bleiben so immer synchron. Das Beispiel `data/normen/iso14001.json` zeigt eine
 minimal gehaltene Beispiel-Norm mit drei Kapiteln als Vorlage.
 
+## Qualität & Entwicklung
+
+Vor jedem Merge laufen drei automatische Qualitäts-Gates (lokal identisch via `npm run check`):
+
+1. **Lint** (`npm run lint`, ESLint): Syntax-Fehler, ungenutzte Variablen, undefinierte Globals.
+2. **Daten-Validierung** (`npm run validate`, `tools/validate.js`): prüft alle Norm-Dateien gegen die Pflichtfelder und die Referenz-Integrität (Kapitel-IDs eindeutig, Knoten zeigen auf existierende Kapitel und Zonen, Kanten/Routen nur auf existierende Knoten, Netz-Kanten nur auf gelistete Normen, Hex-Farben, Mindestbefüllung).
+3. **Tests** (`npm test`): DOM-Simulations-Regressionstest (`tests/dom-sim.js`, Bootstrapping, Ansichten, Routen, Deep-Links) und Unit-Tests (`tests/unit.js`, node:test) für die Validierungs-Logik.
+
+CI: `.github/workflows/test.yml` führt alle drei Checks bei jedem Push/PR auf `main` aus. Inhalte der Norm-Dateien sind freie Zusammenfassungen – Änderungen an den Daten bitte immer mit `npm run validate` prüfen.
+
 ## Architektur der Ansichten
 
 - `js/map.js` – Gebäude-Karte (SVG-Grundriss mit Flügeln, Räumen, Korridorwegen, Routen-Laufweg)

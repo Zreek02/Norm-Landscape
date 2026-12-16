@@ -281,7 +281,6 @@ assert(App.VERSION && App.VERSION.indexOf("Zoom-Pass") !== -1, "VERSION aktualis
   assert(bausteinKarten.length === 8, "Bausteine: 8 Karten, gefunden " + bausteinKarten.length);
   var chips = querySelectorAll("baustein-chip");
   assert(chips.length >= 8 * 7, "Bausteine: mind. 7 Norm-Chips je Karte, gefunden " + chips.length);
-  var ersteKarte = bausteinKarten[0];
   var chipBtn = querySelectorAll("baustein-chip")[0];
   assert(chipBtn && chipBtn.tagName === "BUTTON", "Baustein-Chip ist ein Button");
   chipBtn.dispatchEvent({ type: "click", target: chipBtn });
@@ -393,7 +392,6 @@ assert(App.VERSION && App.VERSION.indexOf("Zoom-Pass") !== -1, "VERSION aktualis
 
   /* Klick springt in die Norm und waehlt das Kapitel */
   var ersterSchnitt = schnittBtns[0];
-  var normDavor = App.aktiveNorm.id;
   ersterSchnitt.dispatchEvent({ type: "click", target: ersterSchnitt });
   await warte(30);
   assert(App.ansicht === "karte", "Zusammenschau-Klick wechselt zur Gebäude-Karte");
