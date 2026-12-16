@@ -590,6 +590,34 @@ function assert(cond, msg) { if (!cond) { FEHLER.push("ASSERT: " + msg); console
   assert(st2.budget < st1.budget, "Spiel: Kauf hat Budget gesenkt (" + st1.budget + " -> " + st2.budget + ")");
   assert(st2.sicherheit === st1.sicherheit + 6, "Spiel: MFA bringt +6% Sicherheit (" + st1.sicherheit + " -> " + st2.sicherheit + ")");
 
+  /* Papers-Please-Fallmodus: Tag 2 kommt der erste Fall in den Posteingang */
+  while (querySelectorAll("spiel-story-weiter").length) {
+    var wbx = querySelectorAll("spiel-story-weiter")[0];
+    wbx.dispatchEvent({ type: "click", target: wbx });
+    await warte(5);
+  }
+  App.spielZeitSpringen(10);
+  await warte(5);
+  assert(App.spielStatus().faelle === 1, "Spiel: erster Fall am Tag 2 im Posteingang (faelle=" + App.spielStatus().faelle + ")");
+  App.renderSpiel();
+  await warte(5);
+  var fallBtn = querySelectorAll("spiel-aktion-btn.ist-fall")[0];
+  assert(fallBtn, "Spiel: Fall-Button im Posteingang vorhanden");
+  fallBtn.dispatchEvent({ type: "click", target: fallBtn });
+  await warte(5);
+  assert(querySelectorAll("spiel-fall-option").length >= 2, "Spiel: Fall-Overlay zeigt Entscheidungsoptionen");
+  var optKorrekt = querySelectorAll("spiel-fall-option")[0];
+  var sicherVorFall = App.spielStatus().sicherheit;
+  optKorrekt.dispatchEvent({ type: "click", target: optKorrekt });
+  await warte(5);
+  assert(querySelectorAll("spiel-fall-ergebnis.ist-korrekt").length === 1, "Spiel: Konsequenz-Anzeige nach Fall-Entscheidung");
+  assert(App.spielStatus().faelle === 0, "Spiel: Fall aus dem Posteingang entfernt");
+  assert(App.spielStatus().sicherheit > sicherVorFall, "Spiel: korrekte Entscheidung erhoeht die Sicherheit");
+  var akzeptBtn = querySelectorAll("spiel-fall-ergebnis .spiel-story-weiter")[0];
+  akzeptBtn.dispatchEvent({ type: "click", target: akzeptBtn });
+  await warte(5);
+  assert(querySelectorAll("spiel-fall").length === 0, "Spiel: Fall-Overlay schliesst nach Akzeptieren");
+
   /* Komplett-Durchlauf: Raeume abgehen, alle moeglichen Aktionen/Vorfaelle abarbeiten */
   var maxRunden = 30;
   for (var runde2 = 0; runde2 < maxRunden; runde2++) {

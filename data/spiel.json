@@ -725,5 +725,254 @@
         }
       ]
     }
+  ],
+  "faelle": [
+    {
+      "id": "f-avv",
+      "titel": "Lieferant will Daten - ohne Vertrag",
+      "npc": "einkauf",
+      "brief": "Frau Wolflegt einen Auftrag auf den Tisch: Ein neuer Cloud-Dienstleister soll morgen Kundenstammdaten uebernehmen. Der Vertrag ist unterschrieben - aber ein AV-Vertrag nach DSGVO Art. 28 fehlt. Das Projekt-Team dringt auf schnelle Freigabe.",
+      "optionen": [
+        {
+          "text": "Datuebergabe stoppen, AV-Vertrag nachfordern",
+          "ergebnis": "Richtig: Ohne AV-Vertrag keine Datenuebergabe (DSGVO Art. 28, ISO 27002 5.19-5.20). Der Lieferant liefert den Vertrag binnen einer Woche - das Projekt verzoegert sich nur um Tage.",
+          "sicherheit": 3,
+          "ruf": 6,
+          "budget": -500,
+          "korrekt": true,
+          "normRefs": {
+            "iso27002": "5.19-5.20"
+          }
+        },
+        {
+          "text": "Ausnahme bewilligen - das Projekt ist wichtiger",
+          "ergebnis": "Kurzfristig schneller, langfristig teuer: Ohne vertragliche Kontrollen haengt der Datenschutz in der Luft. Das ist bei der Aufsichtsbehoerde ein meldepflichtiger Verstoss.",
+          "sicherheit": -8,
+          "ruf": -10,
+          "budget": -5000,
+          "korrekt": false,
+          "normRefs": {
+            "iso27002": "5.19-5.20"
+          }
+        },
+        {
+          "text": "An den Datenschutzbeauftragten eskalieren",
+          "ergebnis": "Sicher im Sinne des Prozesses, aber Du schiebst nur weiter: Die Entscheidung landet wieder bei Dir - mit Zeitverzug und Zusatzkosten.",
+          "sicherheit": 1,
+          "ruf": 2,
+          "budget": -1500,
+          "korrekt": false,
+          "normRefs": {
+            "iso27002": "5.32"
+          }
+        }
+      ]
+    },
+    {
+      "id": "f-zugriff",
+      "titel": "Ex-Mitarbeiter braucht noch Zugriff",
+      "npc": "personal",
+      "brief": "Der Teamleiter bittet schriftlich: Ein ausscheidender Entwickler soll in den letzten zwei Wochen aus Kulanz vollen Serverzugriff behalten - schliesslich hilft er beim Uebergang. Die Accounts sind noch aktiv.",
+      "optionen": [
+        {
+          "text": "Zugriff auf das noetigste beschraenken und protokollieren",
+          "ergebnis": "Richtig: Minimalprinzip plus Protokollierung (ISO 27002 5.15-5.18). Der Ex-Mitarbeiter bekommt einen befristeten Lesaccount, der Rest wird gesperrt. Der Teamleiter akzeptiert die Begruendung.",
+          "sicherheit": 4,
+          "ruf": 4,
+          "budget": -200,
+          "korrekt": true,
+          "normRefs": {
+            "iso27002": "5.15-5.18"
+          }
+        },
+        {
+          "text": "Kulanz erlauben - zwei Wochen sind ueberschaubar",
+          "ergebnis": "Unkontrollierter Zugang scheidender Mitarbeitender ist ein Klassiker fuer Datendiebstahl. Zwei Wochen vollen Zugriffs sind ein echtes Fenster fuer Angreifer.",
+          "sicherheit": -6,
+          "ruf": -8,
+          "budget": -3000,
+          "korrekt": false,
+          "normRefs": {
+            "iso27002": "5.16"
+          }
+        },
+        {
+          "text": "Alle Accounts sofort sperren",
+          "ergebnis": "Konsequent, aber unpraktisch: Das Wissen des Entwicklers geht dem Team verloren, der Uebergang bricht ab. Ohne Uebergabe-Planung entsteht operatives Chaos - auch ein Risiko.",
+          "sicherheit": 1,
+          "ruf": -3,
+          "budget": -1000,
+          "korrekt": false,
+          "normRefs": {
+            "iso27002": "5.11"
+          }
+        }
+      ]
+    },
+    {
+      "id": "f-besucher",
+      "titel": "Fotograf im Serverraum",
+      "npc": "halle",
+      "brief": "Marketing moechte im Serverraum ein Bild fuer die Kundenbroschuere machen. Der Fotograf ist extern, hat keine Vereinbarung unterschrieben und soll zwei Stunden lang filme - begleitet von einem Praktikanten.",
+      "optionen": [
+        {
+          "text": "Nur begleitet und ohne offene Bildschirme - nach Besucherregel",
+          "ergebnis": "Richtig: Besucherregel greifen (ISO 27002 6.4-6.5, 7.6): Begleitperson, keine sensiblen Displays, Protokoll. Der Fotograf bekommt Studio-Aufnahmen, kein Live-System.",
+          "sicherheit": 3,
+          "ruf": 5,
+          "budget": -300,
+          "korrekt": true,
+          "normRefs": {
+            "iso27002": "6.4-6.5"
+          }
+        },
+        {
+          "text": "Marketing hat Vorrang - kurzer Termin erlauben",
+          "ergebnis": "Zwei Stunden Kamera im Serverraum zeigen Racks, Kabel-Layout, Software-Versionen. Fuer Angreifer ist das ein Trojanisches Pferd: Aufklaerung umsonst.",
+          "sicherheit": -7,
+          "ruf": -6,
+          "budget": -2500,
+          "korrekt": false,
+          "normRefs": {
+            "iso27002": "7.4"
+          }
+        },
+        {
+          "text": "Fotografie im Serverraum grundsaetzlich verbieten",
+          "ergebnis": "Sicher, aber uebertriegen: Die Besucherregel laesst Begleitung und klare Auflagen zu. Pauschalverbote untergraben die Akzeptanz der Sicherheit im Unternehmen.",
+          "sicherheit": 2,
+          "ruf": -2,
+          "budget": 0,
+          "korrekt": false,
+          "normRefs": {
+            "iso27002": "6.4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "f-auskunft",
+      "titel": "Betroffener fordert Auskunft",
+      "npc": "vertrieb",
+      "brief": "Ein Kunde verlangt per Mail die Herausgabe aller seiner gespeicherten Daten inklusive Herkunft und Empfaengern - DSGVO Art. 15. Die Frist betraegt einen Monat, aber die Daten liegen in fuenf Systemen verstreut.",
+      "optionen": [
+        {
+          "text": "Frist im Blick behalten und Antwort aus dem Verarbeitungsverzeichnis ableiten",
+          "ergebnis": "Richtig: Das Verarbeitungsverzeichnis ist der Schluessel (DSGVO Art. 15 + 30, ISO 27002 5.34). Du weisst aus dem Kopf, welche fuenf Systeme betroffen sind - Antwort geht in drei Wochen raus.",
+          "sicherheit": 4,
+          "ruf": 6,
+          "budget": -800,
+          "korrekt": true,
+          "normRefs": {
+            "iso27002": "5.34"
+          }
+        },
+        {
+          "text": "Antwort vertagen, das Klarsicht fehlt im Team",
+          "ergebnis": "Die Frist versaeumen war schon oft teurer als die Auskunft selbst: Abmahnung, Beschwerde bei der Aufsicht - und der Kunde wechselt aus Aerger den Anbieter.",
+          "sicherheit": -5,
+          "ruf": -8,
+          "budget": -4000,
+          "korrekt": false,
+          "normRefs": {
+            "iso27002": "5.34"
+          }
+        },
+        {
+          "text": "Daten rausgeben, ohne Herkunft und Empfaenger zu pruefen",
+          "ergebnis": "Zu viel des Guten: Du haettest auch Daten dritter herausgeben koennen - ein neuer Datenschutzverstoss im alten. Ungepruefte Vollstaendigkeit ist die falsche Sorgfalt.",
+          "sicherheit": -3,
+          "ruf": -4,
+          "budget": -2000,
+          "korrekt": false,
+          "normRefs": {
+            "iso27002": "5.34"
+          }
+        }
+      ]
+    },
+    {
+      "id": "f-backup",
+      "titel": "Backup-System exception request",
+      "npc": "it",
+      "brief": "Herr Kilic meldet: Das naechtliche Backup ist seit drei Tagen fehlgeschlagen - der Speicher ist voll. Bis der neue Speicher da ist (lautstark 10 Tage), laeuft nichts. Der Betrieb moechte die Sache ruhig halten.",
+      "optionen": [
+        {
+          "text": "Ausnahme dokumentieren, Risiko bewerten, Uebergangs-Backup aktivieren",
+          "ergebnis": "Richtig: Ausnahmen dokumentieren, Restrisiko bewerten und Ersatz schaffen (ISO 27001 6.1.3, 27002 8.13): Die kritischen Systeme laufen auf ein lokales Uebergangs-Backup, die Ausnahme steht im Risikoregister.",
+          "sicherheit": 4,
+          "ruf": 5,
+          "budget": -1200,
+          "korrekt": true,
+          "normRefs": {
+            "iso27002": "8.13",
+            "iso27031": "7.4"
+          }
+        },
+        {
+          "text": "Ruhig abwarten, der neue Speicher kommt eh",
+          "ergebnis": "Zehn Tage ohne Backup: In dieser Zeit vernichtet ein einziger Ausfall alle Kunden- und Projektdaten seit Wochen. Das Restrisiko akzeptiert niemand, der es verstanden hat.",
+          "sicherheit": -9,
+          "ruf": -7,
+          "budget": -6000,
+          "korrekt": false,
+          "normRefs": {
+            "iso27002": "8.13"
+          }
+        },
+        {
+          "text": "Alle Systeme stoppen bis der Speicher da ist",
+          "ergebnis": "Sicher, aber unvertretbar: Der Stillstand kostet mehr als der Verlust - 10 Tage Betriebsausfall sprengt jede Risiko-Rechnung. Die Mitte war dokumentierte Ausnahme plus Ersatz.",
+          "sicherheit": 2,
+          "ruf": -4,
+          "budget": -8000,
+          "korrekt": false,
+          "normRefs": {
+            "iso27002": "8.13"
+          }
+        }
+      ]
+    },
+    {
+      "id": "f-loeschung",
+      "titel": "Alte Datentraeger verschwinden",
+      "npc": "archiv",
+      "brief": "Herr Steiner hat einen Haufen alter Festplatten im Archiv entdeckt. Der Burolieferant bietet eine guenstige Entsorgung an - Abholung morgen frueh, ohne Bescheinigung.",
+      "optionen": [
+        {
+          "text": "Loesch-und Entsorgungskonzept anwenden, Nachweis verlangen",
+          "ergebnis": "Richtig: Zertifikat verlangen und Konzept anwenden (ISO 27002 7.14, 8.10): Die Platten werden zertifiziert geloescht oder geschreddert - mit Vernichtungsnachweis.",
+          "sicherheit": 3,
+          "ruf": 4,
+          "budget": -600,
+          "korrekt": true,
+          "normRefs": {
+            "iso27002": "7.14, 8.10"
+          }
+        },
+        {
+          "text": "Angebot annehmen - guenstig und schnell",
+          "ergebnis": "Festplatten mit Kundendaten im offenen Recycling: Das ist ein Datenpanne-Roulette. Ohne Nachweis bleibt am Ende die Haftung bei Dir.",
+          "sicherheit": -6,
+          "ruf": -8,
+          "budget": -3500,
+          "korrekt": false,
+          "normRefs": {
+            "iso27002": "7.14"
+          }
+        },
+        {
+          "text": "Festplatten im Archiv behalten, bis ein Konzept steht",
+          "ergebnis": "Besser als Entsorgung ins Blaue, aber auch ein Risiko: Unverschluesselte Altplatten im Regal sind ein gefundenes Fressen - und du verschiebst das Problem nur.",
+          "sicherheit": 1,
+          "ruf": 1,
+          "budget": -100,
+          "korrekt": false,
+          "normRefs": {
+            "iso27002": "8.10"
+          }
+        }
+      ]
+    }
   ]
 }

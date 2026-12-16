@@ -288,6 +288,25 @@ function pruefeAlles() {
       if (!storyTriggerOk[t]) fehler.push("spiel.json story: Kapitel mit Trigger " + t + " fehlt");
     });
     if ((sp.story || []).length < 6) fehler.push("spiel.json: weniger als 6 Story-Kapitel");
+    (sp.faelle || []).forEach(function (f, i) {
+      if (!f.id || !f.titel || !f.brief || !f.npc || !Array.isArray(f.optionen) || f.optionen.length < 2) {
+        fehler.push("spiel.json faelle[" + i + "]: Pflichtfelder fehlen (id/titel/brief/npc/2+ Optionen)");
+      }
+      var korrekt = 0;
+      (f.optionen || []).forEach(function (o) {
+        ["text", "ergebnis"].forEach(function (p) {
+          if (!o[p]) fehler.push("spiel.json fall " + f.id + ": Option ohne " + p);
+        });
+        if (o.korrekt) korrekt += 1;
+        Object.keys(o.normRefs || {}).forEach(function (id) {
+          if (!normen[id]) fehler.push("spiel.json fall " + f.id + ": unbekannte Norm " + id);
+        });
+      });
+      if (korrekt !== 1) fehler.push("spiel.json fall " + f.id + ": genau 1 korrekte Option erwartet, gefunden " + korrekt);
+      var npcOk = (sp.raeume || []).some(function (r) { return r.id === f.npc; }) || f.npc === "auditor";
+      if (!npcOk) fehler.push("spiel.json fall " + f.id + ": unbekannter NPC " + f.npc);
+    });
+    if ((sp.faelle || []).length < 4) fehler.push("spiel.json: weniger als 4 Entscheidungsfaelle");
   }
 
   if (fs.existsSync(path.join(ROOT, "data/rollen.json"))) {

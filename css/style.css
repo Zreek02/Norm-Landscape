@@ -1432,3 +1432,17 @@ body { font-size: 1.02rem; line-height: 1.66; }
 .spiel-story-weiter:hover { background: #4338ca; }
 .spiel-story-fuss { margin: .4rem 0 0; font-size: .78rem; color: #64748b; }
 .spiel-banner { display: block; width: 100%; max-width: 520px; margin: 0 auto .8rem; border-radius: 12px; image-rendering: pixelated; }
+
+/* Papers-Please-Fallmodus */
+.spiel-posteingang { border: 2px dashed #f59e0b; border-radius: 12px; padding: .7rem .9rem; margin-bottom: 1rem; background: #fffbeb; }
+.spiel-posteingang-titel { margin: 0 0 .4rem; font-size: 1rem; }
+.spiel-posteingang .spiel-aktion-hinweis { margin: .4rem 0 0; }
+.spiel-fall { border: 2px solid #b45309; background: #fffbeb; border-radius: 14px; padding: 1rem 1.2rem; margin-bottom: 1rem; max-width: 680px; }
+.spiel-fall-optionen { display: flex; flex-direction: column; gap: .45rem; margin-top: .8rem; }
+.spiel-fall-option { border: 1px solid #d97706; background: #fff; border-radius: 10px; padding: .55rem .8rem; text-align: left; font-size: .95rem; cursor: pointer; }
+.spiel-fall-option:hover { background: #fef3c7; }
+.spiel-fall-ergebnis { border-radius: 10px; padding: .7rem .9rem; margin-top: .8rem; }
+.spiel-fall-ergebnis.ist-korrekt { background: #ecfdf5; border: 1px solid #10b981; }
+.spiel-fall-ergebnis.ist-falsch { background: #fef2f2; border: 1px solid #ef4444; }
+.spiel-fall-ergebnis-text { margin: 0 0 .3rem; font-size: .95rem; line-height: 1.5; }
+.spiel-fall-ergebnis-werte { margin: 0 0 .5rem; font-size: .85rem; font-weight: 700; }

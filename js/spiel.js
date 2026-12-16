@@ -44,6 +44,66 @@
   var storyWarteschlange = [];
   var storySzeneIndex = 0;
 
+  /* ---------------- Papers-Please-Fallmodus: Entscheidungen mit Konsequenzen ---------------- */
+  var fallOffen = null;   /* aktuell bearbeiteter Fall */
+  var fallErgebnis = null;
+
+  function fallAktiv() { return !!fallOffen; }
+
+  function fallSpawn() {
+    /* Deterministisch: Tag 2 kommt der erste Fall; danach zufaelllig, max. 2 offen */
+    var pool = (App.spiel.faelle || []).filter(function (f) {
+      return (stand.faelleErledigt || []).indexOf(f.id) === -1 &&
+        !stand.faelle.some(function (o) { return o.id === f.id; });
+    });
+    if (!pool.length || stand.faelle.length >= 2) return;
+    var fall = null;
+    if (stand.tag === 2) {
+      fall = pool[0];
+    } else if (Math.random() * 100 < 45) {
+      fall = pool[Math.floor(Math.random() * pool.length)];
+    }
+    if (!fall) return;
+    stand.faelle.push({ id: fall.id });
+    nachricht("NEUER FALL im Posteingang: " + fall.titel);
+    App.toast("Posteingang: " + fall.titel);
+  }
+
+  function fallFinden(id) {
+    return (App.spiel.faelle || []).filter(function (f) { return f.id === id; })[0] || null;
+  }
+
+  function fallOeffnen(id) {
+    if (stand.status !== "laeuft" || pausiert || storyAktiv() || dialogOffen || hilfeOffen) return;
+    var fall = fallFinden(id);
+    if (!fall) return;
+    fallOffen = fall;
+    fallErgebnis = null;
+    App.renderSpiel();
+  }
+
+  function fallEntscheiden(option) {
+    var fall = fallOffen;
+    if (!fall || fallErgebnis) return;
+    stand.faelle = stand.faelle.filter(function (x) { return x.id !== fall.id; });
+    stand.faelleErledigt = stand.faelleErledigt || [];
+    stand.faelleErledigt.push(fall.id);
+    stand.budget += (option.budget || 0);
+    sicherheitAendern(option.sicherheit || 0);
+    rufAendern(option.ruf || 0);
+    nachricht("Fall entschieden: " + fall.titel + " - " + (option.korrekt ? "KORREKT" : "Problemfall"));
+    fallErgebnis = option;
+    zeitVerbrauchen(AKTION_STUNDEN * 60);
+    speichern();
+    App.renderSpiel();
+  }
+
+  function fallSchliessen() {
+    fallOffen = null;
+    fallErgebnis = null;
+    App.renderSpiel();
+  }
+
   function storyAktiv() { return storyWarteschlange.length > 0; }
 
   function storyTrigger(trigger) {
@@ -102,7 +162,7 @@
     var s = {
       version: 5, status: "laeuft", tag: 1, uhr: UHR_START,
       sicherheit: 35, ruf: ((App.spiel || {}).spielregeln || {}).startRuf || 50,
-      charakter: "m", storyGesehen: [],
+      charakter: "m", storyGesehen: [], faelle: [], faelleErledigt: [],
       raum: "halle", gegenstaende: [], erledigt: [],
       vorfaelle: [], nachrichten: ["Tag 1: Du uebernimmst die Informationssicherheit. Viel Glueck!"],
       budget: ((App.spiel || {}).oekonomie || {}).startBudget || 50000,
@@ -287,6 +347,8 @@
     heutige.forEach(function (t) {
       nachricht("Termin heute: " + t.titel + " (Raum " + t.raum + ") - nicht versaumen!");
     });
+    /* Papers-Please: taeglich neuer Fall im Posteingang */
+    if (stand.tag > 1) fallSpawn();
     if (stand.tag <= regeln().tage && stand.status === "laeuft" &&
         Math.random() * 100 < r.vorfallWahrscheinlichkeit) {
       var pool = App.spiel.vorfaelle.filter(function (v) {
@@ -560,7 +622,7 @@
       ruf: stand.ruf, raum: stand.raum, gegenstaende: stand.gegenstaende.length,
       vorfaelle: stand.vorfaelle.length, termine: aktiveTermine().length,
       budget: stand.budget, gekauft: stand.gekauft.length, angebote: stand.angebote.length,
-      charakter: stand.charakter || "m", pausiert: pausiert,
+      charakter: stand.charakter || "m", pausiert: pausiert, faelle: stand.faelle.length,
       phase: phasenListe().length ? Math.min(aktuellePhase() + 1, phasenListe().length) : 0 };
   };
   App.spielDaten = function () { return App.spiel; };
@@ -588,7 +650,7 @@
   function tasteHoch(ev) { tasten[ev.key] = false; }
 
   function tastenLesen() {
-    if (dialogOffen || hilfeOffen || pausiert || storyAktiv() || stand.status !== "laeuft") { spieler.laeuft = false; return; }
+    if (dialogOffen || hilfeOffen || pausiert || storyAktiv() || fallAktiv() || stand.status !== "laeuft") { spieler.laeuft = false; return; }
     ziel = null; /* Tastatur ueberschreibt Klick-Navigation */
     var links = tasten.ArrowLeft || tasten.a || tasten.A;
     var rechts = tasten.ArrowRight || tasten.d || tasten.D;
@@ -615,7 +677,7 @@
   }
 
   function interagieren() {
-    if (pausiert || hilfeOffen || storyAktiv() || stand.status !== "laeuft") return;
+    if (pausiert || hilfeOffen || storyAktiv() || fallAktiv() || stand.status !== "laeuft") return;
     var raum = raumAmOrt(spieler.etage, spieler.x);
     if (!raum || stand.status !== "laeuft") return;
     stand.raum = raum.id;
@@ -858,7 +920,7 @@
     rahmen += 1;
     ctx.save();
     ctx.scale(2, 2);   /* hochaufgeloest zeichnen */
-    if (stand.status === "laeuft" && !dialogOffen && !hilfeOffen && !pausiert && !storyAktiv()) {
+    if (stand.status === "laeuft" && !dialogOffen && !hilfeOffen && !pausiert && !storyAktiv() && !fallAktiv()) {
       stand.uhr += ZEIT_PRO_FRAME;
       if (stand.uhr >= UHR_ENDE) tagEnde();
     }
@@ -894,7 +956,7 @@
     }
 
     /* Klick-Navigation */
-    if (ziel && !dialogOffen && !hilfeOffen && !pausiert && !storyAktiv() && stand.status === "laeuft") {
+    if (ziel && !dialogOffen && !hilfeOffen && !pausiert && !storyAktiv() && !fallAktiv() && stand.status === "laeuft") {
       if (spieler.etage !== ziel.etage) {
         if (spieler.x > AUFZUG_BIS) spieler.x -= 2.6;
         else if (spieler.x < AUFZUG_VON) spieler.x += 2.6;
@@ -1374,6 +1436,24 @@
       if (aktuelle) phBox.appendChild(el("p", "spiel-phasen-text", aktuelle.beschreibung));
       rechts.appendChild(phBox);
     }
+    /* Papers-Please-Posteingang: offene Faelle warten auf Entscheidung */
+    if (stand.faelle.length) {
+      var post = el("div", "spiel-posteingang");
+      post.appendChild(el("h3", "spiel-posteingang-titel", "\ud83d\udce5 Posteingang (" + stand.faelle.length + " Faelle)"));
+      stand.faelle.forEach(function (offen) {
+        var fall = fallFinden(offen.id);
+        if (!fall) return;
+        var knopf = el("button", "spiel-aktion-btn ist-fall");
+        knopf.type = "button";
+        knopf.textContent = "\u2696 " + fall.titel;
+        knopf.title = fall.brief;
+        knopf.addEventListener("click", function () { fallOeffnen(fall.id); });
+        post.appendChild(knopf);
+      });
+      post.appendChild(el("p", "spiel-aktion-hinweis",
+        "Jede Entscheidung hat Konsequenzen fuer Sicherheit, Ruf und Budget - das Regelwerk steht in den Norm-Kapiteln."));
+      rechts.appendChild(post);
+    }
     rechts.appendChild(el("p", "spiel-raum-kicker", "Aktueller Raum"));
     rechts.appendChild(el("h3", "spiel-raum-titel", raum.name));
     rechts.appendChild(el("p", "spiel-raum-text", raum.beschreibung));
@@ -1439,6 +1519,73 @@
         (storySzeneIndex + 1) + "/" + kapitel.szenen.length + " Szenen \u00b7 Enter = weiter");
       cut.appendChild(fuss);
       box.appendChild(cut);
+    }
+
+    /* Fall-Overlay (Papers-Please: Brief lesen, Option waehlen, Konsequenz erleben) */
+    if (fallOffen) {
+      var fo = el("div", "spiel-fall");
+      fo.appendChild(el("p", "spiel-story-kicker", "\u2696 Fall: " + fallOffen.titel));
+      var foKopf = el("div", "spiel-story-kopf");
+      var foPortrait = el("img", "spiel-dialog-portrait-img");
+      foPortrait.src = "spiel-assets/npc-" + fallOffen.npc + ".png";
+      foPortrait.alt = "Portrait " + fallOffen.npc;
+      foPortrait.width = 56;
+      foPortrait.height = 56;
+      foKopf.appendChild(foPortrait);
+      var foText = el("p", "spiel-story-text");
+      var foVoll = fallOffen.brief;
+      var foPos = 0;
+      if (schreibTimer) clearInterval(schreibTimer);
+      schreibTimer = setInterval(function () {
+        foPos += 2;
+        foText.textContent = foVoll.slice(0, foPos);
+        if (foPos >= foVoll.length) { clearInterval(schreibTimer); schreibTimer = null; }
+      }, 12);
+      foKopf.appendChild(foText);
+      fo.appendChild(foKopf);
+      if (!fallErgebnis) {
+        var foWahl = el("div", "spiel-fall-optionen");
+        fallOffen.optionen.forEach(function (opt) {
+          var b = el("button", "spiel-fall-option");
+          b.type = "button";
+          b.textContent = opt.text;
+          b.title = "Konsequenzen: Sicherheit " + (opt.sicherheit || 0) + ", Ruf " + (opt.ruf || 0) +
+            ", Budget " + euro(opt.budget || 0);
+          b.addEventListener("click", function () { fallEntscheiden(opt); });
+          foWahl.appendChild(b);
+        });
+        fo.appendChild(foWahl);
+      } else {
+        var foRes = el("div", "spiel-fall-ergebnis" + (fallErgebnis.korrekt ? " ist-korrekt" : " ist-falsch"));
+        foRes.appendChild(el("p", "spiel-fall-ergebnis-text",
+          (fallErgebnis.korrekt ? "\u2714 KORREKT ENTSCHEIDEN - " : "\u2716 FOLGEN: ") + fallErgebnis.ergebnis));
+        foRes.appendChild(el("p", "spiel-fall-ergebnis-werte",
+          "Sicherheit " + (fallErgebnis.sicherheit > 0 ? "+" : "") + (fallErgebnis.sicherheit || 0) +
+          " \u00b7 Ruf " + (fallErgebnis.ruf > 0 ? "+" : "") + (fallErgebnis.ruf || 0) +
+          " \u00b7 Budget " + euro(fallErgebnis.budget || 0)));
+        var foNormen = el("div", "spiel-aktion-normen");
+        Object.keys(fallErgebnis.normRefs || {}).forEach(function (normId) {
+          var meta = App.normMeta[normId];
+          if (!meta) return;
+          var chip = el("button", "spiel-norm-chip");
+          chip.type = "button";
+          chip.style.setProperty("--norm-farbe", meta.farbe);
+          chip.textContent = meta.name.replace("ISO/IEC", "ISO") + " " + fallErgebnis.normRefs[normId];
+          chip.addEventListener("click", function () {
+            App.showNorm(normId, null, null);
+            App.ansichtWechseln("dok");
+          });
+          foNormen.appendChild(chip);
+        });
+        if (foNormen.children.length) foRes.appendChild(foNormen);
+        var foZu = el("button", "spiel-story-weiter");
+        foZu.type = "button";
+        foZu.textContent = "Akzeptieren";
+        foZu.addEventListener("click", function () { fallSchliessen(); });
+        foRes.appendChild(foZu);
+        fo.appendChild(foRes);
+      }
+      box.appendChild(fo);
     }
 
     /* Dialog-Overlay (versteckt bis Interaktion) */
