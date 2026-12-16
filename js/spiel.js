@@ -37,6 +37,27 @@
   var dialogOffen = false;
   var schreibTimer = null;
 
+  /* Designer-Grafiken (lazy geladen, mit Fallback auf prozedurale Zeichnung) */
+  var grafiken = {};   /* id -> { img, ok } */
+  function grafikLaden(id, src) {
+    if (grafiken[id]) return grafiken[id];
+    var eintrag = { img: null, ok: false };
+    grafiken[id] = eintrag;
+    try {
+      /* eslint-disable-next-line no-undef */
+      var img = (typeof Image !== "undefined") ? new Image() : null;
+      if (img) {
+        img.onload = function () { eintrag.ok = true; };
+        img.src = src;
+        eintrag.img = img;
+      }
+    } catch (e) { /* Fallback: prozedural zeichnen */ }
+    return eintrag;
+  }
+  function grafik(id, src) {
+    return grafikLaden(id, src).ok ? grafiken[id].img : null;
+  }
+
   function el(tag, cls, text) {
     var e = document.createElement(tag);
     if (cls) e.className = cls;
@@ -739,7 +760,8 @@
       }
     }
 
-    /* Etagen */
+    /* Etagen: Designer-Gebaeude als Hintergrund, sonst dunkles Haus */
+    var bgBild = grafik("gebaeude", "spiel-assets/gebaeude-bg.png");
     for (var e = 0; e < ETAGEN; e++) {
       var y = etageY(e);
       ctx.fillStyle = "#0b1220";
@@ -747,17 +769,22 @@
       ctx.fillStyle = "#1f2937";
       ctx.fillRect(AUFZUG_BIS, y, CANVAS_W - AUFZUG_BIS, 6);
     }
+    if (bgBild) {
+      ctx.drawImage(bgBild, 0, HUD_H, CANVAS_W, ETAGEN * ETAGEN_H - 2);
+    }
 
-    /* Raeume mit Moebel, NPCs, Status */
+    /* Raeume mit Moebel (nur ohne Hintergrundbild), NPCs, Status */
     var r = regeln();
     App.spiel.raeume.forEach(function (raum) {
       var y = etageY(raum.etage);
-      moebelZeichnen(ctx, raum);
+      if (!bgBild) moebelZeichnen(ctx, raum);
       var istHier = stand.raum === raum.id;
       var fertig = (raum.aktionen || []).every(function (a) { return erledigt(a.id); });
       var dringend = stand.vorfaelle.some(function (v) { return v.raum === raum.id; });
+      ctx.globalAlpha = bgBild ? 0.38 : 1;
       ctx.fillStyle = istHier ? "#312e81" : (fertig ? "#064e3b" : "#374151");
       ctx.fillRect(raum.xpos, y + 6, raum.breite, ETAGEN_H - 18);
+      ctx.globalAlpha = 1;
       ctx.strokeStyle = dringend ? "#f59e0b" : (istHier ? "#818cf8" : "#4b5563");
       ctx.lineWidth = dringend ? 3 : 1.5;
       ctx.strokeRect(raum.xpos + 0.5, y + 6.5, raum.breite - 1, ETAGEN_H - 19);
@@ -794,9 +821,24 @@
       ctx.fillText(ee === 0 ? "EG" : ee + "OG", AUFZUG_BIS - 12, etageY(ee) + 16);
     }
 
-    /* Spielfigur mit Laufanimation */
+    /* Spielfigur: Designer-Charakter als Sprite, sonst Pixel-Maennchen */
     spieler.schritt += spieler.laeuft ? 0.3 : 0.06;
-    personZeichnen(ctx, spieler.x, etageY(spieler.etage) + ETAGEN_H - 12, "#22d3ee", spieler.blick, spieler.schritt, 1);
+    var heldBild = grafik("spieler", "spiel-assets/char-spieler.png");
+    var fuellY = etageY(spieler.etage) + ETAGEN_H - 12;
+    if (heldBild) {
+      var h = 52 + Math.sin(spieler.schritt) * (spieler.laeuft ? 2.5 : 0.8);
+      ctx.save();
+      if (spieler.blick < 0) {
+        ctx.translate(spieler.x + 18, fuellY - h);
+        ctx.scale(-1, 1);
+        ctx.drawImage(heldBild, 0, 0, 36, h);
+      } else {
+        ctx.drawImage(heldBild, spieler.x - 18, fuellY - h, 36, h);
+      }
+      ctx.restore();
+    } else {
+      personZeichnen(ctx, spieler.x, fuellY, "#22d3ee", spieler.blick, spieler.schritt, 1);
+    }
 
     /* Interaktionshinweis, wenn in einem Raum */
     if (stand.status === "laeuft" && !dialogOffen) {
@@ -1090,7 +1132,14 @@
     if (phasenListe().length) {
       var phBox = el("div", "spiel-phasen");
       var idx = aktuellePhase();
-      phBox.appendChild(el("h3", "spiel-phasen-titel", "ISMS-Aufbau: Phase " + Math.min(idx + 1, phasenListe().length) + "/" + phasenListe().length));
+      var phTitel = el("h3", "spiel-phasen-titel");
+      var phIcon = el("img", "spiel-phasen-icon");
+      phIcon.src = "spiel-assets/icon-shield.png";
+      phIcon.alt = "";
+      phIcon.width = 22; phIcon.height = 22;
+      phTitel.appendChild(phIcon);
+      phTitel.appendChild(el("span", null, " ISMS-Aufbau: Phase " + Math.min(idx + 1, phasenListe().length) + "/" + phasenListe().length));
+      phBox.appendChild(phTitel);
       phasenListe().forEach(function (p, i) {
         var fertig = phaseKomplett(p);
         var istAktiv = i === idx;

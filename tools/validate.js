@@ -269,6 +269,11 @@ function pruefeAlles() {
     if (!fs.existsSync(path.join(ROOT, "img/spiel-gebaeude.png"))) {
       fehler.push("img/spiel-gebaeude.png fehlt (Titel-Grafik des Spiels)");
     }
+    ["gebaeude-bg.png", "char-spieler.png", "icon-shield.png", "icon-lock.png", "icon-cloud.png", "char-experte.png"].forEach(function (f) {
+      if (!fs.existsSync(path.join(ROOT, "spiel-assets", f))) {
+        fehler.push("spiel-assets/" + f + " fehlt (Spiel-Grafik)");
+      }
+    });
   }
 
   if (fs.existsSync(path.join(ROOT, "data/rollen.json"))) {

@@ -1384,3 +1384,7 @@ body { font-size: 1.02rem; line-height: 1.66; }
 .spiel-dialog-btn:disabled { background: #f1f5f9; color: #64748b; cursor: not-allowed; }
 .spiel-dialog-btn.ist-dringend { border-color: #d97706; background: #ffedd5; font-weight: 700; }
 .spiel-dialog-btn.ist-zu { max-width: 180px; color: var(--farbe-mild, #64748b); }
+
+/* Designer-Icons & Charaktere im Spiel */
+.spiel-phasen-icon { vertical-align: -4px; image-rendering: pixelated; }
+.spiel-dialog-portrait-img { width: 44px; height: 44px; border-radius: 8px; image-rendering: pixelated; }
