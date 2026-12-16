@@ -16,7 +16,7 @@
   var ETAGEN = 4;
   var CANVAS_H = HUD_H + ETAGEN * ETAGEN_H + TICKER_H;
   var AUFZUG_VON = 14, AUFZUG_BIS = 68;   /* Aufzugschacht links */
-  var SPIELFELD_VON = 74;                   /* begehbarer Bereich */
+  var SPIELFELD_VON = AUFZUG_VON;          /* begehbar inkl. Schacht (Aufzug!) */
   var SPIELFELD_BIS = 888;
   var UHR_START = 8 * 60;                   /* 08:00 in Minuten */
   var UHR_ENDE = 18 * 60;                   /* 18:00 */
@@ -265,6 +265,8 @@
   /* ---------------- Tastatur ---------------- */
   function tasteRunter(ev) {
     if (App.ansicht !== "spiel" || dialogOffen) return;
+    var zielTag = ev.target && ev.target.tagName;
+    if (zielTag === "INPUT" || zielTag === "TEXTAREA" || zielTag === "SELECT") return;
     tasten[ev.key] = true;
     if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", " ", "e", "E"].indexOf(ev.key) !== -1) {
       ev.preventDefault();
@@ -494,8 +496,8 @@
     var ctx = canvas.getContext("2d");
     if (!ctx) return;
     rahmen += 1;
-
-    /* Zeit vergeht */
+    ctx.save();
+    ctx.scale(2, 2);   /* hochaufgeloest zeichnen */
     if (stand.status === "laeuft" && !dialogOffen) {
       stand.uhr += ZEIT_PRO_FRAME;
       if (stand.uhr >= UHR_ENDE) tagEnde();
@@ -503,7 +505,7 @@
 
     /* Himmel je nach Uhrzeit */
     var tagAnteil = Math.max(0, Math.min(1, (stand.uhr - UHR_START) / (UHR_ENDE - UHR_START)));
-    ctx.clearRect(0, 0, CANVAS_W, CANVAS_H);
+    ctx.clearRect(0, 0, CANVAS_W * 2, CANVAS_H * 2);
     var himmel = ctx.createLinearGradient(0, 0, 0, CANVAS_H);
     himmel.addColorStop(0, tagAnteil > 0.75 ? "#1e1b4b" : "#312e81");
     himmel.addColorStop(1, tagAnteil > 0.75 ? "#7c2d12" : "#4338ca");
@@ -613,12 +615,18 @@
     personZeichnen(ctx, spieler.x, etageY(spieler.etage) + ETAGEN_H - 12, "#22d3ee", spieler.blick, spieler.schritt, 1);
 
     /* Interaktionshinweis, wenn in einem Raum */
-    var naechsterRaum = raumAmOrt(spieler.etage, spieler.x);
-    if (naechsterRaum && stand.status === "laeuft" && !dialogOffen) {
+    if (stand.status === "laeuft" && !dialogOffen) {
       var py = etageY(spieler.etage);
+      var imSchacht = spieler.x >= AUFZUG_VON && spieler.x <= AUFZUG_BIS;
       ctx.fillStyle = "#fbbf24";
       ctx.font = "bold 12px sans-serif";
-      ctx.fillText("[E] Mit " + naechsterRaum.npc.name + " sprechen", spieler.x - 60, py + 2);
+      if (imSchacht) {
+        var fertigText = "\u2191/\u2193 Aufzug" + (aufzugEtage === spieler.etage ? "" : " (ruft Kabine)");
+        ctx.fillText(fertigText, AUFZUG_BIS + 6, py + 2);
+      } else {
+        var naechster = raumAmOrt(spieler.etage, spieler.x);
+        if (naechster) ctx.fillText("[E] Mit " + naechster.npc.name + " sprechen", spieler.x - 60, py + 2);
+      }
     }
 
     /* HUD */
@@ -647,6 +655,8 @@
     ctx.fillStyle = "#fbbf24";
     ctx.font = "bold 12px sans-serif";
     ctx.fillText(band, off, CANVAS_H - 9);
+
+    ctx.restore();
 
     if (aktiv && stand.status === "laeuft" && App.ansicht === "spiel") {
       window.requestAnimationFrame(zeichnen);
@@ -803,16 +813,21 @@
     var canvas = document.createElement("canvas");
     canvas.id = "spiel-canvas";
     canvas.className = "spiel-canvas";
-    canvas.width = CANVAS_W;
-    canvas.height = CANVAS_H;
+    canvas.width = CANVAS_W * 2;   /* doppelte Aufloesung: scharf auch bei Upscaling */
+    canvas.height = CANVAS_H * 2;
     canvas.addEventListener("click", function (ev) {
-      /* Klick im Canvas: Figur auf dieser Etage dorthin schicken */
+      /* Klick im Canvas: Etage aus Y, Ziel aus X - Figur laeuft + faehrt dorthin */
       if (stand.status !== "laeuft" || dialogOffen) return;
-      var rect = canvas.getBoundingClientRect ? canvas.getBoundingClientRect() : { left: 0, width: CANVAS_W };
-      var f = rect.width ? (ev.clientX - rect.left) / rect.width : ev.clientX / CANVAS_W;
-      var klickX = f * CANVAS_W;
+      var rect = canvas.getBoundingClientRect ? canvas.getBoundingClientRect() : { left: 0, top: 0, width: CANVAS_W, height: CANVAS_H };
+      var fx = rect.width ? (ev.clientX - rect.left) / rect.width : ev.clientX / CANVAS_W;
+      var fy = rect.height ? (ev.clientY - rect.top) / rect.height : ev.clientY / CANVAS_H;
+      var klickX = fx * CANVAS_W;
+      var klickY = fy * CANVAS_H;
+      if (klickY < HUD_H || klickY > CANVAS_H - TICKER_H) return;
+      var etage = 3 - Math.floor((klickY - HUD_H) / ETAGEN_H);
+      if (etage < 0 || etage > 3) etage = spieler.etage;
       if (klickX >= SPIELFELD_VON && klickX <= SPIELFELD_BIS) {
-        ziel = { etage: spieler.etage, x: klickX };
+        ziel = { etage: etage, x: klickX };
       }
     });
     canvasWrap.appendChild(canvas);
