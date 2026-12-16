@@ -565,20 +565,38 @@
   /* ---------------- Grafik ---------------- */
   function etageY(e) { return HUD_H + (ETAGEN - 1 - e) * ETAGEN_H; }
 
+  /* Pixel-Maennchen mit Haaren, Ausweis-Band und Schuhen (bis eigene Designer-Charaktere einreffen) */
   function personZeichnen(ctx, x, y, farbe, blick, schrittF, groesse) {
     var g = groesse || 1;
     var bob = Math.sin(schrittF) * 1.5;
-    ctx.fillStyle = farbe;
-    ctx.beginPath();
-    ctx.arc(x, y - 26 * g + bob, 6 * g, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillRect(x - 5 * g, y - 20 * g + bob, 10 * g, 12 * g);
-    /* Beine: alternierend beim Laufen */
+    var p = Math.round;                       /* Pixel-Raster fuer klaren Pixelart-Look */
+    /* Beine: alternierend beim Laufen, mit dunklen Schuhen */
     var a = Math.sin(schrittF) * 4 * g;
-    ctx.fillRect(x - 4 * g, y - 8 * g + bob, 3.5 * g, 8 * g + (spieler.laeuft ? a : 0));
-    ctx.fillRect(x + 0.5 * g, y - 8 * g + bob, 3.5 * g, 8 * g - (spieler.laeuft ? a : 0));
+    ctx.fillStyle = "#1e293b";
+    ctx.fillRect(p(x - 4 * g), p(y - 8 * g + bob), p(3.6 * g), p(7 * g + (spieler.laeuft ? a : 0)));
+    ctx.fillRect(p(x + 0.6 * g), p(y - 8 * g + bob), p(3.6 * g), p(7 * g - (spieler.laeuft ? a : 0)));
     ctx.fillStyle = "#0f172a";
-    ctx.fillRect(x + blick * 2 * g, y - 28 * g + bob, 2 * g, 1.6 * g); /* Auge */
+    ctx.fillRect(p(x - 4.5 * g), p(y - 1.4 * g + bob + (spieler.laeuft ? a : 0)), p(4 * g), p(1.6 * g));
+    ctx.fillRect(p(x + 0.6 * g), p(y - 1.4 * g + bob - (spieler.laeuft ? a : 0)), p(4 * g), p(1.6 * g));
+    /* Koerper (Hemd) */
+    ctx.fillStyle = farbe;
+    ctx.fillRect(p(x - 5 * g), p(y - 20 * g + bob), p(10 * g), p(12.5 * g));
+    /* Arme: schwingen gegenlaeufig zu den Beinen */
+    ctx.fillRect(p(x - 6.4 * g), p(y - 19 * g + bob), p(2 * g), p(9 * g + (spieler.laeuft ? -a : 0)));
+    ctx.fillRect(p(x + 4.4 * g), p(y - 19 * g + bob), p(2 * g), p(9 * g - (spieler.laeuft ? -a : 0)));
+    /* Ausweis am Band (Detail: ISMBeauftragte:r) */
+    ctx.fillStyle = "#e2e8f0";
+    ctx.fillRect(p(x + blick * 3 * g), p(y - 14 * g + bob), p(3 * g), p(3.6 * g));
+    ctx.fillStyle = "#dc2626";
+    ctx.fillRect(p(x + blick * 3.6 * g), p(y - 13.4 * g + bob), p(1.8 * g), p(0.8 * g));
+    /* Kopf + Haare + Auge */
+    ctx.fillStyle = "#f5d0a9";
+    ctx.fillRect(p(x - 5 * g), p(y - 28 * g + bob), p(10 * g), p(8.6 * g));
+    ctx.fillStyle = "#3f3f46";
+    ctx.fillRect(p(x - 5 * g), p(y - 28 * g + bob), p(10 * g), p(2.4 * g));
+    ctx.fillRect(p(x - blick * 5 * g - (blick > 0 ? 1.6 * g : 0)), p(y - 26 * g + bob), p(1.8 * g), p(3 * g));
+    ctx.fillStyle = "#0f172a";
+    ctx.fillRect(p(x + blick * 2 * g), p(y - 25 * g + bob), p(1.8 * g), p(1.6 * g));
   }
 
   function moebelZeichnen(ctx, raum) {
