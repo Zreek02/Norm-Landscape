@@ -492,39 +492,37 @@ function assert(cond, msg) { if (!cond) { FEHLER.push("ASSERT: " + msg); console
   await warte(20);
   assert(App.ansicht === "dok", "Rollen: Chip-Klick oeffnet die Dok-Ansicht (" + App.ansicht + ")");
 
-  /* ISMS-Spiel: Aufbau, Sperren, Sammeln, Sieg */
+  /* ISMS-Spiel im MadTV-Stil: Zeit, Vorfaelle, Sieg */
   App.ansichtWechseln("spiel");
   await warte(20);
   assert(typeof App.renderSpiel === "function", "Spiel: renderSpiel vorhanden");
-  var spielRaeume = querySelectorAll("spiel-raum");
-  assert(spielRaeume.length === 7, "Spiel: 7 Raeume auf der Gebaeudekarte, gefunden " + spielRaeume.length);
-  assert(querySelectorAll("spiel-inventar-leer").length === 1, "Spiel: Inventar startet leer");
-  /* Raumwechsel: in die Geschaeftsfuehrung klicken */
-  var gfRaum = spielRaeume.filter(function (r) {
-    var label = (r.attributes["aria-label"] || "");
-    return label.indexOf("Geschaeftsfuehrung") !== -1;
-  })[0];
-  assert(gfRaum, "Spiel: Raum Geschaeftsfuehrung gefunden");
-  gfRaum.dispatchEvent({ type: "click", target: gfRaum });
+  assert(typeof App.spielStatus === "function", "Spiel: spielStatus-API vorhanden");
+  var raumBtns = querySelectorAll("spiel-raum-btn");
+  assert(raumBtns.length === 7, "Spiel: 7 Raum-Buttons (Etagen-Navigation), gefunden " + raumBtns.length);
+  var st0 = App.spielStatus();
+  assert(st0.tag === 1 && st0.slot === 1 && st0.gegenstaende === 0, "Spiel: startet bei Tag 1, Zeitfenster 1, 0 Nachweise");
+  assert(querySelectorAll("spiel-news-item").length >= 1, "Spiel: Ticker-Nachrichten vorhanden");
+  assert(querySelectorAll("spiel-inventar-chip").length === 0, "Spiel: Inventar startet leer");
+  /* In die Geschaeftsfuehrung gehen */
+  var gfBtn = raumBtns.filter(function (b) { return b.dataset.raumId === "gf"; })[0];
+  assert(gfBtn, "Spiel: Raum-Button Geschaeftsfuehrung gefunden");
+  gfBtn.dispatchEvent({ type: "click", target: gfBtn });
   await warte(20);
   assert(querySelectorAll("spiel-raum-titel")[0].textContent.indexOf("Geschaeftsfuehrung") !== -1, "Spiel: Raumwechsel zur GF funktioniert");
-  var gfAktionsButtons = querySelectorAll("spiel-aktion-btn");
-  /* GF: Politik machen, Review muss gesperrt sein */
-  var politikBtn = gfAktionsButtons.filter(function (b) { return !b.disabled; })[0];
-  politikBtn.dispatchEvent({ type: "click", target: politikBtn });
+  var gfButtons = querySelectorAll("spiel-aktion-btn").filter(function (b) { return !b.disabled; });
+  gfButtons[0].dispatchEvent({ type: "click", target: gfButtons[0] });
   await warte(20);
-  var inventarChips = querySelectorAll("spiel-inventar-chip");
-  assert(inventarChips.length === 1, "Spiel: Leitpolitik gesammelt (" + inventarChips.length + " Nachweis)");
-  var gesperrteHinweise = querySelectorAll("spiel-aktion-hinweis");
-  assert(gesperrteHinweise.length >= 1, "Spiel: gesperrte Aktion zeigt Hinweis (" + gesperrteHinweise.length + ")");
-  /* Komplett-Durchlauf: je Raum alle moeglichen Aktionen ausfuehren, bis nichts mehr frei ist.
-     Die Raum-Kacheln aus dieser Runde behalten gueltige Klick-Handler (Closures), auch nach Re-Render. */
-  var spielRaumListe = spielRaeume;
-  var maxRunden = 15;
+  var st1 = App.spielStatus();
+  assert(st1.gegenstaende === 1, "Spiel: Leitpolitik gesammelt (" + st1.gegenstaende + " Nachweis)");
+  assert(st1.sicherheit > st0.sicherheit, "Spiel: Sicherheits-Level gestiegen (" + st0.sicherheit + "% -> " + st1.sicherheit + "%)");
+  assert(st1.slot === 2, "Spiel: Zeitfenster verbraucht (" + st1.slot + ")");
+  assert(querySelectorAll("spiel-aktion-hinweis").length >= 1, "Spiel: gesperrte Aktion zeigt Hinweis");
+  /* Komplett-Durchlauf: Raeume abgehen, alle moeglichen Aktionen/Vorfaelle abarbeiten */
+  var maxRunden = 25;
   for (var runde2 = 0; runde2 < maxRunden; runde2++) {
     var nochFrei = 0;
-    for (var ri = 0; ri < spielRaumListe.length; ri++) {
-      spielRaumListe[ri].dispatchEvent({ type: "click", target: spielRaumListe[ri] });
+    for (var ri = 0; ri < raumBtns.length; ri++) {
+      raumBtns[ri].dispatchEvent({ type: "click", target: raumBtns[ri] });
       await warte(5);
       var btnsHier = querySelectorAll("spiel-aktion-btn").filter(function (b) { return !b.disabled; });
       for (var bi = 0; bi < btnsHier.length; bi++) {
@@ -533,11 +531,12 @@ function assert(cond, msg) { if (!cond) { FEHLER.push("ASSERT: " + msg); console
         nochFrei += 1;
       }
     }
+    if (App.spielStatus().status !== "laeuft") break;
     if (!nochFrei) break;
   }
-  assert(querySelectorAll("spiel-sieg").length === 1, "Spiel: Sieg-Anzeige nach vollem Durchlauf sichtbar");
+  assert(App.spielStatus().status === "gewonnen", "Spiel: Audit gewonnen (" + App.spielStatus().status + ", Sicherheit " + App.spielStatus().sicherheit + "%)");
+  assert(querySelectorAll("spiel-sieg").length === 1, "Spiel: Sieg-Anzeige sichtbar");
   assert(querySelectorAll("spiel-inventar-chip").length >= 14, "Spiel: alle Nachweise gesammelt (" + querySelectorAll("spiel-inventar-chip").length + ")");
-  /* Norm-Chip im Spiel verlinkt in die Dok-Ansicht */
   var spielChip = querySelectorAll("spiel-norm-chip")[0];
   assert(spielChip, "Spiel: Norm-Chips vorhanden");
   spielChip.dispatchEvent({ type: "click", target: spielChip });

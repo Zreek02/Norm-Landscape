@@ -1340,3 +1340,21 @@ body { font-size: 1.02rem; line-height: 1.66; }
 .spiel-norm-chip { border: 0; border-left: 3px solid var(--norm-farbe, #475569); background: #f8fafc; border-radius: 4px; padding: .16rem .4rem; font-size: .74rem; cursor: pointer; min-height: 28px; }
 .spiel-meldung { margin: .8rem 0 0; padding: .55rem .7rem; background: #eef2ff; border-left: 4px solid #4f46e5; border-radius: 6px; font-size: .88rem; line-height: 1.55; }
 .spiel-fehler { color: var(--farbe-mild, #475569); }
+
+/* === ISMS-Quest im MadTV-Stil === */
+.spiel-canvas-wrap { margin-bottom: .8rem; }
+.spiel-canvas { width: 100%; height: auto; border-radius: 10px; border: 2px solid #1e293b; background: #0f172a; }
+.spiel-raum-nav { display: flex; flex-direction: column; gap: .3rem; margin-bottom: .8rem; }
+.spiel-etage-zeile { display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; }
+.spiel-etage-label { width: 42px; font-size: .72rem; font-weight: 700; color: var(--farbe-mild, #64748b); text-transform: uppercase; }
+.spiel-raum-btn { border: 1px solid var(--farbe-linie, #cbd5e1); background: #fff; border-radius: 8px; padding: .35rem .6rem; font-size: .82rem; cursor: pointer; min-height: 38px; }
+.spiel-raum-btn.is-aktiv { background: #4f46e5; border-color: #4f46e5; color: #fff; font-weight: 700; }
+.spiel-news { margin-bottom: .8rem; }
+.spiel-news-titel { margin: 0 0 .3rem; font-size: .9rem; }
+.spiel-news-item { margin: 0 0 .2rem; font-size: .78rem; color: #b45309; font-weight: 600; }
+.spiel-news-item:first-of-type { color: #0f172a; }
+.spiel-status { margin: .4rem 0; font-size: .88rem; font-weight: 600; }
+.spiel-aktion.ist-dringend { border: 2px solid #f59e0b; background: #fffbeb; }
+.spiel-aktion.ist-dringend .spiel-aktion-btn { background: #d97706; }
+.spiel-sieg.is-verloren { border-color: #dc2626; background: #fef2f2; }
+.spiel-sieg.is-verloren .spiel-sieg-titel { color: #b91c1c; }

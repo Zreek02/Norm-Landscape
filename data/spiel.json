@@ -7,8 +7,14 @@
       "id": "halle",
       "name": "Eingangshalle",
       "beschreibung": "Empfang, Besucherliste, ein etwas zu offen gelassener Serverraum-Schluessel haelt am Ring. Hier beginnt dein Rundgang.",
-      "npc": { "name": "Empfang", "rolle": "Besuchermanagement" },
-      "x": 20, "y": 40, "b": 200, "h": 180,
+      "npc": {
+        "name": "Empfang",
+        "rolle": "Besuchermanagement"
+      },
+      "x": 20,
+      "y": 40,
+      "b": 200,
+      "h": 180,
       "aktionen": [
         {
           "id": "a-halle-besucher",
@@ -17,16 +23,29 @@
           "gibt": "besucherprozess",
           "braucht": [],
           "gesperrtText": "",
-          "normRefs": { "iso27002": "7.1-7.4", "iso27001": "A.7" }
+          "normRefs": {
+            "iso27002": "7.1-7.4",
+            "iso27001": "A.7"
+          }
         }
-      ]
+      ],
+      "etage": 0,
+      "xpos": 80,
+      "breite": 620,
+      "npc-emoji": "\\U0001F6AA"
     },
     {
       "id": "gf",
       "name": "Geschaeftsfuehrung",
       "beschreibung": "Glaskabinen, Kaffee, ernste Mine: Die Leitung erwartet deinen Plan fuer Politik, Ziele und das grosse Review.",
-      "npc": { "name": "Frau Berger", "rolle": "Geschaeftsfuehrung" },
-      "x": 240, "y": 40, "b": 240, "h": 180,
+      "npc": {
+        "name": "Frau Berger",
+        "rolle": "Geschaeftsfuehrung"
+      },
+      "x": 240,
+      "y": 40,
+      "b": 240,
+      "h": 180,
       "aktionen": [
         {
           "id": "a-gf-politik",
@@ -35,25 +54,50 @@
           "gibt": "leitpolitik",
           "braucht": [],
           "gesperrtText": "",
-          "normRefs": { "iso27001": "5.1-5.2", "iso9001": "5.1-5.2", "iso22301": "5.1-5.2" }
+          "normRefs": {
+            "iso27001": "5.1-5.2",
+            "iso9001": "5.1-5.2",
+            "iso22301": "5.1-5.2"
+          }
         },
         {
           "id": "a-gf-review",
           "titel": "Abschluss: Management-Review & Auditbericht praesentieren (Frau Berger)",
           "ergebnis": "Du praesentiertst Politik, Risikoregister, KPIs, Richtlinie, Backup-Nachweis und Notfallplan. Frau Berger: 'Das ist ein runder PDCA-Kreis - wir sind zertifizierungsbereit.'",
           "gibt": "zertifikat",
-          "braucht": ["leitpolitik", "risikoregister", "kpi-report", "richtlinie-nutzung", "backup-nachweis", "notfallplan"],
+          "braucht": [
+            "leitpolitik",
+            "risikoregister",
+            "kpi-report",
+            "richtlinie-nutzung",
+            "backup-nachweis",
+            "notfallplan"
+          ],
           "gesperrtText": "Frau Berger: 'Erst wenn Risikoregister, KPIs, Richtlinie, Backup-Nachweis und Notfallplan vorliegen - komm wieder.",
-          "normRefs": { "iso27001": "9.2-9.3", "iso19011": "6.2", "iso9001": "9.3" }
+          "normRefs": {
+            "iso27001": "9.2-9.3",
+            "iso19011": "6.2",
+            "iso9001": "9.3"
+          }
         }
-      ]
+      ],
+      "etage": 3,
+      "xpos": 80,
+      "breite": 300,
+      "npc-emoji": "\\U0001F3E2"
     },
     {
       "id": "it",
       "name": "IT & Serverraum",
       "beschreibung": "Serverbrummen, zwei Monitore mit KPI-Dashboards, Herr Kilic wedelt mit einer Backup-Checkliste.",
-      "npc": { "name": "Herr Kilic", "rolle": "IT-Leitung" },
-      "x": 500, "y": 40, "b": 480, "h": 180,
+      "npc": {
+        "name": "Herr Kilic",
+        "rolle": "IT-Leitung"
+      },
+      "x": 500,
+      "y": 40,
+      "b": 480,
+      "h": 180,
       "aktionen": [
         {
           "id": "a-it-risiko",
@@ -62,43 +106,74 @@
           "gibt": "szenario-it",
           "braucht": [],
           "gesperrtText": "",
-          "normRefs": { "iso27001": "6.1.2", "iso27005": "6.1", "iso31010": "6" }
+          "normRefs": {
+            "iso27001": "6.1.2",
+            "iso27005": "6.1",
+            "iso31010": "6"
+          }
         },
         {
           "id": "a-it-kpi",
           "titel": "KPIs besorgen: Vorfaelle & Ausfallzeiten (Herr Kilic)",
           "ergebnis": "Dashboard-Ausdruck: 3 meldepflichtige Vorfaelle, 99,7% Verfuegbarkeit, mittlere Wiederherstellungszeit 4,2h - dein KPI-Report (9.1).",
           "gibt": "kpi-report",
-          "braucht": ["leitpolitik"],
+          "braucht": [
+            "leitpolitik"
+          ],
           "gesperrtText": "Herr Kilic: 'Ohne abgestimmte Ziele aus der Leitpolitik weiss ich nicht, welche KPIs du willst - erst das GF-Meeting.'",
-          "normRefs": { "iso27001": "9.1", "iso27004": "5-9", "iso9001": "9.1.1" }
+          "normRefs": {
+            "iso27001": "9.1",
+            "iso27004": "5-9",
+            "iso9001": "9.1.1"
+          }
         },
         {
           "id": "a-it-backup",
           "titel": "Backup-Wiederherstellung live testen (Herr Kilic)",
           "ergebnis": "Restore-Test auf dem Testsystem: laeuft in 90 Minuten sauber durch. Protokoll unterschrieben - Nachweis fuer A.8.13.",
           "gibt": "backup-nachweis",
-          "braucht": ["szenario-it"],
+          "braucht": [
+            "szenario-it"
+          ],
           "gesperrtText": "Kilic: 'Ich teste Backups erst, wenn der Serverausfall als Risiko bewertet ist - Reihenfolge! (6.1 vor A.8.13)'",
-          "normRefs": { "iso27002": "8.13", "iso27031": "7.2" }
+          "normRefs": {
+            "iso27002": "8.13",
+            "iso27031": "7.2"
+          }
         }
-      ]
+      ],
+      "etage": 2,
+      "xpos": 80,
+      "breite": 300,
+      "npc-emoji": "\\U0001F5A5"
     },
     {
       "id": "personal",
       "name": "Personal & Schulung",
       "beschreibung": "Frau Novak haelt schon einen Stoss Vertraulichkeitsvereinbarungen bereit - sie weiss, was kommt.",
-      "npc": { "name": "Frau Novak", "rolle": "HR-Leitung" },
-      "x": 20, "y": 240, "b": 240, "h": 180,
+      "npc": {
+        "name": "Frau Novak",
+        "rolle": "HR-Leitung"
+      },
+      "x": 20,
+      "y": 240,
+      "b": 240,
+      "h": 180,
       "aktionen": [
         {
           "id": "a-per-richtlinie",
           "titel": "Richtlinie starten: Zulaessige Nutzung & Schulung (Frau Novak)",
           "ergebnis": "Gemeinsam startet ihr die Richtlinie 'Zulaessige Nutzung von Informationen und Assets' plus Bewusstseinsschulung fuer alle - geplant und dokumentiert.",
           "gibt": "richtlinie-nutzung",
-          "braucht": ["leitpolitik"],
+          "braucht": [
+            "leitpolitik"
+          ],
           "gesperrtText": "Frau Novak: 'Eine Richtlinie ohne unterschriebene Leitpolitik von oben hat keine Wirkung - erst das GF-Meeting.'",
-          "normRefs": { "iso27001": "5.1, A.5.1", "iso27002": "5.10, 6.3", "iso45001": "7.2-7.3" }
+          "normRefs": {
+            "iso27001": "5.1, A.5.1",
+            "iso27002": "5.10, 6.3",
+            "iso45001": "7.2-7.3"
+          }
         },
         {
           "id": "a-per-screening",
@@ -107,16 +182,28 @@
           "gibt": "screening-prozess",
           "braucht": [],
           "gesperrtText": "",
-          "normRefs": { "iso27002": "6.1-6.2" }
+          "normRefs": {
+            "iso27002": "6.1-6.2"
+          }
         }
-      ]
+      ],
+      "etage": 2,
+      "xpos": 420,
+      "breite": 300,
+      "npc-emoji": "\\U0001F465"
     },
     {
       "id": "vertrieb",
       "name": "Vertrieb & Kunden",
       "beschreibung": "Herr Maier telefoniert gerade ueber 'die Kundenliste' - die vielleicht sensitivste Datei des Hauses.",
-      "npc": { "name": "Herr Maier", "rolle": "Vertriebsleitung" },
-      "x": 280, "y": 240, "b": 240, "h": 180,
+      "npc": {
+        "name": "Herr Maier",
+        "rolle": "Vertriebsleitung"
+      },
+      "x": 280,
+      "y": 240,
+      "b": 240,
+      "h": 180,
       "aktionen": [
         {
           "id": "a-ver-risiko",
@@ -125,25 +212,43 @@
           "gibt": "szenario-vertrieb",
           "braucht": [],
           "gesperrtText": "",
-          "normRefs": { "iso27001": "6.1.2", "iso27002": "5.12, 8.24" }
+          "normRefs": {
+            "iso27001": "6.1.2",
+            "iso27002": "5.12, 8.24"
+          }
         },
         {
           "id": "a-ver-notfall",
           "titel": "Notfalluebung mit Vertrieb planen (Herr Maier)",
           "ergebnis": "Szenario-Uebung 'CRM-Ausfall': Rollen, Kommunikationsplan, Ausweichprozess - als Uebungsplan dokumentiert und terminiert.",
           "gibt": "notfallplan",
-          "braucht": ["szenario-vertrieb"],
+          "braucht": [
+            "szenario-vertrieb"
+          ],
           "gesperrtText": "Maier: 'Wir ueben den Ernstfall erst, wenn wir wissen, welche Ausfaelle realistisch sind - erst das Szenario sammeln.'",
-          "normRefs": { "iso22301": "8.4-8.5", "iso27031": "7-8" }
+          "normRefs": {
+            "iso22301": "8.4-8.5",
+            "iso27031": "7-8"
+          }
         }
-      ]
+      ],
+      "etage": 3,
+      "xpos": 420,
+      "breite": 300,
+      "npc-emoji": "\\U0001F4C8"
     },
     {
       "id": "einkauf",
       "name": "Einkauf & Lieferanten",
       "beschreibung": "Frau Wolf blättert in einem Cloud-Vertrag ohne Sicherheitsklauseln. Perfekte Gelegenheit.",
-      "npc": { "name": "Frau Wolf", "rolle": "Einkaufsleitung" },
-      "x": 540, "y": 240, "b": 220, "h": 180,
+      "npc": {
+        "name": "Frau Wolf",
+        "rolle": "Einkaufsleitung"
+      },
+      "x": 540,
+      "y": 240,
+      "b": 220,
+      "h": 180,
       "aktionen": [
         {
           "id": "a-ein-risiko",
@@ -152,25 +257,45 @@
           "gibt": "szenario-einkauf",
           "braucht": [],
           "gesperrtText": "",
-          "normRefs": { "iso27001": "6.1.2", "iso27002": "5.19-5.22", "iso27031": "5.1-5.3" }
+          "normRefs": {
+            "iso27001": "6.1.2",
+            "iso27002": "5.19-5.22",
+            "iso27031": "5.1-5.3"
+          }
         },
         {
           "id": "a-ein-avv",
           "titel": "Sicherheitsklauseln in Lieferantenvertraege (Frau Wolf)",
           "ergebnis": "Standard-Sicherheitsanforderungen fuer alle Lieferanten vereinbart - inkl. Cloud-spezifischer Punkte (27017/27018).",
           "gibt": "lieferanten-avv",
-          "braucht": ["szenario-einkauf"],
+          "braucht": [
+            "szenario-einkauf"
+          ],
           "gesperrtText": "Wolf: 'Vertragliche Anforderungen formuliere ich, wenn das Risiko bewertet ist - sonst diskutieren wir ins Blaue.'",
-          "normRefs": { "iso27002": "5.19-5.20", "iso27017": "9-12", "iso27018": "4-11" }
+          "normRefs": {
+            "iso27002": "5.19-5.20",
+            "iso27017": "9-12",
+            "iso27018": "4-11"
+          }
         }
-      ]
+      ],
+      "etage": 1,
+      "xpos": 80,
+      "breite": 300,
+      "npc-emoji": "\\U0001F4E6"
     },
     {
       "id": "archiv",
       "name": "Archiv & Datenschutz",
       "beschreibung": "Regale voller Ordner, ein schmaeler Server fuer das Verarbeitungsverzeichnis. Hier sitzt der Datenschutz.",
-      "npc": { "name": "Herr Steiner", "rolle": "Datenschutz" },
-      "x": 780, "y": 240, "b": 200, "h": 180,
+      "npc": {
+        "name": "Herr Steiner",
+        "rolle": "Datenschutz"
+      },
+      "x": 780,
+      "y": 240,
+      "b": 200,
+      "h": 180,
       "aktionen": [
         {
           "id": "a-arc-vz",
@@ -179,18 +304,34 @@
           "gibt": "verarbeitungsverzeichnis",
           "braucht": [],
           "gesperrtText": "",
-          "normRefs": { "iso27701": "4-7", "iso27002": "5.31, 5.33-5.34", "iso27018": "4-11" }
+          "normRefs": {
+            "iso27701": "4-7",
+            "iso27002": "5.31, 5.33-5.34",
+            "iso27018": "4-11"
+          }
         },
         {
           "id": "a-arc-register",
           "titel": "Risikoregister zusammenfuehren (Herr Steiner)",
           "ergebnis": "Du fuegst die drei Szenarien (IT, Vertrieb, Einkauf) mit Bewertung, Massnahmen und Verantwortlichen zusammen - das integrierte Risikoregister steht.",
           "gibt": "risikoregister",
-          "braucht": ["szenario-it", "szenario-vertrieb", "szenario-einkauf"],
+          "braucht": [
+            "szenario-it",
+            "szenario-vertrieb",
+            "szenario-einkauf"
+          ],
           "gesperrtText": "Steiner: 'Drei Szenarien brauche ich mindestens - IT, Vertrieb und Einkauf. Sammle erst.'",
-          "normRefs": { "iso31000": "6.4-6.5", "iso27001": "6.1.2-6.1.3", "iso22301": "8.2.2" }
+          "normRefs": {
+            "iso31000": "6.4-6.5",
+            "iso27001": "6.1.2-6.1.3",
+            "iso22301": "8.2.2"
+          }
         }
-      ]
+      ],
+      "etage": 1,
+      "xpos": 420,
+      "breite": 300,
+      "npc-emoji": "\\U0001F5C"
     }
   ],
   "gegenstaende": {
@@ -208,5 +349,47 @@
     "risikoregister": "Integriertes Risikoregister (6.1)",
     "notfallplan": "Notfalluebungsplan (22301 8.5)",
     "zertifikat": "Zertifizierungsbereitschaft (9.2-9.3)"
+  },
+  "vorfaelle": [
+    {
+      "id": "v-phishing",
+      "news": "EILMELDUNG: Phishing-Welle erreicht das Postfach des Vertriebs!",
+      "raum": "vertrieb",
+      "titel": "Dringend: Phishing-Vorfall untersuchen, Mitarbeiter warnen"
+    },
+    {
+      "id": "v-server",
+      "news": "ALARM: Backup-Job fehlgeschlagen - Pruefung noetig!",
+      "raum": "it",
+      "titel": "Dringend: Backup-Job pruefen und Wiederherstellung nachweisen"
+    },
+    {
+      "id": "v-lieferant",
+      "news": "AUSSEN-MELDUNG: Cloud-Lieferant meldet Sicherheitsvorfall!",
+      "raum": "einkauf",
+      "titel": "Dringend: Lieferanten-Vorfall bewerten und Vertraege pruefen"
+    },
+    {
+      "id": "v-besucher",
+      "news": "PANIK: Unangemeldeter Besucher im Serverraum gesichtet!",
+      "raum": "halle",
+      "titel": "Dringend: Serverraum-Zugang pruefen, Besucherprozess nachziehen"
+    },
+    {
+      "id": "v-daten",
+      "news": "WARNING: Kundendaten in falschem Ordner gefunden!",
+      "raum": "archiv",
+      "titel": "Dringend: Klassifizierung nachziehen und Zugriff protokollieren"
+    }
+  ],
+  "spielregeln": {
+    "tage": 30,
+    "slotsProTag": 4,
+    "startSicherheit": 35,
+    "sicherheitProAktion": 7,
+    "schadenVorfall": 6,
+    "bonusVorfallBeheben": 6,
+    "auditSchwelle": 70,
+    "vorfallWahrscheinlichkeit": 45
   }
 }

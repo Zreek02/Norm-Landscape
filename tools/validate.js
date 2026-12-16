@@ -151,9 +151,13 @@ function pruefeAlles() {
     var sp = leseJSON("data/spiel.json");
     var gegenstaende = sp.gegenstaende || {};
     (sp.raeume || []).forEach(function (r, i) {
-      ["id", "name", "beschreibung", "npc", "x", "y", "b", "h", "aktionen"].forEach(function (p) {
+      ["id", "name", "beschreibung", "npc", "etage", "xpos", "breite", "aktionen"].forEach(function (p) {
         if (r[p] === undefined) fehler.push("spiel.json raeume[" + i + "] Pflichtfeld fehlt: " + p);
       });
+      if (typeof r.etage === "number" && (r.etage < 0 || r.etage > 3)) fehler.push("spiel.json Raum " + r.id + ": etage ausserhalb 0-3");
+      if (typeof r.xpos === "number" && typeof r.breite === "number" && (r.xpos + r.breite > 900)) {
+        fehler.push("spiel.json Raum " + r.id + ": xpos+breite > 900 (Canvas-Breite)");
+      }
       if (!r.npc || !r.npc.name) fehler.push("spiel.json Raum " + r.id + " ohne NPC-Namen");
       (r.aktionen || []).forEach(function (a, j) {
         ["id", "titel", "ergebnis", "gibt", "braucht"].forEach(function (p) {
@@ -169,6 +173,17 @@ function pruefeAlles() {
       });
     });
     if ((sp.raeume || []).length < 5) fehler.push("spiel.json: weniger als 5 Raeume");
+    (sp.vorfaelle || []).forEach(function (v, i) {
+      ["id", "news", "raum", "titel"].forEach(function (p) {
+        if (!v[p]) fehler.push("spiel.json vorfaelle[" + i + "] Pflichtfeld fehlt: " + p);
+      });
+      var raumOk = (sp.raeume || []).some(function (r) { return r.id === v.raum; });
+      if (!raumOk) fehler.push("spiel.json vorfaelle[" + i + "]: unbekannter Raum " + v.raum);
+    });
+    var regeln = sp.spielregeln || {};
+    if (!regeln.tage || !regeln.slotsProTag || regeln.auditSchwelle === undefined) {
+      fehler.push("spiel.json: spielregeln unvollstaendig (tage/slotsProTag/auditSchwelle)");
+    }
   }
 
   if (fs.existsSync(path.join(ROOT, "data/rollen.json"))) {
