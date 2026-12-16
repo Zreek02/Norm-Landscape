@@ -1,9 +1,9 @@
 {
   "id": "iso27004",
-  "name": "ISO/IEC 27004",
+  "name": "ISO 27004",
   "fassung": "2009 – Überwachung, Messung, Analyse und Bewertung der Informationssicherheit",
   "farbe": "#134e4a",
-  "einleitung": "ISO/IEC 27004 ist der Leitfaden zur Messung der ISMS-Leistung: Sie präzisiert, was ISO/IEC 27001 in 9.1 fordert – ein Messmodell mit Basismessgrößen, abgeleiteten Messgrößen, Indikatoren und Entscheidungskriterien. Damit wird Informationssicherheit steuerbar: Kennzahlen statt Bauchgefühl. (Leitfaden, nicht zertifizierbar.)",
+  "einleitung": "ISO 27004 ist der Leitfaden zur Messung der ISMS-Leistung: Sie präzisiert, was ISO 27001 in 9.1 fordert – ein Messmodell mit Basismessgrößen, abgeleiteten Messgrößen, Indikatoren und Entscheidungskriterien. Damit wird Informationssicherheit steuerbar: Kennzahlen statt Bauchgefühl. (Leitfaden, nicht zertifizierbar.)",
   "kapitel": [
     {
       "id": "kapitel-5-1",

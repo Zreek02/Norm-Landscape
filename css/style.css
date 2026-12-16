@@ -1008,3 +1008,38 @@ body:not([data-ansicht="karte"]) .karten-legende-details { display: none; }
   .dok-block { background: none !important; padding-left: 0; }
   .start-container, .matrix-container, .map-pane .karten-legende-details { display: none !important; }
 }
+
+/* === Dokumentenliste (Richtlinien, Checklisten, Pläne & Register) === */
+body[data-ansicht="dokumente"] .detail-pane { display: none; }
+body[data-ansicht="dokumente"] .arbeitsbereich { grid-template-columns: minmax(0, 1fr); }
+.dokumente-container { max-width: 68rem; }
+.dokumente-kopf { margin-bottom: 1.2rem; }
+.dokumente-titel { margin: .4rem 0 .4rem; font-size: 1.5rem; }
+.dokumente-einleitung { margin: 0 0 1rem; color: var(--farbe-mild); line-height: 1.55; max-width: 46rem; }
+.dokumente-filter { display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: 1.2rem; }
+.dokumente-filter-btn {
+  border: 1px solid var(--farbe-linie); background: #fff; padding: .35rem .7rem; font-size: .84rem;
+  cursor: pointer; border-radius: 999px; min-height: 38px; transition: background 120ms ease;
+}
+.dokumente-filter-btn:hover { background: var(--farbe-grund, #f8fafc); }
+.dokumente-filter-btn.is-aktiv { background: var(--farbe-kopf, #0f172a); color: #fff; border-color: var(--farbe-kopf, #0f172a); font-weight: 700; }
+.dokumente-raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(24rem, 1fr)); gap: .9rem; }
+.dokument-karte { background: #fff; border: 1px solid var(--farbe-linie); border-top: 4px solid var(--farbe-kopf, #0f172a); padding: .8rem .95rem .85rem; }
+.dokument-kopf { margin-bottom: .4rem; }
+.dokument-typ { display: inline-block; font-size: .68rem; font-weight: 800; text-transform: uppercase; letter-spacing: .07em; color: var(--farbe-mild); margin-bottom: .15rem; }
+.dokument-name { margin: 0; font-size: 1.02rem; line-height: 1.3; }
+.dokument-beschreibung { margin: .3rem 0 .6rem; font-size: .87rem; color: var(--farbe-text); line-height: 1.5; }
+.dokument-inhalte { margin: 0 0 .7rem; padding-left: 1.1rem; font-size: .84rem; line-height: 1.5; color: var(--farbe-mild); }
+.dokument-normen { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
+.dokument-normen-titel { font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--farbe-mild); font-weight: 700; margin-right: .15rem; }
+.dokument-chip {
+  display: inline-flex; align-items: center; gap: .3rem; border: 1px solid var(--norm-farbe, #4f46e5);
+  background: none; padding: .2rem .45rem; font-size: .76rem; cursor: pointer; min-height: 32px;
+  transition: background var(--transition), color var(--transition);
+}
+.dokument-chip:hover, .dokument-chip:focus-visible { background: var(--norm-farbe, #4f46e5); color: #fff; }
+.dokument-chip:hover .dokument-chip-ref { color: #e2e8f0; }
+.dokument-chip-name { font-weight: 700; }
+.dokument-chip-ref { color: var(--farbe-mild); font-variant-numeric: tabular-nums; }
+@media (max-width: 900px) { .dokumente-raster { grid-template-columns: 1fr; } }
+@media print { .dokumente-container { display: none !important; } }

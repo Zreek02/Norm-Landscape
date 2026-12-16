@@ -107,7 +107,7 @@ var ids = {};
  "route-close", "route-tempo", "route-status", "route-leiste", "vergleich-select", "build-stand",
  "norm-tabs", "karten-legende", "map-steuerung", "routen-chips", "karte-container", "cluster-container",
  "cluster-canvas", "netz-container", "baum-container", "schnitt-container", "bausteine-container", "palette-trigger", "detail", "toast", "ansicht-reset", "pane", "norm-einleitung", "ebenen-chips",
- "start-container", "dok-container", "matrix-container", "seiten-nav", "nav-toggle", "norm-gruppe-titel", "karten-legende-details"
+ "start-container", "dok-container", "matrix-container", "dokumente-container", "seiten-nav", "nav-toggle", "norm-gruppe-titel", "karten-legende-details"
 ].forEach(function (id) { ids[id] = new Element("div"); });
 ids["cluster-canvas"] = new Element("canvas");
 ids["cluster-canvas"].clientWidth = 1000; ids["cluster-canvas"].clientHeight = 600;
@@ -187,6 +187,7 @@ function ladeDaten() {
   fetches["data/normen/manifest.json"] = JSON.parse(fs.readFileSync(path.join(dir, "normen/manifest.json"), "utf8"));
   fetches["data/normen/verbindungen.json"] = JSON.parse(fs.readFileSync(path.join(dir, "normen/verbindungen.json"), "utf8"));
   fetches["data/bausteine.json"] = JSON.parse(fs.readFileSync(path.join(dir, "bausteine.json"), "utf8"));
+  fetches["data/dokumente.json"] = JSON.parse(fs.readFileSync(path.join(dir, "dokumente.json"), "utf8"));
   fetches["manifest.json"] = fetches["data/normen/manifest.json"];
   fetches["data/normen/verbindungen.json"].kanten.forEach(function () {});
   ["iso9001", "iso27001", "iso27002", "iso27004", "iso14001", "iso45001", "iso27701",
@@ -226,7 +227,7 @@ function praefix() {
   global.clearTimeout = ECHT_CLEAR_TIMEOUT;
 }
 
-["js/state.js", "js/data.js", "js/router.js", "js/start.js", "js/dok.js", "js/matrix.js", "js/app.js",
+["js/state.js", "js/data.js", "js/router.js", "js/start.js", "js/dok.js", "js/matrix.js", "js/dokumente.js", "js/app.js",
  "js/map.js", "js/detail.js", "js/cluster.js", "js/palette.js", "js/netz.js", "js/bausteine.js", "js/schnitt.js"].forEach(function (f) {
   var src = fs.readFileSync(path.join(ROOT, f), "utf8");
   try { (0, eval)(src); console.log("geladen:", f); }
@@ -281,6 +282,26 @@ function assert(cond, msg) { if (!cond) { FEHLER.push("ASSERT: " + msg); console
   App.ansichtWechseln("karte");
   await warte(20);
   assert(ids["karten-legende-details"].hidden === false, "Legende in Karten-Ansicht sichtbar");
+
+  /* Dokumentenliste */
+  App.ansichtWechseln("dokumente");
+  await warte(20);
+  var dokKarten = querySelectorAll("dokument-karte");
+  assert(dokKarten.length === 17, "Dokumente: 17 Karten, gefunden " + dokKarten.length);
+  var dokChips = querySelectorAll("dokument-chip");
+  assert(dokChips.length > 40, "Dokumente: " + dokChips.length + " Norm-Chips gesamt");
+  var dokFilter = querySelectorAll("dokumente-filter-btn");
+  assert(dokFilter.length === 6, "Dokumente: 6 Filter-Buttons (Alle + 5 Typen), gefunden " + dokFilter.length);
+  dokFilter[4].dispatchEvent({ type: "click", target: dokFilter[4] });
+  await warte(20);
+  var dokKartenGefiltert = querySelectorAll("dokument-karte");
+  assert(dokKartenGefiltert.length < dokKarten.length, "Dokumente: Filter reduziert Karten (" + dokKarten.length + " -> " + dokKartenGefiltert.length + ")");
+  var dokChip = querySelectorAll("dokument-chip")[0];
+  dokChip.dispatchEvent({ type: "click", target: dokChip });
+  await warte(20);
+  assert(App.ansicht === "dok", "Dokument-Chip oeffnet die Dokument-Ansicht (ansicht=" + App.ansicht + ")");
+  App.ansichtWechseln("karte");
+  await warte(20);
 assert(App.VERSION && App.VERSION.indexOf("2026-12-16") !== -1, "VERSION aktualisiert: " + (App.VERSION || ""));
 assert(App.VERSION && App.VERSION.indexOf("Zusammenschau") !== -1, "VERSION aktualisiert: " + (App.VERSION || ""));
 assert(App.VERSION && App.VERSION.indexOf("Zoom-Pass") !== -1, "VERSION aktualisiert: " + (App.VERSION || ""));

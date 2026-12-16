@@ -111,6 +111,21 @@ function pruefeAlles() {
     });
   }
 
+  if (fs.existsSync(path.join(ROOT, "data/dokumente.json"))) {
+    var dok = leseJSON("data/dokumente.json");
+    (dok.dokumente || []).forEach(function (d, i) {
+      ["id", "typ", "name", "beschreibung", "inhalte", "normRefs"].forEach(function (p) {
+        if (!d[p]) fehler.push("dokumente.json [" + i + "] Pflichtfeld fehlt: " + p);
+      });
+      if (!dok.typen || !dok.typen.some(function (t) { return t.id === d.typ; })) {
+        fehler.push("dokumente.json " + d.id + ": unbekannter Typ " + d.typ);
+      }
+      Object.keys(d.normRefs || {}).forEach(function (id) {
+        if (!normen[id]) fehler.push("dokumente.json " + d.id + ": unbekannte Norm " + id);
+      });
+    });
+  }
+
   if (fs.existsSync(path.join(ROOT, "data/bausteine.json"))) {
     var b = leseJSON("data/bausteine.json");
     (b.bausteine || []).forEach(function (st) {

@@ -1,9 +1,9 @@
 {
   "id": "iso27018",
-  "name": "ISO/IEC 27018",
-  "fassung": "2014 – Schutz personenbezogener Daten in öffentlichen Clouds (Praxiskodex, ergänzt ISO/IEC 27002)",
+  "name": "ISO 27018",
+  "fassung": "2014 – Schutz personenbezogener Daten in öffentlichen Clouds (Praxiskodex, ergänzt ISO 27002)",
   "farbe": "#be185d",
-  "einleitung": "ISO/IEC 27018 ist der Praxiskodex für Anbieter öffentlicher Clouds, die personenbezogene Daten (PII) verarbeiten: Sie ergänzt ISO/IEC 27002 um kontrollen zum Datenschutz, insbesondere zur Transparenz gegenüber der betroffenen Person und zur Einwilligung. Kunden können die Einhaltung vom Anbieter verlangen; Anbieter weisen sie per Zertifizierung nach. (Basierend auf der 27002:2013-Struktur; ergänzt ISO/IEC 27701 als Cloud-spezifische Ausprägung.)",
+  "einleitung": "ISO 27018 ist der Praxiskodex für Anbieter öffentlicher Clouds, die personenbezogene Daten (PII) verarbeiten: Sie ergänzt ISO 27002 um kontrollen zum Datenschutz, insbesondere zur Transparenz gegenüber der betroffenen Person und zur Einwilligung. Kunden können die Einhaltung vom Anbieter verlangen; Anbieter weisen sie per Zertifizierung nach. (Basierend auf der 27002:2013-Struktur; ergänzt ISO 27701 als Cloud-spezifische Ausprägung.)",
   "kapitel": [
     {
       "id": "kapitel-4",

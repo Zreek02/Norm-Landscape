@@ -1,9 +1,9 @@
 {
   "id": "iso27701",
-  "name": "ISO/IEC 27701",
-  "fassung": "2019 (Privacy Information Management, erweitert ISO/IEC 27001)",
+  "name": "ISO 27701",
+  "fassung": "2019 (Privacy Information Management, erweitert ISO 27001)",
   "farbe": "#7c3aed",
-  "einleitung": "Die ISO/IEC 27701 ist die internationale Norm für Managementsysteme für Datenschutz (PIMS). Sie erweitert ein bestehendes ISMS nach ISO/IEC 27001 um die Anforderungen des Datenschutzes und richtet sich an Verantwortliche und Auftragsverarbeiter.",
+  "einleitung": "Die ISO 27701 ist die internationale Norm für Managementsysteme für Datenschutz (PIMS). Sie erweitert ein bestehendes ISMS nach ISO 27001 um die Anforderungen des Datenschutzes und richtet sich an Verantwortliche und Auftragsverarbeiter.",
   "kapitel": [
     {
       "id": "kapitel-4-1",

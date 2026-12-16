@@ -1,9 +1,9 @@
 {
   "id": "iso27017",
-  "name": "ISO/IEC 27017",
-  "fassung": "2015 – Cloud-Services: Praxiskodex für Informationssicherheits-Kontrollen (ergänzt ISO/IEC 27002)",
+  "name": "ISO 27017",
+  "fassung": "2015 – Cloud-Services: Praxiskodex für Informationssicherheits-Kontrollen (ergänzt ISO 27002)",
   "farbe": "#a21caf",
-  "einleitung": "ISO/IEC 27017 ergänzt den ISO/IEC 27002-Maßnahmenkatalog um Cloud-spezifische Kontrollen und Umsetzungshinweise für Cloud-Anbieter (CSP) und Cloud-Kunden (CSC). Sie klärt die Rollenverteilung: Welche Kontrolle obliegt dem Anbieter, welche dem Kunden? Besondere Cloud-Kontrollen behandeln u. a. Aufteilung der Rollen, Asset-Verwaltung im Cloud-Kontext, Virtualisierungsumgebungen, Admin-Zugriff des Personals des Anbieters und Trennung der Mandanten-Umgebungen. (Leitfaden, basiert auf der 27002:2013-Struktur.)",
+  "einleitung": "ISO 27017 ergänzt den ISO 27002-Maßnahmenkatalog um Cloud-spezifische Kontrollen und Umsetzungshinweise für Cloud-Anbieter (CSP) und Cloud-Kunden (CSC). Sie klärt die Rollenverteilung: Welche Kontrolle obliegt dem Anbieter, welche dem Kunden? Besondere Cloud-Kontrollen behandeln u. a. Aufteilung der Rollen, Asset-Verwaltung im Cloud-Kontext, Virtualisierungsumgebungen, Admin-Zugriff des Personals des Anbieters und Trennung der Mandanten-Umgebungen. (Leitfaden, basiert auf der 27002:2013-Struktur.)",
   "kapitel": [
     {
       "id": "kapitel-4",

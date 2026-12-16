@@ -24,6 +24,15 @@
         console.warn("Grundbausteine uebersprungen:", e);
         App.bausteine = { bausteine: [] };
       }));
+      proms.push(fetch("data/dokumente.json").then(function (r) {
+        if (!r.ok) throw new Error("dokumente.json nicht ladbar");
+        return r.json();
+      }).then(function (d) {
+        App.dokumente = d;
+      }).catch(function (e) {
+        console.warn("Dokumente uebersprungen:", e);
+        App.dokumente = null;
+      }));
       proms.push(fetch("data/normen/verbindungen.json").then(function (r) {
         if (!r.ok) throw new Error("verbindungen.json nicht ladbar");
         return r.json();

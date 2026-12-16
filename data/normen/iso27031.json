@@ -1,9 +1,9 @@
 {
   "id": "iso27031",
-  "name": "ISO/IEC 27031",
+  "name": "ISO 27031",
   "fassung": "2011 – Leitlinien zur ICT-Bereitschaft für Betriebskontinuität (IRBC)",
   "farbe": "#7c2d12",
-  "einleitung": "ISO/IEC 27031 übersetzt Betriebskontinuität auf die ICT-Ebene (ICT Readiness for Business Continuity, IRBC): Wie stellt die Organisation sicher, dass kritische IT-Services die Verfügbarkeitsanforderungen des BCM erfüllen? Sie ist ein Leitfaden (nicht zertifizierbar) und die konkrete Umsetzungshilfe zu ISO 22301 (8.2–8.4) und ISO/IEC 27001 Kontrolle A.5.30.",
+  "einleitung": "ISO 27031 übersetzt Betriebskontinuität auf die ICT-Ebene (ICT Readiness for Business Continuity, IRBC): Wie stellt die Organisation sicher, dass kritische IT-Services die Verfügbarkeitsanforderungen des BCM erfüllen? Sie ist ein Leitfaden (nicht zertifizierbar) und die konkrete Umsetzungshilfe zu ISO 22301 (8.2–8.4) und ISO 27001 Kontrolle A.5.30.",
   "kapitel": [
     {
       "id": "kapitel-5-1",

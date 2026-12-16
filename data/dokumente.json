@@ -1,0 +1,150 @@
+{
+  "id": "dokumente",
+  "titel": "Dokumentenliste für den integrierten Betrieb",
+  "einleitung": "Praktische Dokumente für ein integriertes Managementsystem: Richtlinien, Verfahrensanweisungen, Checklisten, Excel-Pläne und Register. Je Dokument steht dabei, welche Normen es erfüllt bzw. hineinspielen – so führt jedes Dokument mehrere Normen gleichzeitig ab.",
+  "typen": [
+    { "id": "richtlinie", "name": "Richtlinien" },
+    { "id": "verfahren", "name": "Verfahrensanweisungen" },
+    { "id": "checkliste", "name": "Checklisten" },
+    { "id": "plan", "name": "Pläne & Programme (Excel)" },
+    { "id": "register", "name": "Register & Nachweise" }
+  ],
+  "dokumente": [
+    {
+      "id": "ims-handbuch",
+      "typ": "richtlinie",
+      "name": "Integriertes Managementsystem-Handbuch (IMS-Handbuch)",
+      "beschreibung": "Ein Handbuch für alle Normen: Anwendungsbereiche je Norm, Prozesslandkarte mit Normenbezug, Liste der Verfahrensanweisungen. Ersetzt je Norm ein eigenes Manual.",
+      "inhalte": ["Anwendungsbereiche je Norm (konsolidiert)", "Prozesslandkarte mit Normen-Kennzeichnung", "Rollen und Steuerung des IMS", "Dokumentenübersicht"],
+      "normRefs": { "iso9001": "4.3–4.4", "iso14001": "4.3–4.4", "iso45001": "4.3–4.4", "iso27001": "4.3–4.4", "iso22301": "4.3–4.4", "iso27701": "4.3–4.4" }
+    },
+    {
+      "id": "leitpolitik",
+      "typ": "richtlinie",
+      "name": "Integrierte Managementsystem-Politik",
+      "beschreibung": "Eine unterschriebene Politik mit je Norm einem Abschnitt (Qualität, Umwelt, Arbeitsschutz, Informationssicherheit, Kontinuität, Datenschutz) – Grundlage für alle Ziele.",
+      "inhalte": ["Zielrahmen je Disziplin", "Verpflichtung zur Erfüllung der Pflichten", "KVP-Verpflichtung", "Freigabe- und Prüfvermerk"],
+      "normRefs": { "iso9001": "5.2", "iso14001": "5.2", "iso45001": "5.2", "iso27001": "5.2", "iso22301": "5.3", "iso27701": "5.2" }
+    },
+    {
+      "id": "themen-richtlinien",
+      "typ": "richtlinie",
+      "name": "Themenbezogene Richtlinien (Access, Cloud, Fernarbeit …)",
+      "beschreibung": "Pro Thema eine kurze, aktuelle Richtlinie statt einer monolithischen Sicherheits- oder QM-Richtlinie – mit Freigabe, Prüffrist und Verteiler.",
+      "inhalte": ["Masterliste der Themen-Richtlinien", "Freigabe- und Prüffristen", "Zielgruppen und Verteiler"],
+      "normRefs": { "iso27001": "5.2, A.5.1", "iso27002": "5.1 (Empfehlung)", "iso27701": "5.2, Anhang A", "iso27017": "6.1–6.2 (Cloud)" }
+    },
+    {
+      "id": "kontext-analyse",
+      "typ": "register",
+      "name": "Kontext- & Stakeholder-Analyse",
+      "beschreibung": "Eine Analyse je Organisationseinheit statt je Norm: Themen und Parteien mit Relevanz je Disziplin, daraus abgeleitete Pflichten.",
+      "inhalte": ["Themenliste (intern/extern)", "Stakeholder-Register mit Erwartungen", "Pflichtenableitung", "Jährlicher Prüfvermerk"],
+      "normRefs": { "iso9001": "4.1–4.2", "iso14001": "4.1–4.2", "iso45001": "4.1–4.2", "iso27001": "4.1–4.2", "iso22301": "4.1–4.2", "iso27701": "4.1–4.2" }
+    },
+    {
+      "id": "rechtsregister",
+      "typ": "register",
+      "name": "Rechts- und Pflichtenregister",
+      "beschreibung": "Alle gesetzlichen, behördlichen und vertraglichen Pflichten an einem Ort: mit Verantwortlichem, Frist, Nachweis und Änderungsüberwachung.",
+      "inhalte": ["Pflichten mit Quelle und Frist", "Verantwortliche je Eintrag", "Änderungsüberwachung (Gesetzes-Feed)", "Compliance-Status je Eintrag"],
+      "normRefs": { "iso14001": "6.1.3, 9.1.2", "iso45001": "6.1.3", "iso27001": "A.5.31, A.5.32", "iso27701": "7.2, Anhang B", "iso27018": "18.1 (Cloud-PII)" }
+    },
+    {
+      "id": "risikoregister",
+      "typ": "plan",
+      "name": "Integriertes Risikoregister (Excel)",
+      "beschreibung": "Ein Register für alle Risikodisziplinen (Q/U/S/IT/D/BC) mit einheitlichen Skalen – erfüllt gleichzeitig 6.1 aller HS-Normen und den Prozess der ISO 31000.",
+      "inhalte": ["Risiken mit Ursache, Szenario, Disziplin-Tag", "Bewertung mit einheitlichen Kriterien", "Behandlungsplan (Optionen, Verantwortliche)", "Restrisiko-Akzeptanz mit Freigabe"],
+      "normRefs": { "iso31000": "6.4–6.5", "iso31010": "5–6 (Techniken)", "iso9001": "6.1", "iso14001": "6.1.1", "iso45001": "6.1.1", "iso27001": "6.1.2–6.1.3", "iso22301": "8.2.3", "iso27701": "6.1" }
+    },
+    {
+      "id": "ziel-massnahmen",
+      "typ": "plan",
+      "name": "Ziel- und Maßnahmenliste (Excel)",
+      "beschreibung": "Kaskadierte Ziele mit Kennzahl, Verantwortlichem, Termin und Ist-Stand – eine Liste für alle Normen, quartalsweises Controlling.",
+      "inhalte": ["Ziele mit Kennzahl und Soll-Wert", "Maßnahmen mit Verantwortlichen", "Quartals-Status je Zeile", "Rückkopplung zur Managementbewertung"],
+      "normRefs": { "iso9001": "6.2", "iso14001": "6.2", "iso45001": "6.2", "iso27001": "6.2", "iso22301": "6.2", "iso27701": "6.2" }
+    },
+    {
+      "id": "kompetenzmatrix",
+      "typ": "plan",
+      "name": "Kompetenzmatrix & Schulungsplan (Excel)",
+      "beschreibung": "Rollen-Skill-Matrix für alle Normenrollen plus Jahres-Schulungsplan – inkl. Fachkundenachweisen für Sicherheits- und Datenschutzbeauftragte.",
+      "inhalte": ["Rollen × Anforderungen (Soll/Ist)", "Nachweis je Zelle (Zertifikat, Teilnahme)", "Jahres-Schulungsplan je Zielgruppe", "Wirksamkeitsbewertung der Schulungen"],
+      "normRefs": { "iso9001": "7.2", "iso14001": "7.2", "iso45001": "7.2", "iso27001": "7.2, A.6.3", "iso22301": "7.2, 7.5", "iso27701": "7.2" }
+    },
+    {
+      "id": "dokumentenregister",
+      "typ": "register",
+      "name": "Dokumentenlenkungs-Register",
+      "beschreibung": "Zentrales Verzeichnis aller dokumentierten Information: Version, Prüffrist, Verantwortlicher, Normenbezug, Verfügbarkeit (inkl. Offline-Fall).",
+      "inhalte": ["Dokumentenliste mit Version und Status", "Prüffristen mit Erinnerung", "Normenbezug je Dokument", "Offline-/Notfallverfügbarkeit"],
+      "normRefs": { "iso9001": "7.5", "iso14001": "7.5", "iso45001": "7.5", "iso27001": "7.5, A.5.37", "iso22301": "7.5, 7.6.2", "iso27701": "7.5" }
+    },
+    {
+      "id": "auditprogramm",
+      "typ": "plan",
+      "name": "Internes Auditprogramm (Excel)",
+      "beschreibung": "Ein Jahres-Auditplan über alle Normen mit Prozessen, Normen, Auditoren und Berichten – statt je Norm ein eigenes Auditchaos.",
+      "inhalte": ["Jahresplan (Prozess × Norm × Auditor × Termin)", "Checklisten mit Normenbezug", "Findings mit Maßnahmen-Verweis", "Wirksamkeitsprüfung der Audits"],
+      "normRefs": { "iso9001": "9.2", "iso14001": "9.2", "iso45001": "9.2", "iso27001": "9.2", "iso22301": "9.2", "iso27701": "9.2, 9.4" }
+    },
+    {
+      "id": "managementbewertung",
+      "typ": "register",
+      "name": "Managementbewertungs-Protokoll",
+      "beschreibung": "Eine gemeinsame Bewertung pro Jahr mit IMS-Tagesordnung – Eingangs- und Ausgangsdaten einmal definiert, je Norm ein Abschnitt im Ergebnis.",
+      "inhalte": ["Eingangsdaten (KPIs, Audits, Vorfälle, Änderungen)", "Tagesordnung je Norm", "Beschlüsse mit Verantwortlichen und Terminen", "Verfolgung der Maßnahmen"],
+      "normRefs": { "iso9001": "9.3", "iso14001": "9.3", "iso45001": "9.3", "iso27001": "9.3", "iso22301": "9.3", "iso27701": "9.3" }
+    },
+    {
+      "id": "verbesserungsregister",
+      "typ": "register",
+      "name": "Zentrales Verbesserungs- & Korrekturregister (Excel)",
+      "beschreibung": "Eine Quelle für alle Korrektur- und Verbesserungsmaßnahmen – Abweichungen aus Audits, Übungen, Vorfällen und Beschwerden mit Normenbezug.",
+      "inhalte": ["Maßnahmen mit Ursachenanalyse", "Normenbezug je Eintrag", "Wirksamkeitsprüfung mit Datum", "Auswertung für die Managementbewertung"],
+      "normRefs": { "iso9001": "10.2–10.3", "iso14001": "10.2–10.3", "iso45001": "10.2–10.3", "iso27001": "10.2", "iso22301": "10.1–10.2", "iso27701": "10.1–10.2" }
+    },
+    {
+      "id": "notfallhandbuch",
+      "typ": "verfahren",
+      "name": "Kombiniertes Notfall- und Störfallhandbuch",
+      "beschreibung": "Ein Handbuch je Szenario statt je Norm: jede Maßnahme ist markiert, welche Norm sie erfüllt (Umwelt-/Arbeitsschutz-Störfall, IT-Vorfall, Betriebsunterbrechung).",
+      "inhalte": ["Szenarien mit Auslösekriterien und Eskalation", "Alarmierungslisten mit Stellvertretern", "Maßnahmen-Checklisten je Szenario", "Offline-Verfügbarkeit (Notfallmappe)"],
+      "normRefs": { "iso14001": "8.2", "iso45001": "8.2", "iso27001": "A.5.24–A.5.26, A.5.29", "iso22301": "8.4, 8.4.3", "iso27031": "7.3–7.4" }
+    },
+    {
+      "id": "bc-bia-vorlagen",
+      "typ": "checkliste",
+      "name": "BIA-Vorlage & Business-Continuity-Pläne",
+      "beschreibung": "Business Impact Analyse als Vorlage (RTO/RPO je Prozess) plus BC-Pläne mit Wiederanlauf-Checklisten und Übungsplan – das Herzstück des BCM.",
+      "inhalte": ["BIA je Prozess (Ausfallzeit, Folgen, Abhängigkeiten)", "BC-Strategie je kritischem Prozess", "Wiederanlauf-Checklisten (Recovery)", "Übungs- und Testplan mit Berichten"],
+      "normRefs": { "iso22301": "8.2–8.5", "iso27031": "6.3–6.7, 8", "iso31010": "B.9–B.10 (BIA)" }
+    },
+    {
+      "id": "soa",
+      "typ": "register",
+      "name": "Statement of Applicability (SoA)",
+      "beschreibung": "Kontrollauswahl für die Informationssicherheit: jede Annex-A-Kontrolle mit Umsetzungsstatus und Begründung – Pflichtdokument für die 27001-Zertifizierung.",
+      "inhalte": ["Alle 93 Kontrollen mit Status (umgesetzt/geplant/n. anwendbar)", "Begründung je Auswahl", "Verweis auf Risiko-Behandlung", "Änderungshistorie"],
+      "normRefs": { "iso27001": "6.1.3 d), Anhang A", "iso27002": "4 (Auswahl/Attribute)", "iso27701": "6.1 (PIMS-Kontrollen)" }
+    },
+    {
+      "id": "verarbeitungsverzeichnis",
+      "typ": "register",
+      "name": "Verarbeitungsverzeichnis Datenschutz (PII)",
+      "beschreibung": "Verzeichnis der Verarbeitungstätigkeiten mit Zweck, Kategorien, Empfängern, Löschfristen und TOMs – inkl. Cloud-Unterauftragsverarbeiter.",
+      "inhalte": ["Tätigkeiten mit Zweck und Rechtsgrundlage", "Kategorien von Personen und Daten", "Löschfristen je Kategorie", "TOM-Liste mit Verantwortlichen"],
+      "normRefs": { "iso27701": "7.2.2–7.2.4, Anhang B", "iso27018": "4, 8–10 (Cloud-PII)", "iso27001": "A.5.34" }
+    },
+    {
+      "id": "liferanten-cloud-avv",
+      "typ": "checkliste",
+      "name": "Lieferanten- & Cloud-Prüfcheckliste mit AVV",
+      "beschreibung": "Checkliste zur Lieferantenprüfung (Sicherheit, Kontinuität, Datenschutz) plus Auftragsverarbeitungsvertrags-Bausteine – Cloud-Anbieter extra geprüft.",
+      "inhalte": ["Kriterienkatalog Lieferantenprüfung", "Security-/Continuity-Klauseln für Verträge", "AVV-Bausteine (Subunternehmer-Kette)", "Cloud-Exit- und Löschregelung"],
+      "normRefs": { "iso27001": "A.5.19–A.5.23", "iso27017": "15 (Lieferanten)", "iso27018": "15–16 (Subunternehmer)", "iso22301": "8.3.2", "iso27701": "Anhang A 7.2" }
+    }
+  ]
+}

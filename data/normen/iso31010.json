@@ -1,9 +1,9 @@
 {
   "id": "iso31010",
-  "name": "ISO/IEC 31010",
-  "fassung": "2010 (IEC/ISO 31010:2009) – Risikomanagement – Verfahren zur Risikobeurteilung",
+  "name": "ISO 31010",
+  "fassung": "2010 (ISO 31010:2009) – Risikomanagement – Verfahren zur Risikobeurteilung",
   "farbe": "#4c1d95",
-  "einleitung": "IEC/ISO 31010 ist der Techniken-Katalog zum Risikomanagement: Sie beschreibt das Konzept der Risikobeurteilung (Identifikation, Analyse, Bewertung) im Prozess der ISO 31000 und stellt im Annex B über 30 Verfahren vor – von Brainstorming über HAZOP und FMEA bis zu Fehlerbaum und Monte-Carlo-Simulation. Sie ist ein Leitfaden: keine vorgeschriebene Technik, sondern Entscheidungshilfen für die Auswahl.",
+  "einleitung": "ISO 31010 ist der Techniken-Katalog zum Risikomanagement: Sie beschreibt das Konzept der Risikobeurteilung (Identifikation, Analyse, Bewertung) im Prozess der ISO 31000 und stellt im Annex B über 30 Verfahren vor – von Brainstorming über HAZOP und FMEA bis zu Fehlerbaum und Monte-Carlo-Simulation. Sie ist ein Leitfaden: keine vorgeschriebene Technik, sondern Entscheidungshilfen für die Auswahl.",
   "kapitel": [
     {
       "id": "kapitel-5",

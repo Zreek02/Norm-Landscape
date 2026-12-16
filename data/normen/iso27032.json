@@ -1,9 +1,9 @@
 {
   "id": "iso27032",
-  "name": "ISO/IEC 27032",
+  "name": "ISO 27032",
   "fassung": "2012 – Leitlinien für Cybersecurity (Sicherheit im Cyberspace)",
   "farbe": "#115e59",
-  "einleitung": "ISO/IEC 27032 erweitert die Informationssicherheit über die Organisationsgrenze: Der Cyberspace ist ein abhängiges Geflecht aus Menschen, Geräten, Systemen und Informationen vieler Beteiligter. Die Norm beschreibt Stakeholder (Konsumenten, Anbieter), Bedrohungen und Angriffsmechanismen und gibt Leitlinien für die Zusammenarbeit – sie ist ein Leitfaden, keine zertifizierbare Anforderung. Wichtig: Cybersecurity ist eher ein Kollaborations- als ein Technologieproblem.",
+  "einleitung": "ISO 27032 erweitert die Informationssicherheit über die Organisationsgrenze: Der Cyberspace ist ein abhängiges Geflecht aus Menschen, Geräten, Systemen und Informationen vieler Beteiligter. Die Norm beschreibt Stakeholder (Konsumenten, Anbieter), Bedrohungen und Angriffsmechanismen und gibt Leitlinien für die Zusammenarbeit – sie ist ein Leitfaden, keine zertifizierbare Anforderung. Wichtig: Cybersecurity ist eher ein Kollaborations- als ein Technologieproblem.",
   "kapitel": [
     {
       "id": "kapitel-6",
@@ -106,7 +106,7 @@
       "ref": "10–11.2",
       "titel": "Rollen der Stakeholder & Risikobewertung",
       "zone": "B",
-      "kernaussage": "Konsumenten (Endnutzer, Organisationen) und Anbieter haben unterschiedliche Rollen bei der Prävention, Erkenntnis und Reaktion. Risikobewertung und -behandlung folgen dem Risikoprozess der ISO 31000 (bzw. ISO/IEC 27005): identifizieren, analysieren, bewerten, behandeln – mit Blick auf die Abhängigkeiten zu anderen.",
+      "kernaussage": "Konsumenten (Endnutzer, Organisationen) und Anbieter haben unterschiedliche Rollen bei der Prävention, Erkenntnis und Reaktion. Risikobewertung und -behandlung folgen dem Risikoprozess der ISO 31000 (bzw. ISO 27005): identifizieren, analysieren, bewerten, behandeln – mit Blick auf die Abhängigkeiten zu anderen.",
       "anforderungen": [
         "Rollen je Stakeholder festlegen",
         "Cyber-Risiken systematisch bewerten",

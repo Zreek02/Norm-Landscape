@@ -72,6 +72,8 @@
     document.getElementById("start-container").hidden = ansicht !== "start";
     document.getElementById("dok-container").hidden = ansicht !== "dok";
     document.getElementById("matrix-container").hidden = ansicht !== "matrix";
+    var dokListe = document.getElementById("dokumente-container");
+    if (dokListe) dokListe.hidden = ansicht !== "dokumente";
     var legendeKasten = document.getElementById("karten-legende-details");
     if (legendeKasten) legendeKasten.hidden = ansicht !== "karte";
     var vergleich = document.getElementById("vergleich-select");
@@ -86,6 +88,7 @@
     if (ansicht === "start") App.renderStart();
     if (ansicht === "dok") App.renderDok();
     if (ansicht === "matrix") App.renderMatrix();
+    if (ansicht === "dokumente") App.renderDokumente();
     if (ansicht === "schnitt") App.renderSchnitt();
     var tabs = document.querySelectorAll(".ansicht-tab");
     for (var i = 0; i < tabs.length; i++) {

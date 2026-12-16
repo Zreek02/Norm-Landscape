@@ -1,9 +1,9 @@
 {
   "id": "iso27002",
-  "name": "ISO/IEC 27002",
-  "fassung": "2022 – Informationssicherheits-Kontrollen (Umsetzungsempfehlungen zu ISO/IEC 27001 Annex A)",
+  "name": "ISO 27002",
+  "fassung": "2022 – Informationssicherheits-Kontrollen (Umsetzungsempfehlungen zu ISO 27001 Annex A)",
   "farbe": "#475569",
-  "einleitung": "ISO/IEC 27002 ist der Umsetzungskatalog zur ISO/IEC 27001:2022: für jede der 93 Kontrollen aus Annex A liefert sie Empfehlungen, Beispiele und Umsetzungshinweise. Sie ist nicht zertifizierbar, sondern ein Leitfaden. Neu in 2022: Attribute pro Kontrolle (Kontrolletyp, Informationssicherheitseigenschaften, Cyber-Sicherheitskonzepte, Operationalitäts-, Sicherheits-Domänen) und der Ansatz der themenbezogenen Richtlinien (topic-specific policies).",
+  "einleitung": "ISO 27002 ist der Umsetzungskatalog zur ISO 27001:2022: für jede der 93 Kontrollen aus Annex A liefert sie Empfehlungen, Beispiele und Umsetzungshinweise. Sie ist nicht zertifizierbar, sondern ein Leitfaden. Neu in 2022: Attribute pro Kontrolle (Kontrolletyp, Informationssicherheitseigenschaften, Cyber-Sicherheitskonzepte, Operationalitäts-, Sicherheits-Domänen) und der Ansatz der themenbezogenen Richtlinien (topic-specific policies).",
   "kapitel": [
     {
       "id": "kapitel-4",
@@ -202,7 +202,7 @@
       "ref": "5.29–5.30",
       "titel": "Informationssicherheit bei Unterbrechungen & ICT-Kontinuität",
       "zone": "O",
-      "kernaussage": "Während Störungen ist Informationssicherheit auf angemessenem Niveau aufrechtzuerhalten (5.29) – Notfälle sind kein Freibrief. Die ICT-Bereitschaft für Betriebskontinuität (5.30) ist auf Basis der BCMS-Ziele zu planen, umzusetzen, zu warten und zu testen (Brücke zu ISO 22301 und ISO/IEC 27031).",
+      "kernaussage": "Während Störungen ist Informationssicherheit auf angemessenem Niveau aufrechtzuerhalten (5.29) – Notfälle sind kein Freibrief. Die ICT-Bereitschaft für Betriebskontinuität (5.30) ist auf Basis der BCMS-Ziele zu planen, umzusetzen, zu warten und zu testen (Brücke zu ISO 22301 und ISO 27031).",
       "anforderungen": [
         "Sicherheitsniveau bei Störungen planen",
         "ICT-Bereitschaft an BC-Ziele koppeln",
