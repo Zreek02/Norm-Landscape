@@ -84,6 +84,8 @@
     if (aufbauBox) aufbauBox.hidden = ansicht !== "aufbau";
     var lernenBox = document.getElementById("lernen-container");
     if (lernenBox) lernenBox.hidden = ansicht !== "lernen";
+    var tourBox = document.getElementById("tour-container");
+    if (tourBox) tourBox.hidden = ansicht !== "tour";
     var legendeKasten = document.getElementById("karten-legende-details");
     if (legendeKasten) legendeKasten.hidden = ansicht !== "karte";
     var vergleich = document.getElementById("vergleich-select");
@@ -102,6 +104,7 @@
     if (ansicht === "dokumente") App.renderDokumente();
     if (ansicht === "aufbau") App.renderAufbau();
     if (ansicht === "lernen") App.renderLernen();
+    if (ansicht === "tour") App.renderTour();
     if (ansicht === "schnitt") App.mitAllen(function () { if (App.ansicht === "schnitt") App.renderSchnitt(); });
     var tabs = document.querySelectorAll(".ansicht-tab");
     for (var i = 0; i < tabs.length; i++) {

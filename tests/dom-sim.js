@@ -107,7 +107,7 @@ var ids = {};
  "route-close", "route-tempo", "route-status", "route-leiste", "vergleich-select", "build-stand",
  "norm-tabs", "karten-legende", "map-steuerung", "routen-chips", "karte-container", "cluster-container",
  "cluster-canvas", "netz-container", "baum-container", "schnitt-container", "bausteine-container", "palette-trigger", "detail", "toast", "ansicht-reset", "pane", "norm-einleitung", "ebenen-chips",
- "start-container", "dok-container", "matrix-container", "dokumente-container", "aufbau-container", "lernen-container", "quiz-bereich", "quiz-best", "karten-bereich", "quiz-start", "seiten-nav", "nav-toggle", "norm-gruppe-titel", "karten-legende-details"
+ "start-container", "dok-container", "matrix-container", "dokumente-container", "aufbau-container", "lernen-container", "tour-container", "quiz-bereich", "quiz-best", "karten-bereich", "quiz-start", "seiten-nav", "nav-toggle", "norm-gruppe-titel", "karten-legende-details"
 ].forEach(function (id) { ids[id] = new Element("div"); });
 ids["cluster-canvas"] = new Element("canvas");
 ids["cluster-canvas"].clientWidth = 1000; ids["cluster-canvas"].clientHeight = 600;
@@ -190,6 +190,7 @@ function ladeDaten() {
   fetches["data/dokumente.json"] = JSON.parse(fs.readFileSync(path.join(dir, "dokumente.json"), "utf8"));
   fetches["data/aufbau.json"] = JSON.parse(fs.readFileSync(path.join(dir, "aufbau.json"), "utf8"));
   fetches["data/lernen.json"] = JSON.parse(fs.readFileSync(path.join(dir, "lernen.json"), "utf8"));
+  fetches["data/tour.json"] = JSON.parse(fs.readFileSync(path.join(dir, "tour.json"), "utf8"));
   fetches["manifest.json"] = fetches["data/normen/manifest.json"];
   fetches["data/normen/verbindungen.json"].kanten.forEach(function () {});
   fetches["data/normen/manifest.json"].normen.forEach(function (m) {
@@ -229,7 +230,7 @@ function praefix() {
   global.clearTimeout = ECHT_CLEAR_TIMEOUT;
 }
 
-["js/state.js", "js/data.js", "js/router.js", "js/start.js", "js/dok.js", "js/matrix.js", "js/dokumente.js", "js/aufbau.js", "js/lernen.js", "js/app.js",
+["js/state.js", "js/data.js", "js/router.js", "js/start.js", "js/dok.js", "js/matrix.js", "js/dokumente.js", "js/aufbau.js", "js/lernen.js", "js/tour.js", "js/app.js",
  "js/map.js", "js/detail.js", "js/cluster.js", "js/palette.js", "js/netz.js", "js/bausteine.js", "js/schnitt.js"].forEach(function (f) {
   var src = fs.readFileSync(path.join(ROOT, f), "utf8");
   try { (0, eval)(src); console.log("geladen:", f); }
@@ -422,6 +423,33 @@ function assert(cond, msg) { if (!cond) { FEHLER.push("ASSERT: " + msg); console
   await warte(20);
   var feedback = querySelectorAll("lern-quiz-feedback");
   assert(feedback.length === 1 && feedback[0].classList.contains("ist-richtig"), "Lernen: richtig beantwortet -> Feedback");
+
+  /* Risiko-Tour: gefuehrte Erkundung der Verbindungen */
+  App.ansichtWechseln("tour");
+  await warte(20);
+  assert(typeof App.renderTour === "function", "Tour: renderTour vorhanden");
+  var tourPunkte = querySelectorAll("tour-punkt");
+  assert(tourPunkte.length === 8, "Tour: 8 Stationen im Pfad, gefunden " + tourPunkte.length);
+  var tourStation = querySelectorAll("tour-station");
+  assert(tourStation.length === 1, "Tour: 1 aktive Station gerendert");
+  var tourChip = querySelectorAll("tour-norm-chip")[0];
+  assert(tourChip, "Tour: Norm-Chip der Station vorhanden");
+  var tourWeiter = querySelectorAll("tour-nav-weiter")[0];
+  assert(tourWeiter, "Tour: Weiter-Button vorhanden");
+  tourWeiter.dispatchEvent({ type: "click", target: tourWeiter });
+  await warte(20);
+  assert(App.tourSchritt() === 1, "Tour: Weiter schaltet auf Station 2, ist " + App.tourSchritt());
+  var tourZurueck = querySelectorAll("tour-nav-zurueck")[0];
+  tourZurueck.dispatchEvent({ type: "click", target: tourZurueck });
+  await warte(20);
+  assert(App.tourSchritt() === 0, "Tour: Zurueck schaltet auf Station 1, ist " + App.tourSchritt());
+  var aktivPunkt = querySelectorAll("tour-punkt").filter(function (li) { return li.classList.contains("is-aktiv"); });
+  assert(aktivPunkt.length === 1, "Tour: genau 1 aktiver Pfad-Punkt");
+  var tourKapBtn = querySelectorAll("tour-kapitel-btn")[0];
+  assert(tourKapBtn, "Tour: Kapitel-Oeffnen-Button vorhanden");
+  tourKapBtn.dispatchEvent({ type: "click", target: tourKapBtn });
+  await warte(50);
+  assert(App.ansicht === "dok" && App.aktiveNorm && App.aktiveNorm.id === "iso9001", "Tour: Kapitel-Oeffnen wechselt zur Norm in der Dok-Ansicht (" + App.aktiveNorm.id + ")");
 
 assert(App.VERSION && App.VERSION.indexOf("2026-12-16") !== -1, "VERSION aktualisiert: " + (App.VERSION || ""));
 assert(App.VERSION && App.VERSION.indexOf("Zusammenschau") !== -1, "VERSION aktualisiert: " + (App.VERSION || ""));

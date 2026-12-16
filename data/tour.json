@@ -1,0 +1,80 @@
+{
+  "id": "tour",
+  "titel": "Tour: Folge einem Risiko durch die Normen",
+  "einleitung": "Ein einziger Vorfall \u2013 ein Serverausfall \u2013 wandert durch acht Stationen. Du siehst Schritt f\u00fcr Schritt, welche Norm wann und warum zust\u00e4ndig ist und warum die Normen zusammengeh\u00f6ren.",
+  "szenario": "Dein zentraler Anwendungsserver f\u00e4llt aus. Kunden k\u00f6nnen nicht bestellen, Daten sind vielleicht weg. Was jetzt passiert \u2013 vom ersten Risiko-Gedanken bis zum Audit \u2013 zeigt die Tour.",
+  "schritte": [
+    {
+      "id": "t1-entdeckung",
+      "nr": 1,
+      "name": "Das Risiko taucht auf",
+      "normId": "iso9001",
+      "kapitelRef": "6.1",
+      "text": "Jede Harmonized-Structure-Norm verlangt in 6.1: Bestimme Risiken und Chancen und plane Behandlungen. Der Serverausfall ist ein klassisches operationelles Risiko \u2013 er wandert jetzt als Eintrag ins Risikoregister, mit Eigent\u00fcmer und Frist. Genau dieser eine Register-Eintrag wird uns durch die ganze Tour begleiten.",
+      "merkzeile": "Ein Risiko, ein Register-Eintrag \u2013 jetzt beginnt die Reise."
+    },
+    {
+      "id": "t2-rahmen",
+      "nr": 2,
+      "name": "Wie gehen wir mit Risiken um? (Grunds\u00e4tze)",
+      "normId": "iso31000",
+      "kapitelRef": "5.4",
+      "text": "Bevor irgendetwas gemessen wird, braucht es den Rahmen: ISO 31000 liefert die Grunds\u00e4tze und den Prozess f\u00fcr s\u00e4mtliches Risikomanagement \u2013 unabh\u00e4ngig vom Risikotyp. Der Register-Eintrag bekommt einen Bewertungsma\u00dfstab: Was ist unser Risiko-Appetit? Wer bewertet? Wie oft wird neu bewertet?",
+      "merkzeile": "ISO 31000 ist die Verfassung f\u00fcr alle Risikoprozesse."
+    },
+    {
+      "id": "t3-technik",
+      "nr": 3,
+      "name": "Wie bewerten wir es konkret?",
+      "normId": "iso31010",
+      "kapitelRef": "6",
+      "text": "F\u00fcr die Bewertung braucht es eine Technik: Risiko-Matrix, Szenario-Analyse, FMEA oder Ausfallbaumanalyse. ISO 31010 ist der Werkzeugkasten \u2013 es hilft, die richtige Technik zu w\u00e4hlen. F\u00fcr den Serverausfall liegt nahe: Szenario-Analyse (Was passiert wenn?) plus Bewertung mit der Risiko-Matrix.",
+      "merkzeile": "Risiko bewerten hei\u00dft: die richtige Technik w\u00e4hlen (31010)."
+    },
+    {
+      "id": "t4-informationssicherheit",
+      "nr": 4,
+      "name": "Jetzt wird es sicherheitsrelevant",
+      "normId": "iso27001",
+      "kapitelRef": "6.1",
+      "text": "Der Ausfall gef\u00e4hrdet Verf\u00fcgbarkeit \u2013 ein informationssicherheitsrelevantes Schutzziel. Das ISMS nach ISO 27001 verlangt jetzt: Risiko identifizieren, analysieren, bewerten UND Behandlungsentscheid treffen (annehmen, mindern, umgehen, \u00fcbertragen). Erst diese Entscheidung berechtigt zur Auswahl von Kontrollen.",
+      "merkzeile": "Ohne 27001-Risikobewertung keine Kontrolle \u2013 die Auswahl muss begr\u00fcndet sein."
+    },
+    {
+      "id": "t5-kontrolle",
+      "nr": 5,
+      "name": "Die Ma\u00dfnahme: Backup",
+      "normId": "iso27002",
+      "kapitelRef": "8.13",
+      "text": "Die gew\u00e4hlte Behandlung lautet \u00bbmindern\u00ab \u2013 also eine Kontrolle aus dem Katalog: ISO 27002 8.13 Sicherungskopien. Der Katalog sagt uns, worauf zu achten ist: Backup-Politik, regelm\u00e4\u00dfige Tests der Wiederherstellung, getrennte Aufbewahrung. Ein einmal getestetes Backup, das der Risikobehandlung zugeordnet ist.",
+      "merkzeile": "Kontrollen f\u00fcllen das Managementsystem \u2013 aus dem 27002-Katalog."
+    },
+    {
+      "id": "t6-continuity",
+      "nr": 6,
+      "name": "Was, wenn es trotzdem ausf\u00e4llt? (ICT-Bereitschaft)",
+      "normId": "iso27031",
+      "kapitelRef": "7.2",
+      "text": "Backup sch\u00fctzt Daten, nicht den Betrieb. ISO 27031 verlangt ICT-Bereitschaft: Menschen, Einrichtungen, Technologie, Daten, Prozesse und Lieferanten so organisieren, dass kritische Services bei Unterbrechung weiterlaufen oder schnell zur\u00fcckkommen \u2013 Recovery-Ziele inklusive.",
+      "merkzeile": "27031 ist die Br\u00fccke zwischen Backup und Betriebskontinuit\u00e4t."
+    },
+    {
+      "id": "t7-bcm",
+      "nr": 7,
+      "name": "Der ganze Betrieb im Krisenmodus",
+      "normId": "iso22301",
+      "kapitelRef": "8.2",
+      "text": "Gesch\u00e4tskontinuit\u00e4t ist gr\u00f6\u00dfer als ICT: ISO 22301 verlangt eine Business Impact Analysis \u2013 welche Prozesse d\u00fcrfen wie lange nicht laufen? Daraus entstehen Continuity-Strategien und Notfallpl\u00e4ne. Unser Serverausfall ist jetzt ein ge\u00fcbtes Szenario mit Kommunikationsplan und Rollen.",
+      "merkzeile": "22301 macht aus dem Risiko einen geprobten Ernstfall."
+    },
+    {
+      "id": "t8-audit",
+      "nr": 8,
+      "name": "Der Beweis gegen\u00fcber dem Auditor",
+      "normId": "iso19011",
+      "kapitelRef": "6.2",
+      "text": "Zum Schluss muss das alles nachweisbar sein: Register-Eintrag, Bewertung, Behandlungsentscheid, getestetes Backup, Notfall\u00fcbung. ISO 19011 beschreibt, wie Auditoren pr\u00fcfen \u2013 und damit indirekt, welche Spuren dein System hinterlassen muss. Der Kreis schlie\u00dft sich: Erkenntnisse aus dem Audit flie\u00dfen zur\u00fcck ins Risikoregister.",
+      "merkzeile": "Ein Risiko, acht Normen, ein geschlossener PDCA-Kreis."
+    }
+  ]
+}

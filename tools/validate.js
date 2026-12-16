@@ -142,6 +142,21 @@ function pruefeAlles() {
     });
   }
 
+  if (fs.existsSync(path.join(ROOT, "data/tour.json"))) {
+    var tr = leseJSON("data/tour.json");
+    (tr.schritte || []).forEach(function (st, i) {
+      ["id", "nr", "name", "normId", "kapitelRef", "text", "merkzeile"].forEach(function (p) {
+        if (!st[p]) fehler.push("tour.json schritte[" + i + "] Pflichtfeld fehlt: " + p);
+      });
+      if (!normen[st.normId]) fehler.push("tour.json " + st.id + ": unbekannte Norm " + st.normId);
+      else {
+        var kapTreffer = normen[st.normId].kapitel.filter(function (k) { return k.ref === st.kapitelRef; });
+        if (!kapTreffer.length) fehler.push("tour.json " + st.id + ": kapitelRef " + st.kapitelRef + " existiert nicht in " + st.normId);
+      }
+    });
+    if ((tr.schritte || []).length < 5) fehler.push("tour.json: weniger als 5 Stationen");
+  }
+
   if (fs.existsSync(path.join(ROOT, "data/lernen.json"))) {
     var ler = leseJSON("data/lernen.json");
     (ler.einstieg || []).forEach(function (k, i) {
