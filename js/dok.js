@@ -49,6 +49,22 @@
     druckBtn.textContent = "Drucken / PDF";
     druckBtn.addEventListener("click", function () { window.print(); });
     werkzeuge.appendChild(druckBtn);
+    var alleAuf = el("button", "ctrl-btn dok-alle-oeffnen");
+    alleAuf.type = "button";
+    alleAuf.textContent = "Alle Kapitel \u00f6ffnen";
+    alleAuf.title = "Alle Kapitel-Accordions oeffnen (weniger Klicken beim Lesen)";
+    alleAuf.addEventListener("click", function () {
+      box.querySelectorAll(".dok-kapitel").forEach(function (k) { k.open = true; });
+      App.toast("Alle Kapitel ge\u00f6ffnet");
+    });
+    werkzeuge.appendChild(alleAuf);
+    var alleZu = el("button", "ctrl-btn dok-alle-schliessen");
+    alleZu.type = "button";
+    alleZu.textContent = "Alle schlie\u00dfen";
+    alleZu.addEventListener("click", function () {
+      box.querySelectorAll(".dok-kapitel").forEach(function (k) { k.open = false; });
+    });
+    werkzeuge.appendChild(alleZu);
     kopf.appendChild(werkzeuge);
     box.appendChild(kopf);
 

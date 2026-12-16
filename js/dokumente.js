@@ -78,6 +78,18 @@
         normZeile.appendChild(chip);
       });
       karte.appendChild(normZeile);
+
+      /* Vorlage-Download: echte .docx (Richtlinien) bzw. .xlsx (Checklisten, Plaene, Register) */
+      var istWord = d.typ === "richtlinie" || d.typ === "verfahren";
+      var datei = "vorlagen/" + d.id + (istWord ? ".docx" : ".xlsx");
+      var dl = el("a", "dokument-download ctrl-btn");
+      dl.href = datei;
+      dl.setAttribute("download", d.id + (istWord ? ".docx" : ".xlsx"));
+      dl.textContent = "\u2b07 Vorlage " + (istWord ? "als Word (.docx)" : "als Excel (.xlsx)");
+      dl.title = "Vorlage herunterladen und direkt ausfuellen";
+      var dlZeile = el("div", "dokument-download-zeile");
+      dlZeile.appendChild(dl);
+      karte.appendChild(dlZeile);
       raster.appendChild(karte);
     });
     box.appendChild(raster);

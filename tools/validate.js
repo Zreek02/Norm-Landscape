@@ -139,6 +139,11 @@ function pruefeAlles() {
         if (!normen[id]) fehler.push("dokumente.json " + d.id + ": unbekannte Norm " + id);
       });
       dokIds[d.id] = true;
+      var istWord = d.typ === "richtlinie" || d.typ === "verfahren";
+      var datei = "vorlagen/" + d.id + (istWord ? ".docx" : ".xlsx");
+      if (!fs.existsSync(path.join(ROOT, datei))) {
+        fehler.push("dokumente.json " + d.id + ": Vorlage-Datei fehlt: " + datei);
+      }
     });
   }
 
