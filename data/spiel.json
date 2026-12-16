@@ -546,5 +546,61 @@
         "iso27002": "8.10, 7.14"
       }
     }
+  ],
+  "phasen": [
+    {
+      "id": "p1",
+      "name": "Kontext & Fuehrung",
+      "kapitel": "ISO 27001 4.1-5.2",
+      "beschreibung": "Rahmen, Umfang und Richtlinie der Geschaeftsfuehrung abstimmen - ohne Rueckhalt von oben kein ISMS. Wie im echten Aufbau: Erst Scope und Politik, dann alles andere.",
+      "aktionen": [
+        "a-gf-politik"
+      ]
+    },
+    {
+      "id": "p2",
+      "name": "Risiken bewerten",
+      "kapitel": "ISO 27001 6.1.2 / ISO 31000",
+      "beschreibung": "Szenarien mit allen Abteilungen sammeln, Datenstroeme erfassen: Risikoanalyse ist die Basis jeder Massnahme - nicht umgekehrt.",
+      "aktionen": [
+        "a-it-risiko",
+        "a-ver-risiko",
+        "a-ein-risiko",
+        "a-arc-vz"
+      ]
+    },
+    {
+      "id": "p3",
+      "name": "Behandeln & dokumentieren",
+      "kapitel": "ISO 27001 6.1.3 / Annex A",
+      "beschreibung": "Risikoregister zusammenfuehren, Richtlinien und Vertragsklauseln festlegen: Behandlung planen und schriftlich machen (Dokumentation ist Pflicht).",
+      "aktionen": [
+        "a-arc-register",
+        "a-per-richtlinie",
+        "a-ein-avv",
+        "a-per-screening"
+      ]
+    },
+    {
+      "id": "p4",
+      "name": "Betreiben & ueben",
+      "kapitel": "ISO 27001 8 / ISO 27031 / ISO 22301",
+      "beschreibung": "Backup-Test, Notfalluebung, Besucherprozess: Massnahmen leben im Alltag - ein ungetestetes Backup ist kein Backup.",
+      "aktionen": [
+        "a-it-backup",
+        "a-ver-notfall",
+        "a-halle-besucher"
+      ]
+    },
+    {
+      "id": "p5",
+      "name": "Pruefen & zertifizieren",
+      "kapitel": "ISO 27001 9.1-9.3 / ISO 19011",
+      "beschreibung": "KPIs erheben, Management-Review und Audit: Nachweisen, dass das ISMS funktioniert - erst dann kommt das Zertifikat.",
+      "aktionen": [
+        "a-it-kpi",
+        "a-gf-review"
+      ]
+    }
   ]
 }

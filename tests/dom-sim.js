@@ -504,6 +504,9 @@ function assert(cond, msg) { if (!cond) { FEHLER.push("ASSERT: " + msg); console
   assert(st0.budget === 50000 && st0.gekauft === 0, "Spiel: Startbudget 50.000 Euro, 0 Massnahmen gekauft (budget=" + st0.budget + ")");
   assert(st0.ruf === 50, "Spiel: Ruf-System startet bei 50/100 (ruf=" + st0.ruf + ")");
   assert(st0.angebote === (App.spielDaten().markt || []).length, "Spiel: Tag 1 bietet alle Massnahmen an (angebote=" + st0.angebote + ")");
+  assert(st0.phase === 1, "Spiel: Aufbau startet bei Phase 1 Kontext & Fuehrung (phase=" + st0.phase + ")");
+  assert(querySelectorAll("spiel-phase").length === 5, "Spiel: 5 Aufbau-Phasen in der Checkliste, gefunden " + querySelectorAll("spiel-phase").length);
+  assert(querySelectorAll("spiel-phase.ist-aktiv").length === 1, "Spiel: genau 1 aktive Phase markiert");
   assert(querySelectorAll("spiel-news-item").length >= 1, "Spiel: Ticker-Nachrichten vorhanden");
   assert(querySelectorAll("spiel-inventar-chip").length === 0, "Spiel: Inventar startet leer");
   /* In die Geschaeftsfuehrung gehen */
@@ -519,7 +522,7 @@ function assert(cond, msg) { if (!cond) { FEHLER.push("ASSERT: " + msg); console
   assert(st1.gegenstaende === 1, "Spiel: Leitpolitik gesammelt (" + st1.gegenstaende + " Nachweis)");
   assert(st1.sicherheit > st0.sicherheit, "Spiel: Sicherheits-Level gestiegen (" + st0.sicherheit + "% -> " + st1.sicherheit + "%)");
   assert(st1.uhr === 600, "Spiel: 2 Stunden verbraucht -> 10:00 Uhr (uhr=" + st1.uhr + ")");
-  assert(st1.budget === 48000, "Spiel: Aktion kostete 2.000 Euro (budget=" + st1.budget + ")");
+  assert(st1.budget === 53000, "Spiel: Politik -2.000 Euro + Phasen-Bonus 5.000 Euro (budget=" + st1.budget + ")");
   assert(st1.ruf > st0.ruf, "Spiel: erledigte Aktion verbessert den Ruf (" + st0.ruf + " -> " + st1.ruf + ")");
   assert(querySelectorAll("spiel-aktion-hinweis").length >= 1, "Spiel: gesperrte Aktion zeigt Hinweis");
   /* Markt: Massnahme MFA im IT-Raum kaufen */
@@ -565,6 +568,7 @@ function assert(cond, msg) { if (!cond) { FEHLER.push("ASSERT: " + msg); console
   }
   assert(App.spielStatus().status === "gewonnen", "Spiel: Audit gewonnen (" + App.spielStatus().status + ", Sicherheit " + App.spielStatus().sicherheit + "%)");
   assert(App.spielStatus().ruf >= 50, "Spiel: Ruf nach komplettem Durchlauf >= 50 (ruf=" + App.spielStatus().ruf + ")");
+  assert(App.spielStatus().phase === 5, "Spiel: nach Durchlauf ist Phase 5 (Pruefung & Zertifizierung) erreicht (phase=" + App.spielStatus().phase + ")");
   assert(querySelectorAll("spiel-sieg").length === 1, "Spiel: Sieg-Anzeige sichtbar");
   assert(querySelectorAll("spiel-highscore-zeile").length >= 1, "Spiel: Highscore-Liste nach Spielende sichtbar");
   assert(querySelectorAll("spiel-inventar-chip").length >= 14, "Spiel: alle Nachweise gesammelt (" + querySelectorAll("spiel-inventar-chip").length + ")");

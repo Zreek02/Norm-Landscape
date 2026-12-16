@@ -245,6 +245,27 @@ function pruefeAlles() {
     if (sp.spielregeln && sp.spielregeln.startRuf === undefined) {
       fehler.push("spiel.json: spielregeln.startRuf fehlt");
     }
+    /* Phasen: jede Aktion genau einer Phase zuordnen, Reihenfolge pruefen */
+    var alleAktionen = [];
+    (sp.raeume || []).forEach(function (r) {
+      (r.aktionen || []).forEach(function (a) { alleAktionen.push(a.id); });
+    });
+    var phasenAktionen = [];
+    (sp.phasen || []).forEach(function (p, i) {
+      ["id", "name", "kapitel", "beschreibung", "aktionen"].forEach(function (f) {
+        if (!p[f]) fehler.push("spiel.json phasen[" + i + "] Pflichtfeld fehlt: " + f);
+      });
+      if (!Array.isArray(p.aktionen) || !p.aktionen.length) fehler.push("spiel.json phasen " + p.id + ": keine Aktionen");
+      (p.aktionen || []).forEach(function (aid) {
+        if (phasenAktionen.indexOf(aid) !== -1) fehler.push("spiel.json: Aktion " + aid + " in mehreren Phasen");
+        if (alleAktionen.indexOf(aid) === -1) fehler.push("spiel.json phasen " + p.id + ": unbekannte Aktion " + aid);
+        phasenAktionen.push(aid);
+      });
+    });
+    if ((sp.phasen || []).length < 4) fehler.push("spiel.json: weniger als 4 Aufbau-Phasen");
+    alleAktionen.forEach(function (aid) {
+      if (phasenAktionen.indexOf(aid) === -1) fehler.push("spiel.json: Aktion " + aid + " gehoert zu keiner Phase");
+    });
   }
 
   if (fs.existsSync(path.join(ROOT, "data/rollen.json"))) {

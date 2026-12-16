@@ -1329,6 +1329,14 @@ body { font-size: 1.02rem; line-height: 1.66; }
 .spiel-raum-text { margin: 0 0 .5rem; font-size: .9rem; line-height: 1.6; }
 .spiel-raum-npc { margin: 0 0 .8rem; font-size: .86rem; font-weight: 600; color: var(--farbe-akzent, #1e293b); }
 .spiel-aktion { border: 1px solid var(--farbe-linie, #e2e8f0); border-radius: 10px; padding: .7rem .8rem; margin-bottom: .6rem; }
+
+/* ISMS-Aufbau-Phasen als Checkliste */
+.spiel-phasen { border: 1px solid var(--farbe-linie, #e2e8f0); border-radius: 10px; padding: .6rem .8rem; margin-bottom: 1rem; background: var(--farbe-karte, #f8fafc); }
+.spiel-phasen-titel { margin: 0 0 .4rem; font-size: 1.02rem; }
+.spiel-phase { margin: .15rem 0; font-size: .95rem; color: #64748b; }
+.spiel-phase.ist-aktiv { color: #1d4ed8; font-weight: 600; }
+.spiel-phase.ist-fertig { color: #059669; }
+.spiel-phasen-text { margin: .4rem 0 0; font-size: .88rem; color: #475569; }
 .spiel-aktion.ist-erledigt { border-color: #059669; background: #f0fdf4; }
 .spiel-aktion.ist-gesperrt { opacity: .75; }
 .spiel-aktion-btn { display: block; width: 100%; text-align: left; border: 0; background: #4f46e5; color: #fff; border-radius: 8px; padding: .55rem .8rem; font-size: .88rem; cursor: pointer; min-height: 42px; }

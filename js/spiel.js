@@ -277,8 +277,42 @@
     } catch (e) { return []; }
   }
 
+  /* ---------------- ISMS-Aufbau-Phasen (echte Reihenfolge als Spiellogik) ---------------- */
+  function phasenListe() { return ((App.spiel || {}).phasen) || []; }
+
+  function phaseVonAktion(id) {
+    var liste = phasenListe();
+    for (var i = 0; i < liste.length; i++) {
+      if ((liste[i].aktionen || []).indexOf(id) !== -1) return i;
+    }
+    return 0;
+  }
+
+  /* Phase ist komplett, wenn alle ihre Aktionen erledigt sind */
+  function phaseKomplett(p) {
+    return (p.aktionen || []).every(erledigt);
+  }
+
+  /* Aktuelle Phase = erste unvollstaendige (diese und alle frueheren sind spielbar) */
+  function aktuellePhase() {
+    var liste = phasenListe();
+    for (var i = 0; i < liste.length; i++) {
+      if (!phaseKomplett(liste[i])) return i;
+    }
+    return liste.length; /* alles fertig */
+  }
+
   function aktionFrei(a) {
+    if (phasenListe().length && phaseVonAktion(a.id) > aktuellePhase()) return false;
     return !erledigt(a.id) && (a.braucht || []).every(hat);
+  }
+
+  function aktionSperrtext(a) {
+    if (phasenListe().length && phaseVonAktion(a.id) > aktuellePhase()) {
+      var aktuell = phasenListe()[aktuellePhase()];
+      return "Aufbau-Reihenfolge: Erst Phase '" + aktuell.name + "' abschliessen (" + aktuell.kapitel + ").";
+    }
+    return a.gesperrtText || "Voraussetzungen fehlen.";
   }
 
   function aktionAusfuehren(a) {
@@ -292,6 +326,15 @@
     stand.budget -= (a.kosten || 0);
     stand.erledigt.push(a.id);
     if (a.gibt && !hat(a.gibt)) stand.gegenstaende.push(a.gibt);
+    /* Phasen-Abschluss: Bonus + Ansage, wenn eine Aufbau-Phase komplett ist */
+    var phaseDanach = phaseVonAktion(a.id);
+    var phase = phasenListe()[phaseDanach];
+    if (phase && phaseKomplett(phase)) {
+      stand.budget += 5000;
+      rufAendern(5);
+      nachricht("PHASE ABGESCHLOSSEN: " + phase.name + " (+5.000 Bonus, Ruf +5)");
+      App.toast("Phase fertig: " + phase.name + " - naechste Aufbaustufe freigeschaltet!");
+    }
     var gewinn = a.istVorfall ? r.bonusVorfallBeheben : r.sicherheitProAktion;
     sicherheitAendern(gewinn);
     rufAendern(a.ruf !== undefined ? a.ruf : 3);
@@ -367,7 +410,8 @@
     return { status: stand.status, tag: stand.tag, uhr: stand.uhr, sicherheit: stand.sicherheit,
       ruf: stand.ruf, raum: stand.raum, gegenstaende: stand.gegenstaende.length,
       vorfaelle: stand.vorfaelle.length, termine: aktiveTermine().length,
-      budget: stand.budget, gekauft: stand.gekauft.length, angebote: stand.angebote.length };
+      budget: stand.budget, gekauft: stand.gekauft.length, angebote: stand.angebote.length,
+      phase: phasenListe().length ? Math.min(aktuellePhase() + 1, phasenListe().length) : 0 };
   };
   App.spielDaten = function () { return App.spiel; };
 
@@ -489,7 +533,7 @@
       if (!aktionFrei(a)) {
         b.disabled = true;
         b.textContent = "\ud83d\udd12 " + a.titel;
-        b.title = a.gesperrtText || "Voraussetzungen fehlen";
+        b.title = aktionSperrtext(a);
       } else if (erledigt(a.id)) {
         b.disabled = true;
         b.textContent = "\u2713 " + a.titel;
@@ -756,7 +800,8 @@
     ctx.fillRect(0, 0, CANVAS_W, HUD_H - 4);
     ctx.fillStyle = "#ffffff";
     ctx.font = "bold 15px sans-serif";
-    ctx.fillText("Tag " + stand.tag + "/" + r.tage + " \u00b7 " + uhrText(), 14, 24);
+    ctx.fillText("Tag " + stand.tag + "/" + r.tage + " \u00b7 " + uhrText() +
+      (phasenListe().length ? " \u00b7 Phase " + Math.min(aktuellePhase() + 1, phasenListe().length) + "/" + phasenListe().length : ""), 14, 24);
     ctx.fillText("Sicherheit: " + stand.sicherheit + "%", 260, 24);
     ctx.fillText("Ruf: " + stand.ruf + "/100", 540, 24);
     ctx.fillStyle = "#334155";
@@ -875,7 +920,7 @@
       knopf.addEventListener("click", function () { aktionAusfuehren(a); });
       wrap.appendChild(knopf);
       if (!frei && !erledigt(a.id)) {
-        wrap.appendChild(el("p", "spiel-aktion-hinweis", a.gesperrtText || "Noch nicht moeglich."));
+        wrap.appendChild(el("p", "spiel-aktion-hinweis", aktionSperrtext(a)));
       }
       if (erledigt(a.id)) wrap.appendChild(el("p", "spiel-aktion-ergebnis", a.ergebnis));
       var normZeile = el("div", "spiel-aktion-normen");
@@ -914,13 +959,15 @@
     kopf.appendChild(el("h2", "spiel-titel", daten.titel));
     kopf.appendChild(el("p", "spiel-einleitung",
       "Pfeiltasten/WASD: laufen \u00b7 im Aufzug hoch/runter \u00b7 E: sprechen \u00b7 oder Raeume anklicken. " +
-      "Jede Aufgabe kostet " + AKTION_STUNDEN + " Stunden. Verpasste Termine kosten Konventionalstrafe und Ruf, " +
-      "der Massnahmen-Markt bietet taeglich nur wenige Massnahmen an, und schlechter Ruf macht alles teurer. " +
+      "Jede Aufgabe kostet " + AKTION_STUNDEN + " Stunden. Der Aufbau folgt der echten ISMS-Reihenfolge in 5 Phasen " +
+      "(Kontext & Fuehrung \u2192 Risiken \u2192 Behandlung \u2192 Betrieb \u2192 Pruefung) - Aktionen werden erst freigeschaltet, wenn die vorherige Phase steht. " +
+      "Verpasste Termine kosten Konventionalstrafe und Ruf, der Markt rotiert, schlechter Ruf macht alles teurer. " +
       "Audit bestanden ab " + regeln().auditSchwelle + "% Sicherheit."));
     kopf.appendChild(el("p", "spiel-status",
       "Tag " + stand.tag + "/" + regeln().tage + " \u00b7 " + uhrText() + " \u00b7 Sicherheit " + stand.sicherheit + "%" +
       " \u00b7 Ruf " + stand.ruf + "/100 \u00b7 Budget " + euro(stand.budget) + " (laufend " + euro(laufendeKosten()) +
-      "/Tag) \u00b7 Nachweise " + stand.gegenstaende.length));
+      "/Tag) \u00b7 Nachweise " + stand.gegenstaende.length +
+      (phasenListe().length ? " \u00b7 Aufbau-Phase " + Math.min(aktuellePhase() + 1, phasenListe().length) + "/" + phasenListe().length : "")));
     var neu = el("button", "ctrl-btn spiel-neu");
     neu.type = "button";
     neu.textContent = "Neu starten";
@@ -1013,6 +1060,24 @@
     flaeche.appendChild(links);
 
     var rechts = el("div", "spiel-rechts");
+    /* ISMS-Aufbau-Phasen als Checkliste (echte Reihenfolge als Lernpfad) */
+    if (phasenListe().length) {
+      var phBox = el("div", "spiel-phasen");
+      var idx = aktuellePhase();
+      phBox.appendChild(el("h3", "spiel-phasen-titel", "ISMS-Aufbau: Phase " + Math.min(idx + 1, phasenListe().length) + "/" + phasenListe().length));
+      phasenListe().forEach(function (p, i) {
+        var fertig = phaseKomplett(p);
+        var istAktiv = i === idx;
+        var zeile = el("p", "spiel-phase" + (fertig ? " ist-fertig" : "") + (istAktiv ? " ist-aktiv" : ""));
+        zeile.textContent = (fertig ? "\u2713 " : (istAktiv ? "\u25b6 " : "\u00b7 ")) +
+          (i + 1) + ". " + p.name + " (" + p.kapitel + ")";
+        zeile.title = p.beschreibung;
+        phBox.appendChild(zeile);
+      });
+      var aktuelle = phasenListe()[Math.min(idx, phasenListe().length - 1)];
+      if (aktuelle) phBox.appendChild(el("p", "spiel-phasen-text", aktuelle.beschreibung));
+      rechts.appendChild(phBox);
+    }
     rechts.appendChild(el("p", "spiel-raum-kicker", "Aktueller Raum"));
     rechts.appendChild(el("h3", "spiel-raum-titel", raum.name));
     rechts.appendChild(el("p", "spiel-raum-text", raum.beschreibung));
