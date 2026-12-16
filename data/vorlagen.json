@@ -22,7 +22,8 @@
           "titel": "2 Managementsystem und Prozesslandschaft",
           "text": [
             "Das IMS folgt der Harmonized Structure (HS 4–10): Kontext (4), Führung (5), Planung (6), Unterstützung (7), Betrieb (8), Bewertung (9), Verbesserung (10). Die Steuerung erfolgt über den PDCA-Kreislauf.",
-            "Die Prozesslandschaft umfasst: [Führungsprozesse: …], [Kernprozesse: …], [Unterstützende Prozesse: …]. Je Prozess sind in einer Prozessbeschreibung Ziel, Ablauf, Verantwortliche, Kennzahlen und Schnittstellen dokumentiert."
+            "Die Prozesslandschaft umfasst: [Führungsprozesse: …], [Kernprozesse: …], [Unterstützende Prozesse: …]. Je Prozess sind in einer Prozessbeschreibung Ziel, Ablauf, Verantwortliche, Kennzahlen und Schnittstellen dokumentiert.",
+            "Schnittstellen zwischen Normen werden bewusst nur EINMAL dokumentiert: die Risikobewertung (6.1) ist ein gemeinsamer Prozess mit je Disziplin-Tag, das interne Auditprogramm (9.2) deckt alle Normen in einem Jahresplan ab, dokumentierte Information (7.5) wird zentral ueber das Dokumentenregister gelenkt. So entsteht ein IMS statt drei Parallel-Systeme."
           ]
         },
         {
@@ -43,7 +44,8 @@
           "titel": "5 Risikomanagement und Ziele",
           "text": [
             "Risiken werden je Disziplin (Qualität, Umwelt, Sicherheit, Information, Kontinuität) in einem integrierten Risikoregister geführt. Bewertet wird mit [Skala, z. B. Eintrittswahrscheinlichkeit 1–5 × Auswirkung 1–5]; die Behandlung folgt den Optionen vermeiden, mindern, teilen, akzeptieren.",
-            "Abgeleitete Ziele sind SMART formuliert und im Ziel-/Maßnahmenplan mit Kennzahlen, Verantwortlichen und Terminen hinterlegt."
+            "Abgeleitete Ziele sind SMART formuliert und im Ziel-/Maßnahmenplan mit Kennzahlen, Verantwortlichen und Terminen hinterlegt.",
+            "Die Risikomethodik folgt ISO 31000 (Rahmenwerk und Prozess) mit Techniken aus ISO 31010; fuer Informationssicherheit gelten zusaetzlich die Verfahrensschritte der ISO 27005 (Identifikation, Analyse, Bewertung, Behandlung, Akzeptanz)."
           ]
         },
         {
@@ -74,6 +76,13 @@
             "Änderungshistorie: [Version 1.0 – TT.MM.JJJJ – Erstausgabe – Freigabe durch: …], [Version … – …]"
           ]
         }
+      ],
+      "mitgeltende": [
+        "D-021 Rechtsregister",
+        "D-022 Risikoregister",
+        "D-025 Dokumentenregister",
+        "D-060 Auditprogramm",
+        "D-062 Management-Review-Protokolle"
       ]
     },
     "leitpolitik": {
@@ -89,7 +98,8 @@
           "titel": "2 Grundsätze",
           "text": [
             "Informationen sind entsprechend ihrem Schutzbedarf vertraulich, integer und verfügbar zu halten (CIA). Sicherheit ist ein Geschäftsprozess, keine IT-Ansichtssache: Jede Rolle trägt Verantwortung im eigenen Wirkungsbereich.",
-            "Risikobasiert: Massnahmen folgen aus der Risikobewertung – nicht aus Gutdünken. Wirtschaftlich: Schutzaufwand steht in Verhältnis zum Schutzbedarf. Geltendes Recht und vertragliche Pflichten werden eingehalten; Verstösse werden verfolgt, Schwachstellen gemeldet werden nicht bestraft."
+            "Risikobasiert: Massnahmen folgen aus der Risikobewertung – nicht aus Gutdünken. Wirtschaftlich: Schutzaufwand steht in Verhältnis zum Schutzbedarf. Geltendes Recht und vertragliche Pflichten werden eingehalten; Verstösse werden verfolgt, Schwachstellen gemeldet werden nicht bestraft.",
+            "Diese Politik gilt ausdruecklich auch fuer externe Parteien mit Zugang zu Informationen oder Systemen der Organisation; sie wird Bestandteil von Lieferantenvertraegen."
           ],
           "liste": [
             "Wir schützen Informationen nach ihrem Schutzbedarf: [Klassifizierungsebenen eintragen, z. B. öffentlich / intern / vertraulich / geheim]",
@@ -114,9 +124,17 @@
         {
           "titel": "5 Durchsetzung und Überprüfung",
           "text": [
-            "Die Einhaltung wird durch interne Audits und Stichproben geprüft. Verstösse haben arbeitsrechtliche Folgen. Diese Politik wird mindestens [Intervall, z. B. jährlich] oder bei wesentlichen Änderungen überprüft."
+            "Die Einhaltung wird durch interne Audits und Stichproben geprüft. Verstösse haben arbeitsrechtliche Folgen. Diese Politik wird mindestens [Intervall, z. B. jährlich] oder bei wesentlichen Änderungen überprüft.",
+            "Ausnahmen von dieser Politik beduerfen der schriftlichen Genehmigung durch [Rolle] und werden mit Befristung und Begruendung dokumentiert."
           ]
         }
+      ],
+      "mitgeltende": [
+        "D-022 Risikoregister",
+        "D-030 Zugriffsrichtlinie",
+        "D-031 Richtlinie zulässige Nutzung",
+        "D-035 Vorfallmanagement-Verfahren",
+        "D-040 Schulungsplan"
       ]
     },
     "themen-richtlinien": {
@@ -167,6 +185,10 @@
             "Regelung: Sicherheitsanforderungen vertraglich (siehe AVV-Muster), Leistungen jährlich bewertet, Änderungen beim Lieferanten meldepflichtig."
           ]
         }
+      ],
+      "mitgeltende": [
+        "D-002 Leitpolitik Informationssicherheit",
+        "D-025 Dokumentenregister"
       ]
     },
     "notfallhandbuch": {
@@ -187,7 +209,8 @@
         {
           "titel": "3 Eskalationsstufen",
           "text": [
-            "Stufe 1: lokale Störung, betroffenes Team löst binnen [Zeit], informiert [Rolle]. Stufe 2: Prozess beeinträchtigt, Notfallleitung entscheidet über Notbetrieb. Stufe 3: Kritischer Prozess ausgefallen oder Vertraulichkeit gefährdet – Krisenstab, Kommunikation extern, ggf. Behörden/Meldungen gemäss [Rechtsregister]."
+            "Stufe 1: lokale Störung, betroffenes Team löst binnen [Zeit], informiert [Rolle]. Stufe 2: Prozess beeinträchtigt, Notfallleitung entscheidet über Notbetrieb. Stufe 3: Kritischer Prozess ausgefallen oder Vertraulichkeit gefährdet – Krisenstab, Kommunikation extern, ggf. Behörden/Meldungen gemäss [Rechtsregister].",
+            "Jede Stufe hat definierte Ausloese-Kriterien (z. B. Ausfallzeit > X Stunden, Anzahl betroffener Nutzer, Art der Daten) - sie in der Tabelle je Szenario konkretisieren, damit im Ernstfall niemand diskutieren muss."
           ]
         },
         {
@@ -221,6 +244,12 @@
             "Übungsszenarien und Intervalle: [z. B. jährliche Evakuierung, halbjährliche Restore-Übung]. Auswertung mit Massnahmen."
           ]
         }
+      ],
+      "mitgeltende": [
+        "D-051 BIA",
+        "D-022 Risikoregister",
+        "D-053 Übungsplan",
+        "D-069 Krisenkommunikationsplan"
       ]
     },
     "risikoregister": {
@@ -265,6 +294,59 @@
         "Risikowert = E × A. Handlungsbedarf ab [Schwelle eintragen, z. B. ≥ 6].",
         "Jedes Risiko hat genau eine:n Verantwortliche:n. Restrisiko-Akzeptanz nur durch die Leitung.",
         "Normen-Bezug: ISO 27001 6.1.2-6.1.3, ISO 31000 6.4-6.5, ISO 27005 6-7, HS 6.1 aller Normen."
+      ],
+      "zeilen": [
+        [
+          "R-001",
+          "IT",
+          "Ausfall zentraler Anwendungsserver → Bestellprozess stoppt → Umsatzverlust",
+          2,
+          4,
+          8,
+          "Handeln",
+          "mindern",
+          "Backup + Restore-Test (A.8.13), Ausweichprozess, RTO 4h",
+          "[ ]",
+          "[ ]",
+          "gering",
+          "[GF]",
+          "in Arbeit",
+          "[ ]"
+        ],
+        [
+          "R-002",
+          "IT",
+          "Phishing-Mail → Credential Theft → Datenpanne",
+          3,
+          4,
+          12,
+          "Handeln",
+          "mindern",
+          "Awareness-Schulung, Phishing-Simulationen, MFA",
+          "[ ]",
+          "[ ]",
+          "gering",
+          "[GF]",
+          "geplant",
+          "[ ]"
+        ],
+        [
+          "R-003",
+          "BC",
+          "Cloud-Lieferant fällt 48h aus → Prozesse unterbrochen",
+          2,
+          4,
+          8,
+          "Handeln",
+          "teilen",
+          "SLA + Exit-Plan, Zweitanbieter-Option prüfen",
+          "[ ]",
+          "[ ]",
+          "mittel",
+          "[GF]",
+          "offen",
+          "[ ]"
+        ]
       ]
     },
     "ziel-massnahmen": {
@@ -301,6 +383,36 @@
         "Ziele sind SMART: spezifisch, messbar, attraktiv, realistisch, terminiert (HS 6.2).",
         "Kennzahlen müssen aus vorhandenen Daten erhürbar sein (HS 9.1).",
         "Wirksamkeit der Maßnahme im Management-Review bewerten."
+      ],
+      "zeilen": [
+        [
+          "Z-01",
+          "ISO 27001 6.2",
+          "Bis Ende Q4: 100% der kritischen Systeme haben getesteten Wiederherstellungsplan",
+          "Anteil getesteter Systeme",
+          "40%",
+          "100%",
+          "[ ]",
+          "[Budget/Personal]",
+          "[ ]",
+          "[ ]",
+          "geplant",
+          "[ ]"
+        ],
+        [
+          "Z-02",
+          "ISO 9001 6.2",
+          "Reklamationsquote binnen 12 Monaten von 3% auf 1,5% senken",
+          "Reklamationen je 1000 Aufträge",
+          "3%",
+          "1,5%",
+          "[ ]",
+          "[Ressourcen]",
+          "[ ]",
+          "[ ]",
+          "laufend",
+          "[ ]"
+        ]
       ]
     },
     "kompetenzmatrix": {
@@ -332,6 +444,32 @@
       "hinweise": [
         "Kompetenzanforderungen ergeben sich aus den Rollen (HS 7.2, siehe Rollen & RACI).",
         "Wirksamkeit der Schulung bewerten (z. B. Test, beobachtetes Verhalten) – nicht nur Teilnahme."
+      ],
+      "zeilen": [
+        [
+          "IT-Administrator:in",
+          "[ ]",
+          "Backup & Wiederherstellung, Incident Response",
+          "Zertifikat [X]",
+          "[ ]",
+          "Restore-Übung + IR-Workshop",
+          "[ ]",
+          "[ ]",
+          "Protokoll",
+          "[ ]"
+        ],
+        [
+          "Alle Mitarbeitenden",
+          "[ ]",
+          "Security-Awareness (Phishing, Passwörter, Melden)",
+          "Teilnahme 2025",
+          "[ ]",
+          "E-Learning + Phishing-Simulation jährlich",
+          "[ ]",
+          "[ ]",
+          "Zertifikate/Testergebnis",
+          "[ ]"
+        ]
       ]
     },
     "kontext-analyse": {
@@ -361,6 +499,30 @@
       "hinweise": [
         "4.1: interne/externe Themen (Markt, Recht, Technik, Kultur) und 4.2: interessierte Parteien gemeinsam erfassen.",
         "Ergebnisse fliessen in Umfang (4.3), Risiken (6.1) und Rechtsregister."
+      ],
+      "zeilen": [
+        [
+          "Kunden",
+          "[Top-5-Kunden]",
+          "Verfügbarkeit, Datenschutz, Zertifikatsnachweis",
+          "hoch",
+          "hoch",
+          "ISMS-Zertifizierung anstreben, Verfügbarkeitsziele definieren",
+          "Zufriedenheitsumfrage jährlich",
+          "[ ]",
+          "[ ]"
+        ],
+        [
+          "Datenschutzaufsichtsbehörde",
+          "[Name]",
+          "Rechtskonformes Verarbeiten, Meldungen binnen 72h",
+          "hoch",
+          "mittel",
+          "Verarbeitungsverzeichnis + TOMs nachweisen",
+          "Jahres-Review Rechtsregister",
+          "[ ]",
+          "[ ]"
+        ]
       ]
     },
     "rechtsregister": {
@@ -394,6 +556,34 @@
       "hinweise": [
         "Gesetzliche, behördliche und vertragliche Pflichten getrennt ausweisen (HS 4.2, ISO 27002 5.31).",
         "Jede Pflicht hat eine:n Verantwortliche:n und einen Nachweis der Einhaltung."
+      ],
+      "zeilen": [
+        [
+          "R-DSG",
+          "Verordnung",
+          "DSGVO",
+          "Alle Verarbeitungen personenbezogener Daten",
+          "Rechtsgrundlagen, Auskunft, Löschung, 72h-Meldung",
+          "CRM, HR",
+          "[ ]",
+          "Verarbeitungsverzeichnis, TOMs",
+          "[ ]",
+          "erfüllt",
+          "hoch"
+        ],
+        [
+          "R-ASCH",
+          "Gesetz",
+          "ArbeitnehmerInnenschutzgesetz (Österreich)",
+          "Alle Arbeitsplätze",
+          "Gefährdungsbeurteilung, Sicherheitsvertrauenspersonen, Unterweisungen",
+          "HR, Führungskräfte",
+          "[ ]",
+          "Gefährdungsbeurteilungen, Schulungsnachweise",
+          "[ ]",
+          "erfüllt",
+          "hoch"
+        ]
       ]
     },
     "dokumentenregister": {
@@ -401,14 +591,14 @@
       "spalten": [
         "Dok-ID",
         "Titel",
-        "Typ (Richtlinie/Verfahren/Checkliste/Record)",
+        "Typ (Handbuch/Richtlinie/Verfahren/Register/Plan/Nachweis)",
+        "Normen-Bezug",
         "Version",
         "Erstellt von",
         "Freigegeben durch",
-        "Freigabedatum",
         "Ablageort",
         "Zugriffsrechte",
-        "Aufbewahrung/Löschfrist",
+        "Aufbewahrung / Löschung",
         "Status",
         "Nächstes Review"
       ],
@@ -428,7 +618,598 @@
       ],
       "hinweise": [
         "Dokumentierte Information muss verfügbar, geschützt und versioniert sein (HS 7.5).",
-        "Version und Freigabe je Änderung pflegen; alte Versionen kennzeichnen."
+        "Version und Freigabe je Änderung pflegen; alte Versionen kennzeichnen.",
+        "Die Liste ist das Soll-Inventar: Alle 42 Dokumente decken die Doku-Anforderungen aller 21 Normen ab. Nicht benoetigte Zeilen mit Begruendung streichen (z. B. KI-Politik ohne KI-Einsatz)."
+      ],
+      "zeilen": [
+        [
+          "D-001",
+          "Integriertes Managementsystem-Handbuch (IMS)",
+          "Handbuch",
+          "9001 4.4, 27001 4.4, alle HS",
+          "[1.0]",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "intern",
+          "[Frist]",
+          "[ ]",
+          "[ ]"
+        ],
+        [
+          "D-002",
+          "Leitpolitik Informationssicherheit",
+          "Richtlinie",
+          "27001 5.2",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "intern",
+          "[Frist]",
+          "[ ]",
+          "[ ]"
+        ],
+        [
+          "D-003",
+          "Qualitätspolitik",
+          "Richtlinie",
+          "9001 5.2",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "intern",
+          "[Frist]",
+          "[ ]",
+          "[ ]"
+        ],
+        [
+          "D-004",
+          "Umweltpolitik",
+          "Richtlinie",
+          "14001 5.2",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "intern",
+          "[Frist]",
+          "[ ]",
+          "[ ]"
+        ],
+        [
+          "D-005",
+          "Arbeitsschutzpolitik",
+          "Richtlinie",
+          "45001 5.2",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "intern",
+          "[Frist]",
+          "[ ]",
+          "[ ]"
+        ],
+        [
+          "D-006",
+          "Datenschutz-Leitlinie",
+          "Richtlinie",
+          "27701, 27002 5.34",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "intern",
+          "[Frist]",
+          "[ ]",
+          "[ ]"
+        ],
+        [
+          "D-007",
+          "Anti-Bestechungs-Politik",
+          "Richtlinie",
+          "37001 5.2",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "intern",
+          "[Frist]",
+          "[ ]",
+          "[ ]"
+        ],
+        [
+          "D-008",
+          "KI-Politik (verantwortungsvolle KI)",
+          "Richtlinie",
+          "42001 5.2",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "intern",
+          "[Frist]",
+          "[ ]",
+          "[ ]"
+        ],
+        [
+          "D-009",
+          "Asset-Management-Politik + SAMP",
+          "Richtlinie",
+          "55001 5.2, 6.2",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "intern",
+          "[Frist]",
+          "[ ]",
+          "[ ]"
+        ],
+        [
+          "D-020",
+          "Kontextanalyse & Interessierte Parteien",
+          "Register",
+          "HS 4.1–4.2",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "intern",
+          "[Frist]",
+          "[ ]",
+          "[ ]"
+        ],
+        [
+          "D-021",
+          "Rechtsregister (Gesetze/Verträge)",
+          "Register",
+          "HS 4.2, 27002 5.31",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "intern",
+          "[Frist]",
+          "[ ]",
+          "[ ]"
+        ],
+        [
+          "D-022",
+          "Integriertes Risikoregister",
+          "Register",
+          "HS 6.1, 31000, 27005",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "intern",
+          "[Frist]",
+          "[ ]",
+          "[ ]"
+        ],
+        [
+          "D-023",
+          "Ziele- & Maßnahmenplan",
+          "Plan",
+          "HS 6.2",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "intern",
+          "[Frist]",
+          "[ ]",
+          "[ ]"
+        ],
+        [
+          "D-024",
+          "Kompetenzmatrix & Schulungsnachweise",
+          "Register",
+          "HS 7.2",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "intern",
+          "[Frist]",
+          "[ ]",
+          "[ ]"
+        ],
+        [
+          "D-025",
+          "Dokumentenlenkung / Dokumentenregister",
+          "Register",
+          "HS 7.5",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "intern",
+          "[Frist]",
+          "[ ]",
+          "[ ]"
+        ],
+        [
+          "D-030",
+          "Zugriffs- & Berechtigungsrichtlinie",
+          "Richtlinie",
+          "27001 A.5.15, A.8.2, 27002 5.16–5.18",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "intern",
+          "[Frist]",
+          "[ ]",
+          "[ ]"
+        ],
+        [
+          "D-031",
+          "Richtlinie zulässige Nutzung (IT/Internet)",
+          "Richtlinie",
+          "27002 5.10",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "intern",
+          "[Frist]",
+          "[ ]",
+          "[ ]"
+        ],
+        [
+          "D-032",
+          "Verschlüsselungsrichtlinie",
+          "Richtlinie",
+          "27002 8.24",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "intern",
+          "[Frist]",
+          "[ ]",
+          "[ ]"
+        ],
+        [
+          "D-033",
+          "Backup- & Restore-Verfahren",
+          "Verfahren",
+          "27002 8.13, 27031 7.2",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "intern",
+          "[Frist]",
+          "[ ]",
+          "[ ]"
+        ],
+        [
+          "D-034",
+          "Berechtigungsmanagement-Verfahren",
+          "Verfahren",
+          "27002 5.18, A.8.2",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "intern",
+          "[Frist]",
+          "[ ]",
+          "[ ]"
+        ],
+        [
+          "D-035",
+          "Vorfallmanagement-Verfahren (Security)",
+          "Verfahren",
+          "27002 5.24–5.26",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "intern",
+          "[Frist]",
+          "[ ]",
+          "[ ]"
+        ],
+        [
+          "D-036",
+          "Änderungsmanagement-Verfahren",
+          "Verfahren",
+          "HS 6.3",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "intern",
+          "[Frist]",
+          "[ ]",
+          "[ ]"
+        ],
+        [
+          "D-037",
+          "Lieferanten- & Cloud-Sicherheitsverfahren",
+          "Verfahren",
+          "27002 5.19–5.22, 27017/27018",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "intern",
+          "[Frist]",
+          "[ ]",
+          "[ ]"
+        ],
+        [
+          "D-038",
+          "Telearbeits-Richtlinie",
+          "Richtlinie",
+          "27002 6.7",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "intern",
+          "[Frist]",
+          "[ ]",
+          "[ ]"
+        ],
+        [
+          "D-039",
+          "Richtlinie physische Sicherheit",
+          "Richtlinie",
+          "27002 7.1–7.9",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "intern",
+          "[Frist]",
+          "[ ]",
+          "[ ]"
+        ],
+        [
+          "D-040",
+          "Schulungs- & Awareness-Plan",
+          "Plan",
+          "HS 7.2–7.3, 27002 6.3",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "intern",
+          "[Frist]",
+          "[ ]",
+          "[ ]"
+        ],
+        [
+          "D-041",
+          "Aufgeräumter Arbeitsplatz / Medienentsorgung",
+          "Richtlinie",
+          "27002 7.7, 7.14, 8.10",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "intern",
+          "[Frist]",
+          "[ ]",
+          "[ ]"
+        ],
+        [
+          "D-050",
+          "Notfallhandbuch (Crisis Response)",
+          "Handbuch",
+          "22301 8.4, 27031",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "intern",
+          "[Frist]",
+          "[ ]",
+          "[ ]"
+        ],
+        [
+          "D-051",
+          "Business Impact Analysis (BIA)",
+          "Register",
+          "22301 8.2.2",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "intern",
+          "[Frist]",
+          "[ ]",
+          "[ ]"
+        ],
+        [
+          "D-052",
+          "Continuity-Strategie & Notfallpläne",
+          "Plan",
+          "22301 8.3–8.4",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "intern",
+          "[Frist]",
+          "[ ]",
+          "[ ]"
+        ],
+        [
+          "D-053",
+          "Übungsplan + Übungsberichte",
+          "Plan/Nachweis",
+          "22301 8.5",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "intern",
+          "[Frist]",
+          "[ ]",
+          "[ ]"
+        ],
+        [
+          "D-060",
+          "Auditprogramm (intern)",
+          "Plan",
+          "HS 9.2, 19011 5–6",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "intern",
+          "[Frist]",
+          "[ ]",
+          "[ ]"
+        ],
+        [
+          "D-061",
+          "Auditberichte & Feststellungen",
+          "Nachweis",
+          "HS 9.2",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "intern",
+          "[Frist]",
+          "[ ]",
+          "[ ]"
+        ],
+        [
+          "D-062",
+          "Management-Review-Protokolle",
+          "Nachweis",
+          "HS 9.3",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "intern",
+          "[Frist]",
+          "[ ]",
+          "[ ]"
+        ],
+        [
+          "D-063",
+          "Nichtkonformitäten- & Verbesserungsregister",
+          "Register",
+          "HS 10.2–10.3",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "intern",
+          "[Frist]",
+          "[ ]",
+          "[ ]"
+        ],
+        [
+          "D-064",
+          "SOA – Anwendbarkeitserklärung (93 Kontrollen)",
+          "Register",
+          "27001 6.1.3",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "intern",
+          "[Frist]",
+          "[ ]",
+          "[ ]"
+        ],
+        [
+          "D-065",
+          "Verarbeitungsverzeichnis (PIMS)",
+          "Register",
+          "27701, 27018 4–11",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "intern",
+          "[Frist]",
+          "[ ]",
+          "[ ]"
+        ],
+        [
+          "D-066",
+          "Asset-/Vermögensregister (Inventar)",
+          "Register",
+          "27002 5.9, 55001 6",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "intern",
+          "[Frist]",
+          "[ ]",
+          "[ ]"
+        ],
+        [
+          "D-067",
+          "Besucherbuch / Zutrittsprotokolle",
+          "Nachweis",
+          "27002 7.2–7.4",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "intern",
+          "[Frist]",
+          "[ ]",
+          "[ ]"
+        ],
+        [
+          "D-068",
+          "Wartungs- & Kalibriernachweise",
+          "Nachweis",
+          "9001 7.1.5, 45001 7.1",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "intern",
+          "[Frist]",
+          "[ ]",
+          "[ ]"
+        ],
+        [
+          "D-069",
+          "Krisenkommunikationsplan",
+          "Plan",
+          "22320 5–8, 26000 6.7–6.8",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "intern",
+          "[Frist]",
+          "[ ]",
+          "[ ]"
+        ],
+        [
+          "D-070",
+          "Stakeholder-Kommunikation (CCR/SD)",
+          "Verfahren",
+          "26000 5–7",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "intern",
+          "[Frist]",
+          "[ ]",
+          "[ ]"
+        ]
       ]
     },
     "auditprogramm": {
@@ -462,6 +1243,34 @@
       "hinweise": [
         "Auditoren dürfen eigene Tätigkeiten nicht prüfen (HS 9.2, ISO 19011).",
         "Das Programm deckt alle Normen und Prozesse in [Intervall, z. B. 3 Jahren] ab."
+      ],
+      "zeilen": [
+        [
+          "A-2026-01",
+          "ISO 27001 9.2 + Annex A",
+          "IT-Betrieb",
+          "Prozessaudit",
+          "Zugriff, Backup, Vorfallmanagement",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "[ ]"
+        ],
+        [
+          "A-2026-02",
+          "ISO 9001 9.2",
+          "Vertrieb/Angebotsprozess",
+          "Prozessaudit",
+          "Angebotsabwicklung, Reklamation",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "[ ]",
+          "[ ]"
+        ]
       ]
     },
     "managementbewertung": {
@@ -491,6 +1300,30 @@
       "hinweise": [
         "Eingaben nach HS 9.3: Audits, Kundenzufriedenheit, Zielerreichung, Nichtkonformitäten, KPIs, Risiko-Review, Änderungen, Verbesserungsvorschläge.",
         "Jede Entscheidung mit Verantwortlich und Frist ins Verbesserungsregister."
+      ],
+      "zeilen": [
+        [
+          "Audits",
+          "Umsetzung Korrekturmaßnahmen",
+          "80%",
+          "100%",
+          "verbesserungsbedürftig",
+          "Monatliches Review offener Maßnahmen",
+          "[ ]",
+          "[ ]",
+          "offen"
+        ],
+        [
+          "KPI/Vorfälle",
+          "Meldepflichtige Sicherheitsvorfälle",
+          "3",
+          "0",
+          "Ziel verfehlt",
+          "Phishing-Simulation + MFA ausrollen",
+          "[ ]",
+          "[ ]",
+          "laufend"
+        ]
       ]
     },
     "verbesserungsregister": {
@@ -522,6 +1355,20 @@
       "hinweise": [
         "Korrektur (Symptom) und Korrekturmaßnahme (Ursache) trennen (HS 10.2).",
         "Wirksamkeit erst nach [Intervall] bewerten – nicht bei Schliessen des Vorgangs."
+      ],
+      "zeilen": [
+        [
+          "V-01",
+          "[ ]",
+          "Vorfall",
+          "Phishing-Mail geöffnet, Malware-Alarm",
+          "Kein Onboarding-Training für neue MA",
+          "Onboarding-Pflichtschulung ergänzt",
+          "[ ]",
+          "[ ]",
+          "umgesetzt",
+          "[ ]"
+        ]
       ]
     },
     "bc-bia-vorlagen": {
@@ -553,19 +1400,45 @@
       "hinweise": [
         "BIA nach ISO 22301 8.2.2: Auswirkungen über Zeit ermitteln, RTO/RPO je Prozess ableiten.",
         "Priorität treibt Reihenfolge der Wiederanlaufpläne und der Übungen."
+      ],
+      "zeilen": [
+        [
+          "Bestellprozess",
+          "[ ]",
+          "Annahme & Abwicklung Kundenaufträge",
+          "8h",
+          "4h",
+          "1h",
+          "CRM, Anwendungsserver, Cloud",
+          "5",
+          "kritisch",
+          "Telefon-/Fax-Notbetrieb [Regel]"
+        ],
+        [
+          "Gehaltsabrechnung",
+          "[ ]",
+          "Lohn & Gehalt fristgerecht",
+          "72h",
+          "24h",
+          "24h",
+          "HR-System, Steuerberater",
+          "4",
+          "hoch",
+          "Manuelle Berechnung + Ausweichtermin"
+        ]
       ]
     },
     "soa": {
       "typ": "xlsx",
       "spalten": [
-        "Kontrolle (ISO 27001 Annex A)",
+        "Kontrolle (Annex A)",
         "Titel der Kontrolle",
         "Anwendbar? (ja/nein)",
         "Begründung der (Nicht-)Anwendung",
         "Umsetzung / Maßnahme",
-        "Status (geplant/teilweise/umgesetzt)",
+        "Status",
         "Nachweis",
-        "Verweis Risikoregister"
+        "Risiko-Verweis (Register)"
       ],
       "beispiel": [
         "A.8.13",
@@ -579,8 +1452,10 @@
       ],
       "hinweise": [
         "Die SOA dokumentiert ALLE 93 Kontrollen von Annex A inklusive Begründung von Ausschlüssen (ISO 27001 6.1.3 d)).",
-        "Ausschluss nur mit nachvollziehbarer Begründung aus der Risikobewertung."
-      ]
+        "Ausschluss nur mit nachvollziehbarer Begründung aus der Risikobewertung.",
+        "Alle 93 Kontrollen sind vorfixiert (aus dem ISO 27002-Katalog des Atlas) – je Zeile Anwendbarkeit und Begruendung ausfuellen."
+      ],
+      "soaKontrollen": true
     },
     "verarbeitungsverzeichnis": {
       "typ": "xlsx",
@@ -613,6 +1488,34 @@
       "hinweise": [
         "Je Verarbeitung einen Eintrag (ISO 27701, DSGVO Art. 30 äquivalent).",
         "TOMs konkret benennen (Zugriff, Verschlüsselung, Löschung, Protokollierung) – nicht nur 'gegeben'."
+      ],
+      "zeilen": [
+        [
+          "Bewerbungsmanagement",
+          "Personalgewinnung",
+          "Art. 26 DSGVO / § 22 AVR",
+          "Kontaktdaten, Zeugnisse, Notizen",
+          "Bewerber:innen",
+          "HR",
+          "nein",
+          "6 Monate nach Absage",
+          "Zugriffsbeschränkung, Verschlüsselung",
+          "[ ]",
+          "[ ]"
+        ],
+        [
+          "Kundenverwaltung (CRM)",
+          "Kundenbeziehung pflegen",
+          "Art. 6(1)(b) DSGVO",
+          "Stammdaten, Bestellungen",
+          "Kund:innen",
+          "[Cloud-Provider]",
+          "[ja/nein + Garantien]",
+          "[ gesetzl. Frist ]",
+          "Zugriff nach Rolle, Protokollierung, TLS",
+          "[ ]",
+          "[ ]"
+        ]
       ]
     },
     "liferanten-cloud-avv": {
@@ -644,6 +1547,20 @@
       "hinweise": [
         "Sicherheitsanforderungen vertraglich vereinbaren und Überwachung regeln (ISO 27002 5.19–5.22).",
         "Cloud-spezifische Punkte nach ISO 27017, personenbezogene Daten in der Cloud nach ISO 27018."
+      ],
+      "zeilen": [
+        [
+          "[Cloud-Provider]",
+          "IaaS",
+          "Kundendaten (vertraulich)",
+          "Verschlüsselung, Protokollierung, EU-Standort",
+          "[ ]",
+          "ISO 27001-Zertifikat",
+          "[ ]",
+          "ja, Liste angefragt",
+          "aktiver Lieferant",
+          "jährliche Nachprüfung"
+        ]
       ]
     },
     "asset-management-plan": {
@@ -675,6 +1592,32 @@
       "hinweise": [
         "SAMP: Strategie und Rahmen für Asset Management (ISO 55001 5.3, 6.2).",
         "Asset-Owner pflegen Zustand und Kalender; Risiken verknüpft mit Risikoregister."
+      ],
+      "zeilen": [
+        [
+          "AST-001",
+          "Anwendungsserver",
+          "Sachanlage + Software",
+          "Betrieb",
+          "kritisch",
+          "[ ]",
+          "jährliche Wartung",
+          "R-001",
+          "[Betrag]",
+          "in Betrieb"
+        ],
+        [
+          "AST-002",
+          "CRM-System",
+          "Software (Cloud)",
+          "Betrieb",
+          "kritisch",
+          "[ ]",
+          "Patch-/Release-Fenster monatlich",
+          "R-003",
+          "[Betrag]",
+          "in Betrieb"
+        ]
       ]
     }
   }

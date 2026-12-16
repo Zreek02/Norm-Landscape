@@ -92,6 +92,12 @@ def docx_bauen(pfad, doc, spec, rollen_daten, namen):
                 body.append(p("\u2022 " + pflicht))
             body.append(luecke("Benannt: [Name / Funktion / Kontakt]"))
 
+    # Mitgeltende Dokumente (aus dem Soll-Dokumenteninventar)
+    if spec.get("mitgeltende"):
+        body.append(p("Mitgeltende Dokumente", "Heading1"))
+        for eintrag in spec["mitgeltende"]:
+            body.append(p("\u2022 " + eintrag))
+
     # Normen-Bezug + Freigabe
     body.append(p("Normen-Bezug", "Heading1"))
     for norm_id, refs in sorted((doc.get("normRefs") or {}).items()):
@@ -197,7 +203,17 @@ def xlsx_bauen(pfad, doc, spec, rollen_daten, namen):
 
     spalten = spec["spalten"]
     beispiel = spec.get("beispiel", [])
-    assert len(beispiel) == len(spalten), "Beispielzeile passt nicht zu Spalten (%s)" % doc["id"]
+    zeilen = spec.get("zeilen", [])
+    for z in zeilen:
+        assert len(z) == len(spalten), "Prefill-Zeile passt nicht zu Spalten (%s)" % doc["id"]
+    if spec.get("soaKontrollen"):
+        iso27002 = lade_json("data/normen/iso27002.json")
+        for k in iso27002["kapitel"]:
+            teile = str(k["ref"]).split(".")
+            if len(teile) == 2 and teile[0] in ("5", "6", "7", "8") and teile[1].isdigit():
+                zeilen = zeilen + [["A." + k["ref"], k["titel"],
+                                    "[ja / nein]", "[Begruendung]", "[Massnahme]",
+                                    "[Status]", "[Nachweis]", "[R-ID]"]]
 
     anleitung = [
         [doc["name"]],
@@ -231,7 +247,12 @@ def xlsx_bauen(pfad, doc, spec, rollen_daten, namen):
     for norm_id, refs in sorted((doc.get("normRefs") or {}).items()):
         anleitung.append([namen.get(norm_id, norm_id), refs])
 
-    arbeits = [spalten, beispiel]
+    arbeits = [spalten]
+    if zeilen:
+        arbeits.extend(zeilen)
+    elif beispiel:
+        assert len(beispiel) == len(spalten), "Beispielzeile passt nicht zu Spalten (%s)" % doc["id"]
+        arbeits.append(beispiel)
     for nr in range(1, LEERZEILEN + 1):
         zeile = [nr] + ["[bitte eintragen]"] + [""] * (len(spalten) - 2)
         arbeits.append(zeile)

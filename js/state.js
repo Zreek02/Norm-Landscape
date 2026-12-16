@@ -10,7 +10,7 @@
   };
   window.App = App;
 
-  App.VERSION = "2026-12-16m / Atlas 2.0 mit 21 Normen · ISMS-Quest Arcade (Tastatursteuerung, Aufzug, Dialoge, Uhr) · Vorlagen mit normbasierten Kapiteln, Texten & Lueckentexten · Vorlagen-Downloads · Normen-Welt · Rollen & RACI · Risiko-Tour · Lernen-Ansicht (Grundlagen, PDCA, Lernkarten, Quiz, Glossar) · ISO 27001 Annex A komplett (93 Kontrollen) + ISO 27002 mit 93 Kontrollen · Aufbau-Wegweiser (8 Schritte) · Lazy-Loading · Zoom-Pass, UX-Pass 2026, Zusammenschau, Grundbausteine, Norm lesen, Matrix, Dokumente";
+  App.VERSION = "2026-12-16n / Atlas 2.0 mit 21 Normen · Vorlagen komplett: Dokumentenlenkung mit 42-Dok-Soll-Inventar, SOA mit allen 93 Kontrollen, Prefill-Register · ISMS-Quest Arcade · Vorlagen-Downloads · Normen-Welt · Rollen & RACI · Risiko-Tour · Lernen-Ansicht (Grundlagen, PDCA, Lernkarten, Quiz, Glossar) · ISO 27001 Annex A komplett (93 Kontrollen) + ISO 27002 mit 93 Kontrollen · Aufbau-Wegweiser (8 Schritte) · Lazy-Loading · Zoom-Pass, UX-Pass 2026, Zusammenschau, Grundbausteine, Norm lesen, Matrix, Dokumente";
 
 
   App.reduzierteBewegung = function () {

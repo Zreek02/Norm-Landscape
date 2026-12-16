@@ -160,6 +160,14 @@ function pruefeAlles() {
         if (Array.isArray(spec.beispiel) && spec.beispiel.length !== spec.spalten.length) {
           fehler.push("vorlagen.json " + d.id + ": Beispielzeile passt nicht zur Spaltenzahl");
         }
+        (spec.zeilen || []).forEach(function (z, i) {
+          if (!Array.isArray(z) || z.length !== spec.spalten.length) {
+            fehler.push("vorlagen.json " + d.id + ": Prefill-Zeile " + i + " passt nicht zur Spaltenzahl");
+          }
+        });
+        if (d.id === "dokumentenregister" && (spec.zeilen || []).length < 40) {
+          fehler.push("vorlagen.json: Dokumentenlenkung sollte das Soll-Inventar (>= 40 Dokumente) enthalten");
+        }
         if (!Array.isArray(spec.hinweise) || spec.hinweise.length < 2) fehler.push("vorlagen.json " + d.id + ": weniger als 2 Hinweise");
       }
     });
