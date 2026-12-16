@@ -107,7 +107,7 @@ var ids = {};
  "route-close", "route-tempo", "route-status", "route-leiste", "vergleich-select", "build-stand",
  "norm-tabs", "karten-legende", "map-steuerung", "routen-chips", "karte-container", "cluster-container",
  "cluster-canvas", "netz-container", "baum-container", "schnitt-container", "bausteine-container", "palette-trigger", "detail", "toast", "ansicht-reset", "pane", "norm-einleitung", "ebenen-chips",
- "start-container", "dok-container", "matrix-container", "dokumente-container", "aufbau-container", "lernen-container", "tour-container", "rollen-container", "quiz-bereich", "quiz-best", "karten-bereich", "quiz-start", "seiten-nav", "nav-toggle", "norm-gruppe-titel", "norm-filter", "karten-legende-details"
+ "start-container", "dok-container", "matrix-container", "dokumente-container", "aufbau-container", "lernen-container", "tour-container", "rollen-container", "spiel-container", "quiz-bereich", "quiz-best", "karten-bereich", "quiz-start", "seiten-nav", "nav-toggle", "norm-gruppe-titel", "norm-filter", "karten-legende-details"
 ].forEach(function (id) { ids[id] = new Element("div"); });
 ids["cluster-canvas"] = new Element("canvas");
 ids["cluster-canvas"].clientWidth = 1000; ids["cluster-canvas"].clientHeight = 600;
@@ -192,6 +192,7 @@ function ladeDaten() {
   fetches["data/lernen.json"] = JSON.parse(fs.readFileSync(path.join(dir, "lernen.json"), "utf8"));
   fetches["data/tour.json"] = JSON.parse(fs.readFileSync(path.join(dir, "tour.json"), "utf8"));
   fetches["data/rollen.json"] = JSON.parse(fs.readFileSync(path.join(dir, "rollen.json"), "utf8"));
+  fetches["data/spiel.json"] = JSON.parse(fs.readFileSync(path.join(dir, "spiel.json"), "utf8"));
   fetches["manifest.json"] = fetches["data/normen/manifest.json"];
   fetches["data/normen/verbindungen.json"].kanten.forEach(function () {});
   fetches["data/normen/manifest.json"].normen.forEach(function (m) {
@@ -231,7 +232,7 @@ function praefix() {
   global.clearTimeout = ECHT_CLEAR_TIMEOUT;
 }
 
-["js/state.js", "js/data.js", "js/router.js", "js/start.js", "js/dok.js", "js/matrix.js", "js/dokumente.js", "js/aufbau.js", "js/lernen.js", "js/tour.js", "js/rollen.js", "js/app.js",
+["js/state.js", "js/data.js", "js/router.js", "js/start.js", "js/dok.js", "js/matrix.js", "js/dokumente.js", "js/aufbau.js", "js/lernen.js", "js/tour.js", "js/rollen.js", "js/spiel.js", "js/app.js",
  "js/map.js", "js/detail.js", "js/cluster.js", "js/palette.js", "js/netz.js", "js/bausteine.js", "js/schnitt.js"].forEach(function (f) {
   var src = fs.readFileSync(path.join(ROOT, f), "utf8");
   try { (0, eval)(src); console.log("geladen:", f); }
@@ -490,6 +491,58 @@ function assert(cond, msg) { if (!cond) { FEHLER.push("ASSERT: " + msg); console
   rollenChips[0].dispatchEvent({ type: "click", target: rollenChips[0] });
   await warte(20);
   assert(App.ansicht === "dok", "Rollen: Chip-Klick oeffnet die Dok-Ansicht (" + App.ansicht + ")");
+
+  /* ISMS-Spiel: Aufbau, Sperren, Sammeln, Sieg */
+  App.ansichtWechseln("spiel");
+  await warte(20);
+  assert(typeof App.renderSpiel === "function", "Spiel: renderSpiel vorhanden");
+  var spielRaeume = querySelectorAll("spiel-raum");
+  assert(spielRaeume.length === 7, "Spiel: 7 Raeume auf der Gebaeudekarte, gefunden " + spielRaeume.length);
+  assert(querySelectorAll("spiel-inventar-leer").length === 1, "Spiel: Inventar startet leer");
+  /* Raumwechsel: in die Geschaeftsfuehrung klicken */
+  var gfRaum = spielRaeume.filter(function (r) {
+    var label = (r.attributes["aria-label"] || "");
+    return label.indexOf("Geschaeftsfuehrung") !== -1;
+  })[0];
+  assert(gfRaum, "Spiel: Raum Geschaeftsfuehrung gefunden");
+  gfRaum.dispatchEvent({ type: "click", target: gfRaum });
+  await warte(20);
+  assert(querySelectorAll("spiel-raum-titel")[0].textContent.indexOf("Geschaeftsfuehrung") !== -1, "Spiel: Raumwechsel zur GF funktioniert");
+  var gfAktionsButtons = querySelectorAll("spiel-aktion-btn");
+  /* GF: Politik machen, Review muss gesperrt sein */
+  var politikBtn = gfAktionsButtons.filter(function (b) { return !b.disabled; })[0];
+  politikBtn.dispatchEvent({ type: "click", target: politikBtn });
+  await warte(20);
+  var inventarChips = querySelectorAll("spiel-inventar-chip");
+  assert(inventarChips.length === 1, "Spiel: Leitpolitik gesammelt (" + inventarChips.length + " Nachweis)");
+  var gesperrteHinweise = querySelectorAll("spiel-aktion-hinweis");
+  assert(gesperrteHinweise.length >= 1, "Spiel: gesperrte Aktion zeigt Hinweis (" + gesperrteHinweise.length + ")");
+  /* Komplett-Durchlauf: je Raum alle moeglichen Aktionen ausfuehren, bis nichts mehr frei ist.
+     Die Raum-Kacheln aus dieser Runde behalten gueltige Klick-Handler (Closures), auch nach Re-Render. */
+  var spielRaumListe = spielRaeume;
+  var maxRunden = 15;
+  for (var runde2 = 0; runde2 < maxRunden; runde2++) {
+    var nochFrei = 0;
+    for (var ri = 0; ri < spielRaumListe.length; ri++) {
+      spielRaumListe[ri].dispatchEvent({ type: "click", target: spielRaumListe[ri] });
+      await warte(5);
+      var btnsHier = querySelectorAll("spiel-aktion-btn").filter(function (b) { return !b.disabled; });
+      for (var bi = 0; bi < btnsHier.length; bi++) {
+        btnsHier[bi].dispatchEvent({ type: "click", target: btnsHier[bi] });
+        await warte(5);
+        nochFrei += 1;
+      }
+    }
+    if (!nochFrei) break;
+  }
+  assert(querySelectorAll("spiel-sieg").length === 1, "Spiel: Sieg-Anzeige nach vollem Durchlauf sichtbar");
+  assert(querySelectorAll("spiel-inventar-chip").length >= 14, "Spiel: alle Nachweise gesammelt (" + querySelectorAll("spiel-inventar-chip").length + ")");
+  /* Norm-Chip im Spiel verlinkt in die Dok-Ansicht */
+  var spielChip = querySelectorAll("spiel-norm-chip")[0];
+  assert(spielChip, "Spiel: Norm-Chips vorhanden");
+  spielChip.dispatchEvent({ type: "click", target: spielChip });
+  await warte(20);
+  assert(App.ansicht === "dok", "Spiel: Norm-Chip oeffnet die Dok-Ansicht (" + App.ansicht + ")");
 
 assert(App.VERSION && App.VERSION.indexOf("2026-12-16") !== -1, "VERSION aktualisiert: " + (App.VERSION || ""));
 assert(App.VERSION && App.VERSION.indexOf("Zusammenschau") !== -1, "VERSION aktualisiert: " + (App.VERSION || ""));

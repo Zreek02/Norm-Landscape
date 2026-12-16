@@ -1296,3 +1296,47 @@ body { font-size: 1.02rem; line-height: 1.66; }
 .dokument-download-zeile { margin-top: .8rem; }
 .dokument-download { display: inline-flex; align-items: center; gap: .3rem; text-decoration: none; font-size: .86rem; min-height: 40px; padding: .4rem .8rem; background: #059669; color: #fff; border: 0; border-radius: 6px; cursor: pointer; }
 .dokument-download:hover, .dokument-download:focus-visible { background: #047857; }
+
+/* === ISMS-Spiel (Text-Adventure mit Gebaeudekarte) === */
+.spiel-container { max-width: 1080px; }
+.spiel-kopf { margin-bottom: 1rem; }
+.spiel-titel { margin: 0 0 .3rem; font-size: 1.45rem; }
+.spiel-einleitung { margin: 0 0 .8rem; font-size: .92rem; color: var(--farbe-mild, #475569); line-height: 1.6; }
+.spiel-fortschritt { margin-bottom: .7rem; }
+.spiel-fortschritt-text { font-size: .85rem; font-weight: 600; }
+.spiel-fortschritt-balken { height: 12px; border-radius: 999px; background: #e2e8f0; overflow: hidden; margin-top: .25rem; }
+.spiel-fortschritt-fuellung { height: 100%; background: linear-gradient(90deg, #4f46e5, #059669); border-radius: 999px; transition: width 300ms ease; }
+.spiel-neu { margin-bottom: .6rem; }
+.spiel-sieg { border: 2px solid #059669; background: #ecfdf5; border-radius: 12px; padding: .9rem 1.1rem; margin-bottom: 1rem; }
+.spiel-sieg-titel { margin: 0 0 .3rem; color: #047857; font-size: 1.15rem; }
+.spiel-sieg-text { margin: 0; font-size: .9rem; line-height: 1.6; }
+.spiel-flaeche { display: grid; grid-template-columns: minmax(0, 3fr) minmax(280px, 2fr); gap: 1rem; align-items: start; }
+@media (max-width: 980px) { .spiel-flaeche { grid-template-columns: 1fr; } }
+.spiel-karte { width: 100%; height: auto; border: 1px solid var(--farbe-linie, #e2e8f0); border-radius: 12px; background: #f8fafc; }
+.spiel-raum rect { fill: #ffffff; stroke: #cbd5e1; stroke-width: 2; cursor: pointer; transition: fill 140ms ease, stroke 140ms ease; }
+.spiel-raum:hover rect { fill: #eef2ff; stroke: #4f46e5; }
+.spiel-raum.is-aktiv rect { fill: #e0e7ff; stroke: #4f46e5; stroke-width: 3; }
+.spiel-raum.is-fertig rect { fill: #ecfdf5; stroke: #059669; }
+.spiel-raum-name { font-size: 15px; font-weight: 700; fill: #0f172a; pointer-events: none; }
+.spiel-raum-status { font-size: 12px; fill: #64748b; pointer-events: none; }
+.spiel-inventar { margin-top: .8rem; }
+.spiel-inventar-titel { margin: 0 0 .4rem; font-size: .95rem; }
+.spiel-inventar-leer { margin: 0; font-size: .84rem; color: var(--farbe-mild, #64748b); }
+.spiel-inventar-chip { display: inline-block; background: #ecfdf5; color: #047857; border: 1px solid #059669; border-radius: 999px; padding: .18rem .55rem; font-size: .76rem; margin: 0 .25rem .3rem 0; }
+.spiel-rechts { background: #fff; border: 1px solid var(--farbe-linie, #e2e8f0); border-radius: 12px; padding: 1rem 1.1rem; }
+.spiel-raum-kicker { margin: 0; font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--farbe-mild, #64748b); font-weight: 700; }
+.spiel-raum-titel { margin: .1rem 0 .4rem; font-size: 1.2rem; }
+.spiel-raum-text { margin: 0 0 .5rem; font-size: .9rem; line-height: 1.6; }
+.spiel-raum-npc { margin: 0 0 .8rem; font-size: .86rem; font-weight: 600; color: var(--farbe-akzent, #1e293b); }
+.spiel-aktion { border: 1px solid var(--farbe-linie, #e2e8f0); border-radius: 10px; padding: .7rem .8rem; margin-bottom: .6rem; }
+.spiel-aktion.ist-erledigt { border-color: #059669; background: #f0fdf4; }
+.spiel-aktion.ist-gesperrt { opacity: .75; }
+.spiel-aktion-btn { display: block; width: 100%; text-align: left; border: 0; background: #4f46e5; color: #fff; border-radius: 8px; padding: .55rem .8rem; font-size: .88rem; cursor: pointer; min-height: 42px; }
+.spiel-aktion-btn:disabled { background: #cbd5e1; color: #475569; cursor: not-allowed; }
+.spiel-aktion.ist-erledigt .spiel-aktion-btn { background: #ecfdf5; color: #047857; cursor: default; }
+.spiel-aktion-hinweis { margin: .5rem 0 0; font-size: .8rem; color: #b45309; line-height: 1.5; }
+.spiel-aktion-ergebnis { margin: .5rem 0 0; font-size: .84rem; color: #047857; line-height: 1.55; }
+.spiel-aktion-normen { margin-top: .5rem; display: flex; flex-wrap: wrap; gap: .3rem; }
+.spiel-norm-chip { border: 0; border-left: 3px solid var(--norm-farbe, #475569); background: #f8fafc; border-radius: 4px; padding: .16rem .4rem; font-size: .74rem; cursor: pointer; min-height: 28px; }
+.spiel-meldung { margin: .8rem 0 0; padding: .55rem .7rem; background: #eef2ff; border-left: 4px solid #4f46e5; border-radius: 6px; font-size: .88rem; line-height: 1.55; }
+.spiel-fehler { color: var(--farbe-mild, #475569); }

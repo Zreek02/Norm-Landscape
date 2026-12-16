@@ -10,7 +10,7 @@
   };
   window.App = App;
 
-  App.VERSION = "2026-12-16i / Atlas 2.0 mit 21 Normen · Echte Vorlagen-Downloads (4 Word + 14 Excel) + Lesbarkeits-Pass (groessere Schrift, Alle-oeffnen-Buttons) · Normen-Welt · Rollen & RACI · Risiko-Tour · Lernen-Ansicht (Grundlagen, PDCA, Lernkarten, Quiz, Glossar) · ISO 27001 Annex A komplett (93 Kontrollen) + ISO 27002 mit 93 Kontrollen · Aufbau-Wegweiser (8 Schritte) · Lazy-Loading · Zoom-Pass, UX-Pass 2026, Zusammenschau, Grundbausteine, Norm lesen, Matrix, Dokumente";
+  App.VERSION = "2026-12-16j / Atlas 2.0 mit 21 Normen · ISMS-Quest (Spiel: 7 Raeume, 14 Nachweise, Sieg beim GF-Review) · Vorlagen-Downloads · Normen-Welt · Rollen & RACI · Risiko-Tour · Lernen-Ansicht (Grundlagen, PDCA, Lernkarten, Quiz, Glossar) · ISO 27001 Annex A komplett (93 Kontrollen) + ISO 27002 mit 93 Kontrollen · Aufbau-Wegweiser (8 Schritte) · Lazy-Loading · Zoom-Pass, UX-Pass 2026, Zusammenschau, Grundbausteine, Norm lesen, Matrix, Dokumente";
 
 
   App.reduzierteBewegung = function () {

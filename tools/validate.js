@@ -147,6 +147,30 @@ function pruefeAlles() {
     });
   }
 
+  if (fs.existsSync(path.join(ROOT, "data/spiel.json"))) {
+    var sp = leseJSON("data/spiel.json");
+    var gegenstaende = sp.gegenstaende || {};
+    (sp.raeume || []).forEach(function (r, i) {
+      ["id", "name", "beschreibung", "npc", "x", "y", "b", "h", "aktionen"].forEach(function (p) {
+        if (r[p] === undefined) fehler.push("spiel.json raeume[" + i + "] Pflichtfeld fehlt: " + p);
+      });
+      if (!r.npc || !r.npc.name) fehler.push("spiel.json Raum " + r.id + " ohne NPC-Namen");
+      (r.aktionen || []).forEach(function (a, j) {
+        ["id", "titel", "ergebnis", "gibt", "braucht"].forEach(function (p) {
+          if (a[p] === undefined) fehler.push("spiel.json " + r.id + ".aktionen[" + j + "] Pflichtfeld fehlt: " + p);
+        });
+        if (a.gibt && !gegenstaende[a.gibt]) fehler.push("spiel.json " + a.id + ": unbekannter Gegenstand " + a.gibt);
+        (a.braucht || []).forEach(function (g) {
+          if (!gegenstaende[g]) fehler.push("spiel.json " + a.id + ": unbekannter benoetigter Gegenstand " + g);
+        });
+        Object.keys(a.normRefs || {}).forEach(function (id) {
+          if (!normen[id]) fehler.push("spiel.json " + a.id + ": unbekannte Norm " + id);
+        });
+      });
+    });
+    if ((sp.raeume || []).length < 5) fehler.push("spiel.json: weniger als 5 Raeume");
+  }
+
   if (fs.existsSync(path.join(ROOT, "data/rollen.json"))) {
     var ro = leseJSON("data/rollen.json");
     var rollenIds = {};

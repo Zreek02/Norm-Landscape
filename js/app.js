@@ -88,6 +88,8 @@
     if (tourBox) tourBox.hidden = ansicht !== "tour";
     var rollenBox = document.getElementById("rollen-container");
     if (rollenBox) rollenBox.hidden = ansicht !== "rollen";
+    var spielBox = document.getElementById("spiel-container");
+    if (spielBox) spielBox.hidden = ansicht !== "spiel";
     var legendeKasten = document.getElementById("karten-legende-details");
     if (legendeKasten) legendeKasten.hidden = ansicht !== "karte";
     var vergleich = document.getElementById("vergleich-select");
@@ -108,6 +110,7 @@
     if (ansicht === "lernen") App.renderLernen();
     if (ansicht === "tour") App.renderTour();
     if (ansicht === "rollen") App.renderRollen();
+    if (ansicht === "spiel") App.renderSpiel();
     if (ansicht === "schnitt") App.mitAllen(function () { if (App.ansicht === "schnitt") App.renderSchnitt(); });
     var tabs = document.querySelectorAll(".ansicht-tab");
     for (var i = 0; i < tabs.length; i++) {
