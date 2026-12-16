@@ -1446,3 +1446,15 @@ body { font-size: 1.02rem; line-height: 1.66; }
 .spiel-fall-ergebnis.ist-falsch { background: #fef2f2; border: 1px solid #ef4444; }
 .spiel-fall-ergebnis-text { margin: 0 0 .3rem; font-size: .95rem; line-height: 1.5; }
 .spiel-fall-ergebnis-werte { margin: 0 0 .5rem; font-size: .85rem; font-weight: 700; }
+
+/* Einklappbare Seitenleiste (Desktop) + Normen-Welt-Zoom */
+.nav-einklappen { margin-left: auto; border: 1px solid #334155; background: transparent; color: #cbd5e1; border-radius: 8px; min-width: 34px; min-height: 34px; cursor: pointer; font-size: 1rem; line-height: 1; }
+.nav-einklappen:hover { background: #1e293b; color: #fff; }
+.nav-wieder { display: none; border: 1px solid var(--farbe-linie, #cbd5e1); background: var(--farbe-kopf, #0f172a); color: #fff; border-radius: 8px; min-width: 40px; min-height: 36px; cursor: pointer; font-size: 1rem; }
+body.nav-zu .app-shell { grid-template-columns: 0 minmax(0, 1fr) !important; }
+body.nav-zu .seiten-nav { display: none; }
+body.nav-zu .nav-wieder { display: inline-flex; }
+.welt-zoom { display: flex; flex-wrap: wrap; gap: .4rem; margin: .4rem 0 .8rem; }
+.welt-zoom-btn { min-height: 38px; }
+.seiten-nav .nav-scroll { flex: 1 1 auto; padding-bottom: 1.2rem; }
+@media (max-width: 780px) { .nav-einklappen { display: none; } }

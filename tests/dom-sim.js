@@ -107,7 +107,7 @@ var ids = {};
  "route-close", "route-tempo", "route-status", "route-leiste", "vergleich-select", "build-stand",
  "norm-tabs", "karten-legende", "map-steuerung", "routen-chips", "karte-container", "cluster-container",
  "cluster-canvas", "netz-container", "baum-container", "schnitt-container", "bausteine-container", "palette-trigger", "detail", "toast", "ansicht-reset", "pane", "norm-einleitung", "ebenen-chips",
- "start-container", "dok-container", "matrix-container", "dokumente-container", "aufbau-container", "lernen-container", "tour-container", "rollen-container", "spiel-container", "quiz-bereich", "quiz-best", "karten-bereich", "quiz-start", "seiten-nav", "nav-toggle", "norm-gruppe-titel", "norm-filter", "karten-legende-details", "spiel-dialog"
+ "start-container", "dok-container", "matrix-container", "dokumente-container", "aufbau-container", "lernen-container", "tour-container", "rollen-container", "spiel-container", "quiz-bereich", "quiz-best", "karten-bereich", "quiz-start", "seiten-nav", "nav-toggle", "norm-gruppe-titel", "norm-filter", "karten-legende-details", "spiel-dialog", "nav-einklappen", "nav-wieder"
 ].forEach(function (id) { ids[id] = new Element("div"); });
 ids["cluster-canvas"] = new Element("canvas");
 ids["cluster-canvas"].clientWidth = 1000; ids["cluster-canvas"].clientHeight = 600;
@@ -688,7 +688,44 @@ assert(App.VERSION && App.VERSION.indexOf("Zoom-Pass") !== -1, "VERSION aktualis
   kachelGruppe.dispatchEvent({ type: "mouseleave", target: kachelGruppe });
   assert(labels.every(function (l) { return l.hidden; }), "Netz: Labels nach Mouseleave wieder zu");
 
+  /* Einklappbare Seitenleiste: Button schaltet body-Klasse */
+  var einklappBtn = document.getElementById("nav-einklappen");
+  assert(einklappBtn, "Nav: Einklapp-Button in der Seitenleiste vorhanden");
+  einklappBtn.dispatchEvent({ type: "click", target: einklappBtn });
+  await warte(5);
+  assert(document.body.classList.contains("nav-zu") === true, "Nav: Klick klappt die Seitenleiste ein (body.nav-zu)");
+  var wiederBtn = document.getElementById("nav-wieder");
+  assert(wiederBtn, "Nav: Wieder-Einblenden-Button vorhanden");
+  wiederBtn.dispatchEvent({ type: "click", target: wiederBtn });
+  await warte(5);
+  assert(document.body.classList.contains("nav-zu") === false, "Nav: Wieder-Einblenden oeffnet die Seitenleiste");
+
   /* Normen-Welt: Klick auf Insel = Fokus mit Zoom + Detail */
+  var zoomBtns = querySelectorAll("welt-zoom-btn");
+  assert(zoomBtns.length === 3, "Welt: Zoom-Steuerleiste mit 3 Buttons (Rein/Raus/Uebersicht), gefunden " + zoomBtns.length);
+  var plusBtn = zoomBtns.filter(function (b) { return (b.textContent || "").indexOf("Reinzoomen") !== -1; })[0];
+  function findeGruppe() {
+    var gefunden = null;
+    (function lauf(node) {
+      (node.children || []).forEach(function (k) {
+        if (!gefunden && String(k.tagName).toLowerCase() === "g" && k.getAttribute && k.getAttribute("id") === "welt-inhalt") gefunden = k;
+        lauf(k);
+      });
+    })(document.getElementById("netz-container"));
+    return gefunden;
+  }
+
+  var svgGruppe0 = findeGruppe();
+  assert(svgGruppe0, "Welt: Zoom-Gruppe im SVG vorhanden");
+  plusBtn.dispatchEvent({ type: "click", target: plusBtn });
+  await warte(5);
+  var svgGruppe1 = findeGruppe();
+  assert(svgGruppe1 && svgGruppe1.getAttribute("transform").indexOf("scale(1.25") !== -1, "Welt: Reinzoomen vergroessert die Ansicht (" + (svgGruppe1 ? svgGruppe1.getAttribute("transform") : "-") + ")");
+  var resetBtn = zoomBtns.filter(function (b) { return (b.textContent || "").indexOf("Uebersicht") !== -1; })[0];
+  resetBtn.dispatchEvent({ type: "click", target: resetBtn });
+  await warte(5);
+  var svgGruppe2 = findeGruppe();
+  assert(svgGruppe2 && svgGruppe2.getAttribute("transform") === "translate(0,0) scale(1)", "Welt: Uebersicht setzt Zoom zurueck");
   var inseln = querySelectorAll("welt-insel");
   assert(inseln.length === 21, "Welt: 21 Inseln, gefunden " + inseln.length);
   var zielInsel = inseln.filter(function (i) { return (i.attributes["aria-label"] || "").indexOf("27001") !== -1; })[0];

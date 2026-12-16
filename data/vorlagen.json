@@ -75,6 +75,21 @@
             "Nichtkonformitäten werden mit Korrektur und Korrekturmaßnahme (Ursachenanalyse) im Verbesserungsregister verfolgt; die Wirksamkeit wird geprüft.",
             "Änderungshistorie: [Version 1.0 – TT.MM.JJJJ – Erstausgabe – Freigabe durch: …], [Version … – …]"
           ]
+        },
+        {
+          "titel": "10 Aenderungs- und Dokumentenlenkung",
+          "text": [
+            "Jede Aenderung an lenkten Dokumenten laeuft ueber den Zyklus Entwurf - Pruefung - Freigabe - Veroeffentlichung. Versionen werden durchnummeriert ([Hauptversion.Nebenversion]); die Aenderungshistorie dokumentiert Was/Wann/Wer/Warum.",
+            "Lenkte Dokumente sind identifizierbar (ID, Version, Datum, Freigebender), eindeutig zugeordnet (Verantwortlicher je Dokument) und an allen Verwendungsorten aktuell zu halten; Altversionen werden als 'ungueltig' markiert archiviert oder entfernt.",
+            "Gueltigkeitsdauer: Richtlinien/Verfahren jaehrlich pruefen, Register monatlich/quarterly pflegen, Handbuch jaehrlich im Review. Verteilung und Kenntnisnahme werden dokumentiert (Schulungs- oder Lesebestaetigung)."
+          ]
+        },
+        {
+          "titel": "11 Betriebskontinuitaet und Ausnahmen",
+          "text": [
+            "Kritische Prozesse, ihre maximalen Ausfallzeiten (RTO) und maximal tolerierbaren Datenverluste (RPO) sind aus der BIA abgeleitet und im Notfallhandbuch massnahmenscharf hinterlegt.",
+            "Ausnahmen von Sicherheitsanforderungen werden dokumentiert (Antrag, Risiko-Bewertung, Entscheidung, Frist) und im Risikoregister gefuehrt. Jede Ausnahme laeuft ab und wird neu entschieden - Stillstand ist keine Option."
+          ]
         }
       ],
       "mitgeltende": [
@@ -126,6 +141,21 @@
           "text": [
             "Die Einhaltung wird durch interne Audits und Stichproben geprüft. Verstösse haben arbeitsrechtliche Folgen. Diese Politik wird mindestens [Intervall, z. B. jährlich] oder bei wesentlichen Änderungen überprüft.",
             "Ausnahmen von dieser Politik beduerfen der schriftlichen Genehmigung durch [Rolle] und werden mit Befristung und Begruendung dokumentiert."
+          ]
+        },
+        {
+          "titel": "5 Umsetzung und Kommunikation",
+          "text": [
+            "Diese Leitpolitik wird allen Mitarbeitenden bei Eintritt sowie jaehrlich wiederholt kommuniziert; der Kenntnisstand wird dokumentiert. Sie ist im Intranet dauerhaft verfuegbar und wird bei wesentlichen Aenderungen aktualisiert.",
+            "Fuer jedes Thema der Informationssicherheit (Zugriff, Kryptografie, physische Sicherheit, Lieferanten, Betriebskontinuitaet, Personal) werden konkretisierende Richtlinien abgeleitet, die dieser Politik untergeordnet sind. Widersprueche sind auszuschliessen.",
+            "Ausnahmen von dieser Politik sind nur mit dokumentierter Risiko-Bewertung und befristeter Genehmigung durch [Rolle] moeglich. Jede Ausnahme steht im Risikoregister und wird spaetestens nach [Frist] neu bewertet."
+          ]
+        },
+        {
+          "titel": "6 Messung und Ueberpruefung",
+          "text": [
+            "Die Geschaeftsfuehrung erhaelt [quarterly/halbjaehrlich] einen Bericht ueber Vorkommnisse, Zielerreichung, Auditergebnisse und offene Risiken. Kenngroessen sind mindestens: Anzahl und Schwere von Vorfaellen, Ausfallzeiten kritischer Systeme, Schulungserfuellung, Anteil abgelaufener Tests.",
+            "Diese Politik wird mindestens jaehrlich im Management-Review bewertet und bei Bedarf angepasst. Version, Datum und Freigabe sind der Kopfzeile zu entnehmen."
           ]
         }
       ],
@@ -183,6 +213,26 @@
           "titel": "7 Muster: Lieferanten und Cloud",
           "text": [
             "Regelung: Sicherheitsanforderungen vertraglich (siehe AVV-Muster), Leistungen jährlich bewertet, Änderungen beim Lieferanten meldepflichtig."
+          ]
+        },
+        {
+          "titel": "7 Aufbau einer Themen-Richtlinie (Baukasten)",
+          "text": [
+            "Jede Themen-Richtlinie folgt demselben Aufbau: 1) Zweck und Geltungsbereich, 2) Begriffe, 3) Rollen und Verantwortlichkeiten, 4) Regeln und Anforderungen (der eigentliche Verfahrensteil), 5) Ausnahmen, 6) Messung/Kontrollen, 7) Referenzen (Normen-Kapitel, uebergeordnete Dokumente).",
+            "Formulierungsregeln: Regeln sind pruefbar zu schreiben ('Der Zugriff wird protokolliert', nicht 'Zugriffe sollten idealerweise ...'). Jede Regel hat genau eine zustaendige Rolle. Pflichtfelder in eckigen Klammern sind beim Ausfuellen zu ersetzen."
+          ]
+        },
+        {
+          "titel": "8 Themen-Katalog mit Mindestinhalten",
+          "text": [
+            "Zugriffskontrolle: Berechtigungsmodell (Rollen/Profile), Anforderung-Genehmigung-Entzug-Prozess, periodische Rezension, Protokollierung, Entzug beim Ausscheiden.",
+            "Kryptografie: Einsatzzwecke (Uebertragung, Ablage, Geraete), Standards (z. B. TLS 1.2+, AES-256), Schluesselverwaltung (Erzeugung, Ablage, Rotation, Entsorgung), Ausnahmen.",
+            "E-Mail und Kollaboration: Zulaessige Nutzung, Spam/Phishing-Verhalten, Verschluesselung/Versand vertraulicher Inhalte, Archivierung, private Geraete.",
+            "Mobile Arbeit / Remote Access: VPN-Pflicht, Geraete-Anforderungen (Sperrung, Verschluesselung), Trennung privat/beruflich, Verlustmeldung binnen [Zeitraum].",
+            "Besucher und physische Zutritte: Registrierung, Begleitung, Serverraum-Zugang, Schluessel-/Badge-Verwaltung, Nachtaufenthalt.",
+            "Datentraeger und Entsorgung: Kennzeichnung nach Klassifizierung, Transport (verschlossen/verschluesselt), Loeschung mit Nachweis, Entsorgung zertifiziert.",
+            "Protokollierung und Monitoring: Ereignisse je Systemklasse, Aufbewahrungsfristen, Auswertung, Eskalationsstufen.",
+            "Cloud-Nutzung: erlaubte Dienste, Beschaffungsprozess (Sicherheitspruefung + AV-Vertrag), Verbote (z. B. private Accounts fuer Firmendaten), Ex-/Import."
           ]
         }
       ],
@@ -242,6 +292,28 @@
           "titel": "7 Übungen",
           "text": [
             "Übungsszenarien und Intervalle: [z. B. jährliche Evakuierung, halbjährliche Restore-Übung]. Auswertung mit Massnahmen."
+          ]
+        },
+        {
+          "titel": "8 Rollen im Ernstfall (Notfallstab)",
+          "text": [
+            "Notfallstab: Geschaeftsfuehrung (Entscheidungen, Kommunikation nach aussen), IT-Leitung (Fachliche Wiederanlaufarbeit), Informationssicherheit (Evidenz, Behoerden-Meldung), Kommunikation (Presse, Kunden, Mitarbeitende), Fachabteilungen (Prozesse priorisieren).",
+            "Vertretungsregelungen sind fuer jede Rolle mit Namen und Erreichbarkeit zu hinterlegen (Drittvorstand, Stellvertreter). Ausweich-Kommunikation, wenn E-Mail/Telefonanlage ausgefallen: [Alternative, z. B. private Handynummer des Stabs, Messenger-Gruppe]."
+          ]
+        },
+        {
+          "titel": "9 Notfall-Kommunikation",
+          "text": [
+            "Interne Rufkette: Vom Erstentdecker zum Stab in max. [Zeitraum]; Meldeketten ausweisen, Testanruf jaehrlich.",
+            "Externe Kommunikation: Kunden (Verzoegerung, ersatzweise Wege), Behoerden/Aufsicht (Meldepflichten Datenpannen: 72h DSGVO), Lieferanten, ggf. Presse. Vorlagen fuer kurzfristige Mitteilungen sind als Anlage beizufuegen.",
+            "Alle Zeitpunkte und Massnahmen werden im Ereignislog dokumentiert (Uhrzeit, Entscheidung, Begruendung, Verfasser) - Grundlage fuer Nachbereitung und Versicherungen."
+          ]
+        },
+        {
+          "titel": "10 Wiederanlauf und Rueckkehr zum Normalbetrieb",
+          "text": [
+            "Wiederanlauf-Prioritaeten je kritischem Prozess (P1: [Prozess], P2: [Prozess] ...): Mit Wiederanlauf-Schritten, abhaengigen Systemen und Verifikation (stichprobenartige Datenpruefung, Abstimmung mit Fachbereich).",
+            "Nach dem Notfall: Rueckbau der Notfallmassnahmen, Datenabgleich, Ereignisbericht mit Ursachenanalyse (mind. 5-Why), Aktualisierung der Plaene und Risikoregister-Eintraege, Nachtest eines Wiederherstellungsziels."
           ]
         }
       ],

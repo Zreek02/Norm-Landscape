@@ -499,6 +499,26 @@
     window.addEventListener("hashchange", hashBehandeln);
     window.addEventListener("popstate", hashBehandeln);
 
+    /* Desktop: Seitenleiste einklappbar (Zustand lokal gespeichert) */
+    var navEinklappen = document.getElementById("nav-einklappen");
+    function navZustandSetzen(zu) {
+      if (zu) document.body.classList.add("nav-zu");
+      else document.body.classList.remove("nav-zu");
+      try { window.localStorage.setItem("normen-atlas-nav-zu", zu ? "1" : "0"); } catch (e) { /* optional */ }
+    }
+    if (navEinklappen) {
+      navEinklappen.addEventListener("click", function () {
+        navZustandSetzen(!document.body.classList.contains("nav-zu"));
+      });
+    }
+    var navWieder = document.getElementById("nav-wieder");
+    if (navWieder) {
+      navWieder.addEventListener("click", function () { navZustandSetzen(false); });
+    }
+    try {
+      if (window.localStorage.getItem("normen-atlas-nav-zu") === "1") navZustandSetzen(true);
+    } catch (e) { /* optional */ }
+
     var navToggle = document.getElementById("nav-toggle");
     if (navToggle) {
       function navSchliessen() {

@@ -39,6 +39,30 @@
   var svgZoom = null;
   var detailKarte = null;
   var verlassenBtn = null;
+  var ansicht = { x: 0, y: 0, s: 1 };   /* eigener Zoom-/Pan-Zustand */
+  var svgFlaeche = null;
+  var ziehen = null;
+
+  function ansichtSetzen() {
+    if (svgZoom) svgZoom.setAttribute("transform",
+      "translate(" + ansicht.x + "," + ansicht.y + ") scale(" + ansicht.s + ")");
+  }
+
+  function zoomAendern(faktor, zx, zy) {
+    var alt = ansicht.s;
+    var neu = Math.max(0.6, Math.min(3.2, alt * faktor));
+    if (neu === alt) return;
+    if (zx === undefined) { zx = 625; zy = 500; }
+    ansicht.x = zx - (zx - ansicht.x) * (neu / alt);
+    ansicht.y = zy - (zy - ansicht.y) * (neu / alt);
+    ansicht.s = neu;
+    ansichtSetzen();
+  }
+
+  function ansichtZurueck() {
+    ansicht = { x: 0, y: 0, s: 1 };
+    ansichtSetzen();
+  }
 
   function kurzName(name) {
     return String(name || "").replace("ISO/IEC", "ISO");
@@ -47,11 +71,9 @@
   function zoomAuf(id) {
     if (!svgZoom) return;
     var pos = NETZ_POSITIONEN[id];
-    if (!pos) { svgZoom.setAttribute("transform", "translate(0,0) scale(1)"); return; }
-    var s = 1.45;
-    var tx = 625 - s * pos[0];
-    var ty = 500 - s * pos[1];
-    svgZoom.setAttribute("transform", "translate(" + tx + "," + ty + ") scale(" + s + ")");
+    if (!pos) { ansichtZurueck(); return; }
+    ansicht = { s: 1.45, x: 625 - 1.45 * pos[0], y: 500 - 1.45 * pos[1] };
+    ansichtSetzen();
   }
 
   function netzFokusAnwenden(id) {
@@ -120,16 +142,20 @@
     lesen.className = "ctrl-btn";
     lesen.textContent = "Norm lesen";
     lesen.addEventListener("click", function () {
-      App.showNorm(id, null, null);
-      App.ansichtWechseln("dok");
+      App.ladeNorm(id).then(function () {
+        App.showNorm(id, null, null);
+        App.ansichtWechseln("dok");
+      });
     });
     var karte = document.createElement("button");
     karte.type = "button";
     karte.className = "ctrl-btn";
     karte.textContent = "Geb\u00e4ude-Karte \u00f6ffnen";
     karte.addEventListener("click", function () {
-      App.showNorm(id, null, null);
-      App.ansichtWechseln("karte");
+      App.ladeNorm(id).then(function () {
+        App.showNorm(id, null, null);
+        App.ansichtWechseln("karte");
+      });
     });
     aktionen.appendChild(lesen);
     aktionen.appendChild(karte);
@@ -150,7 +176,7 @@
       zoomAuf(fokusNorm);
       detailFuellen(fokusNorm);
     } else {
-      if (svgZoom) svgZoom.setAttribute("transform", "translate(0,0) scale(1)");
+      ansichtZurueck();
       if (detailKarte) { detailKarte.hidden = true; detailKarte.innerHTML = ""; }
     }
   };
@@ -190,6 +216,32 @@
     verlassenBtn.addEventListener("click", function () { App.netzFokus(null); });
     kopf.appendChild(verlassenBtn);
     box.appendChild(kopf);
+
+    /* Zoom-Steuerleiste: + / - / Reset (Standard-Kartensteuerung) */
+    var zoomLeiste = document.createElement("div");
+    zoomLeiste.className = "welt-zoom";
+    var plus = document.createElement("button");
+    plus.type = "button";
+    plus.className = "ctrl-btn welt-zoom-btn";
+    plus.textContent = "\u2795 Reinzoomen";
+    plus.title = "Zoom erhoehen";
+    plus.addEventListener("click", function () { zoomAendern(1.25); });
+    var minus = document.createElement("button");
+    minus.type = "button";
+    minus.className = "ctrl-btn welt-zoom-btn";
+    minus.textContent = "\u2796 Rauszoomen";
+    minus.title = "Zoom verringern";
+    minus.addEventListener("click", function () { zoomAendern(1 / 1.25); });
+    var reset = document.createElement("button");
+    reset.type = "button";
+    reset.className = "ctrl-btn welt-zoom-btn";
+    reset.textContent = "\u21ba Uebersicht";
+    reset.title = "Zoom zuruecksetzen";
+    reset.addEventListener("click", function () { ansichtZurueck(); });
+    zoomLeiste.appendChild(plus);
+    zoomLeiste.appendChild(minus);
+    zoomLeiste.appendChild(reset);
+    box.appendChild(zoomLeiste);
 
     var svg = el("svg", { viewBox: "0 0 1250 1000", role: "img",
       "aria-label": "Normen-Welt: Inseln je Norm mit farbcodierten Verbindungen" });
@@ -273,6 +325,30 @@
     svg.appendChild(el("text", { x: 30, y: 970, class: "zone-label", fill: "#475569" },
       "Klick auf eine Insel: Fokus mit Zoom \u2013 Fokus verlassen bringt dich zur\u00fcck zur \u00dcbersicht."));
     box.appendChild(svg);
+    svgFlaeche = svg;
+
+    /* Mausrad-Zoom (Standard-Kartenverhalten, um Mausposition) */
+    svg.addEventListener("wheel", function (ev) {
+      if (!ev || ev.deltaY === undefined) return;
+      if (ev.preventDefault) ev.preventDefault();
+      zoomAendern(ev.deltaY < 0 ? 1.15 : 1 / 1.15, 625, 500);
+    });
+
+    /* Ziehen zum Verschieben (Pan) */
+    svg.addEventListener("mousedown", function (ev) {
+      if (ev && ev.clientX !== undefined) ziehen = { x: ev.clientX, y: ev.clientY };
+    });
+    document.addEventListener("mousemove", function (ev) {
+      if (!ziehen || !ev || ev.clientX === undefined) return;
+      var dx = (ev.clientX - ziehen.x) * (1250 / ((svgFlaeche.clientWidth) || 1250));
+      var dy = (ev.clientY - ziehen.y) * (1000 / ((svgFlaeche.clientHeight) || 1000));
+      ansicht.x += dx;
+      ansicht.y += dy;
+      ziehen = { x: ev.clientX, y: ev.clientY };
+      ansichtSetzen();
+    });
+    document.addEventListener("mouseup", function () { ziehen = null; });
+    document.addEventListener("mouseleave", function () { ziehen = null; });
 
     /* Detail-Karte fuer den Fokus */
     detailKarte = document.createElement("aside");
