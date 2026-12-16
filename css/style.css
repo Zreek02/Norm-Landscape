@@ -1087,3 +1087,9 @@ body[data-ansicht="aufbau"] .arbeitsbereich { grid-template-columns: minmax(0, 1
 .aufbau-norm-ref { color: var(--farbe-mild); font-variant-numeric: tabular-nums; }
 @media (max-width: 900px) { .aufbau-aufgaben { grid-template-columns: 1fr; } }
 @media print { .aufbau-container { display: none !important; } }
+
+/* === Performance: kein Layout-Shift beim ersten Rendern ===
+   Der Arbeitsbereich ist mindestens bildschirmhoch, damit der Footer
+   beim Nachladen der Startinhalte nie im sichtbaren Bereich springt
+   (Cumulative Layout Shift ~0). */
+.arbeitsbereich { min-height: 100vh; box-sizing: border-box; }

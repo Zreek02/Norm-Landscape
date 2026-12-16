@@ -96,6 +96,14 @@ Die Seite ist inhaltszentriert umgebaut – die Karten bleiben als Explorer-Ansi
 
 Die aktuelle Version wird automatisch über GitHub Pages deployed: **https://zreek02.github.io/Norm-Landscape/** – jeder Merge nach `main` aktualisiert die Live-Seite automatisch.
 
+## Performance: Lazy-Loading
+
+Die 21 Norm-JSONs (zusammen ~600 KB) werden **nicht mehr beim Start geladen**:
+- `data/normen/manifest.json` enthält leichte Metadaten je Norm (Name, Fassung, Farbe, Kategorie, Kurzbeschreibung, Kapitel-/Zonen-Zähler) – Startseite, Norm-Tabs, Dokument-/Baustein-Chips und das Norm-Netz laufen allein damit.
+- Voll-JSONs lädt der Atlas einzeln bei Bedarf (`App.ladeNorm`/`App.mitNorm`), gecacht in `App.normen`.
+- Datenintensive Ansichten (Matrix, Cluster, Suche, Palette, Zusammenschau) laden fehlende Normen automatisch nach (`App.mitAllen`) – mit Toast-Hinweis.
+- Der Arbeitsbereich ist mindesten bildschirmhoch, damit der Footer beim ersten Rendern nicht springt (CLS ~0). Lighthouse CI prüft Performance/SEO/Accessibility als Gate.
+
 ## Qualität & Entwicklung
 
 Vor jedem Merge laufen drei automatische Qualitäts-Gates (lokal identisch via `npm run check`):
