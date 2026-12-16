@@ -1340,6 +1340,8 @@
     }
 
     var flaeche = el("div", "spiel-flaeche");
+    /* Hauptbuehne: Canvas in voller Breite, Steuerung direkt darunter */
+    var buehne = el("div", "spiel-buehne");
     var links = el("div", "spiel-links");
     /* Toolbar: Standard-Browser-Game-Buttons */
     var toolbar = el("div", "spiel-toolbar");
@@ -1350,10 +1352,10 @@
     toolbar.appendChild(steuerKnopf("spiel-figur",
       "\u{1f9d9} Figur: " + (stand.charakter === "w" ? "Frau" : "Mann"),
       "Spielfigur wechseln", figurWechseln));
-    links.appendChild(toolbar);
+    buehne.appendChild(toolbar);
     var hudBox = el("div", "spiel-hud-box");
     statusbarBauen(hudBox);
-    links.appendChild(hudBox);
+    buehne.appendChild(hudBox);
     var canvasWrap = el("div", "spiel-canvas-wrap");
     var canvas = document.createElement("canvas");
     canvas.id = "spiel-canvas";
@@ -1387,9 +1389,9 @@
       var drin = fy * CANVAS_H > HUD_H && fy * CANVAS_H < CANVAS_H - TICKER_H;
       canvas.style.cursor = drin ? "pointer" : "default";
     });
-    links.appendChild(canvasWrap);
+    buehne.appendChild(canvasWrap);
     /* Bildschirm-Steuerung fuer Maus & Touch (Standard-Gamepad-Layout) */
-    dpadBauen(links);
+    dpadBauen(buehne);
 
     var raumNav = el("div", "spiel-raum-nav");
     raumButtonsRendern(raumNav);
@@ -1408,7 +1410,9 @@
       inventar.appendChild(el("span", "spiel-inventar-chip", "\u2713 " + (daten.gegenstaende[g] || g)));
     });
     links.appendChild(inventar);
-    flaeche.appendChild(links);
+    flaeche.appendChild(buehne);
+    var bereich = el("div", "spiel-bereich");
+    bereich.appendChild(links);
 
     var rechts = el("div", "spiel-rechts");
     /* ISMS-Aufbau-Phasen als Checkliste (echte Reihenfolge als Lernpfad) */
@@ -1462,7 +1466,8 @@
     aktionenRendern(aktionenBox, raum);
     rechts.appendChild(aktionenBox);
     if (meldung) rechts.appendChild(el("p", "spiel-meldung", meldung));
-    flaeche.appendChild(rechts);
+    bereich.appendChild(rechts);
+    flaeche.appendChild(bereich);
     box.appendChild(flaeche);
 
     /* Hilfe-Overlay (Standard: Anleitung jederzeit per H oder Klick) */

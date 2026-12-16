@@ -1458,3 +1458,15 @@ body.nav-zu .nav-wieder { display: inline-flex; }
 .welt-zoom-btn { min-height: 38px; }
 .seiten-nav .nav-scroll { flex: 1 1 auto; padding-bottom: 1.2rem; }
 @media (max-width: 780px) { .nav-einklappen { display: none; } }
+
+/* Spiel-Hauptbuehne: Canvas voller Breite, Mechaniken darunter im Grid */
+.spiel-flaeche { display: block; }
+.spiel-buehne { max-width: 1120px; margin: 0 auto 1rem; }
+.spiel-buehne .spiel-canvas-wrap { margin-bottom: .5rem; }
+.spiel-buehne .spiel-canvas { width: 100%; height: auto; display: block; }
+.spiel-buehne .spiel-dpad { margin: .4rem 0 0; }
+.spiel-bereich { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 1.25fr); gap: 1rem; align-items: start; max-width: 1400px; margin: 0 auto; }
+@media (max-width: 980px) { .spiel-bereich { grid-template-columns: 1fr; } }
+.spiel-raum-nav { display: flex; flex-direction: column; gap: .4rem; }
+.spiel-etage-zeile { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; }
+.spiel-links { min-width: 0; }
