@@ -39,6 +39,37 @@
   var pausiert = false;
   var hilfeOffen = false;
 
+  /* ---------------- Story-Engine: Kapitel als Cutscenes ----------------
+     Trigger: "intro", "phase:<n>" (Phase n abgeschlossen), "ende:gewonnen", "ende:verloren" */
+  var storyWarteschlange = [];
+  var storySzeneIndex = 0;
+
+  function storyAktiv() { return storyWarteschlange.length > 0; }
+
+  function storyTrigger(trigger) {
+    var kapitel = (App.spiel.story || []).filter(function (k) {
+      return k.trigger === trigger && (stand.storyGesehen || []).indexOf(k.id) === -1;
+    })[0];
+    if (!kapitel) return;
+    stand.storyGesehen = stand.storyGesehen || [];
+    stand.storyGesehen.push(kapitel.id);
+    storyWarteschlange.push(kapitel);
+    storySzeneIndex = 0;
+    speichern();
+  }
+
+  function storyWeiter() {
+    var kapitel = storyWarteschlange[0];
+    if (!kapitel) { App.renderSpiel(); return; }
+    if (storySzeneIndex < kapitel.szenen.length - 1) {
+      storySzeneIndex += 1;
+    } else {
+      storyWarteschlange.shift();
+      storySzeneIndex = 0;
+    }
+    App.renderSpiel();
+  }
+
   /* Designer-Grafiken (lazy geladen, mit Fallback auf prozedurale Zeichnung) */
   var grafiken = {};   /* id -> { img, ok } */
   function grafikLaden(id, src) {
@@ -71,6 +102,7 @@
     var s = {
       version: 5, status: "laeuft", tag: 1, uhr: UHR_START,
       sicherheit: 35, ruf: ((App.spiel || {}).spielregeln || {}).startRuf || 50,
+      charakter: "m", storyGesehen: [],
       raum: "halle", gegenstaende: [], erledigt: [],
       vorfaelle: [], nachrichten: ["Tag 1: Du uebernimmst die Informationssicherheit. Viel Glueck!"],
       budget: ((App.spiel || {}).oekonomie || {}).startBudget || 50000,
@@ -164,7 +196,11 @@
   }
   function euro(n) { return (n < 0 ? "-" : "") + "\u20ac" + Math.abs(Math.round(n)).toLocaleString("de-DE"); }
   /* Markt-Icons aus Designer-Grafiken (Schluessel: Massnahmen-ID) */
-  var MARKT_ICONS = { "m-mfa": "icon-mfa" };
+  var MARKT_ICONS = {
+    "m-mfa": "icon-mfa", "m-vers": "icon-vers", "m-log": "icon-log",
+    "m-red": "icon-red", "m-aware": "icon-aware", "m-zutritt": "icon-zutritt",
+    "m-avv": "icon-avv", "m-loesch": "icon-loesch"
+  };
   function marktIcon(m) {
     var icon = MARKT_ICONS[m.id];
     if (!icon) return null;
@@ -277,6 +313,7 @@
       stand.status = "verloren";
       nachricht("AUDIT NICHT BESTANDEN (Sicherheit " + stand.sicherheit + "%).");
     }
+    storyTrigger(stand.status === "gewonnen" ? "ende:gewonnen" : "ende:verloren");
     highscoreSpeichern();
     speichern();
     dialogSchliessen();
@@ -365,6 +402,7 @@
       rufAendern(5);
       nachricht("PHASE ABGESCHLOSSEN: " + phase.name + " (+5.000 Bonus, Ruf +5)");
       App.toast("Phase fertig: " + phase.name + " - naechste Aufbaustufe freigeschaltet!");
+      storyTrigger("phase:" + (phaseDanach + 1));
     }
     var gewinn = a.istVorfall ? r.bonusVorfallBeheben : r.sicherheitProAktion;
     sicherheitAendern(gewinn);
@@ -537,6 +575,7 @@
       if (dialogOffen || hilfeOffen) { dialogSchliessen(); hilfeOffen = false; App.renderSpiel(); }
       return;
     }
+    if (storyAktiv() && (ev.key === "Enter" || ev.key === " ")) { storyWeiter(); return; }
     if (ev.key === "p" || ev.key === "P") { pauseUmschalten(); return; }
     if (ev.key === "h" || ev.key === "H") { hilfeOffen = !hilfeOffen; App.renderSpiel(); return; }
     if (dialogOffen || hilfeOffen) return;
@@ -549,7 +588,7 @@
   function tasteHoch(ev) { tasten[ev.key] = false; }
 
   function tastenLesen() {
-    if (dialogOffen || hilfeOffen || pausiert || stand.status !== "laeuft") { spieler.laeuft = false; return; }
+    if (dialogOffen || hilfeOffen || pausiert || storyAktiv() || stand.status !== "laeuft") { spieler.laeuft = false; return; }
     ziel = null; /* Tastatur ueberschreibt Klick-Navigation */
     var links = tasten.ArrowLeft || tasten.a || tasten.A;
     var rechts = tasten.ArrowRight || tasten.d || tasten.D;
@@ -576,7 +615,7 @@
   }
 
   function interagieren() {
-    if (pausiert || hilfeOffen || stand.status !== "laeuft") return;
+    if (pausiert || hilfeOffen || storyAktiv() || stand.status !== "laeuft") return;
     var raum = raumAmOrt(spieler.etage, spieler.x);
     if (!raum || stand.status !== "laeuft") return;
     stand.raum = raum.id;
@@ -819,7 +858,7 @@
     rahmen += 1;
     ctx.save();
     ctx.scale(2, 2);   /* hochaufgeloest zeichnen */
-    if (stand.status === "laeuft" && !dialogOffen && !hilfeOffen && !pausiert) {
+    if (stand.status === "laeuft" && !dialogOffen && !hilfeOffen && !pausiert && !storyAktiv()) {
       stand.uhr += ZEIT_PRO_FRAME;
       if (stand.uhr >= UHR_ENDE) tagEnde();
     }
@@ -855,7 +894,7 @@
     }
 
     /* Klick-Navigation */
-    if (ziel && !dialogOffen && !hilfeOffen && !pausiert && stand.status === "laeuft") {
+    if (ziel && !dialogOffen && !hilfeOffen && !pausiert && !storyAktiv() && stand.status === "laeuft") {
       if (spieler.etage !== ziel.etage) {
         if (spieler.x > AUFZUG_BIS) spieler.x -= 2.6;
         else if (spieler.x < AUFZUG_VON) spieler.x += 2.6;
@@ -1159,6 +1198,11 @@
     if (!box) return;
     /* Angebot nachziehen, falls der Stand vor dem Daten-Laden erzeugt wurde */
     if (!stand.angebote || !stand.angebote.length) stand.angebote = marktAlle();
+    /* Intro-Kapitel beim ersten Start anstossen */
+    if (!storyAktiv() && stand.status === "laeuft" && stand.tag === 1 &&
+        !(stand.storyGesehen || []).length) {
+      storyTrigger("intro");
+    }
     var daten = App.spiel;
     box.innerHTML = "";
     if (!daten || !daten.raeume) {
@@ -1199,6 +1243,13 @@
       var ende = el("div", "spiel-sieg" + (stand.status === "verloren" ? " ist-verloren" : ""));
       if (stand.status === "gewonnen") {
         var score = scoreRechnen();
+        var banner = el("img", "spiel-banner");
+        banner.src = "spiel-assets/banner-audit.png";
+        banner.alt = "Urkunde mit Zertifikat";
+        banner.width = 600;
+        banner.height = 300;
+        banner.loading = "lazy";
+        ende.appendChild(banner);
         ende.appendChild(el("h3", "spiel-sieg-titel", "\u2b50 AUDIT BESTANDEN \u2013 ISMS zertifizierungsbereit!"));
         ende.appendChild(el("p", "spiel-sieg-text",
           "Tag " + stand.tag + " \u00b7 Sicherheit " + stand.sicherheit + "% \u00b7 Ruf " + stand.ruf +
@@ -1352,6 +1403,42 @@
       weg.addEventListener("click", function () { hilfeOffen = false; App.renderSpiel(); });
       hilfe.appendChild(weg);
       box.appendChild(hilfe);
+    }
+
+    /* Story-Cutscene-Overlay (Kapitel mit Portrait + Text) */
+    if (storyAktiv()) {
+      var kapitel = storyWarteschlange[0];
+      var szene = kapitel.szenen[storySzeneIndex] || kapitel.szenen[0];
+      var cut = el("div", "spiel-story");
+      cut.appendChild(el("p", "spiel-story-kicker", kapitel.titel));
+      var kopfZ = el("div", "spiel-story-kopf");
+      var po = el("img", "spiel-dialog-portrait-img");
+      po.src = "spiel-assets/npc-" + szene.npc + ".png";
+      po.alt = "Portrait " + szene.npc;
+      po.width = 56;
+      po.height = 56;
+      kopfZ.appendChild(po);
+      var szeneText = el("p", "spiel-story-text");
+      kopfZ.appendChild(szeneText);
+      cut.appendChild(kopfZ);
+      var voll = szene.text;
+      var pos2 = 0;
+      if (schreibTimer) clearInterval(schreibTimer);
+      schreibTimer = setInterval(function () {
+        pos2 += 2;
+        szeneText.textContent = voll.slice(0, pos2);
+        if (pos2 >= voll.length) { clearInterval(schreibTimer); schreibTimer = null; }
+      }, 12);
+      var weiterBtn = el("button", "spiel-story-weiter");
+      weiterBtn.type = "button";
+      weiterBtn.textContent = "Weiter \u25b6";
+      weiterBtn.title = "Naechste Szene (Enter)";
+      weiterBtn.addEventListener("click", function () { storyWeiter(); });
+      cut.appendChild(weiterBtn);
+      var fuss = el("p", "spiel-story-fuss",
+        (storySzeneIndex + 1) + "/" + kapitel.szenen.length + " Szenen \u00b7 Enter = weiter");
+      cut.appendChild(fuss);
+      box.appendChild(cut);
     }
 
     /* Dialog-Overlay (versteckt bis Interaktion) */

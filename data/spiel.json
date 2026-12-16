@@ -602,5 +602,128 @@
         "a-gf-review"
       ]
     }
+  ],
+  "story": [
+    {
+      "id": "intro",
+      "trigger": "intro",
+      "titel": "Tag 1 - Dein erster Arbeitstag",
+      "szenen": [
+        {
+          "npc": "gf",
+          "text": "Willkommen im Unternehmen! Ab heute liegen Informationssicherheit und Datenschutz bei dir. Der Vorstand will in 30 Tagen das Zertifikat - und ich will jeden Monat einen Statusbericht."
+        },
+        {
+          "npc": "halle",
+          "text": "Hier ist deine Mappe: Organisation, Ansprechpartner, die ersten Prozesse. Erster Rat: Sprich mit allen Abteilungen, bevor du irgendetwas einfuehrst. Die wissen, wo es wirklich brennt."
+        },
+        {
+          "npc": "it",
+          "text": "Und komm mal in den Serverraum - mir geht das Thema nicht weit genug. Aber Vorsicht: Erst das Fundament, dann die Technik. Das ist hier wie ueberall."
+        }
+      ]
+    },
+    {
+      "id": "p1-fertig",
+      "trigger": "phase:1",
+      "titel": "Kapitel 1 - Das Fundament steht",
+      "szenen": [
+        {
+          "npc": "gf",
+          "text": "Leitpolitik und Ziele sind unterschrieben - ich stehe dahinter, das versichere ich dir. Ohne dieses Rueckhalt waere alles andre Wunschdenken."
+        },
+        {
+          "npc": "archiv",
+          "text": "Damit hast du Kontext und Rahmen geschaffen, wie es die Norm verlangt. Aber ein Blatt Papier schuetzt noch keinen einzigen Datensatz. Jetzt zaehlt die Risikoanalyse."
+        }
+      ]
+    },
+    {
+      "id": "p2-fertig",
+      "trigger": "phase:2",
+      "titel": "Kapitel 2 - Die Risiken haben Gesichter",
+      "szenen": [
+        {
+          "npc": "it",
+          "text": "Ein Serverausfall - drei Tage down. Haetten wir das vorher gewusst, haetten wir schon lange die Redundanz gebaut. Gute Arbeit, dass du nachgefragt hast."
+        },
+        {
+          "npc": "vertrieb",
+          "text": "Auch von uns kam was: Eine Datenpanne bei der Kundenliste waere unser Ende. Und die Datenschutzbehoerde haette ein Wörtchen mitzureden."
+        },
+        {
+          "npc": "archiv",
+          "text": "Alle Szenarien erfasst, Verarbeitungsverzeichnis gefuehrt. Jetzt weisst du, wogegen du wirklich kaempfst. Zeit, die Behandlung zu planen."
+        }
+      ]
+    },
+    {
+      "id": "p3-fertig",
+      "trigger": "phase:3",
+      "titel": "Kapitel 3 - Papierkrieg mit Wirkung",
+      "szenen": [
+        {
+          "npc": "einkauf",
+          "text": "Die Sicherheitsklauseln sind in allen Lieferantenvertraegen. Frau Wolf hat nichts geschenkt - aber unsere Cloud-Anbieter kuemmern sich jetzt endlich um Verschluesselung."
+        },
+        {
+          "npc": "personal",
+          "text": "Richtlinie zur zulaessigen Nutzung ist verteilt, Screening vor der Anstellung verankert. Und ehrlich: Die Leute hoeren zum ersten Mal hin."
+        },
+        {
+          "npc": "archiv",
+          "text": "Risikoregister, Richtlinien, Vertraege - die Dokumentation steht. Aber Kopf hoch: Ein ISMS lebt im Betrieb, nicht im Ordner."
+        }
+      ]
+    },
+    {
+      "id": "p4-fertig",
+      "trigger": "phase:4",
+      "titel": "Kapitel 4 - Der Ernstfall ist probehalber eingetreten",
+      "szenen": [
+        {
+          "npc": "it",
+          "text": "Backup-Wiederherstellung: bestanden. Zum ersten Mal haben wir das nicht nur behauptet, sondern nachgewiesen. Das ist Gold wert beim Auditor."
+        },
+        {
+          "npc": "vertrieb",
+          "text": "Die Notfalluebung lief besser als erwartet. Immerhin wusste diesmal jeder, was er zu tun hat."
+        },
+        {
+          "npc": "auditor",
+          "text": "Ich habe von Ihren Uebungen gehoert. Beeindruckend. Dann lassen Sie uns zum Abschluss die Zahlen ansehen - und ehrlich bleiben."
+        }
+      ]
+    },
+    {
+      "id": "ende-gewonnen",
+      "trigger": "ende:gewonnen",
+      "titel": "Finale - Das Zertifikat",
+      "szenen": [
+        {
+          "npc": "auditor",
+          "text": "Meine Herren und Damen: Risiken bewertet, Massnahmen wirksam, Nachweise gefuehrt, Geschaeftsleitung eingebunden. Ich sehe hier ein funktionierendes ISMS. Zertifizierungsempfehlung - ohne Vorbehalte."
+        },
+        {
+          "npc": "gf",
+          "text": "Sie haben das Unternehmen veraendert. Nichts ist mehr wie vorher - und genau so sollte es sein. Das naechste Review ist in einem Jahr: Wir bleiben dran."
+        }
+      ]
+    },
+    {
+      "id": "ende-verloren",
+      "trigger": "ende:verloren",
+      "titel": "Finale - Vorhang, und dann?",
+      "szenen": [
+        {
+          "npc": "auditor",
+          "text": "Die Nachweise reichen nicht. Ein ISMS ist kein Projekt, das man abhakt - es ist ein System, das man lebendig haelt. Sie wissen jetzt, woran es lag."
+        },
+        {
+          "npc": "gf",
+          "text": "Der Vorstand gibt uns eine zweite Chance. Und du weisst jetzt, wo du ansetzen musst: Fundament zuerst, Reihenfolge einhalten, Termine wahrnehmen. Beim naechsten Mal."
+        }
+      ]
+    }
   ]
 }

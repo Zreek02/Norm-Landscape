@@ -1422,3 +1422,13 @@ body { font-size: 1.02rem; line-height: 1.66; }
 @media (prefers-reduced-motion: reduce) {
   .spiel-dpad-btn, .spiel-ctrl-btn { transition: none; }
 }
+
+/* Story-Cutscenes & Banner */
+.spiel-story { border: 2px solid #4f46e5; background: #f5f3ff; border-radius: 14px; padding: 1rem 1.2rem; margin-bottom: 1rem; max-width: 640px; }
+.spiel-story-kicker { margin: 0 0 .6rem; font-size: .78rem; font-weight: 700; color: #4f46e5; text-transform: uppercase; letter-spacing: .05em; }
+.spiel-story-kopf { display: flex; gap: .8rem; align-items: flex-start; }
+.spiel-story-text { margin: 0; font-size: 1.02rem; line-height: 1.6; min-height: 3.2em; }
+.spiel-story-weiter { margin-top: .8rem; border: none; background: #4f46e5; color: #fff; border-radius: 10px; padding: .45rem 1.1rem; font-weight: 700; cursor: pointer; }
+.spiel-story-weiter:hover { background: #4338ca; }
+.spiel-story-fuss { margin: .4rem 0 0; font-size: .78rem; color: #64748b; }
+.spiel-banner { display: block; width: 100%; max-width: 520px; margin: 0 auto .8rem; border-radius: 12px; image-rendering: pixelated; }

@@ -537,6 +537,17 @@ function assert(cond, msg) { if (!cond) { FEHLER.push("ASSERT: " + msg); console
   figurBtn.dispatchEvent({ type: "click", target: figurBtn });
   await warte(5);
   assert(App.spielStatus().charakter === "m", "Spiel: Figur-Wechsel zurueck auf Mann");
+  /* Story-Engine: Intro-Cutscene erscheint beim Start, Weiter-Klick schaltet Szenen */
+  assert(querySelectorAll("spiel-story").length === 1, "Spiel: Intro-Cutscene erscheint beim ersten Start");
+  assert(querySelectorAll("spiel-story-weiter").length === 1, "Spiel: Weiter-Button in der Cutscene");
+  var storyKlicks = 0;
+  while (querySelectorAll("spiel-story-weiter").length && storyKlicks < 12) {
+    var wb = querySelectorAll("spiel-story-weiter")[0];
+    wb.dispatchEvent({ type: "click", target: wb });
+    await warte(5);
+    storyKlicks += 1;
+  }
+  assert(querySelectorAll("spiel-story").length === 0, "Spiel: Intro-Cutscene nach Weiter-Klicks beendet (" + storyKlicks + " Szenen)");
   /* NPC-Portrait im Dialog (Designer-Grafik statt Emoji) + ESC schliesst */
   var dlgStub = document.getElementById("spiel-dialog");
   document.dispatchEvent({ type: "keydown", key: "e", target: { tagName: "BODY" }, preventDefault: function () {} });

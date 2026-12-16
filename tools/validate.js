@@ -272,6 +272,22 @@ function pruefeAlles() {
         fehler.push("spiel-assets/" + f + " fehlt (Spiel-Grafik)");
       }
     });
+    var storyTriggerOk = { "intro": 0, "ende:gewonnen": 0, "ende:verloren": 0 };
+    (sp.story || []).forEach(function (k, i) {
+      if (!k.id || !k.trigger || !k.titel || !Array.isArray(k.szenen) || !k.szenen.length) {
+        fehler.push("spiel.json story[" + i + "]: Pflichtfelder fehlen (id/trigger/titel/szenen)");
+      }
+      if (storyTriggerOk[k.trigger] !== undefined) storyTriggerOk[k.trigger] += 1;
+      (k.szenen || []).forEach(function (s) {
+        if (!s.npc || !s.text) fehler.push("spiel.json story " + k.id + ": Szene ohne npc/text");
+        var npcOk = (sp.raeume || []).some(function (r) { return r.id === s.npc; }) || s.npc === "auditor";
+        if (!npcOk) fehler.push("spiel.json story " + k.id + ": unbekannter NPC " + s.npc);
+      });
+    });
+    ["intro", "ende:gewonnen", "ende:verloren"].forEach(function (t) {
+      if (!storyTriggerOk[t]) fehler.push("spiel.json story: Kapitel mit Trigger " + t + " fehlt");
+    });
+    if ((sp.story || []).length < 6) fehler.push("spiel.json: weniger als 6 Story-Kapitel");
   }
 
   if (fs.existsSync(path.join(ROOT, "data/rollen.json"))) {
