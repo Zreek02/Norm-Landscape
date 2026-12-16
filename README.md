@@ -85,7 +85,10 @@ Die Seite ist inhaltszentriert umgebaut – die Karten bleiben als Explorer-Ansi
 - **Übersicht (Start)**: Kategorien (HS-Normen, Kataloge & Praxiskodizes, Leitfäden & Methoden) mit Norm-Kacheln – Klick öffnet die Norm.
 - **Norm lesen**: Fachbuch-Ansicht pro Norm mit Inhaltsverzeichnis und Kapitel-Accordions (Kernaussage, Anforderungen, Umsetzung, Nachweise, Auditfragen, KPIs, typische Fehler). Sprung aus jedem Kapitel zurück in die Karte.
 - **Vergleichs-Matrix**: HS-Kapitel 4–10 als Zeilen, die 6 zertifizierbaren HS-Normen als Spalten – zeigt Gleichtbarkeit auf einen Blick; Zellen verlinken direkt in die Dokument-Ansicht.
-- **Deep-Links** öffnen weiterhin die Gebäude-Karte; die Session merkt sich die zuletzt genutzte Ansicht.
+- **Deep-Links** mit Kapitel öffnen die Dokument-Ansicht und springen ins Kapitel; Routen-Links öffnen die Karte.
+- **Vergleichs-Matrix**: Spalten frei wählbar (Auswahl wird pro Session gemerkt), Zeilen-Highlight, Zellen verlinken die Dokument-Ansicht.
+- **Drucken/PDF**: Button in „Norm lesen" – vor dem Druck öffnen sich alle Kapitel automatisch (sauberes Druckbild ohne Sidebar).
+- Header zeigt einen Brotkrumen („ISO 9001 (2026) · Normen-Atlas"); Vergleich/KPI/Legende erscheinen nur noch in der Karten-Ansicht; ESC schließt das mobile Menü, Klick außerhalb ebenfalls.
 
 ## Qualität & Entwicklung
 

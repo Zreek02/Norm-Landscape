@@ -3,7 +3,23 @@
 
   /* === Vergleichs-Matrix: HS-Kapitel je Norm nebeneinander === */
 
-  var SPALTEN = ["iso9001", "iso14001", "iso45001", "iso27001", "iso22301", "iso27701"];
+  /* Alle moeglichen Matrix-Spalten (HS-strukturierte Normen) */
+  var ALLE_SPALTEN = ["iso9001", "iso14001", "iso45001", "iso27001", "iso22301", "iso27701"];
+  var SPEICHER_MATRIX = "normen-atlas-matrix";
+
+  function leseSpalten() {
+    var auswahl = null;
+    try {
+      var roh = window.sessionStorage.getItem(SPEICHER_MATRIX);
+      if (roh) auswahl = JSON.parse(roh);
+    } catch (e) { auswahl = null; }
+    if (!auswahl || !auswahl.length) return ALLE_SPALTEN.slice();
+    return auswahl.filter(function (id) { return ALLE_SPALTEN.indexOf(id) !== -1; });
+  }
+
+  function schreibeSpalten(auswahl) {
+    try { window.sessionStorage.setItem(SPEICHER_MATRIX, JSON.stringify(auswahl)); } catch (e) { /* optional */ }
+  }
 
   function el(tag, cls, text) {
     var e = document.createElement(tag);
@@ -17,12 +33,39 @@
     if (!box) return;
     box.innerHTML = "";
 
-    var normen = SPALTEN.map(function (id) { return App.getNorm(id); }).filter(Boolean);
+    var spalten = leseSpalten();
+    var normen = spalten.map(function (id) { return App.getNorm(id); }).filter(Boolean);
 
     box.appendChild(el("h2", "matrix-titel", "Vergleichs-Matrix: HS-Kapitel 4–10"));
     box.appendChild(el("p", "matrix-text",
       "Jede Zeile ist ein Kapitel der Harmonized Structure. Die Zellen zeigen die Kapitel der zertifizierbaren HS-Normen – gleiche Klauseln, unterschiedliche Fachlichkeit. " +
       "Ein Klick öffnet das Kapitel in der Dokument-Ansicht."));
+
+    /* Spalten-Auswahl */
+    var wahl = el("div", "matrix-wahl");
+    wahl.appendChild(el("span", "matrix-wahl-titel", "Spalten:"));
+    ALLE_SPALTEN.forEach(function (id) {
+      var n = App.getNorm(id);
+      if (!n) return;
+      var label = el("label", "matrix-wahl-eintrag");
+      var cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.value = id;
+      cb.checked = spalten.indexOf(id) !== -1;
+      cb.addEventListener("change", function () {
+        var neu = leseSpalten();
+        if (cb.checked) { if (neu.indexOf(id) === -1) neu.push(id); }
+        else neu = neu.filter(function (x) { return x !== id; });
+        if (!neu.length) { cb.checked = true; return; } /* mind. eine Spalte */
+        schreibeSpalten(neu);
+        App.renderMatrix();
+      });
+      label.appendChild(cb);
+      label.appendChild(el("span", null, n.name));
+      label.style.setProperty("--norm-farbe", n.farbe);
+      wahl.appendChild(label);
+    });
+    box.appendChild(wahl);
 
     var tabelle = el("table", "matrix-tabelle");
     var kopf = el("thead");
@@ -38,11 +81,14 @@
     tabelle.appendChild(kopf);
 
     var koerper = el("tbody");
+    /* Zeilenstruktur (Bezug: alle HS-Normen unabhaengig von der Spaltenwahl) */
     var refCache = {};
-    normen.forEach(function (n) {
+    ALLE_SPALTEN.forEach(function (id) {
+      var n = App.getNorm(id);
+      if (!n) return;
       var map = {};
       n.kapitel.forEach(function (k) { map[k.ref] = k; });
-      refCache[n.id] = map;
+      refCache[id] = map;
     });
 
     /* Zeilen aus der ISO 9001 als Bezugsstruktur (vollständige HS 4.1–10.3) */

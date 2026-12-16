@@ -13,7 +13,7 @@
 <link rel="icon" href="img/logo-dosis.svg" type="image/svg+xml">
 </head>
 <body data-ansicht="start">
-<a class="skip-link" href="#detail">Zum Detailbereich springen</a>
+<a class="skip-link" href="#map-pane">Zum Inhalt springen</a>
 
 <div class="app-shell">
 
@@ -59,12 +59,7 @@
 
     <header class="site-header">
       <button type="button" id="nav-toggle" class="nav-toggle" aria-label="Menü ein-/ausklappen" aria-expanded="false">Menü</button>
-      <div class="brand">
-        <div class="brand-text">
-          <h1 class="site-title">Normen-Atlas</h1>
-          <p class="site-subtitle" id="norm-einleitung">Interaktive Landkarte der Managementnormen</p>
-        </div>
-      </div>
+      <p class="kopf-brotkrumen" id="norm-einleitung">Normen-Atlas</p>
       <div class="steuerung-ansicht" role="group" aria-label="Ansichts-Einstellungen">
         <select id="vergleich-select" class="ctrl-btn vergleich-select" aria-label="HLS-Normenvergleich"></select>
         <button type="button" id="kpi-btn" class="ctrl-btn" aria-pressed="false">KPIs einblenden</button>
@@ -79,7 +74,7 @@
           <div class="ebenen-chips" id="ebenen-chips" hidden aria-label="Ebenen-Filter: Managementsystem oder Annex A"></div>
           <button type="button" id="route-autoplay" class="ctrl-btn" hidden>Route abspielen</button>
         </div>
-        <details class="karten-legende-details" aria-label="Farb-Codes der Verbindungen">
+        <details class="karten-legende-details" id="karten-legende-details" aria-label="Farb-Codes der Verbindungen">
           <summary class="karten-legende-kopf">Legende: Kantentypen &amp; Zustände</summary>
           <div id="karten-legende" class="karten-legende"></div>
         </details>

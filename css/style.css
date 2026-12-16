@@ -970,3 +970,41 @@ details.baum-zone > .baum-liste { animation: baum-auf 180ms ease-out; }
   .app-shell { display: block; }
   .dok-kapitel { break-inside: avoid; }
 }
+
+/* === Atlas 2.0 – Feinschliff (Punkte 1-10) === */
+.kopf-brotkrumen { margin: 0; font-size: .92rem; font-weight: 600; color: var(--farbe-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Detail-Panel nur in Karten-Ansichten */
+body[data-ansicht="start"] .detail-pane,
+body[data-ansicht="dok"] .detail-pane,
+body[data-ansicht="matrix"] .detail-pane,
+body[data-ansicht="bausteine"] .detail-pane,
+body[data-ansicht="schnitt"] .detail-pane,
+body[data-ansicht="netz"] .detail-pane { display: none; }
+body[data-ansicht="start"] .arbeitsbereich,
+body[data-ansicht="dok"] .arbeitsbereich,
+body[data-ansicht="matrix"] .arbeitsbereich,
+body[data-ansicht="bausteine"] .arbeitsbereich,
+body[data-ansicht="schnitt"] .arbeitsbereich,
+body[data-ansicht="netz"] .arbeitsbereich { grid-template-columns: minmax(0, 1fr); }
+
+/* Legende nur in der Karten-Ansicht (Doppelte Absicherung zu JS) */
+body:not([data-ansicht="karte"]) .karten-legende-details { display: none; }
+
+/* Matrix: Spalten-Wahl + Zeilen-Hover */
+.matrix-wahl { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1rem; margin-bottom: 1rem; }
+.matrix-wahl-titel { font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; color: var(--farbe-mild); font-weight: 700; }
+.matrix-wahl-eintrag { display: inline-flex; align-items: center; gap: .3rem; font-size: .84rem; cursor: pointer; border-left: 3px solid var(--norm-farbe, #475569); padding-left: .4rem; }
+.matrix-wahl-eintrag input { accent-color: var(--norm-farbe, #4f46e5); width: 15px; height: 15px; }
+.matrix-tabelle tbody tr:hover td { background: #eef2ff; }
+.matrix-tabelle tbody tr:hover .matrix-zelle.ist-leer { background: #e2e8f0; }
+
+/* Druck: Dokument-Ansicht sauber drucken */
+@media print {
+  body[data-ansicht] .site-header, body[data-ansicht] .route-leiste, body[data-ansicht] .pane-toolbar { display: none !important; }
+  .dok-container { max-width: none; padding: 0; }
+  .dok-kapitel { break-inside: avoid; border: 1px solid #999; }
+  .dok-kapitel[open] > .dok-kapitel-kopf::after { content: ""; }
+  .dok-block { background: none !important; padding-left: 0; }
+  .start-container, .matrix-container, .map-pane .karten-legende-details { display: none !important; }
+}

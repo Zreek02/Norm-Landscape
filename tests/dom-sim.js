@@ -107,7 +107,7 @@ var ids = {};
  "route-close", "route-tempo", "route-status", "route-leiste", "vergleich-select", "build-stand",
  "norm-tabs", "karten-legende", "map-steuerung", "routen-chips", "karte-container", "cluster-container",
  "cluster-canvas", "netz-container", "baum-container", "schnitt-container", "bausteine-container", "palette-trigger", "detail", "toast", "ansicht-reset", "pane", "norm-einleitung", "ebenen-chips",
- "start-container", "dok-container", "matrix-container", "seiten-nav", "nav-toggle", "norm-gruppe-titel"
+ "start-container", "dok-container", "matrix-container", "seiten-nav", "nav-toggle", "norm-gruppe-titel", "karten-legende-details"
 ].forEach(function (id) { ids[id] = new Element("div"); });
 ids["cluster-canvas"] = new Element("canvas");
 ids["cluster-canvas"].clientWidth = 1000; ids["cluster-canvas"].clientHeight = 600;
@@ -260,13 +260,28 @@ function assert(cond, msg) { if (!cond) { FEHLER.push("ASSERT: " + msg); console
   await warte(20);
   var matrixZellen = querySelectorAll("matrix-link");
   assert(matrixZellen.length > 80, "Matrix: " + matrixZellen.length + " verlinkbare Zellen");
-  var matrixKlick = matrixZellen[0];
+  var wahlKaesten = querySelectorAll("matrix-wahl-eintrag");
+  assert(wahlKaesten.length === 6, "Matrix: 6 Spalten-Wahl-Eintraege, gefunden " + wahlKaesten.length);
+  var volleZahl = matrixZellen.length;
+  /* ISO 1401 abwaehlen -> weniger Zellen */
+  var cb14001 = wahlKaesten[1].children ? wahlKaesten[1].children[0] : null;
+  assert(cb14001 && cb14001.type === "checkbox", "Matrix: Checkbox im Wahl-Eintrag gefunden");
+  if (cb14001) cb14001.checked = false;
+  cb14001.dispatchEvent({ type: "change", target: cb14001 });
+  await warte(20);
+  var matrixZellen2 = querySelectorAll("matrix-link");
+  assert(matrixZellen2.length < volleZahl, "Matrix: nach Abwahl eine Spalte weniger (" + volleZahl + " -> " + matrixZellen2.length + ")");
+  var matrixKlick = matrixZellen2[0];
   matrixKlick.dispatchEvent({ type: "click", target: matrixKlick });
   await warte(20);
   assert(App.ansicht === "dok", "Matrix-Zellen-Klick oeffnet die Dokument-Ansicht (ansicht=" + App.ansicht + ")");
+  assert(typeof App.dokFokussieren === "function", "dokFokussieren vorhanden");
+  assert(ids["vergleich-select"].hidden === true, "Vergleich in Nicht-Karten-Ansicht versteckt");
+  assert(ids["karten-legende-details"].hidden === true, "Legende in Nicht-Karten-Ansicht versteckt");
   App.ansichtWechseln("karte");
   await warte(20);
-assert(App.VERSION && App.VERSION.indexOf("2026-12-15") !== -1, "VERSION aktualisiert: " + (App.VERSION || ""));
+  assert(ids["karten-legende-details"].hidden === false, "Legende in Karten-Ansicht sichtbar");
+assert(App.VERSION && App.VERSION.indexOf("2026-12-16") !== -1, "VERSION aktualisiert: " + (App.VERSION || ""));
 assert(App.VERSION && App.VERSION.indexOf("Zusammenschau") !== -1, "VERSION aktualisiert: " + (App.VERSION || ""));
 assert(App.VERSION && App.VERSION.indexOf("Zoom-Pass") !== -1, "VERSION aktualisiert: " + (App.VERSION || ""));
 

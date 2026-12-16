@@ -44,6 +44,11 @@
     netzBtn.addEventListener("click", function () { App.ansichtWechseln("netz"); });
     werkzeuge.appendChild(karteBtn);
     werkzeuge.appendChild(netzBtn);
+    var druckBtn = el("button", "ctrl-btn");
+    druckBtn.type = "button";
+    druckBtn.textContent = "Drucken / PDF";
+    druckBtn.addEventListener("click", function () { window.print(); });
+    werkzeuge.appendChild(druckBtn);
     kopf.appendChild(werkzeuge);
     box.appendChild(kopf);
 
@@ -102,5 +107,20 @@
       kap.appendChild(koerper);
       box.appendChild(kap);
     });
+  };  /* Kapitel-Fokus fuer Deep-Links und Suchtreffer: Accordion oeffnen + hinscrollen */
+  App.dokFokussieren = function (kapitelId) {
+    var box = document.getElementById("dok-container");
+    if (!box || !box.querySelector) return;
+    var ziel = box.querySelector('[data-kapitel-id="' + kapitelId + '"]');
+    if (!ziel) return;
+    ziel.open = true;
+    if (ziel.scrollIntoView) ziel.scrollIntoView({ behavior: "auto", block: "start" });
   };
+
+  /* Vor dem Drucken: alle Kapitel-Accordions oeffnen, damit der Druck komplett ist */
+  window.addEventListener("beforeprint", function () {
+    var box = document.getElementById("dok-container");
+    if (!box || !box.querySelectorAll || box.hidden) return;
+    box.querySelectorAll(".dok-kapitel").forEach(function (k) { k.open = true; });
+  });
 })();

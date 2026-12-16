@@ -12,7 +12,8 @@
     App.karte.route = routeId || null;
     App.kpisAn(App.karte.kpis);
 
-    document.getElementById("norm-einleitung").textContent = norm.einleitung;
+    var jahr = norm.fassung.split("–")[0].trim();
+    document.getElementById("norm-einleitung").textContent = norm.name + " (" + jahr + ") · Normen-Atlas";
     document.title = "Normen-Atlas – " + norm.name;
 
     renderTabs(normId);
@@ -71,6 +72,12 @@
     document.getElementById("start-container").hidden = ansicht !== "start";
     document.getElementById("dok-container").hidden = ansicht !== "dok";
     document.getElementById("matrix-container").hidden = ansicht !== "matrix";
+    var legendeKasten = document.getElementById("karten-legende-details");
+    if (legendeKasten) legendeKasten.hidden = ansicht !== "karte";
+    var vergleich = document.getElementById("vergleich-select");
+    if (vergleich) vergleich.hidden = ansicht !== "karte";
+    var kpiBtn = document.getElementById("kpi-btn");
+    if (kpiBtn) kpiBtn.hidden = ansicht !== "karte";
     document.getElementById("cluster-container").hidden = ansicht !== "cluster";
     document.getElementById("netz-container").hidden = ansicht !== "netz";
     document.getElementById("bausteine-container").hidden = ansicht !== "bausteine";
@@ -317,11 +324,9 @@
         b.appendChild(document.createTextNode(t.kapitel.titel));
         b.addEventListener("click", function () {
           box.hidden = true;
-          if (App.aktiveNorm && App.aktiveNorm.id !== t.norm.id) {
-            App.showNorm(t.norm.id, t.kapitel.id, null);
-          } else {
-            App.selectKapitel(t.kapitel.id);
-        }
+          App.showNorm(t.norm.id, t.kapitel.id, null);
+          if (App.ansicht !== "dok") App.ansichtWechseln("dok");
+          App.dokFokussieren(t.kapitel.id);
       });
         box.appendChild(b);
       });
@@ -355,6 +360,12 @@
     });
     document.addEventListener("keydown", function (ev) {
       if (ev.key === "Escape") {
+        if (document.body.classList.contains("nav-offen")) {
+          document.body.classList.remove("nav-offen");
+          var ntoggle = document.getElementById("nav-toggle");
+          if (ntoggle) { ntoggle.setAttribute("aria-expanded", "false"); ntoggle.focus(); }
+          return;
+        }
         if (App.aktivesKapitel) {
           App.selectKapitel(null);
           App.toast("Kapitel-Detailansicht geschlossen");
@@ -395,27 +406,38 @@
       App.toast("Ansicht zurückgesetzt");
     });
 
-    window.addEventListener("hashchange", function () {
+    function hashBehandeln() {
       var p = App.parseHash();
-      if (p) {
-        App.ansichtWechseln("karte");
-        App.showNorm(p.norm, p.kapitel, p.route);
-        if (p.kapitel) window.dispatchEvent(new CustomEvent("deep-link-fokus", { detail: { kapitelId: p.kapitel } }));
-      }
-    });
-    window.addEventListener("popstate", function () {
-      var p = App.parseHash();
-      if (p) {
-        App.showNorm(p.norm, p.kapitel, p.route);
-        if (p.kapitel) window.dispatchEvent(new CustomEvent("deep-link-fokus", { detail: { kapitelId: p.kapitel } }));
-      }
-    });
+      if (!p) return;
+      if (App.ansicht !== (p.route ? "karte" : "dok")) App.ansichtWechseln(p.route ? "karte" : "dok");
+      App.showNorm(p.norm, p.kapitel, p.route);
+      if (p.kapitel && p.route) window.dispatchEvent(new CustomEvent("deep-link-fokus", { detail: { kapitelId: p.kapitel } }));
+      if (p.kapitel && !p.route) App.dokFokussieren(p.kapitel);
+    }
+    window.addEventListener("hashchange", hashBehandeln);
+    window.addEventListener("popstate", hashBehandeln);
 
     var navToggle = document.getElementById("nav-toggle");
     if (navToggle) {
+      function navSchliessen() {
+        document.body.classList.remove("nav-offen");
+        navToggle.setAttribute("aria-expanded", "false");
+        navToggle.focus();
+      }
       navToggle.addEventListener("click", function () {
         var offen = document.body.classList.toggle("nav-offen");
         navToggle.setAttribute("aria-expanded", offen ? "true" : "false");
+        if (offen) {
+          var suchfeld = document.getElementById("suche");
+          if (suchfeld) suchfeld.focus();
+        }
+      });
+      document.addEventListener("click", function (ev) {
+        if (document.body.classList.contains("nav-offen") &&
+            ev.target && ev.target.closest && !ev.target.closest(".seiten-nav") &&
+            !ev.target.closest("#nav-toggle")) {
+          navSchliessen();
+        }
       });
     }
 
@@ -424,8 +446,10 @@
       var gespeichert = App.sitzungLesen();
       var p = App.parseHash();
       if (p) {
+        App.ansichtWechseln(p.route ? "karte" : "dok");
         App.showNorm(p.norm, p.kapitel, p.route);
-        if (p.kapitel) window.dispatchEvent(new CustomEvent("deep-link-fokus", { detail: { kapitelId: p.kapitel } }));
+        if (p.kapitel && p.route) window.dispatchEvent(new CustomEvent("deep-link-fokus", { detail: { kapitelId: p.kapitel } }));
+        if (p.kapitel && !p.route) App.dokFokussieren(p.kapitel);
       } else if (gespeichert && gespeichert.norm && App.getNorm(gespeichert.norm)) {
         if (gespeichert.kpis) App.karte.kpis = true;
         if (gespeichert.ebene) App.karte.ebene = gespeichert.ebene;
