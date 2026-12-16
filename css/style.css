@@ -816,3 +816,157 @@ details.baum-zone > .baum-liste { animation: baum-auf 180ms ease-out; }
 
 /* Overscroll: Karten-Container fressen kein Seiten-Scrollen mehr weg */
 .karte-container, .cluster-container, .palette-liste, .detail-pane { overscroll-behavior: contain; }
+
+/* ============================================================
+   Atlas 2.0 – Sidebar-Layout (Vision-Branch)
+   ============================================================ */
+.app-shell { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: 100vh; }
+
+.seiten-nav {
+  position: sticky; top: 0; align-self: start;
+  height: 100vh; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 1rem;
+  padding: 1.1rem 1rem 1.5rem;
+  background: var(--farbe-kopf, #0f172a); color: #e2e8f0;
+  border-right: 1px solid #1e293b;
+}
+.nav-marke { display: flex; align-items: center; gap: .6rem; }
+.nav-marke-text { display: flex; flex-direction: column; line-height: 1.25; }
+.nav-marke-text strong { font-size: 1.02rem; color: #fff; }
+.nav-marke-text span { font-size: .72rem; color: #94a3b8; }
+
+.seiten-nav .search-wrap { margin: 0; }
+.seiten-nav .search-label { color: #94a3b8; font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; }
+.seiten-nav input[type="search"] {
+  width: 100%; background: #1e293b; color: #f1f5f9; border: 1px solid #334155; border-radius: 6px;
+  padding: .5rem .6rem; font-size: .9rem;
+}
+.seiten-nav input[type="search"]:focus { outline: 2px solid #00dbc3; outline-offset: 1px; }
+.seiten-nav .suche-treffer { position: static; margin-top: .4rem; max-height: 45vh; overflow-y: auto; }
+
+.nav-ansichten { display: flex; flex-direction: column; gap: 2px; }
+.seiten-nav .ansicht-tab {
+  display: block; width: 100%; text-align: left; border: 0; background: none; color: #cbd5e1;
+  padding: .48rem .6rem; font-size: .92rem; cursor: pointer; border-radius: 6px;
+  transition: background 120ms ease, color 120ms ease; min-height: 40px;
+}
+.seiten-nav .ansicht-tab:hover { background: #1e293b; color: #fff; }
+.seiten-nav .ansicht-tab.is-aktiv { background: #00dbc3; color: #0f172a; font-weight: 700; }
+
+.nav-gruppe-titel {
+  margin: .4rem 0 0; font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; color: #94a3b8;
+}
+.seiten-nav .norm-tabs { display: flex; flex-direction: column; gap: 2px; }
+.seiten-nav .norm-tab {
+  display: block; width: 100%; text-align: left; border: 0; background: none; color: #cbd5e1;
+  padding: .42rem .6rem; font-size: .88rem; cursor: pointer; border-radius: 6px;
+  border-left: 3px solid var(--norm-farbe, #475569); min-height: 40px;
+  transition: background 120ms ease, color 120ms ease;
+}
+.seiten-nav .norm-tab:hover { background: #1e293b; color: #fff; }
+.seiten-nav .norm-tab.is-aktiv { background: #1e293b; color: #fff; font-weight: 700; }
+
+.nav-fuss { margin-top: auto; display: flex; flex-direction: column; gap: .5rem; }
+.seiten-nav .palette-trigger { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; border-radius: 6px; }
+.nav-version { margin: 0; font-size: .68rem; color: #64748b; }
+
+.app-haupt { display: flex; flex-direction: column; min-width: 0; }
+.app-haupt > .site-header { display: flex; align-items: center; gap: 1rem; padding: .55rem 1rem; background: #fff; border-bottom: 1px solid var(--farbe-linie); }
+.app-haupt > .site-header .site-title { font-size: 1.05rem; margin: 0; }
+.app-haupt > .site-header .site-subtitle { margin: 0; font-size: .8rem; color: var(--farbe-mild); }
+.app-haupt > .site-header .steuerung-ansicht { margin-left: auto; display: flex; gap: .5rem; align-items: center; }
+.nav-toggle { display: none; }
+
+.app-haupt .arbeitsbereich { flex: 1; grid-template-columns: minmax(0, 1fr) minmax(260px, 320px); }
+.ansicht-container { overflow-y: auto; padding: 1.5rem 2rem 3rem; }
+
+/* --- Start-Ansicht --- */
+.start-hero { max-width: 46rem; margin: 1rem 0 2rem; }
+.start-titel { font-size: 1.7rem; margin: 0 0 .6rem; line-height: 1.25; }
+.start-text { margin: 0; color: var(--farbe-mild); font-size: .98rem; line-height: 1.55; }
+.start-kategorie { max-width: 62rem; margin-bottom: 2.2rem; }
+.start-kat-titel { font-size: 1.02rem; margin: 0 0 .3rem; }
+.start-kat-text { margin: 0 0 .9rem; color: var(--farbe-mild); font-size: .88rem; line-height: 1.5; max-width: 46rem; }
+.start-raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr)); gap: .8rem; }
+.start-kachel {
+  display: flex; flex-direction: column; align-items: flex-start; gap: .35rem; text-align: left;
+  background: #fff; border: 1px solid var(--farbe-linie); border-top: 4px solid var(--norm-farbe, #4f46e5);
+  padding: .8rem .9rem .7rem; cursor: pointer; min-height: 44px;
+  transition: box-shadow 140ms ease, transform 140ms ease;
+}
+.start-kachel:hover, .start-kachel:focus-visible { box-shadow: 0 6px 18px rgba(15, 23, 42, .14); transform: translateY(-2px); }
+.start-kachel-kopf { display: flex; flex-direction: column; gap: .1rem; }
+.start-kachel-name { font-size: 1rem; color: var(--farbe-text); }
+.start-kachel-fassung { font-size: .72rem; color: var(--norm-farbe, #4f46e5); font-weight: 700; }
+.start-kachel-zahl { font-size: .78rem; color: var(--farbe-mild); }
+.start-kachel-cta { margin-top: .3rem; font-size: .8rem; font-weight: 700; color: var(--norm-farbe, #4f46e5); }
+
+/* --- Dokument-Ansicht (Norm lesen) --- */
+.dok-container { max-width: 54rem; }
+.dok-kopf { border-left: 5px solid var(--norm-farbe, #4f46e5); padding: .2rem 0 .2rem 1rem; margin-bottom: 1.4rem; }
+.dok-kicker { margin: 0 0 .25rem; font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--norm-farbe, #4f46e5); }
+.dok-titel { margin: 0 0 .5rem; font-size: 1.5rem; }
+.dok-einleitung { margin: 0; color: var(--farbe-mild); line-height: 1.55; font-size: .93rem; }
+.dok-werkzeuge { display: flex; gap: .5rem; margin-top: .8rem; }
+.dok-inhaltsverzeichnis { background: var(--farbe-grund, #f8fafc); border: 1px solid var(--farbe-linie); padding: .8rem 1rem 1rem; margin-bottom: 1.4rem; }
+.dok-iv-titel { margin: 0 0 .4rem; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--farbe-mild); }
+.dok-iv-eintrag { display: block; padding: .18rem 0; color: var(--farbe-text); text-decoration: none; font-size: .88rem; }
+.dok-iv-eintrag:hover { color: var(--norm-farbe, #4f46e5); text-decoration: underline; }
+.dok-kapitel { background: #fff; border: 1px solid var(--farbe-linie); margin-bottom: .6rem; }
+.dok-kapitel-kopf { display: flex; align-items: baseline; gap: .7rem; padding: .65rem .9rem; cursor: pointer; list-style: none; }
+.dok-kapitel-kopf::-webkit-details-marker { display: none; }
+.dok-kapitel-kopf::after { content: "+"; margin-left: auto; color: var(--farbe-mild); }
+.dok-kapitel[open] > .dok-kapitel-kopf::after { content: "–"; }
+.dok-ref { font-weight: 800; font-variant-numeric: tabular-nums; color: var(--norm-farbe, #4f46e5); min-width: 2.6rem; }
+.dok-kapitel-titel { font-weight: 600; }
+.dok-zone { font-size: .68rem; text-transform: uppercase; letter-spacing: .06em; color: var(--farbe-mild); }
+.dok-kapitel-koerper { padding: .2rem .9rem 1rem; border-top: 1px dashed var(--farbe-linie); }
+.dok-kernaussage { margin: .8rem 0 1rem; line-height: 1.6; font-size: .95rem; }
+.dok-block { margin-bottom: .9rem; }
+.dok-block-titel { margin: 0 0 .25rem; font-size: .7rem; text-transform: uppercase; letter-spacing: .07em; color: var(--farbe-mild); }
+.dok-liste { margin: 0; padding-left: 1.15rem; font-size: .9rem; line-height: 1.55; }
+.dok-liste li + li { margin-top: .2rem; }
+.dok-anforderungen { background: #f0fdf4; padding: .5rem .7rem; border-radius: 4px; }
+.dok-umsetzung { background: #eff6ff; padding: .5rem .7rem; border-radius: 4px; }
+.dok-nachweise { background: #fefce8; padding: .5rem .7rem; border-radius: 4px; }
+.dok-audit { background: #fdf2f8; padding: .5rem .7rem; border-radius: 4px; }
+.dok-kpis { background: #f5f3ff; padding: .5rem .7rem; border-radius: 4px; }
+.dok-fehler { background: #fff1f2; padding: .5rem .7rem; border-radius: 4px; }
+.dok-karte-btn { margin-top: .6rem; }
+
+/* --- Vergleichs-Matrix --- */
+.matrix-titel { margin: .4rem 0 .4rem; font-size: 1.4rem; }
+.matrix-text { margin: 0 0 1.2rem; color: var(--farbe-mild); max-width: 46rem; line-height: 1.5; font-size: .93rem; }
+.matrix-tabelle { border-collapse: collapse; width: 100%; font-size: .84rem; }
+.matrix-tabelle th, .matrix-tabelle td { border: 1px solid var(--farbe-linie); padding: .35rem .5rem; vertical-align: top; }
+.matrix-ecke, .matrix-ref { position: sticky; left: 0; background: #fff; z-index: 2; text-align: left; }
+.matrix-kopf { position: sticky; top: 0; background: #fff; z-index: 3; border-top: 3px solid var(--norm-farbe, #4f46e5); }
+.matrix-kopf-name { writing-mode: vertical-rl; transform: rotate(180deg); font-size: .78rem; font-weight: 700; padding: .3rem 0; }
+.matrix-container { overflow: auto; }
+.matrix-tabelle .matrix-h4 th, .matrix-tabelle .matrix-h4 td { border-top: 3px double var(--farbe-linie); }
+.matrix-ref-text { font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.matrix-zelle.ist-da { background: #f8fafc; }
+.matrix-zelle.ist-leer { background: #f1f5f9; color: #94a3b8; text-align: center; }
+.matrix-link { border: 0; background: none; text-align: left; cursor: pointer; color: var(--farbe-text); font-size: .82rem; padding: 0; line-height: 1.35; }
+.matrix-link:hover .matrix-zelle-titel { color: var(--norm-farbe, #4f46e5); text-decoration: underline; }
+
+/* --- Mobil: Sidebar als Off-Canvas --- */
+@media (max-width: 900px) {
+  .app-shell { grid-template-columns: minmax(0, 1fr); }
+  .seiten-nav {
+    position: fixed; left: 0; top: 0; bottom: 0; width: 290px; z-index: 60;
+    transform: translateX(-100%); transition: transform 200ms ease; height: 100dvh;
+  }
+  body.nav-offen .seiten-nav { transform: translateX(0); box-shadow: 0 0 40px rgba(0,0,0,.35); }
+  .nav-toggle { display: inline-flex; align-items: center; min-height: 44px; padding: .3rem .7rem; background: var(--farbe-kopf, #0f172a); color: #fff; border: 0; border-radius: 6px; cursor: pointer; }
+  body.nav-offen::after { content: ""; position: fixed; inset: 0; background: rgba(15, 23, 42, .45); z-index: 50; }
+  .ansicht-container { padding: 1rem .8rem 2rem; }
+  .matrix-kopf-name { writing-mode: horizontal-tb; transform: none; }
+  .app-haupt > .site-header { flex-wrap: wrap; }
+  .app-haupt > .site-header .steuerung-ansicht { width: 100%; margin-left: 0; }
+}
+@media print {
+  .seiten-nav, .nav-toggle, .dok-werkzeuge, .dok-karte-btn { display: none !important; }
+  .app-shell { display: block; }
+  .dok-kapitel { break-inside: avoid; }
+}

@@ -22,6 +22,7 @@
     App.sitzungSpeichern();
 
     App.selectKapitel(kapitelId || null);
+    if (App.ansicht === "dok") App.renderDok();
     window.dispatchEvent(new CustomEvent("norm-geladen", { detail: { norm: norm } }));
   };
 
@@ -67,11 +68,17 @@
     document.getElementById("karte-container").hidden = ansicht !== "karte";
     document.getElementById("karten-legende").hidden = ansicht !== "karte";
     document.getElementById("map-steuerung").hidden = ansicht !== "karte";
+    document.getElementById("start-container").hidden = ansicht !== "start";
+    document.getElementById("dok-container").hidden = ansicht !== "dok";
+    document.getElementById("matrix-container").hidden = ansicht !== "matrix";
     document.getElementById("cluster-container").hidden = ansicht !== "cluster";
     document.getElementById("netz-container").hidden = ansicht !== "netz";
     document.getElementById("bausteine-container").hidden = ansicht !== "bausteine";
     document.getElementById("baum-container").hidden = ansicht !== "baum";
     document.getElementById("schnitt-container").hidden = ansicht !== "schnitt";
+    if (ansicht === "start") App.renderStart();
+    if (ansicht === "dok") App.renderDok();
+    if (ansicht === "matrix") App.renderMatrix();
     if (ansicht === "schnitt") App.renderSchnitt();
     var tabs = document.querySelectorAll(".ansicht-tab");
     for (var i = 0; i < tabs.length; i++) {
@@ -143,6 +150,7 @@
       b.setAttribute("aria-pressed", id === aktiveId ? "true" : "false");
       b.addEventListener("click", function () {
         App.showNorm(id, null, null);
+        App.ansichtWechseln("dok");
       });
       nav.appendChild(b);
     });
@@ -390,6 +398,7 @@
     window.addEventListener("hashchange", function () {
       var p = App.parseHash();
       if (p) {
+        App.ansichtWechseln("karte");
         App.showNorm(p.norm, p.kapitel, p.route);
         if (p.kapitel) window.dispatchEvent(new CustomEvent("deep-link-fokus", { detail: { kapitelId: p.kapitel } }));
       }
@@ -401,6 +410,14 @@
         if (p.kapitel) window.dispatchEvent(new CustomEvent("deep-link-fokus", { detail: { kapitelId: p.kapitel } }));
       }
     });
+
+    var navToggle = document.getElementById("nav-toggle");
+    if (navToggle) {
+      navToggle.addEventListener("click", function () {
+        var offen = document.body.classList.toggle("nav-offen");
+        navToggle.setAttribute("aria-expanded", offen ? "true" : "false");
+      });
+    }
 
     App.toast("Normen werden geladen \u2026");
     App.loadManifest().then(function () {
@@ -414,10 +431,11 @@
         if (gespeichert.ebene) App.karte.ebene = gespeichert.ebene;
         if (gespeichert.vergleich && App.getNorm(gespeichert.vergleich)) App.vergleichsNorm = gespeichert.vergleich;
         App.showNorm(gespeichert.norm, null, null);
-        if (gespeichert.ansicht) App.ansichtWechseln(gespeichert.ansicht);
+        App.ansichtWechseln(gespeichert.ansicht || "start");
       } else {
         var erste = Object.keys(App.normen)[0];
         if (erste) App.showNorm(erste, null, null);
+        App.ansichtWechseln("start");
       }
     }).catch(function (e) {
       console.error(e);

@@ -1,0 +1,106 @@
+(function () {
+  "use strict";
+
+  /* === Norm lesen (Dokument-Ansicht): Fachbuch pro Norm === */
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+
+  function liste(titel, items, klasse) {
+    if (!items || !items.length) return null;
+    var abschnitt = el("div", "dok-block " + (klasse || ""));
+    abschnitt.appendChild(el("h4", "dok-block-titel", titel));
+    var ul = el("ul", "dok-liste");
+    items.forEach(function (t) { ul.appendChild(el("li", null, t)); });
+    abschnitt.appendChild(ul);
+    return abschnitt;
+  }
+
+  App.renderDok = function () {
+    var box = document.getElementById("dok-container");
+    if (!box) return;
+    box.innerHTML = "";
+    var norm = App.aktiveNorm;
+    if (!norm) return;
+
+    var kopf = el("header", "dok-kopf");
+    kopf.style.setProperty("--norm-farbe", norm.farbe);
+    kopf.appendChild(el("p", "dok-kicker", norm.fassung));
+    kopf.appendChild(el("h2", "dok-titel", norm.name));
+    kopf.appendChild(el("p", "dok-einleitung", norm.einleitung));
+
+    var werkzeuge = el("div", "dok-werkzeuge");
+    var karteBtn = el("button", "ctrl-btn");
+    karteBtn.type = "button";
+    karteBtn.textContent = "In der Gebäude-Karte ansehen";
+    karteBtn.addEventListener("click", function () { App.ansichtWechseln("karte"); });
+    var netzBtn = el("button", "ctrl-btn");
+    netzBtn.type = "button";
+    netzBtn.textContent = "Verbindungen im Norm-Netz";
+    netzBtn.addEventListener("click", function () { App.ansichtWechseln("netz"); });
+    werkzeuge.appendChild(karteBtn);
+    werkzeuge.appendChild(netzBtn);
+    kopf.appendChild(werkzeuge);
+    box.appendChild(kopf);
+
+    var inhalte = el("nav", "dok-inhaltsverzeichnis");
+    inhalte.appendChild(el("h3", "dok-iv-titel", "Inhalt"));
+    norm.kapitel.forEach(function (k) {
+      var a = el("a", "dok-iv-eintrag", k.ref + " " + k.titel);
+      a.href = "#" + norm.id + "/" + k.id;
+      a.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        var ziel = box.querySelector('[data-kapitel-id="' + k.id + '"]');
+        if (ziel) {
+          ziel.open = true;
+          ziel.scrollIntoView({ behavior: "auto", block: "start" });
+        }
+      });
+      inhalte.appendChild(a);
+    });
+    box.appendChild(inhalte);
+
+    norm.kapitel.forEach(function (k) {
+      var kap = el("details", "dok-kapitel");
+      kap.setAttribute("data-kapitel-id", k.id);
+      kap.style.setProperty("--norm-farbe", norm.farbe);
+
+      var kopfZ = el("summary", "dok-kapitel-kopf");
+      kopfZ.appendChild(el("span", "dok-ref", k.ref));
+      kopfZ.appendChild(el("span", "dok-kapitel-titel", k.titel));
+      kopfZ.appendChild(el("span", "dok-zone", k.zone));
+      kap.appendChild(kopfZ);
+
+      var koerper = el("div", "dok-kapitel-koerper");
+      koerper.appendChild(el("p", "dok-kernaussage", k.kernaussage));
+
+      var bl = liste("Was die Norm fordert", k.anforderungen, "dok-anforderungen");
+      if (bl) koerper.appendChild(bl);
+      bl = liste("So setzt man es um", k.umsetzung, "dok-umsetzung");
+      if (bl) koerper.appendChild(bl);
+      bl = liste("Nachweise für Audit & Alltag", k.nachweise, "dok-nachweise");
+      if (bl) koerper.appendChild(bl);
+      bl = liste("Auditfragen", k.auditfragen, "dok-audit");
+      if (bl) koerper.appendChild(bl);
+      bl = liste("KPIs & Messgrößen", k.kpis, "dok-kpis");
+      if (bl) koerper.appendChild(bl);
+      bl = liste("Typische Fehler", k.fehler, "dok-fehler");
+      if (bl) koerper.appendChild(bl);
+
+      var inKarte = el("button", "ctrl-btn dok-karte-btn");
+      inKarte.type = "button";
+      inKarte.textContent = "Kapitel in der Karte ansehen";
+      inKarte.addEventListener("click", function () {
+        App.ansichtWechseln("karte");
+        App.selectKapitel(k.id);
+      });
+      koerper.appendChild(inKarte);
+      kap.appendChild(koerper);
+      box.appendChild(kap);
+    });
+  };
+})();

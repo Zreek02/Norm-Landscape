@@ -3,7 +3,7 @@
   var App = {
     normen: {},
     aktiveNorm: null,
-    ansicht: "karte",
+    ansicht: "start",
     karte: { kpis: false, route: null, ebene: "alles" },
     aktivesKapitel: null,
     verbindungen: { kanten: [] }

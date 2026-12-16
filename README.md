@@ -77,6 +77,16 @@ Jeder Knoten verweist über `kapitelId` auf ein Kapitel; Landkarte und Texte
 bleiben so immer synchron. Das Beispiel `data/normen/iso14001.json` zeigt eine
 minimal gehaltene Beispiel-Norm mit drei Kapiteln als Vorlage.
 
+## Atlas 2.0 – Neues Layout (Vision-Branch)
+
+Die Seite ist inhaltszentriert umgebaut – die Karten bleiben als Explorer-Ansichten erhalten:
+
+- **Sidebar-Navigation** (mobil als Off-Canvas-Menü): Suche, Ansichten und alle 14 Normen sind permanent erreichbar.
+- **Übersicht (Start)**: Kategorien (HS-Normen, Kataloge & Praxiskodizes, Leitfäden & Methoden) mit Norm-Kacheln – Klick öffnet die Norm.
+- **Norm lesen**: Fachbuch-Ansicht pro Norm mit Inhaltsverzeichnis und Kapitel-Accordions (Kernaussage, Anforderungen, Umsetzung, Nachweise, Auditfragen, KPIs, typische Fehler). Sprung aus jedem Kapitel zurück in die Karte.
+- **Vergleichs-Matrix**: HS-Kapitel 4–10 als Zeilen, die 6 zertifizierbaren HS-Normen als Spalten – zeigt Gleichtbarkeit auf einen Blick; Zellen verlinken direkt in die Dokument-Ansicht.
+- **Deep-Links** öffnen weiterhin die Gebäude-Karte; die Session merkt sich die zuletzt genutzte Ansicht.
+
 ## Qualität & Entwicklung
 
 Vor jedem Merge laufen drei automatische Qualitäts-Gates (lokal identisch via `npm run check`):
