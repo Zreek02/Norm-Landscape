@@ -1,22 +1,228 @@
 {
   "id": "iso14001",
-  "name": "ISO 14001 (Beispiel)",
-  "fassung": "2015 – Beispiel-Norm mit 3 Kapiteln als Vorlage",
+  "name": "ISO 14001",
+  "fassung": "2015 – Umweltmanagementsystem, vollständige Harmonized Structure (Kap. 4–10)",
   "farbe": "#15803d",
-  "einleitung": "Beispiel-Norm, die zeigt, wie eine neue Norm allein durch eine JSON-Datei plus Manifesteintrag ergänzt wird. Inhaltlich reduziert auf drei Kapitel.",
+  "einleitung": "ISO 14001 fordert ein Umweltmanagementsystem mit den klassischen HS-Kapiteln 4–10: Kontext, Führung, Planung der Umweltaspekte, Unterstützung, Betrieb, Bewertung und Verbesserung. Besonderheiten sind die Bewertung der Umweltaspekte, die Erfüllung der Pflichten und messbare Verbesserungen der Umweltleistung.",
   "kapitel": [
     {
       "id": "kapitel-4-1",
       "ref": "4.1",
       "titel": "Kontext der Organisation",
-      "zone": "K",
+      "zone": "L",
       "kernaussage": "Die Organisation muss interne und externe Umweltthemen bestimmen, die für den Zweck und die strategische Ausrichtung relevant sind. Dazu zählen rechtliche Vorgaben, Umweltrisiken und Erwartungen der Gesellschaft. Der Kontext ist Grundlage der Umwelt Risiken und Chancen (6.1).",
-      "anforderungen": ["interne und externe Umweltthemen bestimmen", "Überwachung und Aktualisierung festlegen"],
-      "umsetzung": ["Kontextanalyse mit Umweltbeauftragtem und Leitung", "Rechtsregister Umwelt mit Fristenüberwachung", "Jährliche Überprüfung bei Änderungen"],
-      "nachweise": ["Kontextanalyse", "Rechtsregister Umwelt"],
-      "auditfragen": ["Welche Umweltthemen sind für Sie relevant?", "Wann wurde der Kontext zuletzt geprüft?"],
-      "kpis": ["Rechtsregister zu 100 % aktuell"],
-      "fehler": ["Kontextanalyse nie aktualisiert", "Umweltthemen ohne Bewertung"]
+      "anforderungen": [
+        "interne und externe Umweltthemen bestimmen",
+        "Überwachung und Aktualisierung festlegen"
+      ],
+      "umsetzung": [
+        "Kontextanalyse mit Umweltbeauftragtem und Leitung",
+        "Rechtsregister Umwelt mit Fristenüberwachung",
+        "Jährliche Überprüfung bei Änderungen"
+      ],
+      "nachweise": [
+        "Kontextanalyse",
+        "Rechtsregister Umwelt"
+      ],
+      "auditfragen": [
+        "Welche Umweltthemen sind für Sie relevant?",
+        "Wann wurde der Kontext zuletzt geprüft?"
+      ],
+      "kpis": [
+        "Rechtsregister zu 100 % aktuell"
+      ],
+      "fehler": [
+        "Kontextanalyse nie aktualisiert",
+        "Umweltthemen ohne Bewertung"
+      ]
+    },
+    {
+      "id": "kapitel-4-2",
+      "ref": "4.2",
+      "titel": "Interessierte Parteien",
+      "zone": "L",
+      "kernaussage": "Die Organisation muss interessierte Parteien bestimmen, die zum Umweltmanagementsystem in Beziehung stehen, sowie deren relevante Erfordernisse und Erwartungen. Daraus ergeben sich Pflichten, die im Anwendungsbereich berücksichtigt werden. Behörden, Nachbarn, Kunden und Versicherer sind typische Parteien.",
+      "anforderungen": [
+        "interessierte Parteien bestimmen",
+        "relevante Erfordernisse und Erwartungen ermitteln",
+        "berücksichtigen: welche Erfordernisse werden Pflichten"
+      ],
+      "umsetzung": [
+        "Stakeholderliste mit Erwartungen und gesetzlichen Pflichten",
+        "Aktualisierung bei gesetzlichen Änderungen",
+        "Abstimmung mit Rechtsregister"
+      ],
+      "nachweise": [
+        "Stakeholderanalyse",
+        "Liste der Pflichten (Compliance)"
+      ],
+      "auditfragen": [
+        "Wer sind Ihre wichtigsten Parteien?",
+        "Welche Erwartung wurde zur Pflicht?"
+      ],
+      "kpis": [
+        "100 % der Pflichten im Rechtsregister"
+      ],
+      "fehler": [
+        "Parteien nur einmal erfasst, nie aktualisiert",
+        "Pflichten ohne Zuweisung"
+      ]
+    },
+    {
+      "id": "kapitel-4-3",
+      "ref": "4.3",
+      "titel": "Anwendungsbereich",
+      "zone": "L",
+      "kernaussage": "Der Anwendungsbereich des Umweltmanagementsystems ist als dokumentierte Information festzulegen. Grenzen (Standorte, Tätigkeiten, Produkte) müssen die in 4.1/4.2 bestimmten Themen und Pflichten berücksichtigen. Der Bereich darf keine bewusst ausgeschlossenen Tätigkeiten enthalten.",
+      "anforderungen": [
+        "Grenzen und Anwendbarkeit festlegen",
+        "als dokumentierte Information verfügbar machen",
+        "nicht ausschließen: wesentliche Umweltaspekte"
+      ],
+      "umsetzung": [
+        "Anwendungsbereich mit Begründung je Standort",
+        "Abstimmung mit Leitung und Zertifizierungsstelle"
+      ],
+      "nachweise": [
+        "dokumentierter Anwendungsbereich"
+      ],
+      "auditfragen": [
+        "Warum grenzen Sie den Bereich so ab?",
+        "Welche Tätigkeit fehlt bewusst – und warum?"
+      ],
+      "kpis": [
+        "Anwendungsbereich vollständig dokumentiert"
+      ],
+      "fehler": [
+        "Bereich zu eng gewählt, um Audits zu vermeiden"
+      ]
+    },
+    {
+      "id": "kapitel-4-4",
+      "ref": "4.4",
+      "titel": "Umweltmanagementsystem",
+      "zone": "L",
+      "kernaussage": "Die Organisation muss das Umweltmanagementsystem aufbauen, aufrechterhalten und fortlaufend verbessern, einschließlich der für 6.1 und 6.2 benötigten Prozesse. Das System umfasst Prozesse, Verantwortlichkeiten und dokumentierte Information als Ganzes.",
+      "anforderungen": [
+        "Prozesse des UMS bestimmen und steuern",
+        "Wechselwirkungen der Prozesse festlegen",
+        "Wirksamkeit sicherstellen"
+      ],
+      "umsetzung": [
+        "Prozesslandkarte Umwelt",
+        "Verfahrensanweisungen mit Verantwortlichen",
+        "regelmaßige Systembewertung"
+      ],
+      "nachweise": [
+        "Prozesslandkarte",
+        "Verfahrensliste"
+      ],
+      "auditfragen": [
+        "Wie steuern Sie die Prozesse des Systems?",
+        "Wo ist die Schnittstelle zwischen den Prozessen geregelt?"
+      ],
+      "kpis": [
+        "100 % der Kernprozesse mit Verantwortlichem"
+      ],
+      "fehler": [
+        "Prozesse nur auf Papier",
+        "keine Nachweise der Steuerung"
+      ]
+    },
+    {
+      "id": "kapitel-5-1",
+      "ref": "5.1",
+      "titel": "Führung und Verantwortung",
+      "zone": "L",
+      "kernaussage": "Die oberste Leitung muss die Wirksamkeit des Umweltmanagementsystems gegenüberweisen und die Umwelt aspekte in strategische Entscheidungen einbeziehen. Sie sichert Ressourcen, setzt Ziele und fördert eine Kultur der Umweltleistung. Sichtbares Engagement ist gefordert, nicht nur Freigabe.",
+      "anforderungen": [
+        "Führungsverantwortung für das UMS übernehmen",
+        "Ressourcen bereitstellen",
+        "Umweltleistung in Entscheidungen verankern"
+      ],
+      "umsetzung": [
+        "Umwelt als Tagesordnungspunkt der Geschäftsleitung",
+        "Jahreszielsetzung und Budget für Umweltmaßnahmen",
+        "Leitungsrundschreiben zum Engagement"
+      ],
+      "nachweise": [
+        "Protokolle der Leitungssitzungen",
+        "Budgetpläne Umwelt"
+      ],
+      "auditfragen": [
+        "Wie weist die Leitung ihr Engagement nach?",
+        "Welche Entscheidung traf die Leitung aus Umweltgründen?"
+      ],
+      "kpis": [
+        "Umwelt in 100 % der Leitungssitzungen vertreten"
+      ],
+      "fehler": [
+        "Engagement nur behauptet",
+        "kein Umweltbudget"
+      ]
+    },
+    {
+      "id": "kapitel-5-2",
+      "ref": "5.2",
+      "titel": "Umweltpolitik",
+      "zone": "L",
+      "kernaussage": "Die oberste Leitung muss eine Umweltpolitik festlegen, die den Zweck der Organisation, einen Rahmen für Umweltziele und Verpflichtungen zum Umweltschutz, zur Erfüllung relevanter Pflichten und zur Fortlaufenden Verbesserung enthält. Die Politik ist zu kommunizieren und allen Beschäftigten zugänglich zu machen.",
+      "anforderungen": [
+        "Umweltpolitik innerhalb des definierten Rahmens festlegen",
+        "Schutz der Umwelt und Pflichten erfüllen",
+        "kommunizieren und aufrechterhalten"
+      ],
+      "umsetzung": [
+        "Umweltpolitik auf einer Seite, von Leitung unterschrieben",
+        "Aushang und Intranet",
+        "Jahresprüfung der Politik"
+      ],
+      "nachweise": [
+        "aktuelle Umweltpolitik",
+        "Kommunikationsnachweis"
+      ],
+      "auditfragen": [
+        "Enthält Ihre Politik den Rahmen für Ziele?",
+        "Wie erreichen die Beschäftigten die Politik?"
+      ],
+      "kpis": [
+        "Umweltpolitik jährlich geprüft"
+      ],
+      "fehler": [
+        "Politik nur auf der Website, nicht im Betrieb bekannt"
+      ]
+    },
+    {
+      "id": "kapitel-5-3",
+      "ref": "5.3",
+      "titel": "Rollen, Verantwortlichkeiten, Befugnisse",
+      "zone": "L",
+      "kernaussage": "Rollen, Verantwortlichkeiten und Befugnisse für das Umweltmanagementsystem sind festzulegen, zu dokumentieren und zu kommunizieren. Die oberste Leitung trägt die Gesamtverantwortung; Umweltbeauftragte werden benannt und mit Befugnissen ausgestattet.",
+      "anforderungen": [
+        "Rollen und Befugnisse festlegen",
+        "dokumentieren und kommunizieren",
+        "Umweltbeauftragte benennen"
+      ],
+      "umsetzung": [
+        "Verantwortlichkeitsmatrix (RACI) Umwelt",
+        "Stellenbeschreibungen mit Umweltkompetenzen",
+        "Vertretungsregelung"
+      ],
+      "nachweise": [
+        "Verantwortlichkeitsmatrix",
+        "Benennung Umweltbeauftragte"
+      ],
+      "auditfragen": [
+        "Wer ist für Umweltaspekte im Betrieb verantwortlich?",
+        "Welche Befugnisse hat der Umweltbeauftragte?"
+      ],
+      "kpis": [
+        "100 % der Rollen mit benanntem Verantwortlichem"
+      ],
+      "fehler": [
+        "Verantwortung ohne Befugnis",
+        "keine Vertretungsregelung"
+      ]
     },
     {
       "id": "kapitel-6-1",
@@ -24,12 +230,292 @@
       "titel": "Umwelt-Risiken und Chancen",
       "zone": "P",
       "kernaussage": "Umweltbezogene Risiken und Chancen sind zu bestimmen und mit Maßnahmen zu behandeln. Bedeutende Umweltaspekte sind zu bewerten. Maßnahmen sind auf Wirksamkeit zu prüfen. Der KVP (10.3) schließt zurück auf diese Bewertung.",
-      "anforderungen": ["Umweltaspekte bestimmen und bewerten", "Maßnahmen planen", "Wirksamkeit bewerten"],
-      "umsetzung": ["Verfahren zur Bewertung von Umweltaspekten (Direkt/Indirekt)", "Aspektregister mit Signifikanzbewertung", "Maßnahmenplan mit Verantwortlichem und Termin", "Wirksamkeitsprüfung nach festgelegter Frist"],
-      "nachweise": ["Aspektregister", "Maßnahmenplan", "Wirksamkeitsbewertungen"],
-      "auditfragen": ["Wie bewerten Sie die Signifikanz?", "Welche Maßnahme war wirksam?"],
-      "kpis": ["100 % der bedeutenden Aspekte mit Maßnahmen oder Akzeptanz"],
-      "fehler": ["Aspektregister ohne Bewertung", "Maßnahmen nie geprüft"]
+      "anforderungen": [
+        "Umweltaspekte bestimmen und bewerten",
+        "Maßnahmen planen",
+        "Wirksamkeit bewerten"
+      ],
+      "umsetzung": [
+        "Verfahren zur Bewertung von Umweltaspekten (Direkt/Indirekt)",
+        "Aspektregister mit Signifikanzbewertung",
+        "Maßnahmenplan mit Verantwortlichem und Termin",
+        "Wirksamkeitsprüfung nach festgelegter Frist"
+      ],
+      "nachweise": [
+        "Aspektregister",
+        "Maßnahmenplan",
+        "Wirksamkeitsbewertungen"
+      ],
+      "auditfragen": [
+        "Wie bewerten Sie die Signifikanz?",
+        "Welche Maßnahme war wirksam?"
+      ],
+      "kpis": [
+        "100 % der bedeutenden Aspekte mit Maßnahmen oder Akzeptanz"
+      ],
+      "fehler": [
+        "Aspektregister ohne Bewertung",
+        "Maßnahmen nie geprüft"
+      ]
+    },
+    {
+      "id": "kapitel-6-2",
+      "ref": "6.2",
+      "titel": "Umweltziele und Planung",
+      "zone": "P",
+      "kernaussage": "Umweltziele sind für relevante Funktionen und Ebenen festzulegen und mit der Umweltpolitik konsistent sein. Jedes Ziel braucht Maßnahmen, Ressourcen, Verantwortliche, Zeitrahmen und Bewertungskriterien. Ergebnisse sind dokumentiert zu überwachen (9.1).",
+      "anforderungen": [
+        "messbare Umweltziele festlegen",
+        "Maßnahmen und Ressourcen planen",
+        "Ergebnisse überwachen und auswerten"
+      ],
+      "umsetzung": [
+        "Zielkaskade je Bereich mit Kennzahlen",
+        "Maßnahmenpläne mit Terminen und Verantwortlichen",
+        "Quartalscontrolling der Ziele"
+      ],
+      "nachweise": [
+        "Zieldokumentation",
+        "Maßnahmenpläne",
+        "Controlling-Berichte"
+      ],
+      "auditfragen": [
+        "Wie leitet sich dieses Ziel aus der Politik ab?",
+        "Wann und wie überwachen Sie den Fortschritt?"
+      ],
+      "kpis": [
+        "100 % der Ziele mit Verantwortlichem und Termin",
+        "Zielerreichung >= 80 %"
+      ],
+      "fehler": [
+        "Ziele ohne Messgröße",
+        "Maßnahmenpläne ohne Terminkontrolle"
+      ]
+    },
+    {
+      "id": "kapitel-7-1",
+      "ref": "7.1",
+      "titel": "Ressourcen",
+      "zone": "U",
+      "kernaussage": "Die Organisation muss die für Aufbau, Aufrechterhaltung und Verbesserung des Umweltmanagementsystems benötigten Ressourcen bestimmen und bereitstellen: Personal, Kompetenzen, Infrastruktur und Überwachungstechnik. Fehlende Ressourcen gefährden die Wirksamkeit.",
+      "anforderungen": [
+        "benötigte Ressourcen bestimmen",
+        "bereitstellen und Erhalt sichern"
+      ],
+      "umsetzung": [
+        "Budgetplanung Umwelt",
+        "Messmittel und Software bereitstellen",
+        "Ressourcenbedarf jährlich prüfen"
+      ],
+      "nachweise": [
+        "Budgetpläne",
+        "Ressourcenplan"
+      ],
+      "auditfragen": [
+        "Wie ermitteln Sie den Ressourcenbedarf?",
+        "Wo fehlen derzeit Mittel?"
+      ],
+      "kpis": [
+        "Umweltbudget eingehalten"
+      ],
+      "fehler": [
+        "Bedarf nicht ermittelt",
+        "Anschaffungen ohne Budgetfreigabe"
+      ]
+    },
+    {
+      "id": "kapitel-7-2",
+      "ref": "7.2",
+      "titel": "Kompetenz",
+      "zone": "U",
+      "kernaussage": "Benötigte Kompetenzen für umweltrelevante Tätigkeiten sind festzulegen; Beschäftigte sind entsprechend geschult oder Maßnahmen ergriffen. Nachweise sind als dokumentierte Information zu erhalten. Vorschriften wie Abfallbeauftragte erfordern Fachkunde.",
+      "anforderungen": [
+        "Kompetenzen festlegen",
+        "Schulungen sicherstellen",
+        "Nachweise führen"
+      ],
+      "umsetzung": [
+        "Kompetenzmatrix Umwelt",
+        "Schulungsplan mit Fachkundenachweisen",
+        "Wirksamkeitsprüfung der Schulung"
+      ],
+      "nachweise": [
+        "Kompetenzmatrix",
+        "Schulungsnachweise",
+        "Fachkundenachweise (z. B. Abfallbeauftragte)"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Fachkunde sicher?",
+        "Wann war die letzte Schulung wirksamkeitsgeprüft?"
+      ],
+      "kpis": [
+        "100 % der umweltrelevanten Rollen mit Nachweis"
+      ],
+      "fehler": [
+        "Schulungen ohne Wirksamkeitsprüfung",
+        "gesetzliche Fachkundepflichten übersehen"
+      ]
+    },
+    {
+      "id": "kapitel-7-3",
+      "ref": "7.3",
+      "titel": "Bewusstsein",
+      "zone": "U",
+      "kernaussage": "Alle Beschäftigten müssen die Umweltpolitik kennen, ihre Beiträge zur Wirksamkeit des Systems verstehen und die Folgen von Nichtkonformitäten kennen. Bewusstsein wird durch Unterweisungen, Aushänge und Kommunikation im Betrieb gefördert.",
+      "anforderungen": [
+        "Politik und Ziele bekannt machen",
+        "Beiträge und Folgen vermitteln",
+        "Verständnis prüfen"
+      ],
+      "umsetzung": [
+        "Unterweisung mit Kurztest",
+        "Umwelt-Tage und Aushänge",
+        "Feedbackrunden im Team"
+      ],
+      "nachweise": [
+        "Unterweisungsnachweise",
+        "Feedback-Notizen"
+      ],
+      "auditfragen": [
+        "Was ist Ihr Beitrag zum Umweltschutz?",
+        "Was passiert, wenn Sie diesen Schritt auslassen?"
+      ],
+      "kpis": [
+        "Unterweisungsquote 100 %"
+      ],
+      "fehler": [
+        "Einmal-Unterweisung ohne Auffrischung",
+        "kein Verständnisnachweis"
+      ]
+    },
+    {
+      "id": "kapitel-7-4",
+      "ref": "7.4",
+      "titel": "Kommunikation",
+      "zone": "U",
+      "kernaussage": "Die interne und externe Kommunikation zum Umweltmanagementsystem ist zu planen: Was, wann, mit wem, wie. Die Kommunikation muss den in 4.2 bestimmten Pflichten entsprechen. Externe Kommunikation zu bedeutenden Umweltaspekten ist geregelt festzulegen.",
+      "anforderungen": [
+        "Kommunikation intern und extern planen",
+        "aufgabengerecht umsetzen",
+        "Externkommunikation regeln"
+      ],
+      "umsetzung": [
+        "Kommunikationsmatrix (Zielgruppe, Kanal, Frequenz)",
+        "Umweltbericht oder Nachhaltigkeitsbericht",
+        "Behörden- und Beschwerdekommunikation"
+      ],
+      "nachweise": [
+        "Kommunikationsmatrix",
+        "Berichte",
+        "Beschwerderegister"
+      ],
+      "auditfragen": [
+        "Wie informieren Sie Behörden?",
+        "Wo ist externe Kommunikation geregelt?"
+      ],
+      "kpis": [
+        "Beschwerden innerhalb von 14 Tagen beantwortet"
+      ],
+      "fehler": [
+        "Keine Regelung, wer extern informieren darf",
+        "Kommunikation nur bei Beschwerden"
+      ]
+    },
+    {
+      "id": "kapitel-7-5",
+      "ref": "7.5",
+      "titel": "Dokumentierte Information",
+      "zone": "U",
+      "kernaussage": "Das Umweltmanagementsystem muss die benötigte dokumentierte Information enthalten und steuern: Erstellung, Kennzeichnung, Ablage, Schutz, Verfügbarkeit und Änderungskontrolle. Veraltete Dokumente sind ungültig zu kennzeichnen.",
+      "anforderungen": [
+        "benötigte Dokumente bestimmen",
+        "Ablage und Schutz regeln",
+        "Version und Gültigkeit steuern"
+      ],
+      "umsetzung": [
+        "Dokumentenliste mit Versionen",
+        "Ablagestruktur (Intranet/QM-System)",
+        "Verteilungs- und Rückholiste"
+      ],
+      "nachweise": [
+        "Dokumentenliste",
+        "Versionshistorie"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie aktuelle Versionen sicher?",
+        "Wo liegen veraltete Dokumente?"
+      ],
+      "kpis": [
+        "100 % der Dokumente mit Version"
+      ],
+      "fehler": [
+        "Paralleldokumente mit unterschiedlichen Ständen",
+        "keine Änderungshistorie"
+      ]
+    },
+    {
+      "id": "kapitel-8-1",
+      "ref": "8.1",
+      "titel": "Betriebliche Planung und Steuerung",
+      "zone": "B",
+      "kernaussage": "Betriebliche Prozesse sind zu planen, zu steuern und umzusetzen, um Umweltaspekte und Pflichten zu erfüllen. Das umfasst Steuermaßnahmen für Prozesse, externe Anbieter (ausgelagerte Prozesse) und Beschaffung. Kriterien und Steuermaßnahmen sind als dokumentierte Information verfügbar zu halten.",
+      "anforderungen": [
+        "Prozesse mit Kriterien planen und steuern",
+        "ausgelagerte Prozesse steuern",
+        "Beschaffung einbeziehen"
+      ],
+      "umsetzung": [
+        "Arbeitsanweisungen mit Umweltkriterien",
+        "Vertragsklauseln mit Lieferanten",
+        "Wareneingangsprüfung Umwelt"
+      ],
+      "nachweise": [
+        "Arbeitsanweisungen",
+        "Lieferantenbewertungen"
+      ],
+      "auditfragen": [
+        "Wie steuern Sie ausgelagerte Prozesse?",
+        "Welche Umweltkriterien gelten bei der Beschaffung?"
+      ],
+      "kpis": [
+        "100 % der relevanten Lieferanten bewertet"
+      ],
+      "fehler": [
+        "Umweltaspekte in der Beschaffung ignoriert",
+        "Lieferanten ohne Anforderungen"
+      ]
+    },
+    {
+      "id": "kapitel-8-2",
+      "ref": "8.2",
+      "titel": "Notfallvorsorge und Reaktion",
+      "zone": "B",
+      "kernaussage": "Die Organisation muss Verfahren festlegen, um potenzielle Notfälle zu erkennen und darauf zu reagieren: Umweltaspekte von Notfällen bestimmen, Notfallmaßnahmen planen, reagieren und Maßnahmen periodisch üben. Übungen und Nacharbeiten sind zu dokumentieren.",
+      "anforderungen": [
+        "mögliche Notfälle bestimmen",
+        "Reaktionsmaßnahmen planen",
+        "regelmäßig üben und nacharbeiten"
+      ],
+      "umsetzung": [
+        "Notfallhandbuch mit Szenarien (z. B. ausgelaufene Stoffe)",
+        "Alarm- und Eskalationskette",
+        "Jahresübung mit Auswertung"
+      ],
+      "nachweise": [
+        "Notfallhandbuch",
+        "Übungsnachweise"
+      ],
+      "auditfragen": [
+        "Welche Umweltszenarien haben Sie geübt?",
+        "Was haben Sie aus der letzten Übung gelernt?"
+      ],
+      "kpis": [
+        "1 Notfallübung pro Jahr, Nacharbeit 100 %"
+      ],
+      "fehler": [
+        "Szenarien nur Feuer, nicht Gewässer/Boden",
+        "Übungen ohne Auswertung"
+      ]
     },
     {
       "id": "kapitel-9-1",
@@ -37,29 +523,587 @@
       "titel": "Überwachung und Messung",
       "zone": "W",
       "kernaussage": "Die Umweltleistung ist zu überwachen, zu messen und zu bewerten. Kennzahlen wie Energieverbrauch, Abfallmenge und Emissionen machen die Leistung messbar. Ergebnisse fließen in den Management-Review (9.3).",
-      "anforderungen": ["Was, Wie, Wann und Mittel festlegen", "Einhaltung der Verpflichtungen bewerten", "Ergebnisse dokumentieren"],
-      "umsetzung": ["Umweltkennzahlen mit Frequenz und Zielwert", "Messkonzept für Emissionen und Abfall", "Quartalsberichte an die Leitung"],
-      "nachweise": ["Messkonzept", "Kennzahlenberichte"],
-      "auditfragen": ["Wie messen Sie Ihre Umweltleistung?", "Wo liegt Ihr Energie-Sollwert?"],
-      "kpis": ["Energieverbrauch -5 % pro Jahr", "100 % der Kennzahlen mit Messfrequenz"],
-      "fehler": ["Daten ohne Analyse", "keine Zielwerte"]
+      "anforderungen": [
+        "Was, Wie, Wann und Mittel festlegen",
+        "Einhaltung der Verpflichtungen bewerten",
+        "Ergebnisse dokumentieren"
+      ],
+      "umsetzung": [
+        "Umweltkennzahlen mit Frequenz und Zielwert",
+        "Messkonzept für Emissionen und Abfall",
+        "Quartalsberichte an die Leitung"
+      ],
+      "nachweise": [
+        "Messkonzept",
+        "Kennzahlenberichte"
+      ],
+      "auditfragen": [
+        "Wie messen Sie Ihre Umweltleistung?",
+        "Wo liegt Ihr Energie-Sollwert?"
+      ],
+      "kpis": [
+        "Energieverbrauch -5 % pro Jahr",
+        "100 % der Kennzahlen mit Messfrequenz"
+      ],
+      "fehler": [
+        "Daten ohne Analyse",
+        "keine Zielwerte"
+      ]
+    },
+    {
+      "id": "kapitel-9-2",
+      "ref": "9.2",
+      "titel": "Internes Audit",
+      "zone": "W",
+      "kernaussage": "Interne Audits sind in geplanten Abständen durchzuführen, um zu prüfen, ob das Umweltmanagementsystem den Anforderungen entspricht und wirksam umgesetzt wird. Auditprogramm, Auswahl der Auditoren und Ergebnisdokumentation sind geregelt; Ergebnisse sind der Leitung zu berichten.",
+      "anforderungen": [
+        "Auditprogramm festlegen",
+        "Audits durchführen (unparteiisch)",
+        "Ergebnisse berichten und nachverfolgen"
+      ],
+      "umsetzung": [
+        "Jahresauditplan mit Themen und Bereichen",
+        "Auditorqualifikation und Unparteilichkeit sichern",
+        "Maßnahmenverfolgung zu Findings"
+      ],
+      "nachweise": [
+        "Auditprogramm",
+        "Auditberichte",
+        "Maßnahmenliste"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Unparteilichkeit sicher?",
+        "Wann wurde jede Normforderung zuletzt auditiert?"
+      ],
+      "kpis": [
+        "Auditplan 100 % erfüllt",
+        "Findings innerhalb von 30 Tagen geschlossen"
+      ],
+      "fehler": [
+        "Auditoren prüfen eigene Abteilung",
+        "Findings ohne Nachverfolgung"
+      ]
+    },
+    {
+      "id": "kapitel-9-3",
+      "ref": "9.3",
+      "titel": "Managementbewertung",
+      "zone": "W",
+      "kernaussage": "Die oberste Leitung muss das Umweltmanagementsystem in geplanten Abständen bewerten, um dessen fortdauernde Eignung, Angemessenheit und Wirksamkeit sicherzustellen. Eingangsdaten umfassen Status früherer Maßnahmen, Änderungen äußerer Rahmenbedingungen, Umweltleistung und Audit ergebnisse; Ausgaben schließen Verbesserungsmöglichkeiten und Ressourcen ein.",
+      "anforderungen": [
+        "Bewertung mit Eingangsdaten durchführen",
+        "Entscheidungen und Maßnahmen ableiten",
+        "Ressourcen bereitstellen"
+      ],
+      "umsetzung": [
+        "Jahresagenda mit Pflichteingangsdaten",
+        "Protokoll mit Entscheidungen und Verantwortlichen",
+        "Nachverfolgung im Folgejahr"
+      ],
+      "nachweise": [
+        "Bewertungsprotokoll",
+        "Maßnahmenliste"
+      ],
+      "auditfragen": [
+        "Welche Eingangsdaten lagen vor?",
+        "Welche Entscheidung wurde getroffen und umgesetzt?"
+      ],
+      "kpis": [
+        "1 Bewertung pro Jahr, Entscheidungen 100 % nachverfolgt"
+      ],
+      "fehler": [
+        "Bewertung ohne Umweltaspekt-Entwicklung",
+        "Entscheidungen ohne Nachverfolgung"
+      ]
+    },
+    {
+      "id": "kapitel-10-1",
+      "ref": "10.1",
+      "titel": "Verbesserung – Allgemeines",
+      "zone": "V",
+      "kernaussage": "Die Organisation soll Gelegenheiten zur Verbesserung des Umweltmanagementsystems bestimmen und erforderliche Maßnahmen ergreifen, um die erfor derlichen Ergebnisse zu erreichen. Verbesserung beginnt mit den in 6.1 ermittelten Chancen und den Bewertungen aus 9.1 und 9.3.",
+      "anforderungen": [
+        "Verbesserungsmöglichkeiten bestimmen",
+        "Maßnahmen ergreifen",
+        "Wirksamkeit bewerten"
+      ],
+      "umsetzung": [
+        "Chancenliste aus Umweltaspekten",
+        "Verbesserungsprojekte mit Nutzenbewertung",
+        "Erfolgskontrolle im Controlling"
+      ],
+      "nachweise": [
+        "Chancenliste",
+        "Projektdokumentation"
+      ],
+      "auditfragen": [
+        "Wo sehen Sie Verbesserungspotenzial?",
+        "Welche Verbesserung brachte messbaren Nutzen?"
+      ],
+      "kpis": [
+        "mind. 2 Verbesserungsprojekte pro Jahr"
+      ],
+      "fehler": [
+        "Chancen nur unter Risiken geführt",
+        "keine Erfolgskontrolle"
+      ]
+    },
+    {
+      "id": "kapitel-10-2",
+      "ref": "10.2",
+      "titel": "Nichtkonformität und Korrekturmaßnahmen",
+      "zone": "V",
+      "kernaussage": "Bei Nichtkonformitäten sind Maßnahmen zu ergreifen, um sie zu behandeln, und Korrekturmaßnahmen zu ergreifen, um Wiederholung zu verhindern. Ursachen sind zu ermitteln, Wirksamkeit zu prüfen, dokumentierte Information zu diesem Prozess zu behalten und ggf. das UMS zu ändern.",
+      "anforderungen": [
+        "Nichtkonformität behandeln (sofort)",
+        "Ursache ermitteln",
+        "Wirksamkeit der Korrekturmaßnahme prüfen"
+      ],
+      "umsetzung": [
+        "Fehlermelde-Workflow",
+        "Ursachenanalyse (z. B. 5-Why)",
+        "Wirksamkeitsprüfung nach Frist"
+      ],
+      "nachweise": [
+        "Nichtkonformitäten-Register",
+        "Ursachenanalysen",
+        "Wirksamkeitsnachweise"
+      ],
+      "auditfragen": [
+        "Wie verhindern Sie Wiederholung?",
+        "Wann war die Korrekturmaßnahme wirksam?"
+      ],
+      "kpis": [
+        "Wiederholungsrate unter 10 %",
+        "100 % der Fälle mit Ursachenanalyse"
+      ],
+      "fehler": [
+        "Symptom statt Ursache behoben",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-10-3",
+      "ref": "10.3",
+      "titel": "Fortlaufende Verbesserung",
+      "zone": "V",
+      "kernaussage": "Die Organisation muss die Eignung, Angemessenheit und Wirksamkeit des Umweltmanagementsystems fortlaufend verbessern. Das schließt den KVP-Zyklus aus Umweltleistung, Zielen (6.2) und Bewertung (9.3) ein und setzt messbare Umwelt leistungsverbesserungen voraus.",
+      "anforderungen": [
+        "kontinuierliche Verbesserung anstreben",
+        "Umweltleistung messbar verbessern"
+      ],
+      "umsetzung": [
+        "KVP-Board mit Vorschlägen der Beschäftigten",
+        "Jahresvergleich der Umweltkennzahlen",
+        "Benchmarks mit Branchenwerten"
+      ],
+      "nachweise": [
+        "KVP-Bewertungen",
+        "Jahresvergleichsberichte"
+      ],
+      "auditfragen": [
+        "Wie messen Sie Fortschritt im Vergleich zum Vorjahr?",
+        "Wo hat der KVP die Umweltleistung verbessert?"
+      ],
+      "kpis": [
+        "Verbesserung der Kernkennzahlen Jahr zu Jahr"
+      ],
+      "fehler": [
+        "KVP nur behauptet, ohne Messung",
+        "Kennzahlen ohne Jahresvergleich"
+      ]
     }
   ],
   "karte": {
     "zonen": [
-      { "id": "K", "name": "Kontext (Kap. 4)", "farbe": "#166534", "fuellung": "#dcfce7", "rect": [20, 20, 460, 220] },
-      { "id": "P", "name": "Planung (Kap. 6)", "farbe": "#0f766e", "fuellung": "#ccfbf1", "rect": [20, 260, 460, 200] },
-      { "id": "W", "name": "Bewertung (Kap. 9)", "farbe": "#4d7c0f", "fuellung": "#ecfccb", "rect": [520, 20, 460, 220] }
+      {
+        "id": "L",
+        "name": "Leitung & Kontext (Kap. 4-5)",
+        "farbe": "#0e7490",
+        "fuellung": "#cffafe",
+        "rect": [
+          20,
+          20,
+          460,
+          300
+        ]
+      },
+      {
+        "id": "P",
+        "name": "Umweltaspekte & Planung (Kap. 6)",
+        "farbe": "#0f766e",
+        "fuellung": "#ccfbf1",
+        "rect": [
+          20,
+          340,
+          460,
+          160
+        ]
+      },
+      {
+        "id": "U",
+        "name": "Unterstützung (Kap. 7)",
+        "farbe": "#b45309",
+        "fuellung": "#fef3c7",
+        "rect": [
+          20,
+          520,
+          460,
+          230
+        ]
+      },
+      {
+        "id": "B",
+        "name": "Betrieb (Kap. 8)",
+        "farbe": "#9d174d",
+        "fuellung": "#fce7f3",
+        "rect": [
+          500,
+          20,
+          480,
+          360
+        ]
+      },
+      {
+        "id": "W",
+        "name": "Bewertung (Kap. 9)",
+        "farbe": "#4d7c0f",
+        "fuellung": "#ecfccb",
+        "rect": [
+          500,
+          400,
+          480,
+          180
+        ]
+      },
+      {
+        "id": "V",
+        "name": "Verbesserung (Kap. 10)",
+        "farbe": "#6d28d9",
+        "fuellung": "#ede9fe",
+        "rect": [
+          500,
+          600,
+          480,
+          160
+        ]
+      }
     ],
     "knoten": [
-      { "id": "kontext", "kapitelId": "kapitel-4-1", "zone": "K", "x": 120, "y": 120 },
-      { "id": "umwelt-risiken", "kapitelId": "kapitel-6-1", "zone": "P", "x": 200, "y": 370 },
-      { "id": "messung", "kapitelId": "kapitel-9-1", "zone": "W", "x": 740, "y": 120 }
+      {
+        "id": "kontext",
+        "kapitelId": "kapitel-4-1",
+        "zone": "L"
+      },
+      {
+        "id": "parteien",
+        "kapitelId": "kapitel-4-2",
+        "zone": "L"
+      },
+      {
+        "id": "umfang",
+        "kapitelId": "kapitel-4-3",
+        "zone": "L"
+      },
+      {
+        "id": "ums",
+        "kapitelId": "kapitel-4-4",
+        "zone": "L"
+      },
+      {
+        "id": "leitung",
+        "kapitelId": "kapitel-5-1",
+        "zone": "L"
+      },
+      {
+        "id": "politik",
+        "kapitelId": "kapitel-5-2",
+        "zone": "L"
+      },
+      {
+        "id": "rollen",
+        "kapitelId": "kapitel-5-3",
+        "zone": "L"
+      },
+      {
+        "id": "aspekte",
+        "kapitelId": "kapitel-6-1",
+        "zone": "P"
+      },
+      {
+        "id": "ziele",
+        "kapitelId": "kapitel-6-2",
+        "zone": "P"
+      },
+      {
+        "id": "ressourcen",
+        "kapitelId": "kapitel-7-1",
+        "zone": "U"
+      },
+      {
+        "id": "kompetenz",
+        "kapitelId": "kapitel-7-2",
+        "zone": "U"
+      },
+      {
+        "id": "bewusstsein",
+        "kapitelId": "kapitel-7-3",
+        "zone": "U"
+      },
+      {
+        "id": "kommunikation",
+        "kapitelId": "kapitel-7-4",
+        "zone": "U"
+      },
+      {
+        "id": "dokumentation",
+        "kapitelId": "kapitel-7-5",
+        "zone": "U"
+      },
+      {
+        "id": "betrieb",
+        "kapitelId": "kapitel-8-1",
+        "zone": "B"
+      },
+      {
+        "id": "notfall",
+        "kapitelId": "kapitel-8-2",
+        "zone": "B"
+      },
+      {
+        "id": "messung",
+        "kapitelId": "kapitel-9-1",
+        "zone": "W"
+      },
+      {
+        "id": "audit",
+        "kapitelId": "kapitel-9-2",
+        "zone": "W"
+      },
+      {
+        "id": "bewertung",
+        "kapitelId": "kapitel-9-3",
+        "zone": "W"
+      },
+      {
+        "id": "chancen",
+        "kapitelId": "kapitel-10-1",
+        "zone": "V"
+      },
+      {
+        "id": "korrektur",
+        "kapitelId": "kapitel-10-2",
+        "zone": "V"
+      },
+      {
+        "id": "kvp",
+        "kapitelId": "kapitel-10-3",
+        "zone": "V"
+      }
     ],
     "kanten": [
-      { "von": "kontext", "zu": "umwelt-risiken", "label": "Kontextthemen werden zu Umweltaspekten" },
-      { "von": "umwelt-risiken", "zu": "messung", "label": "Jede Maßnahme braucht eine Messgröße" }
+      {
+        "von": "kontext",
+        "zu": "parteien",
+        "label": "Kontextthemen bestimmen die relevanten Parteien"
+      },
+      {
+        "von": "parteien",
+        "zu": "umfang",
+        "label": "Pflichten der Parteien begrenzen den Anwendungsbereich"
+      },
+      {
+        "von": "umfang",
+        "zu": "ums",
+        "label": "Der Anwendungsbereich definiert das Managementsystem"
+      },
+      {
+        "von": "leitung",
+        "zu": "politik",
+        "label": "Die Leitung setzt den Rahmen der Umweltpolitik"
+      },
+      {
+        "von": "politik",
+        "zu": "ziele",
+        "label": "Die Politik gibt den Rahmen für die Umweltziele vor"
+      },
+      {
+        "von": "kontext",
+        "zu": "aspekte",
+        "label": "Kontextthemen werden zu Umweltaspekten"
+      },
+      {
+        "von": "aspekte",
+        "zu": "ziele",
+        "label": "Bedeutende Aspekte führen zu Umweltzielen"
+      },
+      {
+        "von": "leitung",
+        "zu": "ressourcen",
+        "label": "Die Leitung stellt Ressourcen bereit"
+      },
+      {
+        "von": "kompetenz",
+        "zu": "bewusstsein",
+        "label": "Kompetenzschulungen stärken das Bewusstsein"
+      },
+      {
+        "von": "bewusstsein",
+        "zu": "kommunikation",
+        "label": "Bewusste Beschäftigte tragen die Kommunikation"
+      },
+      {
+        "von": "kommunikation",
+        "zu": "dokumentation",
+        "label": "Kommunikation wird dokumentiert"
+      },
+      {
+        "von": "aspekte",
+        "zu": "betrieb",
+        "label": "Steuermaßnahmen für bedeutende Aspekte im Betrieb"
+      },
+      {
+        "von": "ziele",
+        "zu": "betrieb",
+        "label": "Ziele werden in der betrieblichen Steuerung umgesetzt"
+      },
+      {
+        "von": "betrieb",
+        "zu": "notfall",
+        "label": "Notfallszenarien ergeben sich aus dem Betrieb"
+      },
+      {
+        "von": "betrieb",
+        "zu": "messung",
+        "label": "Betriebskennzahlen speisen die Überwachung"
+      },
+      {
+        "von": "messung",
+        "zu": "audit",
+        "label": "Messergebnisse sind Audit-Eingangsdaten"
+      },
+      {
+        "von": "messung",
+        "zu": "bewertung",
+        "label": "Kennzahlen fließen in die Managementbewertung"
+      },
+      {
+        "von": "audit",
+        "zu": "bewertung",
+        "label": "Auditergebnisse gehen in die Bewertung der Leitung"
+      },
+      {
+        "von": "bewertung",
+        "zu": "chancen",
+        "label": "Die Bewertung deckt Verbesserungsmöglichkeiten auf"
+      },
+      {
+        "von": "aspekte",
+        "zu": "korrektur",
+        "label": "Nichtkonformitäten zu Aspekten werden korrigiert"
+      },
+      {
+        "von": "korrektur",
+        "zu": "kvp",
+        "label": "Korrekturmaßnahmen speisen den KVP"
+      },
+      {
+        "von": "kvp",
+        "zu": "aspekte",
+        "label": "Der KVP verbessert die Aspektbewertung zurück"
+      }
     ],
-    "routen": []
+    "routen": [
+      {
+        "id": "pdca",
+        "name": "PDCA-Reise",
+        "beschreibung": "Vom Kontext über Aspekte und Ziele durch den Betrieb bis zu Bewertung und Verbesserung.",
+        "knoten": [
+          "kontext",
+          "aspekte",
+          "ziele",
+          "betrieb",
+          "messung",
+          "bewertung",
+          "kvp"
+        ],
+        "paare": [
+          [
+            "kontext",
+            "aspekte"
+          ],
+          [
+            "aspekte",
+            "ziele"
+          ],
+          [
+            "ziele",
+            "betrieb"
+          ],
+          [
+            "betrieb",
+            "messung"
+          ],
+          [
+            "messung",
+            "bewertung"
+          ],
+          [
+            "bewertung",
+            "kvp"
+          ]
+        ]
+      },
+      {
+        "id": "umwelt-reise",
+        "name": "Umwelt-Ziele-Reise",
+        "beschreibung": "Von der Umweltpolitik über Ziele und Betrieb bis zur messbaren Überwachung.",
+        "knoten": [
+          "politik",
+          "ziele",
+          "betrieb",
+          "messung"
+        ],
+        "paare": [
+          [
+            "politik",
+            "ziele"
+          ],
+          [
+            "ziele",
+            "betrieb"
+          ],
+          [
+            "betrieb",
+            "messung"
+          ]
+        ]
+      },
+      {
+        "id": "notfall-reise",
+        "name": "Notfall-Reise",
+        "beschreibung": "Wie aus dem Betrieb Notfallszenarien werden und Übungen die Reaktion sichern.",
+        "knoten": [
+          "betrieb",
+          "notfall",
+          "kommunikation",
+          "messung"
+        ],
+        "paare": [
+          [
+            "betrieb",
+            "notfall"
+          ],
+          [
+            "notfall",
+            "kommunikation"
+          ],
+          [
+            "kommunikation",
+            "messung"
+          ]
+        ]
+      }
+    ]
   }
 }

@@ -6,7 +6,11 @@ Verbindungen, dazu Kernaussagen, Umsetzungsempfehlungen, Nachweise, Auditfragen
 und KPIs je Kapitel.
 
 **Rechtlicher Hinweis:** Inhalte sind freie Zusammenfassungen, kein offizieller
-Normtext. Maßgeblich ist ausschließlich die beim Beuth-Verlag erworbene Norm.
+Normtext. Maßgeblich ist ausschließlich die bei DIN Media (bis 2024 Beuth-Verlag) erworbene Norm.
+
+## Hosting
+
+Die Seite nutzt ausschließlich relative Pfade (`css/`, `js/`, `data/`) und funktioniert daher in jedem Unterordner einer Domain – z. B. `https://example.com/projekte/normen-atlas/`. Der Footer zeigt den Build-Stand, damit jederzeit prüfbar ist, ob der Webspace den aktuellen Stand ausliefern muss.
 
 ## Lokale Nutzung
 
@@ -15,6 +19,12 @@ Rein statische Seite (HTML/CSS/Vanilla-JS, kein Build, keine externen Aufrufe).
 ```bash
 python3 -m http.server 8000
 # dann im Browser: http://localhost:8000
+```
+
+Regressionstest ohne Browser (Fake-DOM-Simulation, prüft Bootstrap, Netz-Progressive-Disclosure, Breadcrumb, statische Routen und Esc-Logik):
+
+```bash
+node tests/dom-sim.js
 ```
 
 Direktes Öffnen der `index.html` per Doppelklick funktioniert in vielen
@@ -67,6 +77,13 @@ Jeder Knoten verweist über `kapitelId` auf ein Kapitel; Landkarte und Texte
 bleiben so immer synchron. Das Beispiel `data/normen/iso14001.json` zeigt eine
 minimal gehaltene Beispiel-Norm mit drei Kapiteln als Vorlage.
 
+## Architektur der Ansichten
+
+- `js/map.js` – Gebäude-Karte (SVG-Grundriss mit Flügeln, Räumen, Korridorwegen, Routen-Laufweg)
+- `js/cluster.js` – Cluster-Karte (Canvas-Engine: Kamera, Pan/Zoom, semantischer Zoom, Hit-Testing, Tooltips)
+- `js/app.js` – Routing, Norm-Wechsler, Suche, Norm-Netz
+- `js/detail.js` – Detailpanel mit Accordions
+
 ## Deep-Links
 
 - `#9001/kapitel-7-2` – Kapitel 7.2 der ISO 9001 (ID des Kapitels)
@@ -76,14 +93,60 @@ minimal gehaltene Beispiel-Norm mit drei Kapiteln als Vorlage.
 
 ## Bedienung & UI
 
-- **Pan & Zoom**: Karte mit der Maus ziehen, mit dem Mausrad zoomen, Buttons +/−/⟲ oben rechts.
+- **Gebäude-Karte statt abstrakter Landschaft**: Jede Norm wird als Gebäude der „Firma“ dargestellt – Zonen sind beschriftete Flügel (Leitung, Planung, Betrieb …), Kapitel sind Räume mit Tür zum Korridor. Verbindungen laufen als Wege durch die Korridore von Raum A nach Raum B; Routen werden zum animierten Laufweg mit wanderndem Punkt. Klick auf einen Raum öffnet die Infos im Seitenpanel.
+
+- **Pan & Zoom ohne Buttons**: Karte mit der Maus oder einem Finger ziehen, mit dem Mausrad, Doppeltklick (Shift+Doppeltklick verkleinert) oder Zwei-Finger-Pinch zoomen, Pfeiltasten navigieren.
 - **Hover-Vorschau**: Maus über einen Knoten zeigt sofort dessen Verbindungen und Kantentexte, ohne Klick.
-- **Routen-Autoplay**: Route wählen, dann „Route abspielen“ – die Schritte laufen automatisch mit animierten Wegkanten durch.
+- **Routen (statisch)**: Route wählen – der Laufweg wird als ruhiger, klarer Pfad hervorgehoben, die Schritte stehen klickbar im Detailpanel. Kein Autoplay, keine Animation.
 - **KPI-Schicht**: Button „KPIs einblenden“ setzt Badges auf alle Knoten mit Messgrößen.
 - **Suche**: Taste `/` springt ins Suchfeld, `Escape` schließt die Treffer; Suche filtert über Titel, Kernaussage, KPIs und Auditfragen aller Normen.
-- **Normfarbe**: Kopfleiste, Markenzeichen und Akzente übernehmen die Farbe der aktiven Norm.
+- **Einheitliches Farb-Schema**: UI-Akzent ist normübergreifend Indigo (#4f46e5); Flügel/Zonen folgen einer festen Bedeutungs-Palette (Leitung, Planung, Unterstützung, Betrieb, Bewertung, Verbesserung, Physisch, Technologie …) in allen Ansichten inklusive Kapitelbaum.
+- **Cluster-Karte**: Räumliche Dokument-Karte auf HTML5-Canvas – Kapitel liegen als Punkte in Zonen-Clustern (datengetrieben statt fixer Koordinaten). **Semantischer Zoom**: weiter heraus = nur farbige Cluster mit Zonennamen, mittlere Ebene = Kapitelnummern, nah heran = Titel und Kernaussage-Schnipsel. Kamera frei zieh- und zoombar (Maus, Mausrad, Doppeltklick, Touch/Pinch), Hover zeigt Nachbarn samt Kantentext im Tooltip, Klick öffnet das Detailpanel, die Suche dimmt Nicht-Treffer live. Keine externe Library nötig – Engine ist Vanilla JavaScript (js/cluster.js).
+- **Norm-Netz**: Der dritte Tab zeigt alle Normen als Kacheln mit farbcodierten Verbindungen (Art der Beziehung, z. B. „27701 erweitert das ISMS um Datenschutz“); Klick öffnet die jeweilige Landkarte. Daten: `data/normen/verbindungen.json`.
+- **Grundbausteine**: Der vierte Tab erklärt die gemeinsame Basis aller HS-Normen: 8 Bausteine (Kontext, Anwendungsbereich, Führung, Planung/Risiko, Unterstützung, Betrieb & Notfall, Bewertung, Verbesserung) mit „Was zu tun ist“, dem empfohlenen integrierten Dokument (z. B. ein Risikoregister für alle Normen) und Norm-Chips je Baustein, die direkt in die jeweilige Landkarte springen. Daten: `data/bausteine.json`.
+- **Farbcodierte Verbindungen in den Landkarten**: Kantentypen (Risiko & Chancen, Ziele & Messung, Nachweise & Prüfungen, Schutz & Zugriff, Verbesserung & Menschen, Anforderungen & Verträge, Prozessfluss) haben feste Farben; die Legende unter der Werkzeugleiste erklärt sie.
+- **Interaktiver Route-Stepper**: Beim Wählen einer Route erscheint eine schwebende Leiste mit ◀ Vor / ▶ Zurück / Pause / Abspielen / ✕ Beenden und Schrittanzeige („Schritt 2 / 7: 6.1 Risiken…“) – Lernen im eigenen Tempo statt passiver Animation.
+- **HLS-Normenvergleich**: Auswahl „Vergleich mit …“ in der Werkzeugleiste markiert in Gebäude- und Cluster-Karte gemeinsame High-Level-Structure-Klauseln (grüner Rand) und normspezifische Klauseln (bernstein, gestrichelt), z. B. ISO 9001 vs. ISO/IEC 27001.
+- **Zoomen & Scrollen (Zoom-Pass 2026)**: Mausrad zoomt auf den Punkt unter dem Cursor (kein Springgen mehr zum Zentrum), Plus/Minus-Buttons und Tasten +/- in der Karte, Minimap-Klick verschiebt den Ausschnitt, Overscroll-Kontainment verhindert Scroll-Verlust an Kartenrändern.
+- **Breadcrumb & Esc**: Das Detailpanel zeigt oben einen Breadcrumb (Normen-Atlas › Norm › Zone › Kapitel) mit Sprüngen zurück; die Esc-Taste beendet die laufende Route oder schließt die Kapitel-Detailansicht.
+- **Lesbarkeit auf der Karte**: Semantischer Zoom blendet Raumtitel erst im Nahbereich ein; Kantentexte haben breite unsichtbare Trefferflächen (leichtes Hover-Highlight auch dünner Linien); im KPI-Modus dimmen Hintergrundlinien; Norm-Ziffern und KPIs stehen in tabellarischen Ziffern (kein Springen der Spalten).
+- **Kollabierbarer Kapitelbaum**: Zonen im Kapitelbaum sind ein-/ausklappbar; die Zone des aktiven Kapitels öffnet automatisch.
+- **Ebenen-Filter für Normen mit Annex A**: Bei ISO/IEC 27001 schaltet eine Chip-Leiste zwischen *Gesamt*, *Managementsystem (HS 4–10)* und *Annex A (Maßnahmen)* um – ausgeblendete Räume verschwinden samt ihrer Kanten und Labels, Querverweise bleiben damit überschaubar. Standardmäßig gedimmt sind ohnehin nur Kanten zum aktiven Knoten.
+- **Kamera folgt der Route**: Beim Abspielen (und bei Vor/Zurück-Schritten) fliegt die Kamera weich zum aktiven Raum; beim Beenden der Route (✕ oder Esc) kehrt sie in die Ausgangsansicht zurück.
+- **Deep-Link mit Fokus**: Ein Einstieg über `#iso27001/kapitel-x` öffnet nicht nur das Detail, sondern zentriert die Karte sanft auf das Kapitel.
+- **Vollständiger Reset**: „Ansicht zurücksetzen“ stellt Kamera, Ebenen-Filter, Suche, Vergleich und Auswahl in den Ausgangszustand.
+
+- **ISO 31000 (Risikomanagement)**: Leitlinien-Norm (nicht zertifizierbar) mit 13 Kapiteln – Grundsätze (Kap. 4), Rahmenwerk (5.1–5.6) und Risikoprozess (6.2–6.7). 4 Zonen, 16 Kanten, 2 Routen (Risikoprozess-Reise, Rahmenwerk-Reise). Liefert die Risikologik für die 6.1-Bewertungen aller HLS-Normen.
+- **ISO 22301 (Business Continuity)**: Betriebskontinuitäts-Managementsystem nach Harmonized Structure mit 25 Kapiteln (4.1–10.3), inkl. BIA & Risikobewertung (8.2), BC-Strategien (8.3), Pläne & Verfahren (8.4), Übungsprogramm (8.5). 6 Zonen, 24 Kanten, 3 Routen (u. a. Notfall-Reise).
+- **ISO/IEC 27002:2022 (Maßnahmenkatalog)**: Umsetzungsempfehlungen zu den 93 Annex-A-Kontrollen der 27001:2022, gruppiert in 13 Kapitel (Nutzung/Attribute, Organisatorisch 5.x, Menschen 6.x, Physisch 7.x, Technologie 8.x). 5 Zonen, 16 Kanten, 2 Routen.
+- **ISO/IEC 27004:2009 (ISM-Messung)**: Leitfaden zum Messmodell für 9.1 der 27001 – Basismessgrößen, Indikatoren, Entscheidungskriterien, Messprogramm. 6 Kapitel, 3 Zonen, 7 Kanten, 1 Route.
+- **ISO/IEC 27017:2015 (Cloud-Sicherheit)**: Praxiskodex, der die 27002 um Cloud-Kontrollen ergänzt (Rollenverteilung CSP/Kunde, Mandantentrennung, Provider-Zugriffe, Exit). 6 Kapitel, 4 Zonen, 7 Kanten, 1 Route.
+- **ISO/IEC 27018:2014 (Cloud-Datenschutz)**: Praxiskodex für PII in öffentlichen Clouds – Weisung, Einwilligung, Transparenz, Subunternehmer, Meldefristen. 6 Kapitel, 4 Zonen, 6 Kanten, 1 Route.
+- **ISO/IEC 27031:2011 (ICT-Kontinuität)**: Leitlinien zur ICT-Bereitschaft für Betriebskontinuität (IRBC) – kritische Services, RTO/RPO-Lücken, Strategien, Runbooks, Übungen. 8 Kapitel, 4 Zonen, 9 Kanten, 1 Route.
+- **ISO/IEC 27032:2012 (Cybersecurity)**: Leitlinien für Sicherheit im Cyberspace – Stakeholder, Bedrohungen, Risikobewertung, Kontrollen, Informationsaustausch & Koordination. 7 Kapitel, 5 Zonen, 9 Kanten, 1 Route.
+- **ISO/IEC 31010:2010 (Risikobeurteilungsverfahren)**: Techniken-Katalog zur ISO 31000 – Kreativ-/Szenario-Verfahren, FMEA/FTA/Bow-Tie, quantitative Verfahren, BIA, Risikomatrix/ALARP. 7 Kapitel, 3 Zonen, 8 Kanten, 1 Route.
+- **ISO 9001 auf Fassung 2026**: Umstellung auf die EN ISO 9001:2026 (ersetzt 2015 inkl. A1:2024) – Klimaänderung als feste Anforderung in 4.1/4.2, nachhaltige Entwicklung und Digitalisierung in der Einleitung.
+- **ISO 14001 vollständig**: Umweltmanagementsystem nach Harmonized Structure mit 22 Kapiteln (4.1–10.3), Zonen (Leitung & Kontext, Umweltaspekte & Planung, Unterstützung, Betrieb, Bewertung, Verbesserung), 22 Kanten und 3 Routen (u. a. PDCA-Reise). Die Kapitel-IDs der alten 3-Kapitel-Version sind unverändert – bestehende Deep-links funktionieren weiter.
+- **Deep-Link-Konvention**: Kapitel-IDs (`kapitel-6-1` usw.) bleiben bei Inhaltsänderungen stabil; nur bei inhaltlichen Umbauten einer Norm können sich Hashes ändern – Titel und Refs dürfen sich ändern, IDs nicht.
+- **Robuste Fehlerbehandlung**: Lade- und Fehlermeldungen erscheinen als Toast im Layout statt als blockierendes `alert()`; im Norm-Netz gilt auf Touch-Geräten wie in der Gebäude-Karte die Zwei-Stufen-Tipp-Logik (erster Tipp fokussiert Beziehungen, zweiter öffnet).
+
+- **Design-Pass**: Blueprint-Raster hinter der Karte, Flügel mit Farbstreifen und farbigem Zonentitel statt Vollflächen-Balken, Toolbar in zwei Rängen (Routen/Ebenen links, Ansichts-Einstellungen rechts mit Trennlinie), einklappbare Legende, Kanten im Norm-Netz als Farbverläufe von Normfarbe zu Normfarbe, nach Norm gruppierte Suchtreffer, kompakter Detailkopf (Breadcrumb statt Doppelzeile) und dunkler UI-Werkzeugton – das Norm-Indigo bleibt exklusiv für die Norm-Identität.
+
+- **Mobile-Pass (<= 700px)**: Norm-Tabs und Ansicht-Tabs als horizontale Scrollleisten statt Umbruch-Blöcken, Route-/Ebenen-Chips scrollbar, Ansichts-Einstellungen als eigene Zeile, Touch-Ziele mit 44 px Mindesthöhe, kompakte Karte (52 vh) – und nach dem Tippen auf einen Raum scrollt die Seite automatisch zum Detailpanel (respektiert `prefers-reduced-motion`).
+
+- **DOSIS-Theme (css/dosis.css)**: Override-Theme in der DOSIS-Consulting-Farbe (Gruen): Kopfleiste in Tuerkis (#00dbc3) mit oranger Markenlinie, aktive Elemente in Orange (#fc9300), Struktur in Teal (#009595), schwarze Schrift auf Tuerkis. Wer das urspruengliche Indigo-Design zurueck will, entfernt einfach den `dosis.css`-Link in der index.html.
+
+- **Zusammenschau**: Themen, die in mehreren Normen vorkommen (Risikomanagement, Ziele & Planung, Kompetenz & Bewusstsein, Dokumentierte Information, Interne Audits, Managementbewertung, Verbesserung …), pro Thema mit allen passenden Kapiteln je Norm – inklusive Anzahl (z. B. „5 Normen · 9 Kapitel“). Ein Klick auf ein Kapitel öffnet die Gebäude-Karte der jeweiligen Norm, wählt das Kapitel aus und fliegt die Kamera dorthin.
+- **KPI-Modus sinnvoll**: Das Badge am Raum zeigt jetzt die Anzahl der KPIs (z. B. „2“) statt eines statischen Texts; der Maus-Über-Hover über dem Raum listet die konkreten Kennzahlen.
+
+- **Norm-Netz mit Progressive Disclosure**: Standardmäßig ruhiges Bild – erst beim Überfahren (oder Fokussieren) einer Norm-Kachel werden deren Beziehungen scharf gestellt und beschriftet, alle anderen Linien dimmen.
+
+- **Touch-Zwei-Stufen**: Auf Touchgeräten (pointer: coarse) hebt der erste Tipp auf einen Raum/Punkt dessen Verbindungen hervor (mit Hinweis), der zweite Tipp öffnet die Details – kein „Hover-Stein des Anstoßes“ mehr auf Tablets.
+- **Suche mit Kamera-Fokus**: Tippen in der Suche dimmt Nicht-Treffer auf allen Karten und die Cluster-Karte fliegt weich zum besten Treffer (fly-to mit Zoom).
+- **Karte in alle Richtungen**: Maus ziehen, ein Finger wischen (Touch), Pfeiltasten; Zoom per Mausrad, Zwei-Finger-Pinch oder Doppeltipp – ganz ohne Zoom-Buttons („Ansicht zurücksetzen“ in der Werkzeugleiste stellt Kamera und Zoom wieder her).
 - **Sticky-Detailpanel**: Das Detailpanel scrollt unabhängig und bleibt beim Kartennavigieren sichtbar; auf Mobile stapelt es unter der Karte.
 - Bedienung vollständig per Tastatur (Tabs, Knoten mit Tab/Enter, sichtbare Fokusränder).
+- **Detailpanel nach Wichtigkeit**: Kernaussage, Anforderungen und Zusammenspiele stehen immer oben und offen; Empfehlungen, Nachweise, Auditfragen, KPIs und typische Fehler klappen über „Empfehlungen, Nachweise & Co.“ erst auf Klick auf (beim Drucken öffnen sie sich automatisch).
 
 ## Status (Abnahme)
 
@@ -100,3 +163,29 @@ Alle Abnahmekriterien erfüllt:
 ## Lizenz
 
 MIT, siehe [LICENSE](LICENSE).
+
+## UX-Pass 2026 (State of the Art)
+
+- **Design-Tokens**: Semantische CSS-Variablen (`--farbe-oberflaeche`, `--schatten-1/2/3`, 4er-Spacing-Skala), sanfte 8-px-Radien statt 0-px-Kanten, weiche Schichten statt Linienlastigkeit, Inter/system-ui-Schrift mit tabellarischen Ziffern fuer Kapitelnummern.
+- **Command-Palette (Strg/Cmd+K)**: Button "Schnellzugriff" im Kopf; durchsucht Normen, Kapitel der aktiven Norm, Routen, Ansichten, Aktionen und gemerkte Kapitel; Bedienung per Pfeiltasten/Enter/Esc (js/palette.js).
+- **Zurueck-Navigation**: Kapitel-/Normwahl schreibt echte History-Einträge (pushState) – der Browser-Zurueck-Button funktioniert erwartbar; waehrend einer laufenden Route wird nur ersetzt, um History-Spam zu vermeiden.
+- **Minimap & Zoom-Anzeige**: Overlay unten rechts in der Gebaeude-Karte mit Zoom-Prozent-Badge und Minimap (Zonen-Umriss + sichtbarer Ausschnitt); Klick auf die Minimap verschiebt die Kamera dorthin.
+- **Sitzungs-Persistenz**: Aktive Norm, Ansicht, KPI-Schalter, Ebenen-Filter, Vergleich und Karten-Zoom (je Norm) ueberleben ein Seiten-Neuladen (sessionStorage, ohne Speicher-Abort bei file://).
+- **Lesezeichen**: Kapitel lassen sich per "Merken"-Button im Detailkopf merken (localStorage); die Merkliste erscheint im leeren Detailpanel und in der Command-Palette.
+- **PWA**: manifest.webmanifest + SVG-Icon + Service Worker (sw.js) – installierbar und offline nutzbar; Registrierung nur auf https/localhost.
+- **prefers-reduced-motion in JS**: Kamera-Fluege und Zoom snapsen direkt (Routen sind ohnehin statisch).
+- **Inline-SVG-Icons**, theme-color-Meta in DOSIS-Tuerkis, **View Transitions API** fuer weiche Kapitelwechsel, **100dvh-Units** statt vh fuer mobile Viewport-Hoehen.
+- **Lighthouse CI** (.github/workflows/lighthouse.yml + lighthouserc.json): Budgets Performance >= 0.8, Accessibility/Best-Practices/SEO >= 0.9 bei jedem Push/PR.
+
+## DOSIS-Branding (css/dosis.css + img/)
+
+- **Logo**: `img/logo-dosis.svg` (orange Kapsel auf Tuerkis, auch Favicon/PWA-Icon) und `img/wortmarke-dosis.svg` (Marke + Wortlaut) – im Kopf und Footer der Seite eingebunden.
+- **Farb-System (aus dem original DOSIS-Banner gemessen)**: Tuerkis #00dbc3 (Kopf/Flaechen), Orange #fc9300 (Marke, aktive Buttons/Chips, Detail-Akzente), Teal #009595/#006458 (Kontrast, Links, Fokus), schwarze Schrift auf Tuerkis; `--norm-farbe` wird nicht mehr per JS auf Indigo ueberschrieben – die Theme-Datei entscheidet (style.css = Indigo-Basis, dosis.css = DOSIS-Markenfarben).
+
+## Zoom-Pass 2026 (Developer-Techniken)
+
+- **Zoom auf den Cursor**: `wheel`/Doppelklick halten den Punkt unter dem Zeiger ruhig (wie Google Maps) statt zum Zentrum zu zoomen; Plus/Minus-Buttons im Karten-Overlay und Tasten +/-.
+- **Statische Routen**: animierter Geher, Puls-Laufweg, Route-Leiste und Autoplay entfernt; der Laufweg ist ein ruhiger Pfad, die Schritteliste steht klickbar im Detailpanel.
+- **View Transitions API**: Kapitelwechsel im Detailpanel weichen ueber (Progressive Enhancement, aeltere Browser springen direkt um).
+- **Moderne CSS-Techniken**: `100dvh`, `overscroll-behavior: contain`, `color-mix()`, `@supports`, Container-taugliche Design-Tokens.
+- **Service-Worker-Cache** auf v2 gestossen (Asset-Aenderungen).

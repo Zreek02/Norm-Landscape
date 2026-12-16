@@ -1,35 +1,83 @@
 {
   "id": "iso9001",
   "name": "ISO 9001",
-  "fassung": "2015, Übergang auf 2026",
+  "fassung": "2026 – Qualitätsmanagementsystem (EN ISO 9001:2026, ersetzt 2015 inkl. Änderung A1:2024)",
   "farbe": "#1e40af",
-  "einleitung": "Die ISO 9001 ist die internationale Norm für Qualitätsmanagementsysteme. Sie folgt der gemeinsamen High-Level-Structure mit den Kapiteln 4 bis 10 und dem PDCA-Zyklus als Grundlogik.",
+  "einleitung": "Die ISO 9001 ist die internationale Norm für Qualitätsmanagementsysteme. Sie folgt der gemeinsamen High-Level-Structure mit den Kapiteln 4 bis 10 und dem PDCA-Zyklus als Grundlogik. Die Fassung 2026 führt die Klimaänderung-Änderung (A1:2024) als feste Anforderung in 4.1/4.2 weiter, betont nachhaltige Entwicklung und Digitalisierung und verfeinert die Unterklauseln (z. B. 5.1.1/5.1.2, 6.1.1–6.1.3, 9.1.1–9.1.3).",
   "kapitel": [
     {
       "id": "kapitel-4-1",
       "ref": "4.1",
       "titel": "Kontext der Organisation",
       "zone": "L",
-      "kernaussage": "Die Organisation muss die internen und externen Themen bestimmen, die für ihren Zweck und ihre strategische Ausrichtung relevant sind. Dazu gehören Umfeldfaktoren wie Markt, Recht, Technik, Kultur und Werte. Das Ergebnis ist die Grundlage für Risikoarbeit (6.1) und das QMS insgesamt. Der Kontext ist keine einmalige Übung, sondern wird bei wesentlichen Veränderungen neu bewertet.",
-      "anforderungen": ["interne und externe Themen bestimmen", "Bezug zum Zweck und zur strategischen Ausrichtung herstellen", "Überwachung und Aktualisierung festlegen"],
-      "umsetzung": ["Kontextanalyse als Workshop mit der Leitung, halbjährlich wiederholt", "SWOT- oder PESTLE-Raster als Dokumentationsform", "Je Thema eine Auswirkung und eine Maßnahme festhalten", "Regelung, wer den Kontext wann neu bewertet"],
-      "nachweise": ["Kontextanalyse-Dokument", "Protokoll der Bewertung mit Datum und Teilnehmern", "Ableitung in die Risikoregister"],
-      "auditfragen": ["Wie kommen Sie auf diese Themen?", "Wann wurde der Kontext zuletzt überprüft?", "Welches Thema hat zuletzt zu einer Änderung im QMS geführt?"],
-      "kpis": ["100 % der strategischen Projekte mit Kontextbezug dokumentiert", "Kontextbewertung mindestens 2× pro Jahr nachgewiesen"],
-      "fehler": ["Kontextanalyse nur beim Zertifikatserstaudit erstellt und nie aktualisiert", "Themen ohne Auswirkungsbeschreibung", "keine Verbindung zu Risiken und Chancen (6.1)"]
+      "kernaussage": "Die Organisation muss die internen und externen Themen bestimmen, die für ihren Zweck und ihre strategische Ausrichtung relevant sind – ausdrücklich auch mögliche klimabedingte Veränderungen, die die Organisation beeinflussen können. Dazu gehören Markt, Recht, Technik, Kultur, Digitalisierung und Werte. Das Ergebnis ist die Grundlage für Risikoarbeit (6.1).",
+      "anforderungen": [
+        "interne und externe Themen bestimmen",
+        "Bezug zum Zweck und zur strategischen Ausrichtung herstellen",
+        "Überwachung und Aktualisierung festlegen"
+      ],
+      "umsetzung": [
+        "Kontextanalyse als Workshop mit der Leitung, halbjährlich wiederholt",
+        "SWOT- oder PESTLE-Raster als Dokumentationsform",
+        "Je Thema eine Auswirkung und eine Maßnahme festhalten",
+        "Regelung, wer den Kontext wann neu bewertet"
+      ],
+      "nachweise": [
+        "Kontextanalyse-Dokument",
+        "Protokoll der Bewertung mit Datum und Teilnehmern",
+        "Ableitung in die Risikoregister"
+      ],
+      "auditfragen": [
+        "Wie kommen Sie auf diese Themen?",
+        "Wann wurde der Kontext zuletzt überprüft?",
+        "Welches Thema hat zuletzt zu einer Änderung im QMS geführt?"
+      ],
+      "kpis": [
+        "100 % der strategischen Projekte mit Kontextbezug dokumentiert",
+        "Kontextbewertung mindestens 2× pro Jahr nachgewiesen"
+      ],
+      "fehler": [
+        "Kontextanalyse nur beim Zertifikatserstaudit erstellt und nie aktualisiert",
+        "Themen ohne Auswirkungsbeschreibung",
+        "keine Verbindung zu Risiken und Chancen (6.1)"
+      ]
     },
     {
       "id": "kapitel-4-2",
       "ref": "4.2",
       "titel": "Verstehen der Bedürfnisse interessierter Parteien",
       "zone": "L",
-      "kernaussage": "Die Organisation muss die relevanten interessierten Parteien bestimmen und deren Anforderungen an das QMS erfassen. Relevant ist eine Partei, wenn ihre Forderungen wesentlichen Einfluss auf die Erfüllung der Qualitätsziele haben. Kunden, Zulieferer, Behörden, Mitarbeiter und Eigentümer stehen typischerweise im Fokus. Die Anforderungen fließen in Planung und Lenkung ein.",
-      "anforderungen": ["interessierte Parteien bestimmen", "relevante Anforderungen erfassen", "Überwachung und Aktualisierung festlegen"],
-      "umsetzung": ["Stakeholdermatrix mit Einfluss und Interesse bewerten", "Je Partei: Anforderung, Quelle, Nachweis der Erfüllung erfassen", "Kundenanforderungen in das Vertragsreview (8.2) überführen", "Zuliefereranforderungen in die Beschaffungssteuerung (8.4) überführen"],
-      "nachweise": ["Stakeholdermatrix", "Liste relevanter Anforderungen je Partei", "Nachweise der Überwachung"],
-      "auditfragen": ["Warum ist diese Partei relevant, jene nicht?", "Wie erfassen Sie Kundenanforderungen?", "Wo fließen Zuliefereranforderungen in die Einkaufslenkung ein?"],
-      "kpis": ["100 % der relevanten Parteien mit dokumentierter Anforderung", "Anforderungsänderungen innerhalb von 4 Wochen ins System übernommen"],
-      "fehler": ["Parteienliste ohne Relevanzbewertung", "Anforderungen erfasst, aber nicht in Prozessen umgesetzt", "Mitarbeiter als interessierte Partei vergessen"]
+      "kernaussage": "Die Organisation muss die relevanten interessierten Parteien bestimmen und deren Anforderungen an das QMS erfassen – inklusive der Anforderungen dieser Parteien, die mögliche klimabedingte Veränderungen betreffen. Relevant ist eine Partei, wenn ihre Forderungen wesentlichen Einfluss auf die Erfüllung der Qualitätsziele haben. Kunden, Zulieferer, Behörden und Gesellschaft sind typische Parteien.",
+      "anforderungen": [
+        "interessierte Parteien bestimmen",
+        "relevante Anforderungen erfassen",
+        "Überwachung und Aktualisierung festlegen"
+      ],
+      "umsetzung": [
+        "Stakeholdermatrix mit Einfluss und Interesse bewerten",
+        "Je Partei: Anforderung, Quelle, Nachweis der Erfüllung erfassen",
+        "Kundenanforderungen in das Vertragsreview (8.2) überführen",
+        "Zuliefereranforderungen in die Beschaffungssteuerung (8.4) überführen"
+      ],
+      "nachweise": [
+        "Stakeholdermatrix",
+        "Liste relevanter Anforderungen je Partei",
+        "Nachweise der Überwachung"
+      ],
+      "auditfragen": [
+        "Warum ist diese Partei relevant, jene nicht?",
+        "Wie erfassen Sie Kundenanforderungen?",
+        "Wo fließen Zuliefereranforderungen in die Einkaufslenkung ein?"
+      ],
+      "kpis": [
+        "100 % der relevanten Parteien mit dokumentierter Anforderung",
+        "Anforderungsänderungen innerhalb von 4 Wochen ins System übernommen"
+      ],
+      "fehler": [
+        "Parteienliste ohne Relevanzbewertung",
+        "Anforderungen erfasst, aber nicht in Prozessen umgesetzt",
+        "Mitarbeiter als interessierte Partei vergessen"
+      ]
     },
     {
       "id": "kapitel-4-3",
@@ -37,12 +85,35 @@
       "titel": "Bestimmung des Anwendungsbereichs",
       "zone": "L",
       "kernaussage": "Der Geltungsbereich des QMS muss als dokumentierte Information festgelegt werden. Nicht anwendbare Anforderungen sind zu begründen; jede Ausnahme muss die Fähigkeit erhalten, konforme Produkte und Dienstleistungen bereitzustellen. Der Anwendungsbereich muss Umfang, Art der Organisation und Produkte bzw. Dienstleistungen eindeutig beschreiben. Er wird bei Änderungen der Organisation angepasst.",
-      "anforderungen": ["Anwendungsbereich dokumentieren", "Ausnahmen begründen", "Konformität der Leistungserbringung sicherstellen"],
-      "umsetzung": ["Anwendungsbereich als eigene, datierte QM-Dokumentseite", "Je Ausnahme eine schriftliche Begründung (z. B. 8.3 bei reiner Handelsleistung)", "Anwendungsbereich und Zertifikat deckungsgleich halten", "Bei Standort- oder Produktänderungen Anwendungsbereich prüfen"],
-      "nachweise": ["dokumentierter Anwendungsbereich", "Begründungen der Ausnahmen", "Versionshistorie"],
-      "auditfragen": ["Warum schließen Sie 8.3 aus?", "Deckt sich der Anwendungsbereich mit dem Zertifikat?", "Was passiert mit dem Anwendungsbereich beim neuen Standort?"],
-      "kpis": ["0 Diskrepanzen zwischen Zertifikat und dokumentiertem Anwendungsbereich"],
-      "fehler": ["Ausnahmen ohne Begründung", "Anwendungsbereich zu eng für tatsächliche Aktivitäten", "Änderungen nicht nachgezogen"]
+      "anforderungen": [
+        "Anwendungsbereich dokumentieren",
+        "Ausnahmen begründen",
+        "Konformität der Leistungserbringung sicherstellen"
+      ],
+      "umsetzung": [
+        "Anwendungsbereich als eigene, datierte QM-Dokumentseite",
+        "Je Ausnahme eine schriftliche Begründung (z. B. 8.3 bei reiner Handelsleistung)",
+        "Anwendungsbereich und Zertifikat deckungsgleich halten",
+        "Bei Standort- oder Produktänderungen Anwendungsbereich prüfen"
+      ],
+      "nachweise": [
+        "dokumentierter Anwendungsbereich",
+        "Begründungen der Ausnahmen",
+        "Versionshistorie"
+      ],
+      "auditfragen": [
+        "Warum schließen Sie 8.3 aus?",
+        "Deckt sich der Anwendungsbereich mit dem Zertifikat?",
+        "Was passiert mit dem Anwendungsbereich beim neuen Standort?"
+      ],
+      "kpis": [
+        "0 Diskrepanzen zwischen Zertifikat und dokumentiertem Anwendungsbereich"
+      ],
+      "fehler": [
+        "Ausnahmen ohne Begründung",
+        "Anwendungsbereich zu eng für tatsächliche Aktivitäten",
+        "Änderungen nicht nachgezogen"
+      ]
     },
     {
       "id": "kapitel-4-4",
@@ -50,12 +121,41 @@
       "titel": "Qualitätsmanagementsystem und seine Prozesse",
       "zone": "L",
       "kernaussage": "Das QMS muss als Netzwerk von Prozessen aufgebaut, dokumentiert, umgesetzt und aufrechterhalten werden. Für jeden Prozess sind Eingaben, erwartete Ergebnisse, Verantwortliche, Risiken und Kriterien festzulegen. Die Wechselwirkungen der Prozesse untereinander sind zu bestimmen. Prozesskennzahlen machen die Leistung messbar und füttern die Bewertung (9.1).",
-      "anforderungen": ["Prozesse bestimmen und festlegen", "Sequenzen und Wechselwirkungen bestimmen", "Kriterien und Methoden inklusive Kennzahlen festlegen", "Ressourcen und Verantwortlichkeiten zuordnen", "Risiken und Chancen je Prozess behandeln", "Prozesse bewerten und ändern"],
-      "umsetzung": ["Prozesslandkarte mit Kern-, Führungs- und Unterstützungsprozessen", "Prozesssteckbrief je Prozess: Eigentümer, Input/Output, Kennzahl", "Je Kernprozess mindestens eine Kennzahl mit Zielwert und Frequenz", "Jährliche Prozessreviews mit den Prozesseignern", "Dokumentation schlank halten: QM-Handbuch oder Prozessportal"],
-      "nachweise": ["Prozesslandkarte", "Prozesssteckbriefe", "Review-Protokolle der Prozesse", "Kennzahlenberichte"],
-      "auditfragen": ["Welche Kennzahl hat dieser Prozess und wo liegt der Sollwert?", "Wie wirken Kern- und Unterstützungsprozesse zusammen?", "Wann wurde der Prozess zuletzt evaluiert?"],
-      "kpis": ["100 % der Kernprozesse mit betreuter Kennzahl", "Prozessreview je Kernprozess mind. 1× pro Jahr"],
-      "fehler": ["Prozesslandkarte existiert, Prozesse leben aber nicht", "keine messbaren Kriterien je Prozess", "Prozesseigner benannt, aber nicht befähigt"]
+      "anforderungen": [
+        "Prozesse bestimmen und festlegen",
+        "Sequenzen und Wechselwirkungen bestimmen",
+        "Kriterien und Methoden inklusive Kennzahlen festlegen",
+        "Ressourcen und Verantwortlichkeiten zuordnen",
+        "Risiken und Chancen je Prozess behandeln",
+        "Prozesse bewerten und ändern"
+      ],
+      "umsetzung": [
+        "Prozesslandkarte mit Kern-, Führungs- und Unterstützungsprozessen",
+        "Prozesssteckbrief je Prozess: Eigentümer, Input/Output, Kennzahl",
+        "Je Kernprozess mindestens eine Kennzahl mit Zielwert und Frequenz",
+        "Jährliche Prozessreviews mit den Prozesseignern",
+        "Dokumentation schlank halten: QM-Handbuch oder Prozessportal"
+      ],
+      "nachweise": [
+        "Prozesslandkarte",
+        "Prozesssteckbriefe",
+        "Review-Protokolle der Prozesse",
+        "Kennzahlenberichte"
+      ],
+      "auditfragen": [
+        "Welche Kennzahl hat dieser Prozess und wo liegt der Sollwert?",
+        "Wie wirken Kern- und Unterstützungsprozesse zusammen?",
+        "Wann wurde der Prozess zuletzt evaluiert?"
+      ],
+      "kpis": [
+        "100 % der Kernprozesse mit betreuter Kennzahl",
+        "Prozessreview je Kernprozess mind. 1× pro Jahr"
+      ],
+      "fehler": [
+        "Prozesslandkarte existiert, Prozesse leben aber nicht",
+        "keine messbaren Kriterien je Prozess",
+        "Prozesseigner benannt, aber nicht befähigt"
+      ]
     },
     {
       "id": "kapitel-5-1",
@@ -63,12 +163,39 @@
       "titel": "Führung und Engagement",
       "zone": "L",
       "kernaussage": "Die oberste Leitung muss nachweisbar die Verantwortung für die Wirksamkeit des QMS übernehmen. Dazu gehören Kundenorientierung, die Qualitätspolitik, messbare Ziele, Ressourcen und die Förderung prozessorientierten Denkens. Engagiert heißt nicht delegiert: Leitungsbeteiligung muss sichtbar sein. Das schließt die Verantwortung für Kontext (4.1), Politik (5.2) und Rollen (5.3) mit ein.",
-      "anforderungen": ["Verantwortung für QMS-Wirksamkeit übernehmen", "Kundenforderungen und Anforderungen erfüllen", "Politik und Ziele festlegen", "Ressourcen bereitstellen", "prozessorientiertes Denken fördern"],
-      "umsetzung": ["QM als fester Tagesordnungspunkt in der Leitungsrunde", "Management-Review (9.3) persönlich leiten", "Zielwerte aktiv vorgeben und abfragen", "Erfolge im QMS anerkennen und kommunizieren", "Kundenorientierung in Leitungsentscheidungen dokumentieren"],
-      "nachweise": ["Protokolle der Leitungsrunden mit QM-Punkt", "Management-Review mit Teilnahme der Leitung", "Zielfreigaben mit Unterschrift"],
-      "auditfragen": ["Woran zeigt sich Ihr Engagement im letzten Quartal?", "Welche Entscheidung haben Sie zugunsten des Kunden getroffen?", "Wem haben Sie QM-Verantwortung übertragen – und mit welchen Befugnissen?"],
-      "kpis": ["QM-Tagesordnung in 100 % der Leitungsrunden", "Management-Review 2× pro Jahr mit Leitungsbeteiligung"],
-      "fehler": ["QM komplett an Beauftragten delegiert", "Politik und Ziele nur als Wandposter", "keine dokumentierten Leitungsentscheidungen zum QMS"]
+      "anforderungen": [
+        "Verantwortung für QMS-Wirksamkeit übernehmen",
+        "Kundenforderungen und Anforderungen erfüllen",
+        "Politik und Ziele festlegen",
+        "Ressourcen bereitstellen",
+        "prozessorientiertes Denken fördern"
+      ],
+      "umsetzung": [
+        "QM als fester Tagesordnungspunkt in der Leitungsrunde",
+        "Management-Review (9.3) persönlich leiten",
+        "Zielwerte aktiv vorgeben und abfragen",
+        "Erfolge im QMS anerkennen und kommunizieren",
+        "Kundenorientierung in Leitungsentscheidungen dokumentieren"
+      ],
+      "nachweise": [
+        "Protokolle der Leitungsrunden mit QM-Punkt",
+        "Management-Review mit Teilnahme der Leitung",
+        "Zielfreigaben mit Unterschrift"
+      ],
+      "auditfragen": [
+        "Woran zeigt sich Ihr Engagement im letzten Quartal?",
+        "Welche Entscheidung haben Sie zugunsten des Kunden getroffen?",
+        "Wem haben Sie QM-Verantwortung übertragen – und mit welchen Befugnissen?"
+      ],
+      "kpis": [
+        "QM-Tagesordnung in 100 % der Leitungsrunden",
+        "Management-Review 2× pro Jahr mit Leitungsbeteiligung"
+      ],
+      "fehler": [
+        "QM komplett an Beauftragten delegiert",
+        "Politik und Ziele nur als Wandposter",
+        "keine dokumentierten Leitungsentscheidungen zum QMS"
+      ]
     },
     {
       "id": "kapitel-5-2",
@@ -76,12 +203,38 @@
       "titel": "Qualitätspolitik",
       "zone": "L",
       "kernaussage": "Die Qualitätspolitik muss einen Rahmen für Ziele geben und zur strategischen Ausrichtung passen. Sie verpflichtet auf kontinuierliche Verbesserung und die Erfüllung von Anforderungen. Sie muss dokumentiert, kommuniziert und verstanden sein. Die Leitung ist für die Aufrechterhaltung verantwortlich.",
-      "anforderungen": ["Politik festlegen und dokumentieren", "Rahmen für Ziele bieten", "Verpflichtungen enthalten (Verbesserung, Anforderungen)", "kommunizieren und verstanden machen", "auf dem aktuellen Stand halten"],
-      "umsetzung": ["Politik mit Zweck und strategischer Ausrichtung verzahnen (4.1, 4.3)", "Einseitig formulieren, in verständlicher Sprache", "Neue Mitarbeiter im Onboarding schulen (7.2, 7.3)", "Politik in Handbuch, Intranet und Einweisungshinweisen sichtbar machen", "Bei Strategieänderung Politik anpassen und neu freigeben"],
-      "nachweise": ["freigegebene Qualitätspolitik mit Datum", "Schulungsnachweise zur Politik", "Kommunikationsnachweise"],
-      "auditfragen": ["Wie leiten Sie aus der Politik Ihre Ziele ab?", "Wo findet ein Mitarbeiter die Politik?", "Wann wurde sie zuletzt geändert?"],
-      "kpis": ["100 % der befragten Mitarbeiter können Kernaussagen der Politik wiedergeben"],
-      "fehler": ["Politik als generische Textbausteine ohne Bezug zur Strategie", "nicht kommuniziert, nur unterschrieben", "Ziele ohne erkennbaren Bezug zur Politik"]
+      "anforderungen": [
+        "Politik festlegen und dokumentieren",
+        "Rahmen für Ziele bieten",
+        "Verpflichtungen enthalten (Verbesserung, Anforderungen)",
+        "kommunizieren und verstanden machen",
+        "auf dem aktuellen Stand halten"
+      ],
+      "umsetzung": [
+        "Politik mit Zweck und strategischer Ausrichtung verzahnen (4.1, 4.3)",
+        "Einseitig formulieren, in verständlicher Sprache",
+        "Neue Mitarbeiter im Onboarding schulen (7.2, 7.3)",
+        "Politik in Handbuch, Intranet und Einweisungshinweisen sichtbar machen",
+        "Bei Strategieänderung Politik anpassen und neu freigeben"
+      ],
+      "nachweise": [
+        "freigegebene Qualitätspolitik mit Datum",
+        "Schulungsnachweise zur Politik",
+        "Kommunikationsnachweise"
+      ],
+      "auditfragen": [
+        "Wie leiten Sie aus der Politik Ihre Ziele ab?",
+        "Wo findet ein Mitarbeiter die Politik?",
+        "Wann wurde sie zuletzt geändert?"
+      ],
+      "kpis": [
+        "100 % der befragten Mitarbeiter können Kernaussagen der Politik wiedergeben"
+      ],
+      "fehler": [
+        "Politik als generische Textbausteine ohne Bezug zur Strategie",
+        "nicht kommuniziert, nur unterschrieben",
+        "Ziele ohne erkennbaren Bezug zur Politik"
+      ]
     },
     {
       "id": "kapitel-5-3",
@@ -89,12 +242,36 @@
       "titel": "Rollen, Verantwortlichkeiten und Befugnisse",
       "zone": "L",
       "kernaussage": "Die Leitung muss Verantwortlichkeiten und Befugnisse für das QMS zuweisen und kommunizieren. Das betrifft Prozessverantwortung, Konformität der Produkte, Berichtswege für Unzulänglichkeiten und die QM-Rolle. Jeder Verantwortliche muss wissen, wofür er zuständig ist und was er entscheiden darf. Vertretungsregeln gehören dazu.",
-      "anforderungen": ["Rollen und Befugnisse zuweisen", "kommunizieren", "Konformitätsverantwortung klar regeln", "Berichtswege für Unzulänglichkeiten festlegen"],
-      "umsetzung": ["Rollenbeschreibungen inklusive QM-Aufgaben (z. B. Freigaben, Freimelder)", "Prozesseigner-Befugnisse schriftlich festlegen (Budget, Personal, Entscheidung)", "Vertretungsregelung mit Ablaufdaten prüfen (7.2)", "QM-Beauftragten mit ausreichender Befugnis ausstatten"],
-      "nachweise": ["Organigramm mit QM-Zuständigkeiten", "Rollen- und Vertretungsbeschreibungen", "Freigabematrizen"],
-      "auditfragen": ["Wer darf Konformität freigeben?", "Wer vertritt den QMB und den Prozesseigner?", "Wie erfährt die Leitung von Unzulänglichkeiten?"],
-      "kpis": ["100 % der Schlüsselrollen mit gültiger Vertretungsregel"],
-      "fehler": ["Befugnisse nur implizit vorhanden", "QM-Beauftragter ohne echte Entscheidungskompetenz", "Vertretungsregeln fehlen oder sind abgelaufen"]
+      "anforderungen": [
+        "Rollen und Befugnisse zuweisen",
+        "kommunizieren",
+        "Konformitätsverantwortung klar regeln",
+        "Berichtswege für Unzulänglichkeiten festlegen"
+      ],
+      "umsetzung": [
+        "Rollenbeschreibungen inklusive QM-Aufgaben (z. B. Freigaben, Freimelder)",
+        "Prozesseigner-Befugnisse schriftlich festlegen (Budget, Personal, Entscheidung)",
+        "Vertretungsregelung mit Ablaufdaten prüfen (7.2)",
+        "QM-Beauftragten mit ausreichender Befugnis ausstatten"
+      ],
+      "nachweise": [
+        "Organigramm mit QM-Zuständigkeiten",
+        "Rollen- und Vertretungsbeschreibungen",
+        "Freigabematrizen"
+      ],
+      "auditfragen": [
+        "Wer darf Konformität freigeben?",
+        "Wer vertritt den QMB und den Prozesseigner?",
+        "Wie erfährt die Leitung von Unzulänglichkeiten?"
+      ],
+      "kpis": [
+        "100 % der Schlüsselrollen mit gültiger Vertretungsregel"
+      ],
+      "fehler": [
+        "Befugnisse nur implizit vorhanden",
+        "QM-Beauftragter ohne echte Entscheidungskompetenz",
+        "Vertretungsregeln fehlen oder sind abgelaufen"
+      ]
     },
     {
       "id": "kapitel-6-1",
@@ -102,12 +279,38 @@
       "titel": "Risiken und Chancen",
       "zone": "P",
       "kernaussage": "Die Organisation muss Risiken und Chancen bestimmen, die die Zielerreichung beeinflussen können, und Maßnahmen planen. Risiken aus Kontext (4.1) und interessierten Parteien (4.2) sind einfließen. Maßnahmen sind auf Wirksamkeit zu bewerten. Der KVP (10.3) schließt zurück auf diese Risikoarbeit.",
-      "anforderungen": ["Risiken und Chancen bestimmen", "Maßnahmen planen", "in Prozesse integrieren", "Wirksamkeit bewerten"],
-      "umsetzung": ["Risikoregister je Prozess mit Eintrittswahrscheinlichkeit und Auswirkung", "Risikomatrix mit Akzeptanzschwelle und Maßnahmenableitung", "Chancen als positive Abweichungen mit nutzenorientierten Maßnahmen", "Quartalsweise Überprüfung der Maßnahmen und ihrer Wirksamkeit", "Ergebnisse ins Management-Review (9.3) berichten"],
-      "nachweise": ["Risikoregister", "Maßnahmenplan mit Verantwortlichen und Terminen", "Wirksamkeitsbewertungen"],
-      "auditfragen": ["Wie priorisieren Sie Risiken?", "Welche Maßnahme war wirksam – woran gemessen?", "Wo behandeln Sie Chancen?"],
-      "kpis": ["100 % der Risiken mit Maßnahmen oder bewusster Akzeptanz", "Überfällige Risikomaßnahmen = 0"],
-      "fehler": ["Risikoliste ohne Bewertung und ohne Maßnahmen", "Maßnahmen nie auf Wirksamkeit geprüft", "Chancen ignoriert, weil nur Risiken gefordert scheinen"]
+      "anforderungen": [
+        "Risiken und Chancen bestimmen",
+        "Maßnahmen planen",
+        "in Prozesse integrieren",
+        "Wirksamkeit bewerten"
+      ],
+      "umsetzung": [
+        "Risikoregister je Prozess mit Eintrittswahrscheinlichkeit und Auswirkung",
+        "Risikomatrix mit Akzeptanzschwelle und Maßnahmenableitung",
+        "Chancen als positive Abweichungen mit nutzenorientierten Maßnahmen",
+        "Quartalsweise Überprüfung der Maßnahmen und ihrer Wirksamkeit",
+        "Ergebnisse ins Management-Review (9.3) berichten"
+      ],
+      "nachweise": [
+        "Risikoregister",
+        "Maßnahmenplan mit Verantwortlichen und Terminen",
+        "Wirksamkeitsbewertungen"
+      ],
+      "auditfragen": [
+        "Wie priorisieren Sie Risiken?",
+        "Welche Maßnahme war wirksam – woran gemessen?",
+        "Wo behandeln Sie Chancen?"
+      ],
+      "kpis": [
+        "100 % der Risiken mit Maßnahmen oder bewusster Akzeptanz",
+        "Überfällige Risikomaßnahmen = 0"
+      ],
+      "fehler": [
+        "Risikoliste ohne Bewertung und ohne Maßnahmen",
+        "Maßnahmen nie auf Wirksamkeit geprüft",
+        "Chancen ignoriert, weil nur Risiken gefordert scheinen"
+      ]
     },
     {
       "id": "kapitel-6-2",
@@ -115,12 +318,38 @@
       "titel": "Qualitätsziele",
       "zone": "P",
       "kernaussage": "Die Qualitätsziele müssen an den relevanten Funktionen und Ebenen festgelegt, messbar und mit der Politik konsistent sein. Jedes Ziel braucht eine Kennzahl, sonst ist es nicht überprüfbar. Für jedes Ziel sind Zuständigkeiten, Ressourcen, Termine und Bewertungsweise festzulegen. Der Status der Ziele fließt in die Überwachung (9.1).",
-      "anforderungen": ["Ziele an Funktionen und Ebenen festlegen", "messbar machen und Politikbezug herstellen", "Was, Wer, Wann, Wie-Bewertung festlegen", "Status überwachen", "bei Änderungen aktualisieren"],
-      "umsetzung": ["Zielkaskade: Unternehmensziele, Prozessziele, Teamziele", "Je Ziel: Formel, Frequenz, Sollwert, Datenquelle dokumentieren", "Zielerreichung im Quartalsreport visualisieren", "Bei Zielverfehlung korrektive Maßnahmen (10.2) ableiten"],
-      "nachweise": ["Zielvereinbarungen mit Kennzahlen", "Kennzahlenberichte mit Ziel und Ist", "Protokolle der Zielreviews"],
-      "auditfragen": ["Woran messen Sie dieses Ziel?", "Wer ist für dieses Ziel verantwortlich?", "Was passiert bei Nichterreichung?"],
-      "kpis": ["100 % der Ziele mit Kennzahl und Frequenz", "Zielerreichungsgrad >= 80 % im Jahresmittel"],
-      "fehler": ["Ziele unklar formuliert (Qualität verbessern ohne Messgröße)", "keine Kennzahl, keine Messfrequenz", "Ziele einmal jährlich festgelegt und nie geprüft"]
+      "anforderungen": [
+        "Ziele an Funktionen und Ebenen festlegen",
+        "messbar machen und Politikbezug herstellen",
+        "Was, Wer, Wann, Wie-Bewertung festlegen",
+        "Status überwachen",
+        "bei Änderungen aktualisieren"
+      ],
+      "umsetzung": [
+        "Zielkaskade: Unternehmensziele, Prozessziele, Teamziele",
+        "Je Ziel: Formel, Frequenz, Sollwert, Datenquelle dokumentieren",
+        "Zielerreichung im Quartalsreport visualisieren",
+        "Bei Zielverfehlung korrektive Maßnahmen (10.2) ableiten"
+      ],
+      "nachweise": [
+        "Zielvereinbarungen mit Kennzahlen",
+        "Kennzahlenberichte mit Ziel und Ist",
+        "Protokolle der Zielreviews"
+      ],
+      "auditfragen": [
+        "Woran messen Sie dieses Ziel?",
+        "Wer ist für dieses Ziel verantwortlich?",
+        "Was passiert bei Nichterreichung?"
+      ],
+      "kpis": [
+        "100 % der Ziele mit Kennzahl und Frequenz",
+        "Zielerreichungsgrad >= 80 % im Jahresmittel"
+      ],
+      "fehler": [
+        "Ziele unklar formuliert (Qualität verbessern ohne Messgröße)",
+        "keine Kennzahl, keine Messfrequenz",
+        "Ziele einmal jährlich festgelegt und nie geprüft"
+      ]
     },
     {
       "id": "kapitel-6-3",
@@ -128,12 +357,36 @@
       "titel": "Planung von Änderungen",
       "zone": "P",
       "kernaussage": "Änderungen am QMS sind geplant durchzuführen, um die QMS-Integrität zu erhalten. Ein Änderungsvorhaben braucht Zweck, Folgen, Auswirkung auf die Integrität, Ressourcen und Zuständigkeiten. Das gilt für Prozess-, Organisations- und Systemänderungen. Ungeplante Änderungen sind eine häufige Nichtkonformitätsursache.",
-      "anforderungen": ["Änderungen geplant durchführen", "Zweck und Folgen bestimmen", "Integrität des QMS sichern", "Ressourcen und Zuständigkeiten zuweisen"],
-      "umsetzung": ["Änderungsantrag als Standardformular im QMS", "Änderungsplanung als Teil jedes Projekts mit QM-Relevanz", "Auswirkungsprüfung auf Prozesse, Dokumente und Schulung", "Nach Änderung: Wirksamkeit prüfen und das interne Audit (9.2) informieren"],
-      "nachweise": ["Änderungsanträge und Freigaben", "Änderungsplan mit Maßnahmen", "Wirksamkeitsnachweise"],
-      "auditfragen": ["Wie laufen Änderungen bei Ihnen ab?", "Welche Änderung haben Sie zuletzt geplant und worauf geachtet?", "Wer gibt eine Änderung frei?"],
-      "kpis": ["100 % der QM-relevanten Änderungen mit dokumentierter Planung"],
-      "fehler": ["Änderungen ad hoc umgesetzt", "Dokumentation nicht mitgezogen", "Mitarbeiter nicht nachgeschult (7.2)"]
+      "anforderungen": [
+        "Änderungen geplant durchführen",
+        "Zweck und Folgen bestimmen",
+        "Integrität des QMS sichern",
+        "Ressourcen und Zuständigkeiten zuweisen"
+      ],
+      "umsetzung": [
+        "Änderungsantrag als Standardformular im QMS",
+        "Änderungsplanung als Teil jedes Projekts mit QM-Relevanz",
+        "Auswirkungsprüfung auf Prozesse, Dokumente und Schulung",
+        "Nach Änderung: Wirksamkeit prüfen und das interne Audit (9.2) informieren"
+      ],
+      "nachweise": [
+        "Änderungsanträge und Freigaben",
+        "Änderungsplan mit Maßnahmen",
+        "Wirksamkeitsnachweise"
+      ],
+      "auditfragen": [
+        "Wie laufen Änderungen bei Ihnen ab?",
+        "Welche Änderung haben Sie zuletzt geplant und worauf geachtet?",
+        "Wer gibt eine Änderung frei?"
+      ],
+      "kpis": [
+        "100 % der QM-relevanten Änderungen mit dokumentierter Planung"
+      ],
+      "fehler": [
+        "Änderungen ad hoc umgesetzt",
+        "Dokumentation nicht mitgezogen",
+        "Mitarbeiter nicht nachgeschult (7.2)"
+      ]
     },
     {
       "id": "kapitel-7-1",
@@ -141,12 +394,38 @@
       "titel": "Ressourcen (inkl. 7.1.5 Überwachung, 7.1.6 Wissen)",
       "zone": "U",
       "kernaussage": "Die Organisation muss die Ressourcen bestimmen und bereitstellen, die das QMS benötigt: Personen, Infrastruktur, Prozessumgebung, Überwachungsressourcen und organisatorisches Wissen. Für messtechnische Prüfungen muss die Eignung der Prüfmittel sichergestellt und rückverfolgbar sein. Wissen ist die Basis der Kompetenz (7.2) und muss geteilt werden, nicht in Köpfen bleiben.",
-      "anforderungen": ["notwendige Ressourcen bestimmen und bereitstellen", "Prüfmittel geeignet machen und rückverfolgen (7.1.5)", "Wissen bestimmen, aufrechterhalten und teilen (7.1.6)", "externe Ressourcen berücksichtigen"],
-      "umsetzung": ["Ressourcenplan je Kernprozess mit Personalbedarf", "Prüfmittelverwaltung mit Kalibrierintervall und Kennzeichnung", "Kalibrierrückverfolgung bis zum nationalen Normal", "Wissensmanagement: Lessons Learned, Wiki, Übergabedokumentation", "Prüfmittel-Reise: Beschaffung, Kennzeichnung, Kalibrierung, Einsatz, Rekalibrierung"],
-      "nachweise": ["Ressourcen- und Personalplan", "Prüfmittelkartei mit Kalibriernachweisen", "Wissensdatenbank oder Lessons-Learned-Protokolle"],
-      "auditfragen": ["Wie stellen Sie die Eignung Ihrer Prüfmittel sicher?", "Wo ist dokumentiert, dass dieses Messgerät kalibriert ist?", "Wie bleibt Wissen im Haus, wenn jemand geht?"],
-      "kpis": ["0 Prüfmittel im Einsatz mit abgelaufener Kalibrierung", "100 % der Prüfungen mit rückverfolgbaren Prüfmitteln"],
-      "fehler": ["Prüfmittel ohne Kalibrieraufkleber oder Frist", "Software als Prüfmittel nicht erfasst", "Wissen nur bei Einzelnen, keine Übergabeprozesse"]
+      "anforderungen": [
+        "notwendige Ressourcen bestimmen und bereitstellen",
+        "Prüfmittel geeignet machen und rückverfolgen (7.1.5)",
+        "Wissen bestimmen, aufrechterhalten und teilen (7.1.6)",
+        "externe Ressourcen berücksichtigen"
+      ],
+      "umsetzung": [
+        "Ressourcenplan je Kernprozess mit Personalbedarf",
+        "Prüfmittelverwaltung mit Kalibrierintervall und Kennzeichnung",
+        "Kalibrierrückverfolgung bis zum nationalen Normal",
+        "Wissensmanagement: Lessons Learned, Wiki, Übergabedokumentation",
+        "Prüfmittel-Reise: Beschaffung, Kennzeichnung, Kalibrierung, Einsatz, Rekalibrierung"
+      ],
+      "nachweise": [
+        "Ressourcen- und Personalplan",
+        "Prüfmittelkartei mit Kalibriernachweisen",
+        "Wissensdatenbank oder Lessons-Learned-Protokolle"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Eignung Ihrer Prüfmittel sicher?",
+        "Wo ist dokumentiert, dass dieses Messgerät kalibriert ist?",
+        "Wie bleibt Wissen im Haus, wenn jemand geht?"
+      ],
+      "kpis": [
+        "0 Prüfmittel im Einsatz mit abgelaufener Kalibrierung",
+        "100 % der Prüfungen mit rückverfolgbaren Prüfmitteln"
+      ],
+      "fehler": [
+        "Prüfmittel ohne Kalibrieraufkleber oder Frist",
+        "Software als Prüfmittel nicht erfasst",
+        "Wissen nur bei Einzelnen, keine Übergabeprozesse"
+      ]
     },
     {
       "id": "kapitel-7-2",
@@ -154,12 +433,40 @@
       "titel": "Kompetenz",
       "zone": "U",
       "kernaussage": "Die Organisation muss die notwendige Kompetenz des Personals bestimmen, sicherstellen und nachweisen. Kompetenz ist mehr als eine Schulung: sie umfasst Ausbildung, Training, Kenntnisse und Erfahrung. Die Wirksamkeit ergriffener Maßnahmen ist zu bewerten. Auch externes Personal muss erfasst sein.",
-      "anforderungen": ["notwendige Kompetenz bestimmen", "vorhandene Kompetenz sicherstellen", "Maßnahmen ergreifen", "Wirksamkeit der Maßnahmen bewerten", "dokumentierte Nachweise führen (inkl. externes Personal)"],
-      "umsetzung": ["Kompetenzmatrix je Kernprozess mit Soll-Anforderungen", "Stufenskala 0-4 mit definierter Nachweisform je Stufe", "Wirksamkeitsvermerk je Schulung (Projekterfolg, Fehlerquote, Beobachtung)", "Befähigungen getrennt von Schulungen mit Ablaufdatum", "Externe Personen (Leiharbeit, Dienstleister) in die Matrix aufnehmen"],
-      "nachweise": ["Kompetenzmatrix", "Schulungsnachweise", "Wirksamkeitsbewertungen", "Befähigungszertifikate"],
-      "auditfragen": ["Wie wurde die Wirksamkeit geprüft?", "Wer vertritt die kritische Tätigkeit?", "Wie erfassen Sie Kompetenzen von Leiharbeitnehmern?"],
-      "kpis": ["Soll-Erfüllung je Kernprozess >= 95 %", "Wirksamkeitsquote >= 80 %"],
-      "fehler": ["Teilnahmelisten ohne Wirksamkeitsbewertung", "externe Personen nicht erfasst", "Kompetenzanforderungen nie aktualisiert"]
+      "anforderungen": [
+        "notwendige Kompetenz bestimmen",
+        "vorhandene Kompetenz sicherstellen",
+        "Maßnahmen ergreifen",
+        "Wirksamkeit der Maßnahmen bewerten",
+        "dokumentierte Nachweise führen (inkl. externes Personal)"
+      ],
+      "umsetzung": [
+        "Kompetenzmatrix je Kernprozess mit Soll-Anforderungen",
+        "Stufenskala 0-4 mit definierter Nachweisform je Stufe",
+        "Wirksamkeitsvermerk je Schulung (Projekterfolg, Fehlerquote, Beobachtung)",
+        "Befähigungen getrennt von Schulungen mit Ablaufdatum",
+        "Externe Personen (Leiharbeit, Dienstleister) in die Matrix aufnehmen"
+      ],
+      "nachweise": [
+        "Kompetenzmatrix",
+        "Schulungsnachweise",
+        "Wirksamkeitsbewertungen",
+        "Befähigungszertifikate"
+      ],
+      "auditfragen": [
+        "Wie wurde die Wirksamkeit geprüft?",
+        "Wer vertritt die kritische Tätigkeit?",
+        "Wie erfassen Sie Kompetenzen von Leiharbeitnehmern?"
+      ],
+      "kpis": [
+        "Soll-Erfüllung je Kernprozess >= 95 %",
+        "Wirksamkeitsquote >= 80 %"
+      ],
+      "fehler": [
+        "Teilnahmelisten ohne Wirksamkeitsbewertung",
+        "externe Personen nicht erfasst",
+        "Kompetenzanforderungen nie aktualisiert"
+      ]
     },
     {
       "id": "kapitel-7-3",
@@ -167,12 +474,35 @@
       "titel": "Bewusstsein",
       "zone": "U",
       "kernaussage": "Das Personal muss die QM-Politik und QM-Ziele kennen und seinen Beitrag zur Wirksamkeit des QMS verstehen. Die Auswirkungen nichtkonformer Arbeit müssen jedem bewusst sein. Bewusstsein entsteht durch Kommunikation, Einweisung und sichtbares Vorbild, nicht durch Aushänge allein. Es baut auf den Schulungen (7.2) auf.",
-      "anforderungen": ["Politik und Ziele bekannt machen", "Beitrag zum QMS verstehen", "Konsequenzen von Nichtkonformität vermitteln"],
-      "umsetzung": ["QMS-Themen in Teammeetings fest verankern", "Praxisnahe Einweisung am Arbeitsplatz statt nur E-Learning", "Fehlerkultur etablieren: Fehler melden ohne Sanktionen", "Beispiele realer Auswirkungen in die Schulung integrieren"],
-      "nachweise": ["Meetingprotokolle mit QM-Punkt", "Einweisungsnachweise", "Mitarbeitergespräche zum QMS"],
-      "auditfragen": ["Was trägt Ihre Arbeit zu den Zielen bei?", "Was passiert, wenn Sie einen Fehler bemerken?", "Wo finden Sie die QM-Politik?"],
-      "kpis": ["Mitarbeiterbefragung: Bewusstsein >= 80 % Zustimmung"],
-      "fehler": ["Bewusstsein mit Schulung gleichgesetzt", "nur Poster an der Wand", "Fehlerkultur strafend statt fördernd"]
+      "anforderungen": [
+        "Politik und Ziele bekannt machen",
+        "Beitrag zum QMS verstehen",
+        "Konsequenzen von Nichtkonformität vermitteln"
+      ],
+      "umsetzung": [
+        "QMS-Themen in Teammeetings fest verankern",
+        "Praxisnahe Einweisung am Arbeitsplatz statt nur E-Learning",
+        "Fehlerkultur etablieren: Fehler melden ohne Sanktionen",
+        "Beispiele realer Auswirkungen in die Schulung integrieren"
+      ],
+      "nachweise": [
+        "Meetingprotokolle mit QM-Punkt",
+        "Einweisungsnachweise",
+        "Mitarbeitergespräche zum QMS"
+      ],
+      "auditfragen": [
+        "Was trägt Ihre Arbeit zu den Zielen bei?",
+        "Was passiert, wenn Sie einen Fehler bemerken?",
+        "Wo finden Sie die QM-Politik?"
+      ],
+      "kpis": [
+        "Mitarbeiterbefragung: Bewusstsein >= 80 % Zustimmung"
+      ],
+      "fehler": [
+        "Bewusstsein mit Schulung gleichgesetzt",
+        "nur Poster an der Wand",
+        "Fehlerkultur strafend statt fördernd"
+      ]
     },
     {
       "id": "kapitel-7-4",
@@ -180,12 +510,35 @@
       "titel": "Kommunikation",
       "zone": "U",
       "kernaussage": "Die Organisation muss festlegen, was intern und extern zum QMS kommuniziert wird, wann, mit wem und wie. Kommunikation schließt Kunden, Behörden und interne Ebenen ein. Der Kanal muss zur Botschaft passen. Ohne Kommunikationsregel bleiben QM-Themen Zufall.",
-      "anforderungen": ["Kommunikation planen: was, wann, mit wem, wie", "intern und extern unterscheiden", "umsetzen und überwachen"],
-      "umsetzung": ["Kommunikationsmatrix mit Anlässen und Kanälen", "zielgruppengerechte Aufbereitung (Werkbank vs. Vorstand)", "Q-Ereignisse (Fehler, Beschwerden) zeitnah kommunizieren", "Rückkanal etablieren: Feedback erfassen und auswerten"],
-      "nachweise": ["Kommunikationsmatrix", "Beispiele realer QM-Kommunikation", "Feedbackauswertungen"],
-      "auditfragen": ["Was kommunizieren Sie wem zum QMS?", "Wie erfahren die Werkbänke von Reklamationen?", "Welcher Kanal funktioniert nicht?"],
-      "kpis": ["Kommunikationsplan zu 100 % umgesetzt laut Review"],
-      "fehler": ["Kommunikationsmatrix vorhanden, aber nicht gelebt", "QM-Inhalte nur per Aushang", "kein Rückkanal"]
+      "anforderungen": [
+        "Kommunikation planen: was, wann, mit wem, wie",
+        "intern und extern unterscheiden",
+        "umsetzen und überwachen"
+      ],
+      "umsetzung": [
+        "Kommunikationsmatrix mit Anlässen und Kanälen",
+        "zielgruppengerechte Aufbereitung (Werkbank vs. Vorstand)",
+        "Q-Ereignisse (Fehler, Beschwerden) zeitnah kommunizieren",
+        "Rückkanal etablieren: Feedback erfassen und auswerten"
+      ],
+      "nachweise": [
+        "Kommunikationsmatrix",
+        "Beispiele realer QM-Kommunikation",
+        "Feedbackauswertungen"
+      ],
+      "auditfragen": [
+        "Was kommunizieren Sie wem zum QMS?",
+        "Wie erfahren die Werkbänke von Reklamationen?",
+        "Welcher Kanal funktioniert nicht?"
+      ],
+      "kpis": [
+        "Kommunikationsplan zu 100 % umgesetzt laut Review"
+      ],
+      "fehler": [
+        "Kommunikationsmatrix vorhanden, aber nicht gelebt",
+        "QM-Inhalte nur per Aushang",
+        "kein Rückkanal"
+      ]
     },
     {
       "id": "kapitel-7-5",
@@ -193,12 +546,37 @@
       "titel": "Dokumentierte Information",
       "zone": "U",
       "kernaussage": "Das QMS muss die erforderliche dokumentierte Information einschließlich der von der Norm verlangten Nachweise umfassen. Dokumente sind zu erstellen, zu aktualisieren, zu identifizieren, zu schützen und zu lenken. Die Lenkung umfasst Verteilung, Verfügbarkeit und Schutz vor unbefugten Änderungen. Überholte Dokumente müssen unmissverständlich gekennzeichnet sein.",
-      "anforderungen": ["erforderliche Dokumentation bestimmen", "erstellen, aktualisieren, identifizieren", "Lenkung: Verfügbarkeit, Schutz, Verteilung", "Version und Aufbewahrung regeln"],
-      "umsetzung": ["Dokumentenlenkungsliste mit Versionen und Freigaben", "einheitliche Vorlagen und Nummernlogik", "Gültigkeit auf jedem Dokument sichtbar (Version, Datum)", "Aufbewahrungszeiten festlegen und Altversionen archivieren", "Schulung auf neue Dokumentversionen dokumentieren"],
-      "nachweise": ["Dokumentenliste", "freigegebene Dokumente mit Version", "Archiv der Altversionen"],
-      "auditfragen": ["Woher wissen Sie, dass diese Version gültig ist?", "Wie werden neue Versionen verteilt?", "Wie lange bewahren Sie Nachweise auf?"],
-      "kpis": ["0 Fälle von veralteten Versionen im Einsatz"],
-      "fehler": ["Versionen uneinheitlich, keine Archivierung", "Dokumente im Einsatz, die nicht freigegeben sind", "Handbuch mit 300 Seiten statt schlanker Lenkung"]
+      "anforderungen": [
+        "erforderliche Dokumentation bestimmen",
+        "erstellen, aktualisieren, identifizieren",
+        "Lenkung: Verfügbarkeit, Schutz, Verteilung",
+        "Version und Aufbewahrung regeln"
+      ],
+      "umsetzung": [
+        "Dokumentenlenkungsliste mit Versionen und Freigaben",
+        "einheitliche Vorlagen und Nummernlogik",
+        "Gültigkeit auf jedem Dokument sichtbar (Version, Datum)",
+        "Aufbewahrungszeiten festlegen und Altversionen archivieren",
+        "Schulung auf neue Dokumentversionen dokumentieren"
+      ],
+      "nachweise": [
+        "Dokumentenliste",
+        "freigegebene Dokumente mit Version",
+        "Archiv der Altversionen"
+      ],
+      "auditfragen": [
+        "Woher wissen Sie, dass diese Version gültig ist?",
+        "Wie werden neue Versionen verteilt?",
+        "Wie lange bewahren Sie Nachweise auf?"
+      ],
+      "kpis": [
+        "0 Fälle von veralteten Versionen im Einsatz"
+      ],
+      "fehler": [
+        "Versionen uneinheitlich, keine Archivierung",
+        "Dokumente im Einsatz, die nicht freigegeben sind",
+        "Handbuch mit 300 Seiten statt schlanker Lenkung"
+      ]
     },
     {
       "id": "kapitel-8-1",
@@ -206,12 +584,37 @@
       "titel": "Betriebliche Planung und Lenkung",
       "zone": "B",
       "kernaussage": "Die Prozesse für die Bereitstellung von Produkt und Dienstleistung sind zu planen, zu steuern und zu lenken. Kriterien und Annahmen müssen festgelegt und die Anforderungen erfüllt sein. Die Lenkung schließt Freigaben, Rückverfolgbarkeit und Eigentum des Kunden ein. Sie ist die Umsetzungsebene der Planung (Kap. 6) im Betrieb.",
-      "anforderungen": ["Prozesskriterien festlegen", "Prozesse steuern und lenken", "Konformität nachweisen", "Dokumentation festlegen"],
-      "umsetzung": ["Produktions- oder Dienstleistungsplan je Auftrag mit Prüfpunkten", "Arbeits- und Prüfplanung mit Prüfmitteln verknüpfen (7.1.5)", "Chargen- oder Serialnummern für Rückverfolgbarkeit", "Änderungen am Auftrag dokumentiert freigeben"],
-      "nachweise": ["Arbeits- und Prüfpläne", "Fertigungs- und Leistungsnachweise", "Freigabevermerke"],
-      "auditfragen": ["Wie steuern Sie einen Auftrag vom Eingang bis zur Freigabe?", "Was passiert bei ungeplanten Änderungen?", "Wie ist Rückverfolgbarkeit gegeben?"],
-      "kpis": ["Erstprüfungsfreigabe 100 % dokumentiert", "Durchlaufzeit-Treue >= 90 %"],
-      "fehler": ["keine Prüfplanung", "Prüfpunkte nicht dokumentiert", "Änderungen mündlich und nicht nachvollziehbar"]
+      "anforderungen": [
+        "Prozesskriterien festlegen",
+        "Prozesse steuern und lenken",
+        "Konformität nachweisen",
+        "Dokumentation festlegen"
+      ],
+      "umsetzung": [
+        "Produktions- oder Dienstleistungsplan je Auftrag mit Prüfpunkten",
+        "Arbeits- und Prüfplanung mit Prüfmitteln verknüpfen (7.1.5)",
+        "Chargen- oder Serialnummern für Rückverfolgbarkeit",
+        "Änderungen am Auftrag dokumentiert freigeben"
+      ],
+      "nachweise": [
+        "Arbeits- und Prüfpläne",
+        "Fertigungs- und Leistungsnachweise",
+        "Freigabevermerke"
+      ],
+      "auditfragen": [
+        "Wie steuern Sie einen Auftrag vom Eingang bis zur Freigabe?",
+        "Was passiert bei ungeplanten Änderungen?",
+        "Wie ist Rückverfolgbarkeit gegeben?"
+      ],
+      "kpis": [
+        "Erstprüfungsfreigabe 100 % dokumentiert",
+        "Durchlaufzeit-Treue >= 90 %"
+      ],
+      "fehler": [
+        "keine Prüfplanung",
+        "Prüfpunkte nicht dokumentiert",
+        "Änderungen mündlich und nicht nachvollziehbar"
+      ]
     },
     {
       "id": "kapitel-8-2",
@@ -219,12 +622,38 @@
       "titel": "Anforderungen an Produkte und Dienstleistungen",
       "zone": "B",
       "kernaussage": "Vor der Auftragsannahme sind Kunden- und gesetzliche Anforderungen einschließlich Änderungen zu bestimmen und zu bewerten. Die Organisation darf nur zusagen, was sie erfüllen kann. Das Ergebnis ist ein Vertrags- oder Angebotsreview mit Aufzeichnungen. Kundenkommunikation umfasst Anfragen, Rückmeldung und Beschwerden.",
-      "anforderungen": ["Kundenkommunikation gestalten", "Anforderungen bestimmen und prüfen", "Fähigkeit zur Erfüllung sicherstellen", "Auftragsreview mit Aufzeichnungen", "Änderungen steuern"],
-      "umsetzung": ["Checkliste Vertragsreview mit technischer und wirtschaftlicher Freigabe", "Anforderungsermittlung inkl. gesetzlicher Vorgaben (z. B. Produkthaftung)", "Abgleich mit Kapazität und Kompetenz (7.2)", "Reklamationskanal in die Kundenkommunikation integrieren"],
-      "nachweise": ["Angebots- und Auftragsreview mit Datum und Freigabe", "Anforderungsdokumentation inkl. Änderungen", "Beschwerdeaufzeichnungen"],
-      "auditfragen": ["Was prüfen Sie vor der Auftragsannahme?", "Wo dokumentieren Sie Änderungen nach Auftragserteilung?", "Wie stellen Sie die Lieferfähigkeit sicher?"],
-      "kpis": ["0 Aufträge ohne dokumentiertes Review", "Angebotsdurchlaufzeit <= 5 Arbeitstage"],
-      "fehler": ["Review nur bei Neukunden", "Änderungen telefonisch, ohne Nachweis", "gesetzliche Anforderungen nicht geprüft"]
+      "anforderungen": [
+        "Kundenkommunikation gestalten",
+        "Anforderungen bestimmen und prüfen",
+        "Fähigkeit zur Erfüllung sicherstellen",
+        "Auftragsreview mit Aufzeichnungen",
+        "Änderungen steuern"
+      ],
+      "umsetzung": [
+        "Checkliste Vertragsreview mit technischer und wirtschaftlicher Freigabe",
+        "Anforderungsermittlung inkl. gesetzlicher Vorgaben (z. B. Produkthaftung)",
+        "Abgleich mit Kapazität und Kompetenz (7.2)",
+        "Reklamationskanal in die Kundenkommunikation integrieren"
+      ],
+      "nachweise": [
+        "Angebots- und Auftragsreview mit Datum und Freigabe",
+        "Anforderungsdokumentation inkl. Änderungen",
+        "Beschwerdeaufzeichnungen"
+      ],
+      "auditfragen": [
+        "Was prüfen Sie vor der Auftragsannahme?",
+        "Wo dokumentieren Sie Änderungen nach Auftragserteilung?",
+        "Wie stellen Sie die Lieferfähigkeit sicher?"
+      ],
+      "kpis": [
+        "0 Aufträge ohne dokumentiertes Review",
+        "Angebotsdurchlaufzeit <= 5 Arbeitstage"
+      ],
+      "fehler": [
+        "Review nur bei Neukunden",
+        "Änderungen telefonisch, ohne Nachweis",
+        "gesetzliche Anforderungen nicht geprüft"
+      ]
     },
     {
       "id": "kapitel-8-3",
@@ -232,12 +661,38 @@
       "titel": "Entwicklung von Produkten und Dienstleistungen",
       "zone": "B",
       "kernaussage": "Die Entwicklung ist geplant durchzuführen mit festgelegten Phasen, Eingaben, Ergebnissen und Freigaben. Die Steuerung umfasst Reviews, Verifizierung und Validierung je nach Risiko. Änderungen an Entwicklungsergebnissen sind zu lenken. Wer 8.3 aus dem Anwendungsbereich ausnimmt (4.3), muss das begründen können.",
-      "anforderungen": ["Entwicklungsplanung durchführen", "Eingaben bestimmen", "Steuerung: Reviews, Verifizierung, Validierung", "Ergebnisse freigeben und dokumentieren", "Änderungen lenken"],
-      "umsetzung": ["Phasenmodell mit definierten Gate-Freigaben", "Eingaben inkl. Normen, Recht und Lessons Learned (7.1.6)", "Validierung unter realen Nutzungsbedingungen (Kundeneinsatz)", "Entwicklungsänderungen mit Auswirkungsprüfung (6.3)"],
-      "nachweise": ["Entwicklungsplan", "Design-Reviews und Freigaben", "Verifizierungs- und Validierungsnachweise"],
-      "auditfragen": ["Woran validieren Sie?", "Wann ist ein Gate passiert?", "Wie behandeln Sie Entwicklungsschleifen?"],
-      "kpis": ["Entwicklungsprojekte zu 100 % mit Gate-Freigaben", "Validierungsabbrüche < 5 %"],
-      "fehler": ["Validierung nur im Labor ohne reale Bedingungen", "Freigaben rückwirkend dokumentiert", "Änderungen ohne erneute Verifizierung"]
+      "anforderungen": [
+        "Entwicklungsplanung durchführen",
+        "Eingaben bestimmen",
+        "Steuerung: Reviews, Verifizierung, Validierung",
+        "Ergebnisse freigeben und dokumentieren",
+        "Änderungen lenken"
+      ],
+      "umsetzung": [
+        "Phasenmodell mit definierten Gate-Freigaben",
+        "Eingaben inkl. Normen, Recht und Lessons Learned (7.1.6)",
+        "Validierung unter realen Nutzungsbedingungen (Kundeneinsatz)",
+        "Entwicklungsänderungen mit Auswirkungsprüfung (6.3)"
+      ],
+      "nachweise": [
+        "Entwicklungsplan",
+        "Design-Reviews und Freigaben",
+        "Verifizierungs- und Validierungsnachweise"
+      ],
+      "auditfragen": [
+        "Woran validieren Sie?",
+        "Wann ist ein Gate passiert?",
+        "Wie behandeln Sie Entwicklungsschleifen?"
+      ],
+      "kpis": [
+        "Entwicklungsprojekte zu 100 % mit Gate-Freigaben",
+        "Validierungsabbrüche < 5 %"
+      ],
+      "fehler": [
+        "Validierung nur im Labor ohne reale Bedingungen",
+        "Freigaben rückwirkend dokumentiert",
+        "Änderungen ohne erneute Verifizierung"
+      ]
     },
     {
       "id": "kapitel-8-4",
@@ -245,12 +700,40 @@
       "titel": "Steuerung extern bereitgestellter Produkte und Dienstleistungen",
       "zone": "B",
       "kernaussage": "Extern bereitgestellte Produkte, Prozesse und Dienstleistungen, die die Konformität beeinflussen, sind zu steuern. Die Steuerung ist typ- und risikobasiert auszulegen und wird vertraglich mit dem Lieferanten festgelegt. Zulieferer sind interessierte Parteien (4.2). Die Steuerung umfasst Auswahl, Bewertung, Überwachung und Neubewertung.",
-      "anforderungen": ["Steuerung externer Bereitstellung sicherstellen", "Kriterien für die Lieferantenbewertung festlegen", "Art und Umfang der Steuerung typ- und risikobasiert", "Auswirkungen auf das QMS der Lieferanten berücksichtigen", "Bewertung dokumentieren und Maßnahmen ableiten"],
-      "umsetzung": ["Lieferantenliste mit Risiko- und Typklassifizierung", "Lieferantenbewertung aus Qualitäts-, Logistik- und Preisdaten (9.1)", "Vereinbarungen mit Lieferanten über Prüf- und Mitteilungspflichten", "Wareneingangsprüfung gemäß Risiko", "Sperrmechanismus für Lieferanten mit wiederholten Mängeln"],
-      "nachweise": ["bewertete Lieferantenliste", "Lieferantenbewertungen mit Datum", "Vereinbarungen zu Prüfungen", "Maßnahmen bei Fehlbewertung"],
-      "auditfragen": ["Wie bewerten Sie Lieferanten?", "Woher wissen Sie, dass diese Wareneingangsprüfung ausreicht?", "Was passiert nach einer Fehlbewertung?"],
-      "kpis": ["Lieferantenbewertung 100 % jährlich", "Wareneingangsfehlerquote <= 1 %"],
-      "fehler": ["alle Lieferanten gleich behandelt (keine Risikoabstufung)", "Bewertung nur durch den Einkauf ohne Q-Daten", "keine Maßnahmen bei schlechten Bewertungen"]
+      "anforderungen": [
+        "Steuerung externer Bereitstellung sicherstellen",
+        "Kriterien für die Lieferantenbewertung festlegen",
+        "Art und Umfang der Steuerung typ- und risikobasiert",
+        "Auswirkungen auf das QMS der Lieferanten berücksichtigen",
+        "Bewertung dokumentieren und Maßnahmen ableiten"
+      ],
+      "umsetzung": [
+        "Lieferantenliste mit Risiko- und Typklassifizierung",
+        "Lieferantenbewertung aus Qualitäts-, Logistik- und Preisdaten (9.1)",
+        "Vereinbarungen mit Lieferanten über Prüf- und Mitteilungspflichten",
+        "Wareneingangsprüfung gemäß Risiko",
+        "Sperrmechanismus für Lieferanten mit wiederholten Mängeln"
+      ],
+      "nachweise": [
+        "bewertete Lieferantenliste",
+        "Lieferantenbewertungen mit Datum",
+        "Vereinbarungen zu Prüfungen",
+        "Maßnahmen bei Fehlbewertung"
+      ],
+      "auditfragen": [
+        "Wie bewerten Sie Lieferanten?",
+        "Woher wissen Sie, dass diese Wareneingangsprüfung ausreicht?",
+        "Was passiert nach einer Fehlbewertung?"
+      ],
+      "kpis": [
+        "Lieferantenbewertung 100 % jährlich",
+        "Wareneingangsfehlerquote <= 1 %"
+      ],
+      "fehler": [
+        "alle Lieferanten gleich behandelt (keine Risikoabstufung)",
+        "Bewertung nur durch den Einkauf ohne Q-Daten",
+        "keine Maßnahmen bei schlechten Bewertungen"
+      ]
     },
     {
       "id": "kapitel-8-5",
@@ -258,12 +741,41 @@
       "titel": "Produktion und Dienstleistungserbringung",
       "zone": "B",
       "kernaussage": "Die Erbringung ist unter beherrschten Bedingungen durchzuführen: Verfügbarkeit von Informationen, Ressourcen, Kompetenz, Freigaben und Änderungssteuerung. Prüfmittel (7.1.5) müssen geeignet sein. Eigentum des Kunden und die Bewahrung der Konformität (Konservierung, Handhabung) sind zu sichern. Tätigkeiten nach der Lieferung und die Änderungssteuerung gehören dazu.",
-      "anforderungen": ["beherrschte Bedingungen sicherstellen", "Prüfmittel geeignet und rückverfolgbar", "Eigentum des Kunden schützen", "Konformität bewahren (Konservierung, Handhabung)", "Tätigkeiten nach Lieferung erfüllen", "Änderungen steuern"],
-      "umsetzung": ["Arbeitsplätze mit gültigen Arbeits- und Prüfanweisungen versorgen (7.5)", "Kennzeichnung des Prüfstatus über den gesamten Fluss", "Prozessüberwachung mit Prüfmitteln gemäß 7.1.5", "Kundeneigentum registrieren, schützen, Schäden melden", "Konservierung definieren: Verpackung, Lagerung, Transport"],
-      "nachweise": ["Prüfaufzeichnungen", "Statuskennzeichnungen", "Kundeneigentumsregister", "Änderungsaufzeichnungen"],
-      "auditfragen": ["Woher kommt die Anweisung an diesem Arbeitsplatz?", "Wie schützen Sie Kundeneigentum?", "Wie verhindern Sie Verwechslungen des Prüfstatus?"],
-      "kpis": ["0 Fälle von ungekennzeichnetem Prüfstatus", "Schäden an Kundeneigentum = 0"],
-      "fehler": ["veraltete Arbeitsanweisungen an der Linie", "Kundeneigentum nicht registriert", "Konservierung nur beim Versand, nicht in der Lagerung"]
+      "anforderungen": [
+        "beherrschte Bedingungen sicherstellen",
+        "Prüfmittel geeignet und rückverfolgbar",
+        "Eigentum des Kunden schützen",
+        "Konformität bewahren (Konservierung, Handhabung)",
+        "Tätigkeiten nach Lieferung erfüllen",
+        "Änderungen steuern"
+      ],
+      "umsetzung": [
+        "Arbeitsplätze mit gültigen Arbeits- und Prüfanweisungen versorgen (7.5)",
+        "Kennzeichnung des Prüfstatus über den gesamten Fluss",
+        "Prozessüberwachung mit Prüfmitteln gemäß 7.1.5",
+        "Kundeneigentum registrieren, schützen, Schäden melden",
+        "Konservierung definieren: Verpackung, Lagerung, Transport"
+      ],
+      "nachweise": [
+        "Prüfaufzeichnungen",
+        "Statuskennzeichnungen",
+        "Kundeneigentumsregister",
+        "Änderungsaufzeichnungen"
+      ],
+      "auditfragen": [
+        "Woher kommt die Anweisung an diesem Arbeitsplatz?",
+        "Wie schützen Sie Kundeneigentum?",
+        "Wie verhindern Sie Verwechslungen des Prüfstatus?"
+      ],
+      "kpis": [
+        "0 Fälle von ungekennzeichnetem Prüfstatus",
+        "Schäden an Kundeneigentum = 0"
+      ],
+      "fehler": [
+        "veraltete Arbeitsanweisungen an der Linie",
+        "Kundeneigentum nicht registriert",
+        "Konservierung nur beim Versand, nicht in der Lagerung"
+      ]
     },
     {
       "id": "kapitel-8-6",
@@ -271,12 +783,38 @@
       "titel": "Freigabe von Produkten und Dienstleistungen",
       "zone": "B",
       "kernaussage": "Produkte und Dienstleistungen dürfen erst freigegeben werden, wenn die festgelegten Kriterien erfüllt sind. Die Freigabe ist dokumentiert und rückverfolgbar auf die zuständige Person und die Prüfmittel (7.1.5). Unter Vorbehalt erfolgte Ausgaben brauchen eine dokumentierte Sonderfreigabe durch autorisierte Personen. Nicht freigegebene Ausgaben sind zu steuern.",
-      "anforderungen": ["Kriterien erfüllen", "dokumentierte Freigabe", "rückverfolgbare Prüfaufzeichnungen", "Sonderfreigabe durch autorisierte Person", "Ausgaben steuern"],
-      "umsetzung": ["Prüfaufzeichnungen mit Prüfmittelnummer und Prüfer", "Freigabevermerk (elektronisch oder Unterschrift) vor Versand", "Sonderfreigaben nur mit dokumentierter Genehmigung und Kundenkonsens", "Sperrfläche oder Sperrkennzeichnung für nicht freigegebene Ausgaben"],
-      "nachweise": ["Prüfaufzeichnungen mit Freigabe", "Sonderfreigaben mit Genehmigung", "Sperrvermerke"],
-      "auditfragen": ["Wer darf freigeben und wie ist das dokumentiert?", "Wann haben Sie zuletzt eine Sonderfreigabe erteilt?", "Welches Prüfmittel war im Einsatz?"],
-      "kpis": ["0 Auslieferungen ohne dokumentierte Freigabe", "Sonderfreigaben <= 2 % der Ausgaben"],
-      "fehler": ["Freigabe pauschal für eine Charge", "Sonderfreigaben ohne Genehmigungsnachweis", "Prüfmittelnummer fehlt in den Aufzeichnungen"]
+      "anforderungen": [
+        "Kriterien erfüllen",
+        "dokumentierte Freigabe",
+        "rückverfolgbare Prüfaufzeichnungen",
+        "Sonderfreigabe durch autorisierte Person",
+        "Ausgaben steuern"
+      ],
+      "umsetzung": [
+        "Prüfaufzeichnungen mit Prüfmittelnummer und Prüfer",
+        "Freigabevermerk (elektronisch oder Unterschrift) vor Versand",
+        "Sonderfreigaben nur mit dokumentierter Genehmigung und Kundenkonsens",
+        "Sperrfläche oder Sperrkennzeichnung für nicht freigegebene Ausgaben"
+      ],
+      "nachweise": [
+        "Prüfaufzeichnungen mit Freigabe",
+        "Sonderfreigaben mit Genehmigung",
+        "Sperrvermerke"
+      ],
+      "auditfragen": [
+        "Wer darf freigeben und wie ist das dokumentiert?",
+        "Wann haben Sie zuletzt eine Sonderfreigabe erteilt?",
+        "Welches Prüfmittel war im Einsatz?"
+      ],
+      "kpis": [
+        "0 Auslieferungen ohne dokumentierte Freigabe",
+        "Sonderfreigaben <= 2 % der Ausgaben"
+      ],
+      "fehler": [
+        "Freigabe pauschal für eine Charge",
+        "Sonderfreigaben ohne Genehmigungsnachweis",
+        "Prüfmittelnummer fehlt in den Aufzeichnungen"
+      ]
     },
     {
       "id": "kapitel-8-7",
@@ -284,12 +822,39 @@
       "titel": "Steuerung nichtkonformer Ergebnisse",
       "zone": "B",
       "kernaussage": "Nichtkonforme Ausgaben sind zu identifizieren und zu steuern, bis die Konformität sichergestellt oder eine Sonderfreigabe erteilt ist. Korrekturen sind zu dokumentieren, einschließlich Zugeständnisse. Es ist zu prüfen, ob weitere Ausgaben betroffen sind und ob das QMS die Ursache war. Fehlerdaten fließen in die Analyse (10.2).",
-      "anforderungen": ["identifizieren und steuern", "Korrektur durchführen und dokumentieren", "Zugeständnisse dokumentieren", "weitere Ausgaben prüfen", "Ursache im QMS bewerten", "Rückrufsteuerung sicherstellen"],
-      "umsetzung": ["Sperrbereich oder Sperrkennzeichnung im System abbilden", "Nichtkonformitäten-Register mit Disposition (Nacharbeit, Ausschuss, Zugeständnis)", "Rückrufplan und Sperrmöglichkeit im Markt", "Fehlerdaten strukturiert für Pareto-Analysen erfassen"],
-      "nachweise": ["Nichtkonformitäten-Register", "Korrektur- und Zugeständnisnachweise", "Betroffenheitsprüfungen"],
-      "auditfragen": ["Wie erfassen Sie nichtkonforme Ausgaben?", "Woran prüfen Sie weitere Betroffenheit?", "Wann haben Sie einen Kunden über einen Fehler informiert?"],
-      "kpis": ["Fehlerquote (ppm oder %) mit Jahrestrend", "Bearbeitungszeit Nichtkonformitäten <= 5 Tage"],
-      "fehler": ["Mängel mündlich abgehandelt", "keine Prüfung weiterer betroffener Ausgaben", "Fehlerdaten nicht analysiert"]
+      "anforderungen": [
+        "identifizieren und steuern",
+        "Korrektur durchführen und dokumentieren",
+        "Zugeständnisse dokumentieren",
+        "weitere Ausgaben prüfen",
+        "Ursache im QMS bewerten",
+        "Rückrufsteuerung sicherstellen"
+      ],
+      "umsetzung": [
+        "Sperrbereich oder Sperrkennzeichnung im System abbilden",
+        "Nichtkonformitäten-Register mit Disposition (Nacharbeit, Ausschuss, Zugeständnis)",
+        "Rückrufplan und Sperrmöglichkeit im Markt",
+        "Fehlerdaten strukturiert für Pareto-Analysen erfassen"
+      ],
+      "nachweise": [
+        "Nichtkonformitäten-Register",
+        "Korrektur- und Zugeständnisnachweise",
+        "Betroffenheitsprüfungen"
+      ],
+      "auditfragen": [
+        "Wie erfassen Sie nichtkonforme Ausgaben?",
+        "Woran prüfen Sie weitere Betroffenheit?",
+        "Wann haben Sie einen Kunden über einen Fehler informiert?"
+      ],
+      "kpis": [
+        "Fehlerquote (ppm oder %) mit Jahrestrend",
+        "Bearbeitungszeit Nichtkonformitäten <= 5 Tage"
+      ],
+      "fehler": [
+        "Mängel mündlich abgehandelt",
+        "keine Prüfung weiterer betroffener Ausgaben",
+        "Fehlerdaten nicht analysiert"
+      ]
     },
     {
       "id": "kapitel-9-1",
@@ -297,12 +862,37 @@
       "titel": "Überwachung, Messung, Analyse und Bewertung",
       "zone": "W",
       "kernaussage": "Die Organisation muss bestimmen, was überwacht und gemessen wird, wie, wann und mit welchen Mitteln, und die Ergebnisse auswerten. Kundenzufriedenheit und die Zielerreichung (6.2) sind explizit zu überwachen. Die Daten sind zu analysieren und damit das QMS zu bewerten. Die Erkenntnisse speisen den Management-Review (9.3) und die Verbesserung (10).",
-      "anforderungen": ["Was, Wie, Wann und Mittel der Überwachung festlegen", "Kundenzufriedenheit ermitteln", "Daten analysieren und bewerten", "Ergebnisse dokumentieren"],
-      "umsetzung": ["Messkonzept: Kennzahl je Ziel (6.2) mit Datenquelle und Frequenz", "Kundenzufriedenheit über mehrere Kanäle messen (Umfrage, Reklamationen, Wiederkauf)", "Pareto- und Trendanalysen aus Fehlerdaten (8.7)", "standardisierte Quartalsberichte an die Leitung"],
-      "nachweise": ["Messkonzept", "Kennzahlenberichte", "Kundenzufriedenheitsanalysen"],
-      "auditfragen": ["Wie messen Sie Kundenzufriedenheit?", "Wo sehen Sie den Trend dieses Jahres?", "Welche Kennzahl stammt aus Kapitel 6.2?"],
-      "kpis": ["100 % der Ziele mit laufender Messung", "Berichtseinhaltung Quartalsreport = 100 %"],
-      "fehler": ["Daten gesammelt, aber nicht analysiert", "Zufriedenheit nur nach Bauchgefühl", "keine Archivierung der Kennzahlen"]
+      "anforderungen": [
+        "Was, Wie, Wann und Mittel der Überwachung festlegen",
+        "Kundenzufriedenheit ermitteln",
+        "Daten analysieren und bewerten",
+        "Ergebnisse dokumentieren"
+      ],
+      "umsetzung": [
+        "Messkonzept: Kennzahl je Ziel (6.2) mit Datenquelle und Frequenz",
+        "Kundenzufriedenheit über mehrere Kanäle messen (Umfrage, Reklamationen, Wiederkauf)",
+        "Pareto- und Trendanalysen aus Fehlerdaten (8.7)",
+        "standardisierte Quartalsberichte an die Leitung"
+      ],
+      "nachweise": [
+        "Messkonzept",
+        "Kennzahlenberichte",
+        "Kundenzufriedenheitsanalysen"
+      ],
+      "auditfragen": [
+        "Wie messen Sie Kundenzufriedenheit?",
+        "Wo sehen Sie den Trend dieses Jahres?",
+        "Welche Kennzahl stammt aus Kapitel 6.2?"
+      ],
+      "kpis": [
+        "100 % der Ziele mit laufender Messung",
+        "Berichtseinhaltung Quartalsreport = 100 %"
+      ],
+      "fehler": [
+        "Daten gesammelt, aber nicht analysiert",
+        "Zufriedenheit nur nach Bauchgefühl",
+        "keine Archivierung der Kennzahlen"
+      ]
     },
     {
       "id": "kapitel-9-2",
@@ -310,12 +900,39 @@
       "titel": "Internes Audit",
       "zone": "W",
       "kernaussage": "Das QMS ist in geplanten Abständen nach einem Auditprogramm zu prüfen. Das Programm berücksichtigt die Bedeutung der Prozesse, Änderungen und bisherige Ergebnisse. Audits sind mit kompetenten, unabhängigen Auditoren durchzuführen. Die Ergebnisse gehen an das Management und in die Verbesserungen (10).",
-      "anforderungen": ["Auditprogramm planen", "Kriterien und Umfang je Audit festlegen", "kompetente, unabhängige Auditoren einsetzen (7.2)", "Ergebnisse dokumentieren und berichten", "Korrekturen verfolgen"],
-      "umsetzung": ["jährliches Auditprogramm mit risikobasierter Häufigkeit", "Auditoren schulen und Unabhängigkeit sicherstellen", "Auditchecklisten an Prozesssteckbriefe (4.4) koppeln", "Findings in Maßnahmen (10.2) überführen und Wirksamkeit prüfen"],
-      "nachweise": ["Auditprogramm", "Auditberichte", "Auditorqualifikation", "Maßnahmenverfolgung"],
-      "auditfragen": ["Wie planen Sie Ihre Auditfrequenz?", "Woran ist Ihr Auditor qualifiziert?", "Was ist aus dem letzten Audit geworden?"],
-      "kpis": ["Auditprogramm-Einhaltung = 100 %", "Maßnahmen aus Audits fristgerecht >= 90 %"],
-      "fehler": ["immer dieselben Prozesse geauditet", "Auditor auditiert eigene Abteilung", "Findings ohne Nachverfolgung"]
+      "anforderungen": [
+        "Auditprogramm planen",
+        "Kriterien und Umfang je Audit festlegen",
+        "kompetente, unabhängige Auditoren einsetzen (7.2)",
+        "Ergebnisse dokumentieren und berichten",
+        "Korrekturen verfolgen"
+      ],
+      "umsetzung": [
+        "jährliches Auditprogramm mit risikobasierter Häufigkeit",
+        "Auditoren schulen und Unabhängigkeit sicherstellen",
+        "Auditchecklisten an Prozesssteckbriefe (4.4) koppeln",
+        "Findings in Maßnahmen (10.2) überführen und Wirksamkeit prüfen"
+      ],
+      "nachweise": [
+        "Auditprogramm",
+        "Auditberichte",
+        "Auditorqualifikation",
+        "Maßnahmenverfolgung"
+      ],
+      "auditfragen": [
+        "Wie planen Sie Ihre Auditfrequenz?",
+        "Woran ist Ihr Auditor qualifiziert?",
+        "Was ist aus dem letzten Audit geworden?"
+      ],
+      "kpis": [
+        "Auditprogramm-Einhaltung = 100 %",
+        "Maßnahmen aus Audits fristgerecht >= 90 %"
+      ],
+      "fehler": [
+        "immer dieselben Prozesse geauditet",
+        "Auditor auditiert eigene Abteilung",
+        "Findings ohne Nachverfolgung"
+      ]
     },
     {
       "id": "kapitel-9-3",
@@ -323,12 +940,37 @@
       "titel": "Management-Review",
       "zone": "W",
       "kernaussage": "Die Leitung muss das QMS in geplanten Abständen bewerten, um fortdauernde Eignung, Angemessenheit und Wirksamkeit sicherzustellen. Die Eingaben umfassen Status von Maßnahmen, Änderungen, Leistung (9.1), Auditresultate (9.2) und Kundenfeedback. Die Ergebnisse enthalten Entscheidungen zu Verbesserung, Ressourcen und Änderungen. Ohne Leitungsteilnahme ist der Review wertlos.",
-      "anforderungen": ["geplante Abstände einhalten", "Eingaben vollständig erfassen", "Ergebnisse mit Entscheidungen dokumentieren", "Verbesserungs- und Ressourcenentscheidungen ableiten"],
-      "umsetzung": ["feststehender Termin (z. B. halbjährlich) mit Leitungsbeteiligung (5.1)", "Standardagenda mit allen normativ geforderten Eingaben", "Entscheidungen mit Verantwortlichem und Termin protokollieren", "Beschlüsse ins Risikoregister und Zielcontrolling überführen (6.1, 6.2)"],
-      "nachweise": ["Review-Protokoll mit Datum und Teilnehmern", "Entscheidungsliste mit Verfolgung", "Eingangsdatenpaket"],
-      "auditfragen": ["Wann war Ihr letzter Review?", "Welche Entscheidung wurde gefällt und umgesetzt?", "Welche Eingaben fehlten und warum?"],
-      "kpis": ["Management-Review mind. 1× pro Jahr, dokumentiert", "Umsetzungsgrad der Review-Beschlüsse >= 90 %"],
-      "fehler": ["Review nur auf Papier für das Zertifikataudit", "Leitung nicht anwesend", "Beschlüsse ohne Nachverfolgung"]
+      "anforderungen": [
+        "geplante Abstände einhalten",
+        "Eingaben vollständig erfassen",
+        "Ergebnisse mit Entscheidungen dokumentieren",
+        "Verbesserungs- und Ressourcenentscheidungen ableiten"
+      ],
+      "umsetzung": [
+        "feststehender Termin (z. B. halbjährlich) mit Leitungsbeteiligung (5.1)",
+        "Standardagenda mit allen normativ geforderten Eingaben",
+        "Entscheidungen mit Verantwortlichem und Termin protokollieren",
+        "Beschlüsse ins Risikoregister und Zielcontrolling überführen (6.1, 6.2)"
+      ],
+      "nachweise": [
+        "Review-Protokoll mit Datum und Teilnehmern",
+        "Entscheidungsliste mit Verfolgung",
+        "Eingangsdatenpaket"
+      ],
+      "auditfragen": [
+        "Wann war Ihr letzter Review?",
+        "Welche Entscheidung wurde gefällt und umgesetzt?",
+        "Welche Eingaben fehlten und warum?"
+      ],
+      "kpis": [
+        "Management-Review mind. 1× pro Jahr, dokumentiert",
+        "Umsetzungsgrad der Review-Beschlüsse >= 90 %"
+      ],
+      "fehler": [
+        "Review nur auf Papier für das Zertifikataudit",
+        "Leitung nicht anwesend",
+        "Beschlüsse ohne Nachverfolgung"
+      ]
     },
     {
       "id": "kapitel-10-2",
@@ -336,12 +978,39 @@
       "titel": "Nichtkonformität und Korrekturmaßnahmen",
       "zone": "V",
       "kernaussage": "Bei einer Nichtkonformität ist zu reagieren (Korrektur) und die Ursache zu ermitteln. Korrekturmaßnahmen sind der Ursache angemessen durchzuführen und auf Wirksamkeit zu bewerten. Nichtkonformitäten aus internen Audits (9.2), Fehlern (8.7) und Beschwerden fließen hier zusammen. Das Ergebnis verbessert auch das QMS selbst.",
-      "anforderungen": ["auf Nichtkonformität reagieren", "Ursachen ermitteln", "Maßnahmen an die Ursache anpassen", "Wirksamkeit bewerten", "QMS bei Bedarf ändern (6.3)", "dokumentierte Nachweise führen"],
-      "umsetzung": ["Ursachenanalyse mit Methode (5-Why, Ishikawa, 8D)", "Maßnahmenplan mit Verantwortlichem, Termin und Wirksamkeitskriterium", "Wirksamkeitsprüfung nach festgelegter Frist mit Messwert", "wiederkehrende Ursachen ins Risikeregister (6.1) heben"],
-      "nachweise": ["Maßnahmenberichte mit Ursache und Wirksamkeitsbewertung", "8D- oder CAPA-Register", "Wirksamkeitsnachweise"],
-      "auditfragen": ["Woran belegen Sie die Ursache?", "Wie prüfen Sie die Wirksamkeit der Maßnahme?", "Wann wurde die Maßnahme evaluiert?"],
-      "kpis": ["Wirksamkeitsquote Korrekturmaßnahmen >= 80 %", "0 überfällige Maßnahmen"],
-      "fehler": ["Ursache nur als Symptom behandelt", "Wirksamkeit nie geprüft", "Maßnahmen ohne Termin und Verantwortlichen"]
+      "anforderungen": [
+        "auf Nichtkonformität reagieren",
+        "Ursachen ermitteln",
+        "Maßnahmen an die Ursache anpassen",
+        "Wirksamkeit bewerten",
+        "QMS bei Bedarf ändern (6.3)",
+        "dokumentierte Nachweise führen"
+      ],
+      "umsetzung": [
+        "Ursachenanalyse mit Methode (5-Why, Ishikawa, 8D)",
+        "Maßnahmenplan mit Verantwortlichem, Termin und Wirksamkeitskriterium",
+        "Wirksamkeitsprüfung nach festgelegter Frist mit Messwert",
+        "wiederkehrende Ursachen ins Risikeregister (6.1) heben"
+      ],
+      "nachweise": [
+        "Maßnahmenberichte mit Ursache und Wirksamkeitsbewertung",
+        "8D- oder CAPA-Register",
+        "Wirksamkeitsnachweise"
+      ],
+      "auditfragen": [
+        "Woran belegen Sie die Ursache?",
+        "Wie prüfen Sie die Wirksamkeit der Maßnahme?",
+        "Wann wurde die Maßnahme evaluiert?"
+      ],
+      "kpis": [
+        "Wirksamkeitsquote Korrekturmaßnahmen >= 80 %",
+        "0 überfällige Maßnahmen"
+      ],
+      "fehler": [
+        "Ursache nur als Symptom behandelt",
+        "Wirksamkeit nie geprüft",
+        "Maßnahmen ohne Termin und Verantwortlichen"
+      ]
     },
     {
       "id": "kapitel-10-3",
@@ -349,106 +1018,551 @@
       "titel": "Fortdauernde Verbesserung",
       "zone": "V",
       "kernaussage": "Die Organisation muss die fortdauernde Eignung, Angemessenheit und Wirksamkeit des QMS ständig verbessern. Daten aus der Bewertung (9.1) und Korrekturmaßnahmen (10.2) sind Quellen der Verbesserung. Verbesserung schließt zurück auf die Risikoarbeit (6.1) und die Ziele (6.2). Nur dokumentierte Verbesserungen sind auch nachweisbare.",
-      "anforderungen": ["fortdauernde Verbesserung des QMS sichern", "Ergebnisse analysieren und nutzen", "Verbesserungen initiieren und dokumentieren"],
-      "umsetzung": ["KVP-Register mit Vorschlägen aus allen Quellen (Audits, Beschwerden, Kennzahlen, Mitarbeiterideen)", "Verbesserungsprojekte mit Nutzenerwartung und Nachmessung", "jährliche QMS-Anpassung aus Erkenntnissen (z. B. Prozessänderungen 6.3)", "Ideen der Mitarbeiter honorieren"],
-      "nachweise": ["KVP-Register mit Status und Wirksamkeit", "Projektnachweise", "Trend der QMS-Kennzahlen"],
-      "auditfragen": ["Welche Verbesserung geht auf Daten zurück?", "Was haben Sie aus einer Wiederholung gelernt?", "Wo ist die Verbindung zu 6.1?"],
-      "kpis": ["Verbesserungsvorschläge >= 1 pro 10 Mitarbeiter pro Jahr", "umgesetzte Verbesserungen >= 70 %"],
-      "fehler": ["Verbesserungen nur dokumentiert, nicht umgesetzt", "keine Verbindung zwischen Korrektur- und Verbesserungswesen", "KVP nur auf dem Papier des QMB"]
+      "anforderungen": [
+        "fortdauernde Verbesserung des QMS sichern",
+        "Ergebnisse analysieren und nutzen",
+        "Verbesserungen initiieren und dokumentieren"
+      ],
+      "umsetzung": [
+        "KVP-Register mit Vorschlägen aus allen Quellen (Audits, Beschwerden, Kennzahlen, Mitarbeiterideen)",
+        "Verbesserungsprojekte mit Nutzenerwartung und Nachmessung",
+        "jährliche QMS-Anpassung aus Erkenntnissen (z. B. Prozessänderungen 6.3)",
+        "Ideen der Mitarbeiter honorieren"
+      ],
+      "nachweise": [
+        "KVP-Register mit Status und Wirksamkeit",
+        "Projektnachweise",
+        "Trend der QMS-Kennzahlen"
+      ],
+      "auditfragen": [
+        "Welche Verbesserung geht auf Daten zurück?",
+        "Was haben Sie aus einer Wiederholung gelernt?",
+        "Wo ist die Verbindung zu 6.1?"
+      ],
+      "kpis": [
+        "Verbesserungsvorschläge >= 1 pro 10 Mitarbeiter pro Jahr",
+        "umgesetzte Verbesserungen >= 70 %"
+      ],
+      "fehler": [
+        "Verbesserungen nur dokumentiert, nicht umgesetzt",
+        "keine Verbindung zwischen Korrektur- und Verbesserungswesen",
+        "KVP nur auf dem Papier des QMB"
+      ]
     }
   ],
   "karte": {
     "zonen": [
-      { "id": "L", "name": "Leitung & Kontext (Kap. 4-5)", "farbe": "#1e40af", "fuellung": "#e0e7ff", "rect": [20, 20, 460, 230] },
-      { "id": "P", "name": "Planung (Kap. 6)", "farbe": "#0f766e", "fuellung": "#ccfbf1", "rect": [20, 270, 460, 160] },
-      { "id": "U", "name": "Unterstützung (Kap. 7)", "farbe": "#b45309", "fuellung": "#fef3c7", "rect": [20, 450, 460, 300] },
-      { "id": "B", "name": "Betrieb (Kap. 8)", "farbe": "#9d174d", "fuellung": "#fce7f3", "rect": [500, 20, 480, 360] },
-      { "id": "W", "name": "Bewertung (Kap. 9)", "farbe": "#4d7c0f", "fuellung": "#ecfccb", "rect": [500, 400, 480, 180] },
-      { "id": "V", "name": "Verbesserung (Kap. 10)", "farbe": "#6d28d9", "fuellung": "#ede9fe", "rect": [500, 600, 480, 160] }
+      {
+        "id": "L",
+        "name": "Leitung & Kontext (Kap. 4-5)",
+        "farbe": "#1e40af",
+        "fuellung": "#e0e7ff",
+        "rect": [
+          20,
+          20,
+          460,
+          230
+        ]
+      },
+      {
+        "id": "P",
+        "name": "Planung (Kap. 6)",
+        "farbe": "#0f766e",
+        "fuellung": "#ccfbf1",
+        "rect": [
+          20,
+          270,
+          460,
+          160
+        ]
+      },
+      {
+        "id": "U",
+        "name": "Unterstützung (Kap. 7)",
+        "farbe": "#b45309",
+        "fuellung": "#fef3c7",
+        "rect": [
+          20,
+          450,
+          460,
+          300
+        ]
+      },
+      {
+        "id": "B",
+        "name": "Betrieb (Kap. 8)",
+        "farbe": "#9d174d",
+        "fuellung": "#fce7f3",
+        "rect": [
+          500,
+          20,
+          480,
+          360
+        ]
+      },
+      {
+        "id": "W",
+        "name": "Bewertung (Kap. 9)",
+        "farbe": "#4d7c0f",
+        "fuellung": "#ecfccb",
+        "rect": [
+          500,
+          400,
+          480,
+          180
+        ]
+      },
+      {
+        "id": "V",
+        "name": "Verbesserung (Kap. 10)",
+        "farbe": "#6d28d9",
+        "fuellung": "#ede9fe",
+        "rect": [
+          500,
+          600,
+          480,
+          160
+        ]
+      }
     ],
     "knoten": [
-      { "id": "kontext", "kapitelId": "kapitel-4-1", "zone": "L", "x": 90, "y": 80 },
-      { "id": "parteien", "kapitelId": "kapitel-4-2", "zone": "L", "x": 200, "y": 80 },
-      { "id": "bereich", "kapitelId": "kapitel-4-3", "zone": "L", "x": 310, "y": 80 },
-      { "id": "prozesse", "kapitelId": "kapitel-4-4", "zone": "L", "x": 420, "y": 80 },
-      { "id": "leitung", "kapitelId": "kapitel-5-1", "zone": "L", "x": 90, "y": 180 },
-      { "id": "politik", "kapitelId": "kapitel-5-2", "zone": "L", "x": 200, "y": 180 },
-      { "id": "rollen", "kapitelId": "kapitel-5-3", "zone": "L", "x": 310, "y": 180 },
-      { "id": "risiken", "kapitelId": "kapitel-6-1", "zone": "P", "x": 90, "y": 330 },
-      { "id": "ziele", "kapitelId": "kapitel-6-2", "zone": "P", "x": 220, "y": 330 },
-      { "id": "aenderungen", "kapitelId": "kapitel-6-3", "zone": "P", "x": 350, "y": 330 },
-      { "id": "ressourcen", "kapitelId": "kapitel-7-1", "zone": "U", "x": 90, "y": 520 },
-      { "id": "kompetenz", "kapitelId": "kapitel-7-2", "zone": "U", "x": 200, "y": 520 },
-      { "id": "bewusstsein", "kapitelId": "kapitel-7-3", "zone": "U", "x": 310, "y": 520 },
-      { "id": "kommunikation", "kapitelId": "kapitel-7-4", "zone": "U", "x": 420, "y": 520 },
-      { "id": "dokumentation", "kapitelId": "kapitel-7-5", "zone": "U", "x": 200, "y": 680 },
-      { "id": "betrieb-planung", "kapitelId": "kapitel-8-1", "zone": "B", "x": 570, "y": 90 },
-      { "id": "kunden", "kapitelId": "kapitel-8-2", "zone": "B", "x": 680, "y": 90 },
-      { "id": "entwicklung", "kapitelId": "kapitel-8-3", "zone": "B", "x": 790, "y": 90 },
-      { "id": "lieferanten", "kapitelId": "kapitel-8-4", "zone": "B", "x": 900, "y": 90 },
-      { "id": "produktion", "kapitelId": "kapitel-8-5", "zone": "B", "x": 570, "y": 190 },
-      { "id": "freigabe", "kapitelId": "kapitel-8-6", "zone": "B", "x": 680, "y": 190 },
-      { "id": "nichtkonform", "kapitelId": "kapitel-8-7", "zone": "B", "x": 790, "y": 190 },
-      { "id": "ueberwachung", "kapitelId": "kapitel-9-1", "zone": "W", "x": 570, "y": 470 },
-      { "id": "audit", "kapitelId": "kapitel-9-2", "zone": "W", "x": 680, "y": 470 },
-      { "id": "review", "kapitelId": "kapitel-9-3", "zone": "W", "x": 790, "y": 470 },
-      { "id": "korrektur", "kapitelId": "kapitel-10-2", "zone": "V", "x": 570, "y": 670 },
-      { "id": "kvp", "kapitelId": "kapitel-10-3", "zone": "V", "x": 680, "y": 670 }
+      {
+        "id": "kontext",
+        "kapitelId": "kapitel-4-1",
+        "zone": "L",
+        "x": 90,
+        "y": 80
+      },
+      {
+        "id": "parteien",
+        "kapitelId": "kapitel-4-2",
+        "zone": "L",
+        "x": 200,
+        "y": 80
+      },
+      {
+        "id": "bereich",
+        "kapitelId": "kapitel-4-3",
+        "zone": "L",
+        "x": 310,
+        "y": 80
+      },
+      {
+        "id": "prozesse",
+        "kapitelId": "kapitel-4-4",
+        "zone": "L",
+        "x": 420,
+        "y": 80
+      },
+      {
+        "id": "leitung",
+        "kapitelId": "kapitel-5-1",
+        "zone": "L",
+        "x": 90,
+        "y": 180
+      },
+      {
+        "id": "politik",
+        "kapitelId": "kapitel-5-2",
+        "zone": "L",
+        "x": 200,
+        "y": 180
+      },
+      {
+        "id": "rollen",
+        "kapitelId": "kapitel-5-3",
+        "zone": "L",
+        "x": 310,
+        "y": 180
+      },
+      {
+        "id": "risiken",
+        "kapitelId": "kapitel-6-1",
+        "zone": "P",
+        "x": 90,
+        "y": 330
+      },
+      {
+        "id": "ziele",
+        "kapitelId": "kapitel-6-2",
+        "zone": "P",
+        "x": 220,
+        "y": 330
+      },
+      {
+        "id": "aenderungen",
+        "kapitelId": "kapitel-6-3",
+        "zone": "P",
+        "x": 350,
+        "y": 330
+      },
+      {
+        "id": "ressourcen",
+        "kapitelId": "kapitel-7-1",
+        "zone": "U",
+        "x": 90,
+        "y": 520
+      },
+      {
+        "id": "kompetenz",
+        "kapitelId": "kapitel-7-2",
+        "zone": "U",
+        "x": 200,
+        "y": 520
+      },
+      {
+        "id": "bewusstsein",
+        "kapitelId": "kapitel-7-3",
+        "zone": "U",
+        "x": 310,
+        "y": 520
+      },
+      {
+        "id": "kommunikation",
+        "kapitelId": "kapitel-7-4",
+        "zone": "U",
+        "x": 420,
+        "y": 520
+      },
+      {
+        "id": "dokumentation",
+        "kapitelId": "kapitel-7-5",
+        "zone": "U",
+        "x": 200,
+        "y": 680
+      },
+      {
+        "id": "betrieb-planung",
+        "kapitelId": "kapitel-8-1",
+        "zone": "B",
+        "x": 570,
+        "y": 90
+      },
+      {
+        "id": "kunden",
+        "kapitelId": "kapitel-8-2",
+        "zone": "B",
+        "x": 680,
+        "y": 90
+      },
+      {
+        "id": "entwicklung",
+        "kapitelId": "kapitel-8-3",
+        "zone": "B",
+        "x": 790,
+        "y": 90
+      },
+      {
+        "id": "lieferanten",
+        "kapitelId": "kapitel-8-4",
+        "zone": "B",
+        "x": 900,
+        "y": 90
+      },
+      {
+        "id": "produktion",
+        "kapitelId": "kapitel-8-5",
+        "zone": "B",
+        "x": 570,
+        "y": 190
+      },
+      {
+        "id": "freigabe",
+        "kapitelId": "kapitel-8-6",
+        "zone": "B",
+        "x": 680,
+        "y": 190
+      },
+      {
+        "id": "nichtkonform",
+        "kapitelId": "kapitel-8-7",
+        "zone": "B",
+        "x": 790,
+        "y": 190
+      },
+      {
+        "id": "ueberwachung",
+        "kapitelId": "kapitel-9-1",
+        "zone": "W",
+        "x": 570,
+        "y": 470
+      },
+      {
+        "id": "audit",
+        "kapitelId": "kapitel-9-2",
+        "zone": "W",
+        "x": 680,
+        "y": 470
+      },
+      {
+        "id": "review",
+        "kapitelId": "kapitel-9-3",
+        "zone": "W",
+        "x": 790,
+        "y": 470
+      },
+      {
+        "id": "korrektur",
+        "kapitelId": "kapitel-10-2",
+        "zone": "V",
+        "x": 570,
+        "y": 670
+      },
+      {
+        "id": "kvp",
+        "kapitelId": "kapitel-10-3",
+        "zone": "V",
+        "x": 680,
+        "y": 670
+      }
     ],
     "kanten": [
-      { "von": "kontext", "zu": "parteien", "label": "Kontext bestimmt relevante Parteien" },
-      { "von": "parteien", "zu": "risiken", "label": "Parteianforderungen speisen die Risikoarbeit" },
-      { "von": "kontext", "zu": "risiken", "label": "Umfeldthemen werden zu Risiken und Chancen" },
-      { "von": "leitung", "zu": "politik", "label": "Die Leitung gibt die Politik vor" },
-      { "von": "politik", "zu": "ziele", "label": "Politik ist Rahmen für messbare Ziele" },
-      { "von": "risiken", "zu": "ziele", "label": "Ziele adressieren Risiken und Chancen" },
-      { "von": "ziele", "zu": "ueberwachung", "label": "Jedes Ziel braucht eine Kennzahl" },
-      { "von": "aenderungen", "zu": "prozesse", "label": "Änderungen erhalten die QMS-Integrität" },
-      { "von": "ressourcen", "zu": "kompetenz", "label": "Wissen (7.1.6) ist die Basis der Kompetenz" },
-      { "von": "kompetenz", "zu": "bewusstsein", "label": "Schulung wirkt nur mit Bewusstsein" },
-      { "von": "kommunikation", "zu": "bewusstsein", "label": "Kommunikation erzeugt Bewusstsein" },
-      { "von": "dokumentation", "zu": "produktion", "label": "Gültige Dokumente an der Linie" },
-      { "von": "parteien", "zu": "kunden", "label": "Kundenforderungen bestimmen den Auftrag" },
-      { "von": "parteien", "zu": "lieferanten", "label": "Zulieferer sind interessierte Parteien" },
-      { "von": "lieferanten", "zu": "produktion", "label": "Externe Leistungen steuern die Erbringung" },
-      { "von": "ressourcen", "zu": "produktion", "label": "Prüfmittel (7.1.5) für beherrschte Bedingungen" },
-      { "von": "produktion", "zu": "freigabe", "label": "Erst Freigabe, dann Auslieferung" },
-      { "von": "freigabe", "zu": "nichtkonform", "label": "Nichtkonforme Ausgaben werden gesperrt" },
-      { "von": "nichtkonform", "zu": "korrektur", "label": "Fehlerdaten speisen Korrekturmaßnahmen" },
-      { "von": "audit", "zu": "korrektur", "label": "Auditfindings werden korrigiert" },
-      { "von": "ueberwachung", "zu": "review", "label": "Kennzahlen sind Eingabe des Reviews" },
-      { "von": "review", "zu": "leitung", "label": "Ergebnisse zurück an die Leitung" },
-      { "von": "kvp", "zu": "risiken", "label": "Der KVP schließt zurück auf die Risikoarbeit" },
-      { "von": "korrektur", "zu": "kvp", "label": "Wirksame Korrekturen werden Verbesserungen" }
+      {
+        "von": "kontext",
+        "zu": "parteien",
+        "label": "Kontext bestimmt relevante Parteien"
+      },
+      {
+        "von": "parteien",
+        "zu": "risiken",
+        "label": "Parteianforderungen speisen die Risikoarbeit"
+      },
+      {
+        "von": "kontext",
+        "zu": "risiken",
+        "label": "Umfeldthemen werden zu Risiken und Chancen"
+      },
+      {
+        "von": "leitung",
+        "zu": "politik",
+        "label": "Die Leitung gibt die Politik vor"
+      },
+      {
+        "von": "politik",
+        "zu": "ziele",
+        "label": "Politik ist Rahmen für messbare Ziele"
+      },
+      {
+        "von": "risiken",
+        "zu": "ziele",
+        "label": "Ziele adressieren Risiken und Chancen"
+      },
+      {
+        "von": "ziele",
+        "zu": "ueberwachung",
+        "label": "Jedes Ziel braucht eine Kennzahl"
+      },
+      {
+        "von": "aenderungen",
+        "zu": "prozesse",
+        "label": "Änderungen erhalten die QMS-Integrität"
+      },
+      {
+        "von": "ressourcen",
+        "zu": "kompetenz",
+        "label": "Wissen (7.1.6) ist die Basis der Kompetenz"
+      },
+      {
+        "von": "kompetenz",
+        "zu": "bewusstsein",
+        "label": "Schulung wirkt nur mit Bewusstsein"
+      },
+      {
+        "von": "kommunikation",
+        "zu": "bewusstsein",
+        "label": "Kommunikation erzeugt Bewusstsein"
+      },
+      {
+        "von": "dokumentation",
+        "zu": "produktion",
+        "label": "Gültige Dokumente an der Linie"
+      },
+      {
+        "von": "parteien",
+        "zu": "kunden",
+        "label": "Kundenforderungen bestimmen den Auftrag"
+      },
+      {
+        "von": "parteien",
+        "zu": "lieferanten",
+        "label": "Zulieferer sind interessierte Parteien"
+      },
+      {
+        "von": "lieferanten",
+        "zu": "produktion",
+        "label": "Externe Leistungen steuern die Erbringung"
+      },
+      {
+        "von": "ressourcen",
+        "zu": "produktion",
+        "label": "Prüfmittel (7.1.5) für beherrschte Bedingungen"
+      },
+      {
+        "von": "produktion",
+        "zu": "freigabe",
+        "label": "Erst Freigabe, dann Auslieferung"
+      },
+      {
+        "von": "freigabe",
+        "zu": "nichtkonform",
+        "label": "Nichtkonforme Ausgaben werden gesperrt"
+      },
+      {
+        "von": "nichtkonform",
+        "zu": "korrektur",
+        "label": "Fehlerdaten speisen Korrekturmaßnahmen"
+      },
+      {
+        "von": "audit",
+        "zu": "korrektur",
+        "label": "Auditfindings werden korrigiert"
+      },
+      {
+        "von": "ueberwachung",
+        "zu": "review",
+        "label": "Kennzahlen sind Eingabe des Reviews"
+      },
+      {
+        "von": "review",
+        "zu": "leitung",
+        "label": "Ergebnisse zurück an die Leitung"
+      },
+      {
+        "von": "kvp",
+        "zu": "risiken",
+        "label": "Der KVP schließt zurück auf die Risikoarbeit"
+      },
+      {
+        "von": "korrektur",
+        "zu": "kvp",
+        "label": "Wirksame Korrekturen werden Verbesserungen"
+      }
     ],
     "routen": [
       {
         "id": "pdca",
         "name": "PDCA-Kernzyklus",
         "beschreibung": "Der Kernzyklus des Managementsystems: planen, tun, prüfen, handeln.",
-        "knoten": ["prozesse", "risiken", "betrieb-planung", "produktion", "ueberwachung", "review", "kvp"],
-        "paare": [["prozesse", "risiken"], ["risiken", "betrieb-planung"], ["betrieb-planung", "produktion"], ["produktion", "ueberwachung"], ["ueberwachung", "review"], ["review", "kvp"]]
+        "knoten": [
+          "prozesse",
+          "risiken",
+          "betrieb-planung",
+          "produktion",
+          "ueberwachung",
+          "review",
+          "kvp"
+        ],
+        "paare": [
+          [
+            "prozesse",
+            "risiken"
+          ],
+          [
+            "risiken",
+            "betrieb-planung"
+          ],
+          [
+            "betrieb-planung",
+            "produktion"
+          ],
+          [
+            "produktion",
+            "ueberwachung"
+          ],
+          [
+            "ueberwachung",
+            "review"
+          ],
+          [
+            "review",
+            "kvp"
+          ]
+        ]
       },
       {
         "id": "mitarbeiter",
         "name": "Mitarbeiter-Reise",
         "beschreibung": "Vom Ressourcenbedarf über Kompetenz und Bewusstsein bis zum Einsatz im Betrieb.",
-        "knoten": ["ressourcen", "kompetenz", "bewusstsein", "kommunikation", "produktion"],
-        "paare": [["ressourcen", "kompetenz"], ["kompetenz", "bewusstsein"], ["bewusstsein", "kommunikation"], ["kommunikation", "produktion"]]
+        "knoten": [
+          "ressourcen",
+          "kompetenz",
+          "bewusstsein",
+          "kommunikation",
+          "produktion"
+        ],
+        "paare": [
+          [
+            "ressourcen",
+            "kompetenz"
+          ],
+          [
+            "kompetenz",
+            "bewusstsein"
+          ],
+          [
+            "bewusstsein",
+            "kommunikation"
+          ],
+          [
+            "kommunikation",
+            "produktion"
+          ]
+        ]
       },
       {
         "id": "kunden-reise",
         "name": "Kunden-Reise",
         "beschreibung": "Von der Anforderung über Entwicklung und Freigabe bis zur Bewertung.",
-        "knoten": ["kunden", "entwicklung", "produktion", "freigabe", "ueberwachung"],
-        "paare": [["kunden", "entwicklung"], ["entwicklung", "produktion"], ["produktion", "freigabe"], ["freigabe", "ueberwachung"]]
+        "knoten": [
+          "kunden",
+          "entwicklung",
+          "produktion",
+          "freigabe",
+          "ueberwachung"
+        ],
+        "paare": [
+          [
+            "kunden",
+            "entwicklung"
+          ],
+          [
+            "entwicklung",
+            "produktion"
+          ],
+          [
+            "produktion",
+            "freigabe"
+          ],
+          [
+            "freigabe",
+            "ueberwachung"
+          ]
+        ]
       },
       {
         "id": "pruefmittel",
         "name": "Prüfmittel-Reise",
         "beschreibung": "Prüfmittel von der Bereitstellung über den Einsatz bis zur kalibrierten Freigabe.",
-        "knoten": ["ressourcen", "betrieb-planung", "produktion", "freigabe"],
-        "paare": [["ressourcen", "betrieb-planung"], ["betrieb-planung", "produktion"], ["produktion", "freigabe"]]
+        "knoten": [
+          "ressourcen",
+          "betrieb-planung",
+          "produktion",
+          "freigabe"
+        ],
+        "paare": [
+          [
+            "ressourcen",
+            "betrieb-planung"
+          ],
+          [
+            "betrieb-planung",
+            "produktion"
+          ],
+          [
+            "produktion",
+            "freigabe"
+          ]
+        ]
       }
     ]
   }

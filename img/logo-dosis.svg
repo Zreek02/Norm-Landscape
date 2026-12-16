@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="DOSIS Consulting Logo">
+  <rect width="512" height="512" rx="112" fill="#00dbc3"/>
+  <g transform="rotate(18 256 256)">
+    <rect x="106" y="196" width="300" height="120" rx="60" fill="#fc9300"/>
+    <path d="M256 196 v120" stroke="#00dbc3" stroke-width="14" stroke-linecap="round"/>
+    <circle cx="176" cy="256" r="18" fill="#00dbc3" opacity="0.55"/>
+    <circle cx="336" cy="256" r="18" fill="#00dbc3" opacity="0.55"/>
+  </g>
+</svg>

@@ -1,0 +1,109 @@
+/* === DOSIS-Consulting-Theme (daszeugs.com) ===
+   Echte Markenpalette aus dem DOSIS-Banner:
+   Tuerkis  #00dbc3        -> Flaechen, Kopf, aktive Struktur
+   Orange   #fc9300        -> Marke (Kapsel), primaere Interaktionen
+   Teal     #009595/#006458 -> Kontrast, Textakzente
+   Text     #000000        -> schwarze Schrift auf Tuerkis
+   Alle Regeln ueberschreiben css/style.css und lassen das Basis-Theme
+   umschaltbar: Diese Datei entfernen = urspruengliches Indigo-Design. */
+
+:root {
+  --farbe-akzent: #009595;
+  --farbe-route: #009595;
+  --farbe-kopf: #00dbc3;
+  --norm-farbe: #009595;
+  --farbe-hervor: #fc9300;
+  --dosis-tuerkis: #00dbc3;
+  --dosis-tuerkis-dunkel: #00cab7;
+  --dosis-orange: #fc9300;
+  --dosis-teal: #009595;
+  --dosis-teal-text: #006458;
+}
+
+/* Kopf in Tuerkis mit oranger Markenlinie (Banner-Stil) */
+.site-header {
+  background: linear-gradient(165deg, #00dbc3 0%, #00cab7 70%, #00bdb5 100%);
+  color: #000000;
+  border-bottom: 5px solid #fc9300;
+}
+.site-title { color: #000000; }
+.site-subtitle { color: #00453f; }
+.brand-von { color: #006458; }
+.brand-logo { box-shadow: 0 3px 10px rgba(0, 100, 88, 0.35); }
+
+/* Norm-Tabs auf Tuerkis: schwarze Schrift, Orange als aktive Marke */
+.norm-tabs { background: rgba(0, 0, 0, 0.10); border: 1px solid rgba(0, 70, 64, 0.35); }
+.norm-tab { border-right-color: rgba(0, 70, 64, 0.35); color: #003733; font-weight: 600; }
+.norm-tab:hover { background: rgba(0, 0, 0, 0.16); color: #000000; }
+.norm-tab.is-aktiv { background: #fc9300; color: #000000; font-weight: 800; }
+
+/* Suche auf Tuerkis: weisses Feld */
+.search-label { color: #00453f; }
+#suche { background: #ffffff; color: #000000; border-color: rgba(0, 70, 64, 0.4); }
+#suche::placeholder { color: #00877e; }
+#suche:focus { background: #ffffff; outline-color: #fc9300; }
+
+/* Palette-Trigger passend zum Kopf */
+.palette-trigger { background: rgba(0, 0, 0, 0.10); border-color: rgba(0, 70, 64, 0.35); color: #003733; }
+.palette-trigger:hover { background: #fc9300; color: #000000; }
+.palette-trigger kbd { border-color: rgba(0, 70, 64, 0.45); }
+
+/* Chips, Buttons: Orange als aktive Marke, Teal als Hover */
+.ctrl-btn:hover { border-color: #009595; color: #006458; }
+.ctrl-btn[aria-pressed="true"], .ctrl-btn.is-aktiv {
+  background: #fc9300; color: #000000; border-color: #fc9300; font-weight: 700;
+}
+.ebenen-btn:hover { border-color: #009595; color: #006458; }
+.ebenen-btn.is-aktiv { background: #fc9300; color: #000000; border-color: #fc9300; }
+.routen-chip { border-color: #009595; color: #006458; }
+.routen-chip:hover { background: #e7fbf8; box-shadow: 0 2px 0 #009595; }
+.routen-chip.is-aktiv { background: #fc9300; border-color: #fc9300; color: #000000; font-weight: 700; }
+
+/* Toolbar-Trennlinie und Ansicht-Tabs in Teal */
+.ansicht-tabs { border-color: rgba(0, 149, 149, 0.4); }
+.ansicht-tab:hover { color: #006458; background: #e7fbf8; }
+.ansicht-tab.is-aktiv { background: #009595; color: #ffffff; }
+.steuerung-ansicht { border-left-color: rgba(0, 149, 149, 0.25); }
+
+/* Breadcrumb, Baum, Detailpanel: Teal-Akzente */
+.crumb-link { color: #009595; }
+.crumb-link:hover { color: #006458; text-decoration: underline; }
+.baum-ref { color: #009595; }
+.baum-eintrag.is-aktiv button { background: #009595; }
+.baum-zone-titel { letter-spacing: 0.06em; }
+.detail-kopf { border-bottom-color: #fc9300; }
+.detail-abschnitt li::marker { color: #fc9300; }
+.zusammenspiel-liste li { border-left-color: #fc9300; }
+.routen-schritt.is-aktiv button { background: #009595; }
+.detail-merk-btn.is-aktiv { background: #fc9300; border-color: #fc9300; color: #000000; }
+.detail-summary::after { color: #fc9300; }
+.treffer-gruppe { border-left-color: #fc9300; background: #e7fbf8; color: #00453f; }
+.suche-treffer { border-left-color: #fc9300; border-top-color: #fc9300; }
+.treffer-ref { color: #009595; }
+
+/* Toast in DOSIS-Farben */
+#toast { background: #006458; border-left-color: #fc9300; }
+
+/* Norm-Netz: Kacheln im Teal mit Tuerkis-Text */
+.netz-kachel { fill: #009595; }
+.netz-name { fill: #ffffff; stroke: #009595; }
+.netz-unterzeile { fill: #b5efec; }
+
+/* Legende */
+.karten-legende-kopf { color: #006458; }
+
+/* Fokus-Ringe: Teal im Inhalt, Orange auf Tuerkis */
+:focus-visible { outline-color: #009595; }
+.site-header :focus-visible { outline-color: #fc9300; }
+
+/* Zoom-Buttons im Teal/Orange-Look */
+.zoom-btn:hover { background: #e7fbf8; border-color: #009595; color: #006458; }
+
+/* Neue Komponenten (UX-Pass) in Markenfarben */
+.palette-eintrag.is-aktiv { box-shadow: inset 2px 0 0 #fc9300; }
+.zoom-badge { border-color: #9fe8e2; }
+.karten-minimap { border-color: #9fe8e2; }
+.karten-minimap .minimap-viewport { fill: rgba(0, 149, 149, 0.15); stroke: #009595; }
+
+/* Footer-Marke */
+.footer-marke strong { color: #006458; }

@@ -1,0 +1,271 @@
+{
+  "id": "iso27032",
+  "name": "ISO/IEC 27032",
+  "fassung": "2012 – Leitlinien für Cybersecurity (Sicherheit im Cyberspace)",
+  "farbe": "#115e59",
+  "einleitung": "ISO/IEC 27032 erweitert die Informationssicherheit über die Organisationsgrenze: Der Cyberspace ist ein abhängiges Geflecht aus Menschen, Geräten, Systemen und Informationen vieler Beteiligter. Die Norm beschreibt Stakeholder (Konsumenten, Anbieter), Bedrohungen und Angriffsmechanismen und gibt Leitlinien für die Zusammenarbeit – sie ist ein Leitfaden, keine zertifizierbare Anforderung. Wichtig: Cybersecurity ist eher ein Kollaborations- als ein Technologieproblem.",
+  "kapitel": [
+    {
+      "id": "kapitel-6",
+      "ref": "6",
+      "titel": "Überblick: Cyberspace & allgemeines Modell",
+      "zone": "R",
+      "kernaussage": "Cyberspace entsteht aus der Wechselwirkung von Personen, Geräten, Systemen, Software und Informationen über Netze. Cybersecurity schützt die Interaktion im Cyberspace und unterscheidet sich von klassischer Informationssicherheit durch die Abhängigkeit zwischen Teilnehmern, die man nicht kontrolliert. Das allgemeine Modell verbindet Akteure, Assets, Bedrohungen und Schutzmaßnahmen.",
+      "anforderungen": [
+        "Cyberspace und eigene Abhängigkeiten verstehen",
+        "eigenen Schutzbedarf im Modell einordnen",
+        "Cybersecurity als Kollaborationsaufgabe begreifen"
+      ],
+      "umsetzung": [
+        "Abhängigkeitskarte (Dienste, Lieferanten, Netze)",
+        "Abgrenzung ISMS vs. Cybersecurity dokumentieren",
+        "Cyber-Risiken ins Risikoregister aufnehmen"
+      ],
+      "nachweise": [
+        "Abhängigkeitsanalyse",
+        "Cyber-Risikoregister-Auszug"
+      ],
+      "auditfragen": [
+        "Wo endet Ihre Kontrolle im Cyberspace?",
+        "Welche Abhängigkeiten sind Ihnen kritisch?"
+      ],
+      "kpis": [
+        "Abhängigkeitskarte jährlich aktualisiert"
+      ],
+      "fehler": [
+        "Cybersecurity auf Technik reduziert",
+        "Abhängigkeiten nie kartiert"
+      ]
+    },
+    {
+      "id": "kapitel-7",
+      "ref": "7–8",
+      "titel": "Stakeholder & Vermögenswerte im Cyberspace",
+      "zone": "R",
+      "kernaussage": "Konsumenten nutzen Services, Anbieter stellen sie bereit – beide tragen Rollen und Verantwortung. Persönliche Vermögenswerte (Identität, Daten, Geräte) und organisatorische Vermögenswerte (Marken, Systeme, Services) sind zu unterscheiden; der Schutzbedarf ergibt sich aus der Sicht des jeweils anderen.",
+      "anforderungen": [
+        "eigene Rolle (Konsument/Anbieter) klären",
+        "personale und organisatorische Assets trennen",
+        "Schutzbedarf je Asset-Art festlegen"
+      ],
+      "umsetzung": [
+        "Rollen- und Verantwortungsmatrix für Cyberspace-Partner",
+        "Asset-Listen je Kategorie",
+        "Verträge mit Cyber-Verantwortlichkeiten (Anbieter)"
+      ],
+      "nachweise": [
+        "Verantwortungsmatrix",
+        "Vertragsklauseln zu Cybersecurity"
+      ],
+      "auditfragen": [
+        "Welche Verantwortung tragen Sie als Konsument – und Ihr Anbieter?",
+        "Wie schützen Sie die Identitäten Ihrer Nutzer?"
+      ],
+      "kpis": [
+        "100 % der kritischen Partner mit geregelten Rollen"
+      ],
+      "fehler": [
+        "Verantwortung dem Anbieter überlassen",
+        "Identitätsdiebstahl als Privatangelegenheit abgetan"
+      ]
+    },
+    {
+      "id": "kapitel-9",
+      "ref": "9",
+      "titel": "Bedrohungen, Angreifer & Schwachstellen",
+      "zone": "B",
+      "kernaussage": "Typische Cyber-Bedrohungen umfassen Cyberkriminalität, Hacktivismus, Cyberterrorismus, Spionage und Insider-Bedrohungen; Angriffsmechanismen reichen von Malware über Social Engineering bis zu gezielten Advanced Persistent Threats. Schwachstellen entstehen aus technischen Fehlern, Prozessen und menschlichem Verhalten – die Bedrohungslandschaft ist dynamisch.",
+      "anforderungen": [
+        "relevante Bedrohungsakteure und Motive bestimmen",
+        "Angriffsvektoren und Schwachstellen kennen",
+        "Bedrohungslage fortlaufend beobachten"
+      ],
+      "umsetzung": [
+        "Bedrohungsmodell je Service/System",
+        "Feed-Nutzung (CERT/CSIRT-Warnungen)",
+        "Schwachstellen-Management mit SLA je Kritikalität"
+      ],
+      "nachweise": [
+        "Bedrohungsanalyse",
+        "Schwachstellen-Reports"
+      ],
+      "auditfragen": [
+        "Wer greift Sie an – und warum?",
+        "Wie erfahren Sie von neuen Schwachstellen?"
+      ],
+      "kpis": [
+        "kritische Schwachstellen < 14 Tage behoben"
+      ],
+      "fehler": [
+        "Bedrohungsmodell einmalig und veraltet",
+        "nur technische Schwachstellen im Blick"
+      ]
+    },
+    {
+      "id": "kapitel-10",
+      "ref": "10–11.2",
+      "titel": "Rollen der Stakeholder & Risikobewertung",
+      "zone": "B",
+      "kernaussage": "Konsumenten (Endnutzer, Organisationen) und Anbieter haben unterschiedliche Rollen bei der Prävention, Erkenntnis und Reaktion. Risikobewertung und -behandlung folgen dem Risikoprozess der ISO 31000 (bzw. ISO/IEC 27005): identifizieren, analysieren, bewerten, behandeln – mit Blick auf die Abhängigkeiten zu anderen.",
+      "anforderungen": [
+        "Rollen je Stakeholder festlegen",
+        "Cyber-Risiken systematisch bewerten",
+        "Behandlung mit Abhängigkeitsblick planen"
+      ],
+      "umsetzung": [
+        "Cyber-Risikoregister mit Szenarien",
+        "Kollaborative Risikoreviews mit Partnern",
+        "Behandlungsplan mit Lieferanten-/Dienstleisteranteil"
+      ],
+      "nachweise": [
+        "Cyber-Risikoregister",
+        "Behandlungspläne"
+      ],
+      "auditfragen": [
+        "Wie beziehen Sie Partner in die Risikobewertung ein?",
+        "Welches Cyber-Risiko haben Sie zuletzt akzeptiert?"
+      ],
+      "kpis": [
+        "100 % der Top-Cyber-Risiken mit Maßnahme oder Akzeptanz"
+      ],
+      "fehler": [
+        "Risiken isoliert bewertet",
+        "Lieferantenrisiken ignoriert"
+      ]
+    },
+    {
+      "id": "kapitel-11-3",
+      "ref": "11.3–11.4",
+      "titel": "Leitlinien für Konsumenten, Organisationen & Anbieter",
+      "zone": "M",
+      "kernaussage": "Für Konsumenten: Schutz der Identität, Geräte und Daten, Vorsicht bei Kommunikation. Für Organisationen und Diensteanbieter: Schutz der eigenen Infrastruktur, sichere Entwicklung, Transparenz über Vorfälle und klare Verantwortung für Nutzer. Die Leitlinien überlagern die klassischen ISMS-Kontrollen um die Kooperationsperspektive.",
+      "anforderungen": [
+        "Konsumentenleitlinien (Identität, Geräte, Verhalten) umsetzen",
+        "Anbieterleitlinien (Sicherheit, Transparenz, Support) erfüllen",
+        "Kommunikations- und Verhaltensregeln vermitteln"
+      ],
+      "umsetzung": [
+        "MFA, Passwort-Manager, Gerätehärtung als Standard",
+        "Security-by-Design und offene Vorfallkommunikation",
+        "Awareness-Kampagnen zu Social Engineering"
+      ],
+      "nachweise": [
+        "Standards/Leitfäden je Zielgruppe",
+        "Awareness-Nachweise"
+      ],
+      "auditfragen": [
+        "Wie schützen Sie die Identitäten Ihrer Nutzer?",
+        "Wie informieren Sie Nutzer über Vorfälle?"
+      ],
+      "kpis": [
+        "MFA-Abdeckung, Phishing-Klickrate < 5 %"
+      ],
+      "fehler": [
+        "Leitlinien vorhanden, aber nicht gelebt",
+        "Anbieter ohne Vorfallkommunikation"
+      ]
+    },
+    {
+      "id": "kapitel-12",
+      "ref": "12",
+      "titel": "Cybersecurity-Kontrollen",
+      "zone": "T",
+      "kernaussage": "Kontrollen wirken auf mehreren Ebenen: Anwendungsschicht (Sicherheit von Anwendungen und Web), Serverschutz, Endgeräte, Schutz gegen Social Engineering (Awareness!) und Cyber-Readiness (Vorbereitung auf großflächige Störungen). Technische und verhaltensbezogene Kontrollen greifen ineinander.",
+      "anforderungen": [
+        "Kontrollen je Ebene (App, Server, Endgerät) etablieren",
+        "Social-Engineering-Resistenz aufbauen",
+        "Readiness für großflächige Cyber-Störungen planen"
+      ],
+      "umsetzung": [
+        "Web Application Firewall, Patch-Management, Endpoint-Schutz",
+        "Phishing-Simulationen und Verhaltensregeln",
+        "Cyber-Notfallplan mit Abschalt-/Isolationsszenarien"
+      ],
+      "nachweise": [
+        "Kontrollnachweise (Scans, Reports)",
+        "Simulationsberichte"
+      ],
+      "auditfragen": [
+        "Wie schützen Sie die Endgeräte Ihrer Nutzer?",
+        "Was tun Sie bei einem großflächigen Angriff?"
+      ],
+      "kpis": [
+        "Phishing-Klickrate < 5 %, Endpoint-Schutz 100 %"
+      ],
+      "fehler": [
+        "nur Technik, kein Verhaltenstraining",
+        "keine Isolationsszenarien für den Ernstfall"
+      ]
+    },
+    {
+      "id": "kapitel-13",
+      "ref": "13",
+      "titel": "Informationsaustausch & Koordination",
+      "zone": "K",
+      "kernaussage": "Cybersecurity lebt vom Austausch: politische Richtlinien für Datenweitergabe, Methoden und Prozesse für Warnungen, Menschen und Organisationen (CSIRTs, CERTs) als Knotenpunkte sowie technische Standards für den Informationsaustausch. Wer nicht teilt, bleibt blind.",
+      "anforderungen": [
+        "Austauschrichtlinien festlegen (was darf geteilt werden)",
+        "Anbindung an CSIRT/CERT-Netzwerke",
+        "Warn- und Meldeprozesse etablieren"
+      ],
+      "umsetzung": [
+        "TISAX-/CERT-Mitgliedschaft oder Branchen-Austausch",
+        "verfahren für Warnungen an Kunden/Partner",
+        "vertrauliche Austauschkanäle für Indikatoren (IoCs)"
+      ],
+      "nachweise": [
+        "Austausch-Richtlinie",
+        "Melde- und Warntelegramme"
+      ],
+      "auditfragen": [
+        "Mit wem tauschen Sie Bedrohungsinformationen aus?",
+        "Wie würden Sie Kunden vor einer Drohung warnen?"
+      ],
+      "kpis": [
+        "Aktive Mitgliedschaft in mind. 1 Austausch-Netzwerk"
+      ],
+      "fehler": [
+        "Austausch aus Konkurrenzdenken verweigert",
+        "Warnkanäle ungeübt"
+      ]
+    }
+  ],
+  "karte": {
+    "zonen": [
+      { "id": "R", "name": "Rahmen: Cyberspace & Stakeholder (Kap. 6–8)", "farbe": "#115e59", "fuellung": "#ccfbf1", "rect": [20, 20, 460, 300] },
+      { "id": "B", "name": "Bedrohungen & Risiken (Kap. 9–11.2)", "farbe": "#9f1239", "fuellung": "#ffe4e6", "rect": [20, 340, 460, 280] },
+      { "id": "M", "name": "Leitlinien & Kontrollen (Kap. 11.3–12)", "farbe": "#b45309", "fuellung": "#fef3c7", "rect": [500, 20, 480, 320] },
+      { "id": "T", "name": "Kontrollen (Kap. 12)", "farbe": "#4d7c0f", "fuellung": "#ecfccb", "rect": [500, 360, 480, 130] },
+      { "id": "K", "name": "Kollaboration (Kap. 13)", "farbe": "#6d28d9", "fuellung": "#ede9fe", "rect": [500, 510, 480, 110] }
+    ],
+    "knoten": [
+      { "id": "cyberspace", "kapitelId": "kapitel-6", "zone": "R" },
+      { "id": "stakeholder", "kapitelId": "kapitel-7", "zone": "R" },
+      { "id": "bedrohungen", "kapitelId": "kapitel-9", "zone": "B" },
+      { "id": "risiken", "kapitelId": "kapitel-10", "zone": "B" },
+      { "id": "leitlinien", "kapitelId": "kapitel-11-3", "zone": "M" },
+      { "id": "kontrollen", "kapitelId": "kapitel-12", "zone": "T" },
+      { "id": "kollaboration", "kapitelId": "kapitel-13", "zone": "K" }
+    ],
+    "kanten": [
+      { "von": "cyberspace", "zu": "stakeholder", "label": "Der Cyberspace verbindet Konsumenten und Anbieter" },
+      { "von": "stakeholder", "zu": "bedrohungen", "label": "Je Rolle ergeben sich eigene Bedrohungsbilder" },
+      { "von": "bedrohungen", "zu": "risiken", "label": "Bedrohungen und Schwachstellen werden zu bewerteten Risiken" },
+      { "von": "risiken", "zu": "kontrollen", "label": "Risiken begründen die Auswahl der Kontrollen" },
+      { "von": "risiken", "zu": "leitlinien", "label": "Restrisiken münden in Verhaltensleitlinien" },
+      { "von": "leitlinien", "zu": "kontrollen", "label": "Leitlinien und technische Kontrollen greifen ineinander" },
+      { "von": "kollaboration", "zu": "risiken", "label": "Austausch schärft das eigene Risikobild" },
+      { "von": "kollaboration", "zu": "leitlinien", "label": "Geteilte Erkenntnisse aktualisieren die Leitlinien" },
+      { "von": "kontrollen", "zu": "kollaboration", "label": "Erkenntnisse aus Kontrollen werden geteilt" }
+    ],
+    "routen": [
+      {
+        "id": "cyber",
+        "name": "Cybersecurity-Reise",
+        "beschreibung": "Vom Cyberspace über Bedrohungen und Risiken zu Kontrollen und Kollaboration.",
+        "knoten": ["cyberspace", "stakeholder", "bedrohungen", "risiken", "kontrollen", "kollaboration"],
+        "paare": [["cyberspace","stakeholder"],["stakeholder","bedrohungen"],["bedrohungen","risiken"],["risiken","kontrollen"],["kontrollen","kollaboration"]]
+      }
+    ]
+  }
+}

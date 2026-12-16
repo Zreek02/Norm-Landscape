@@ -1,0 +1,268 @@
+{
+  "id": "iso31010",
+  "name": "ISO/IEC 31010",
+  "fassung": "2010 (IEC/ISO 31010:2009) – Risikomanagement – Verfahren zur Risikobeurteilung",
+  "farbe": "#4c1d95",
+  "einleitung": "IEC/ISO 31010 ist der Techniken-Katalog zum Risikomanagement: Sie beschreibt das Konzept der Risikobeurteilung (Identifikation, Analyse, Bewertung) im Prozess der ISO 31000 und stellt im Annex B über 30 Verfahren vor – von Brainstorming über HAZOP und FMEA bis zu Fehlerbaum und Monte-Carlo-Simulation. Sie ist ein Leitfaden: keine vorgeschriebene Technik, sondern Entscheidungshilfen für die Auswahl.",
+  "kapitel": [
+    {
+      "id": "kapitel-5",
+      "ref": "5",
+      "titel": "Konzepte der Risikobeurteilung",
+      "zone": "K",
+      "kernaussage": "Risikobeurteilung ist der Kern des Risikoprozesses (ISO 31000, Kap. 6.4): Risiken identifizieren, analysieren (Ursachen, Konsequenzen, Wahrscheinlichkeit) und gegen Kriterien bewerten. Die Wahl der Techniken hängt vom Zweck, den verfügbaren Ressourcen, der Art und Komplexität der Risiken sowie dem erforderlichen Detaillierungsgrad ab.",
+      "anforderungen": [
+        "Beurteilung als Teil des Risikoprozesses durchführen",
+        "Zweck und Tiefe der Beurteilung festlegen",
+        "Ergebnisse gegen Kriterien bewerten"
+      ],
+      "umsetzung": [
+        "Scoping je Beurteilung (Zweck, Umfang, Beteiligte)",
+        "Kriterienkatalog vorab festlegen",
+        "Dokumentation der Annahmen und Datenbasis"
+      ],
+      "nachweise": [
+        "Scoping-Dokument",
+        "Risikobeurteilungs-Bericht"
+      ],
+      "auditfragen": [
+        "Woran machen Sie die Tiefe der Analyse fest?",
+        "Welche Datenbasis lag Ihrer letzten Bewertung zugrunde?"
+      ],
+      "kpis": [
+        "100 % der Beurteilungen mit dokumentiertem Scoping"
+      ],
+      "fehler": [
+        "Technik gewählt, ohne Zweck zu klären",
+        "Annahmen nicht dokumentiert"
+      ]
+    },
+    {
+      "id": "kapitel-6",
+      "ref": "6",
+      "titel": "Auswahl der Verfahren",
+      "zone": "K",
+      "kernaussage": "Die Auswahl eines Verfahrens hängt ab von: Art der Risikoquelle, Komplexität, verfügbaren Daten, gesetzlichen/vertraglichen Anforderungen, Kosten und Nutzen, sowie der Notwendigkeit quantitativer Ergebnisse. Oft ist eine Kombination sinnvoll: qualitative Erstbewertung, quantitative Vertiefung für die kritischen Szenarien.",
+      "anforderungen": [
+        "Auswahlkriterien definieren und dokumentieren",
+        "Kombinationen von Techniken zulassen",
+        "Kompetenz der Anwender sicherstellen"
+      ],
+      "umsetzung": [
+        "Entscheidungsraster Verfahren je Anwendungsfall",
+        "Schulung der Risikoanalysten in den Kerntechniken",
+        "Standard-Bibliothek der eingesetzten Verfahren"
+      ],
+      "nachweise": [
+        "Auswahlbegründung je Analyse",
+        "Verfahrensbibliothek"
+      ],
+      "auditfragen": [
+        "Warum haben Sie für diese Analyse dieses Verfahren gewählt?",
+        "Wer beherrscht das Verfahren im Haus?"
+      ],
+      "kpis": [
+        "Verfahrensbibliothek gepflegt"
+      ],
+      "fehler": [
+        "immer dieselbe Technik für alles",
+        "Verfahren ohne qualifizierte Anwender"
+      ]
+    },
+    {
+      "id": "kapitel-b2",
+      "ref": "B.2–B.4",
+      "titel": "Kreativ- & Szenario-Verfahren (Brainstorming, Checklisten, HAZOP, SWIFT)",
+      "zone": "Q",
+      "kernaussage": "Zur Identifikation eignen sich Kreativwerkzeuge wie Brainstorming, strukturierte Interviews und Delphi; Checklisten decken Bekanntes ab (verpassen aber Neues); Szenario-Verfahren wie Was-wäre-wenn, HAZOP (systematische Abweichungsanalyse von Prozessparametern) und SWIFT (strukturierte Was-wenn-Hierarchie) finden Ursache-Wirkungs-Ketten in komplexen Systemen.",
+      "anforderungen": [
+        "Identifikationsrunde mit Kreativverfahren einleiten",
+        "Checklisten nur als Ergänzung einsetzen",
+        "HAZOP/SWIFT für komplexe Prozesse nutzen"
+      ],
+      "umsetzung": [
+        "Workshops mit gemischten Fachbereichen",
+        "HAZOP mit Parameter-/Abweichungsleitfäden",
+        "SWIFT-Sessions mit Guidewords je Systemteil"
+      ],
+      "nachweise": [
+        "Workshop-Protokolle",
+        "HAZOP-Arbeitsblätter"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie sicher, dass Checklisten nicht blinder Fleck werden?",
+        "Wann führten Sie die letzte HAZOP durch?"
+      ],
+      "kpis": [
+        "Je komplexem Prozess mind. 1 strukturierte Identifikation"
+      ],
+      "fehler": [
+        "nur Checklisten (Vergangenheitsblick)",
+        "HAZOP ohne systematische Abweichungsraster"
+      ]
+    },
+    {
+      "id": "kapitel-b5",
+      "ref": "B.5–B.6",
+      "titel": "Funktions- & Fehleranalyse (FMEA/FMECA, Fehlerbaum, Ereignisbaum)",
+      "zone": "Q",
+      "kernaussage": "FMEA/FMECA analysieren systematisch Ausfallarten je Funktion (Entdeckungs-, Bedeutung- und Auftretens-Bewertung), Fehlerbaum-Analysen (FTA) kombiniert Ursachen logisch bis zum unerwünschten Ereignis, Ereignisbäume folgen Konsequenzen forward. Bow-Tie verbindet Ursachen und Folgen sichtbar um das kritische Ereignis – ideal für Kommunikation und Maßnahmenableitung.",
+      "anforderungen": [
+        "FMEA für Funktionen/Komponenten durchführen",
+        "Fault Tree für Top-Ereignisse mit mehreren Ursachen",
+        "Bow-Tie zur Verknüpfung von Barrieren und Eskalationsfaktoren"
+      ],
+      "umsetzung": [
+        "FMEA-Workshops je Produkt/Prozess mit Bewertungsskala",
+        "FTA für kritische Szenarien (Datenbanken, Logik-Tools)",
+        "Bow-Tie-Diagramme für die Top-Risiken, Living-Barrieren-Management"
+      ],
+      "nachweise": [
+        "FMEA-Arbeitsblätter",
+        "Bow-Tie-Diagramme mit Barrierenliste"
+      ],
+      "auditfragen": [
+        "Wie priorisieren Sie innerhalb der FMEA?",
+        "Wie überwachen Sie die Wirksamkeit der Barrieren im Bow-Tie?"
+      ],
+      "kpis": [
+        "100 % der Top-Risiken mit Ursachen-Analyse (FTA/Bow-Tie)"
+      ],
+      "fehler": [
+        "FMEA nur in der Entwicklung, nie im Betrieb aktualisiert",
+        "Barrieren dokumentiert, aber nie geprüft"
+      ]
+    },
+    {
+      "id": "kapitel-b7",
+      "ref": "B.7–B.8",
+      "titel": "Quantitative Verfahren (Monte Carlo, Bayes, Zuverlässigkeitsmodelle)",
+      "zone": "Q",
+      "kernaussage": "Quantitative Verfahren liefern numerische Risikomaße (Eintrittswahrscheinlichkeiten, Ausfallraten, Konfidenzintervalle): Monte-Carlo-Simulation für Verteilungen und Szenariobänder, Bayes-Verfahren zur Kombination von Vorwissen und Daten, Markov-Modelle für Systemzustände. Aufwand lohnt für kritische, datengetriebene Entscheidungen; die Datenqualität ist der limitierende Faktor.",
+      "anforderungen": [
+        "Datenbasis und Verteilungsannahmen dokumentieren",
+        "Modellierung nachvollziehbar halten",
+        "Unsicherheit im Ergebnis ausweisen"
+      ],
+      "umsetzung": [
+        "Simulationsmodelle mit nachvollziehbaren Annahmen",
+        "Bayes-Updates bei neuen Schadensdaten",
+        "Sensitivitätsanalysen der Eingangsgrößen"
+      ],
+      "nachweise": [
+        "Modell- und Annahmendokumentation",
+        "Simulationsberichte mit Unsicherheitsbändern"
+      ],
+      "auditfragen": [
+        "Wie belastbar sind Ihre Eingangsdaten?",
+        "Was ändert das Ergebnis am meisten?"
+      ],
+      "kpis": [
+        "Je quantitativer Analyse eine Sensitivitätsprüfung"
+      ],
+      "fehler": [
+        "Scheinpräzision aus schwachen Daten",
+        "Modelle als Blackbox"
+      ]
+    },
+    {
+      "id": "kapitel-b9",
+      "ref": "B.9–B.10",
+      "titel": "Business- & Störfall-Verfahren (BIA, Vorfallanalyse, Root Cause)",
+      "zone": "Q",
+      "kernaussage": "Für betriebliche Kontinuität und Vorfälle: die Business Impact Analyse (BIA) bewertet Ausfallzeiten und Folgen (RTO/MTPD) – siehe ISO 22301; Störfallanalyse-Verfahren (z. B. Ursache-Wirkungs-Diagramm, Ereignis- und Zeitanalysen, Root-Cause-Analysis) klären nach Vorfällen systematisch die Ursachen, um Wiederholungen zu verhindern.",
+      "anforderungen": [
+        "BIA je kritischem Prozess (Dauer, Folgen, Abhängigkeiten)",
+        "nach Vorfällen strukturierte Ursachenanalyse",
+        "Maßnahmen gegen die Ursache, nicht das Symptom"
+      ],
+      "umsetzung": [
+        "BIA-Workshops mit Prozessverantwortlichen",
+        "5-Why-/Ishikawa-Terminologie im Vorfallprozess",
+        "Lessons-Learned-Rückfluss in Register und Pläne"
+      ],
+      "nachweise": [
+        "BIA-Bericht",
+        "Vorfall-Analysen"
+      ],
+      "auditfragen": [
+        "Wie leiten Sie RTO/MTPD ab?",
+        "Was hat Ihre letzte Root-Cause-Analyse verändert?"
+      ],
+      "kpis": [
+        "BIA mind. alle 12 Monate aktualisiert"
+      ],
+      "fehler": [
+        "Ursachenanalyse ohne Maßnahmenwirkung",
+        "BIA und Risikoregister getrennt gepflegt"
+      ]
+    },
+    {
+      "id": "kapitel-b11",
+      "ref": "B.11–B.12",
+      "titel": "Bewertung & Priorisierung (Risikomatrix, Cost-Benefit, ALARP)",
+      "zone": "Q",
+      "kernaussage": "Zur Bewertung und Priorisierung dienen Risiko-Matrizen (Wahrscheinlichkeit × Auswirkung, skaliert mit Kriterien der 31000, Kap. 6.3), Cost-Benefit-Analysen für Maßnahmen und Konzepte wie ALARP (so niedrig wie vernünftigerweise praktikabel). Priorisierung treibt Ressourcen zu den Risiken mit dem größten erwarteten Nutzen.",
+      "anforderungen": [
+        "Risikomatrix mit definierten Kriterien nutzen",
+        "Maßnahmen nach Kosten-Nutzen priorisieren",
+        "Restrisiko dokumentieren (z. B. ALARP-Begründung)"
+      ],
+      "umsetzung": [
+        "standardisierte Matrix mit Skalenbeschreibung",
+        "Maßnahmenliste mit Kosten-Nutzen-Bewertung",
+        "Dokumentation der Begründungen für Akzeptanz"
+      ],
+      "nachweise": [
+        "bewertete Risiko-Register",
+        "Priorisierungsentscheidungen"
+      ],
+      "auditfragen": [
+        "Wie begründen Sie die Skalen in Ihrer Matrix?",
+        "Warum wurde diese Maßnahme zurückgestellt?"
+      ],
+      "kpis": [
+        "100 % Risiken priorisiert, Maßnahmen nach Nutzen geordnet"
+      ],
+      "fehler": [
+        "Matrix ohne Skalendefinition",
+        "Priorisierung ohne Begründung"
+      ]
+    }
+  ],
+  "karte": {
+    "zonen": [
+      { "id": "K", "name": "Konzepte & Auswahl (Kap. 5–6)", "farbe": "#4c1d95", "fuellung": "#ede9fe", "rect": [20, 20, 460, 240] },
+      { "id": "Q", "name": "Verfahrenskatalog (Annex B)", "farbe": "#0e7490", "fuellung": "#cffafe", "rect": [20, 280, 460, 400] },
+      { "id": "N", "name": "Netzwerk der Verfahren", "farbe": "#4d7c0f", "fuellung": "#ecfccb", "rect": [500, 20, 480, 300] }
+    ],
+    "knoten": [
+      { "id": "konzepte", "kapitelId": "kapitel-5", "zone": "K" },
+      { "id": "auswahl", "kapitelId": "kapitel-6", "zone": "K" },
+      { "id": "szenario", "kapitelId": "kapitel-b2", "zone": "Q" },
+      { "id": "fehleranalyse", "kapitelId": "kapitel-b5", "zone": "Q" },
+      { "id": "quantitativ", "kapitelId": "kapitel-b7", "zone": "Q" },
+      { "id": "störfall", "kapitelId": "kapitel-b9", "zone": "Q" },
+      { "id": "bewertung", "kapitelId": "kapitel-b11", "zone": "Q" }
+    ],
+    "kanten": [
+      { "von": "konzepte", "zu": "auswahl", "label": "Zweck und Tiefe bestimmen die Verfahrenswahl" },
+      { "von": "auswahl", "zu": "szenario", "label": "Identifikation beginnt mit Kreativ- und Szenario-Verfahren" },
+      { "von": "auswahl", "zu": "fehleranalyse", "label": "Systematische Ursachenanalyse für kritische Szenarien" },
+      { "von": "szenario", "zu": "fehleranalyse", "label": "Gefundene Szenarien werden mit FMEA/FTA vertieft" },
+      { "von": "fehleranalyse", "zu": "quantitativ", "label": "Wo Daten existieren, folgt die Quantifizierung" },
+      { "von": "störfall", "zu": "bewertung", "label": "BIA-Ergebnisse fließen in die Priorisierung" },
+      { "von": "quantitativ", "zu": "bewertung", "label": "Quantitative Maße stützen die Priorisierung" },
+      { "von": "bewertung", "zu": "konzepte", "label": "Bewertung schließt zum Risikoprozess (31000, 6.4–6.5)" }
+    ],
+    "routen": [
+      {
+        "id": "beurteilung",
+        "name": "Beurteilungs-Reise",
+        "beschreibung": "Vom Konzept über Verfahrenswahl und Analyse zur Bewertung.",
+        "knoten": ["konzepte", "auswahl", "szenario", "fehleranalyse", "bewertung"],
+        "paare": [["konzepte","auswahl"],["auswahl","szenario"],["szenario","fehleranalyse"],["fehleranalyse","bewertung"]]
+      }
+    ]
+  }
+}

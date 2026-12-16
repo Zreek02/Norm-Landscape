@@ -8,16 +8,43 @@
     return e;
   }
 
-  function abschnitt(titel, items) {
+  function abschnitt(titel, items, offen) {
     if (!items || !items.length) return null;
-    var div = h("div", "detail-abschnitt");
-    div.appendChild(h("h3", null, titel));
+    var box = h(offen ? "div" : "details", "detail-abschnitt");
+    if (!offen) {
+      box.open = false;
+      box.appendChild(h("summary", "detail-summary", titel));
+    } else {
+      box.appendChild(h("h3", null, titel));
+    }
     var ul = h("ul");
     items.forEach(function (i) {
       ul.appendChild(h("li", null, i));
     });
-    div.appendChild(ul);
-    return div;
+    box.appendChild(ul);
+    return box;
+  }
+
+  function renderBreadcrumb(norm, kapitel) {
+    var nav = h("nav", "breadcrumb");
+    nav.setAttribute("aria-label", "Breadcrumb");
+    var start = h("button", "crumb crumb-link", "Normen-Atlas");
+    start.type = "button";
+    start.addEventListener("click", function () { App.ansichtWechseln("netz"); });
+    nav.appendChild(start);
+    var normBtn = h("button", "crumb crumb-link", norm.name);
+    normBtn.type = "button";
+    normBtn.addEventListener("click", function () { App.showNorm(norm.id, null, null); });
+    nav.appendChild(h("span", "crumb-trenner", "\u203a"));
+    nav.appendChild(normBtn);
+    var zone = (norm.karte.zonen || []).filter(function (z) { return z.id === kapitel.zone; })[0];
+    if (zone) {
+      nav.appendChild(h("span", "crumb-trenner", "\u203a"));
+      nav.appendChild(h("span", "crumb", zone.name));
+    }
+    nav.appendChild(h("span", "crumb-trenner", "\u203a"));
+    nav.appendChild(h("span", "crumb crumb-aktiv", kapitel.ref + " " + kapitel.titel));
+    return nav;
   }
 
   App.renderDetail = function (norm, kapitel, route) {
@@ -27,20 +54,33 @@
 
     if (!kapitel) {
       pane.appendChild(h("p", "detail-hinweis",
-        "Wähle ein Kapitel in der Landkarte oder im Kapitelbaum aus, um Details zu sehen. " +
-        "Fahre mit der Maus über einen Knoten, um seine Verbindungen anzuzeigen."));
+        "Tippe auf einen Raum – jeder Raum erzählt, was die Norm dort prüft. " +
+        "Auf dem Weg dorthin zeigt Dir eine Route die Zusammenhänge."));
+      renderMerkliste(pane);
       if (route) renderRoutenPanel(pane, norm, route);
       return;
     }
 
     var kopf = h("header", "detail-kopf");
     var tools = h("div", "detail-kopf-tools");
+    var merken = h("button", "detail-merk-btn");
+    merken.type = "button";
+    var gemerkt = App.istGemerkt(norm.id, kapitel.id);
+    merken.classList.toggle("is-aktiv", gemerkt);
+    merken.setAttribute("aria-pressed", gemerkt ? "true" : "false");
+    merken.setAttribute("aria-label", gemerkt ? "Kapitel aus der Merkliste entfernen" : "Kapitel merken");
+    merken.innerHTML = "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 3h12v18l-6-4.5L6 21z\"/></svg>" + (gemerkt ? "Gemerkt" : "Merken");
+    merken.addEventListener("click", function () {
+      var jetzt = App.merkenUmschalten(norm.id, kapitel.id);
+      App.toast(jetzt ? "Kapitel gemerkt: " + kapitel.ref : "Kapitel aus der Merkliste entfernt");
+    });
+    tools.appendChild(merken);
     var kopieren = h("button", null, "Link kopieren");
     kopieren.type = "button";
     kopieren.addEventListener("click", function () { App.deepLinkKopieren(); });
     tools.appendChild(kopieren);
     kopf.appendChild(tools);
-    kopf.appendChild(h("p", "detail-ref", kapitel.ref + " · " + norm.name));
+    kopf.appendChild(renderBreadcrumb(norm, kapitel));
     kopf.appendChild(h("h2", "detail-titel", kapitel.titel));
     pane.appendChild(kopf);
 
@@ -51,24 +91,51 @@
     kern.appendChild(h("p", null, kapitel.kernaussage));
     inhalt.appendChild(kern);
 
-    var felder = [
-      ["Anforderungen (Kurzformeln)", kapitel.anforderungen],
+    inhalt.appendChild(abschnitt("Anforderungen (Kurzformeln)", kapitel.anforderungen, true));
+    inhalt.appendChild(renderZusammenspiele(norm, kapitel));
+
+    var weiteres = [
       ["Empfohlene Umsetzung", kapitel.umsetzung],
       ["Nachweise für den Auditor", kapitel.nachweise],
       ["Typische Auditfragen", kapitel.auditfragen],
       ["KPIs (Vorschläge mit Zielwerten)", kapitel.kpis],
       ["Typische Fehler / Nichtkonformitäten", kapitel.fehler]
     ];
-    felder.forEach(function (f) {
-      var elx = abschnitt(f[0], f[1]);
-      if (elx) inhalt.appendChild(elx);
+    var detailsBox = h("details", "detail-gruppe-weiteres");
+    detailsBox.open = false;
+    detailsBox.appendChild(h("summary", "detail-summary detail-summary-gross", "Empfehlungen, Nachweise & Co."));
+    weiteres.forEach(function (f) {
+      var elx = abschnitt(f[0], f[1], true);
+      if (elx) detailsBox.appendChild(elx);
     });
-
-    inhalt.appendChild(renderZusammenspiele(norm, kapitel));
+    inhalt.appendChild(detailsBox);
     pane.appendChild(inhalt);
     if (route) renderRoutenPanel(pane, norm, route);
     pane.scrollTop = 0;
   };
+
+  function renderMerkliste(pane) {
+    var merke = App.merkzettel();
+    if (!merke.length) return;
+    var box = h("div", "merkliste");
+    box.appendChild(h("h3", null, "Gemerkte Kapitel"));
+    merke.slice(0, 8).forEach(function (m) {
+      var norm = App.getNorm(m.normId);
+      if (!norm) return;
+      var kap = App.findKapitel(norm, m.kapitelId);
+      if (!kap) return;
+      var b = h("button");
+      b.type = "button";
+      b.appendChild(h("span", "merk-ref", kap.ref));
+      b.appendChild(h("span", null, kap.titel + " · " + norm.name));
+      b.addEventListener("click", function () {
+        if (App.aktiveNorm && App.aktiveNorm.id !== norm.id) App.showNorm(norm.id, kap.id, null);
+        else App.selectKapitel(kap.id);
+      });
+      box.appendChild(b);
+    });
+    pane.appendChild(box);
+  }
 
   function renderZusammenspiele(norm, kapitel) {
     var div = h("div", "detail-abschnitt");
@@ -140,8 +207,25 @@
     pane.appendChild(div);
   }
 
+  window.addEventListener("beforeprint", function () {
+    document.querySelectorAll("details").forEach(function (d) {
+      d.dataset.vorher = d.open ? "1" : "0";
+      d.open = true;
+    });
+  });
+  window.addEventListener("afterprint", function () {
+    document.querySelectorAll("details").forEach(function (d) {
+      d.open = d.dataset.vorher !== "0";
+    });
+  });
+
   window.addEventListener("kapitel-gewaehlt", function (ev) {
     App.renderDetail(ev.detail.norm, ev.detail.kapitel, ev.detail.route);
+  });
+  window.addEventListener("merkzettel-geaendert", function () {
+    App.renderDetail(App.aktiveNorm,
+      App.aktivesKapitel ? App.findKapitel(App.aktiveNorm, App.aktivesKapitel) : null,
+      App.karte.route ? App.findRoute(App.aktiveNorm, App.karte.route) : null);
   });
   window.addEventListener("route-gewaehlt", function (ev) {
     App.renderDetail(App.aktiveNorm,
