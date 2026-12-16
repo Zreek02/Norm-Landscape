@@ -60,69 +60,45 @@ def norm_namen():
 
 # ---------------------------------------------------------------- DOCX --
 
-def docx_bauen(pfad, doc, rollen_daten, namen):
+def docx_bauen(pfad, doc, spec, rollen_daten, namen):
     def p(text, style=None):
         ppr = '<w:pPr><w:pStyle w:val="%s"/></w:pPr>' % style if style else ""
         return ('<w:p>%s<w:r><w:t xml:space="preserve">%s</w:t></w:r></w:p>'
                 % (ppr, escape(text)))
 
     def luecke(text):
-        return p(text, "Lueckentext") if text else p("")
+        return p(text, "Lueckentext")
 
     body = []
     body.append(p(doc["name"], "Title"))
-    body.append(p("Vorlage \u00b7 Normen-Atlas (freie Zusammenfassung, kein Normtext)", "Untertitel"))
-    body.append(p("Alle [ ]-Markierungen sind L\u00fcckentexte: bef\u00fcllen, anpassen oder streichen.", "Hinweis"))
+    body.append(p("Vorlage \u00b7 Normen-Atlas (freie Zusammenfassung, kein Normtext) \u00b7 "
+                  "Alle [ ]-Markierungen anpassen oder befuellen", "Hinweis"))
 
-    body.append(p("1 Zweck", "Heading1"))
-    body.append(p(doc["beschreibung"]))
-    body.append(luecke("[Zweck in einem Satz erg\u00e4nzen: Diese Richtlinie gilt, um \u2026]"))
+    # Strukturierte Kapitel aus data/vorlagen.json (formulierte Texte + Listen)
+    for k in spec.get("kapitel", []):
+        body.append(p(k["titel"], "Heading1"))
+        for absatz in k.get("text", []):
+            body.append(p(absatz))
+        for punkt in k.get("liste", []):
+            body.append(p("\u2022 " + punkt))
 
-    body.append(p("2 Anwendungsbereich", "Heading1"))
-    body.append(luecke("Diese Richtlinie gilt f\u00fcr [Organisation eintragen], insbesondere f\u00fcr "
-                       "[Standorte / Abteilungen / Prozesse eintragen]."))
-    body.append(luecke("Ausgenommen sind [Ausnahmen eintragen oder 'keine']."))
-    body.append(p("Sie richtet sich an alle Mitarbeitenden sowie an [externe Parteien / Lieferanten, falls zutreffend]."))
-
-    body.append(p("3 Begriffe und Abk\u00fcrzungen", "Heading1"))
-    for i in range(3):
-        body.append(luecke("[Begriff %d: ____] \u2013 [Definition: ____]" % (i + 1)))
-
+    # Rollen-Kapitel aus rollen.json (passend zu den Normen des Dokuments)
     rollen = rollen_fuer(doc, rollen_daten)
-    body.append(p("4 Rollen und Verantwortlichkeiten", "Heading1"))
     if rollen:
+        body.append(p("Rollen und Verantwortlichkeiten (aus dem Normen-Atlas)", "Heading1"))
         for r in rollen:
             body.append(p(r["name"], "Heading2"))
-            body.append(p(r["pflichten"][0] + "."))
-            body.append(luecke("Benannte Person / Funktion: [Name oder Rolle eintragen]"))
-    else:
-        body.append(luecke("[Rolle: ____] \u2013 Verantwortlich f\u00fcr [Aufgabe: ____]"))
+            for pflicht in r["pflichten"][:2]:
+                body.append(p("\u2022 " + pflicht))
+            body.append(luecke("Benannt: [Name / Funktion / Kontakt]"))
 
-    kapitel_nr = 5
-    for punkt in doc.get("inhalte", []):
-        body.append(p("%d %s" % (kapitel_nr, punkt), "Heading1"))
-        body.append(luecke("Regelung: [Hier die konkrete Regelung zu \u00ab%s\u00bb formulieren.]" % punkt[:60]))
-        body.append(luecke("Verantwortlich: [Rolle eintragen] \u00b7 Frist/Intervall: [Wert eintragen]"))
-        body.append(luecke("Nachweis / Dokumentation: [z. B. Protokoll, Register, Ticket \u2013 eintragen]"))
-        body.append(luecke("Ausnahme: [Ausnahme beschreiben oder 'keine']"))
-        kapitel_nr += 1
-
-    body.append(p("%d Normen-Bezug" % kapitel_nr, "Heading1"))
+    # Normen-Bezug + Freigabe
+    body.append(p("Normen-Bezug", "Heading1"))
     for norm_id, refs in sorted((doc.get("normRefs") or {}).items()):
         body.append(p("\u2022 %s \u2013 %s" % (namen.get(norm_id, norm_id), refs)))
-    kapitel_nr += 1
-
-    body.append(p("%d Wirksamkeit, \u00dcberpr\u00fcfung und Verbesserung" % kapitel_nr, "Heading1"))
-    body.append(luecke("Diese Richtlinie wird alle [Intervall, z. B. 12 Monate] \u00fcberpr\u00fcft. "
-                       "Verantwortlich: [Rolle eintragen]."))
-    body.append(luecke("Kennzahl f\u00fcr die Wirksamkeit: [KPI eintragen, z. B. Anzahl Abweichungen]."))
-    body.append(luecke("Verst\u00f6\u00dfe: [Konsequenzen / Verfahren eintragen]."))
-    kapitel_nr += 1
-
-    body.append(p("%d Freigabe" % kapitel_nr, "Heading1"))
-    body.append(p("Version: [1.0] \u00b7 Datum: [TT.MM.JJJJ]"))
-    body.append(p("Verfasst von: [Name] \u00b7 Freigegeben durch: [Name, Funktion]"))
-    body.append(p("N\u00e4chste \u00dcberpr\u00fcfung: [Datum]"))
+    body.append(p("Freigabe und n\u00e4chste \u00dcberpr\u00fcfung", "Heading1"))
+    body.append(luecke("Version: [1.0] \u00b7 Datum: [TT.MM.JJJJ] \u00b7 Verfasst: [Name] \u00b7 Freigegeben: [Name, Funktion]"))
+    body.append(luecke("N\u00e4chste \u00dcberpr\u00fcfung: [Datum / Intervall] \u00b7 Ablageort: [Pfad / Dok-ID]"))
 
     document = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
                 '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
@@ -149,19 +125,22 @@ def docx_bauen(pfad, doc, rollen_daten, namen):
     styles = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
               '<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
               '<w:docDefaults><w:rPrDefault><w:rPr><w:sz w:val="22"/><w:szCs w:val="22"/></w:rPr>'
-              '</w:rPrDefault></w:docDefaults>'
+              '</w:rPrDefault><w:pPrDefault><w:pPr>'
+              '<w:spacing w:before="80" w:after="160" w:line="360" w:lineRule="auto"/>'
+              '</w:pPr></w:pPrDefault></w:docDefaults>'
               '<w:style w:type="paragraph" w:styleId="Title"><w:name w:val="Title"/>'
-              '<w:pPr><w:spacing w:after="120"/></w:pPr>'
-              '<w:rPr><w:b/><w:sz w:val="40"/></w:rPr></w:style>'
+              '<w:pPr><w:spacing w:before="0" w:after="240"/></w:pPr>'
+              '<w:rPr><w:b/><w:sz w:val="44"/><w:color w:val="0F172A"/></w:rPr></w:style>'
               '<w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/>'
-              '<w:pPr><w:outlineLvl w:val="0"/><w:spacing w:before="320" w:after="120"/></w:pPr>'
-              '<w:rPr><w:b/><w:sz w:val="28"/><w:color w:val="1E293B"/></w:rPr></w:style>'
+              '<w:pPr><w:outlineLvl w:val="0"/><w:spacing w:before="360" w:after="160"/></w:pPr>'
+              '<w:rPr><w:b/><w:sz w:val="30"/><w:color w:val="1E293B"/></w:rPr></w:style>'
               '<w:style w:type="paragraph" w:styleId="Heading2"><w:name w:val="heading 2"/>'
-              '<w:pPr><w:outlineLvl w:val="1"/><w:spacing w:before="200" w:after="80"/></w:pPr>'
-              '<w:rPr><w:b/><w:sz w:val="24"/><w:color w:val="334155"/></w:rPr></w:style>'
+              '<w:pPr><w:outlineLvl w:val="1"/><w:spacing w:before="240" w:after="120"/></w:pPr>'
+              '<w:rPr><w:b/><w:sz w:val="25"/><w:color w:val="334155"/></w:rPr></w:style>'
               '<w:style w:type="paragraph" w:styleId="Untertitel"><w:name w:val="Subtitle"/>'
               '<w:rPr><w:color w:val="64748B"/><w:sz w:val="20"/></w:rPr></w:style>'
               '<w:style w:type="paragraph" w:styleId="Hinweis"><w:name w:val="Hint"/>'
+              '<w:pPr><w:pBdr><w:bottom w:val="single" w:sz="6" w:color="CBD5E1"/></w:pBdr></w:pPr>'
               '<w:rPr><w:i/><w:color w:val="B45309"/><w:sz w:val="20"/></w:rPr></w:style>'
               '<w:style w:type="paragraph" w:styleId="Lueckentext"><w:name w:val="Placeholder"/>'
               '<w:rPr><w:color w:val="1D4ED8"/></w:rPr></w:style>'
@@ -186,8 +165,9 @@ def spalten_name(i):
     return name
 
 
-def xlsx_bauen(pfad, doc, spalten, rollen_daten, namen):
-    """Zwei Blaetter: 'Anleitung' (Kapitel, Normen, Lueckentexte) + Arbeitsblatt."""
+def xlsx_bauen(pfad, doc, spec, rollen_daten, namen):
+    """Zwei Blaetter: 'Anleitung' (Zweck, Kapitel, Hinweise, Rollen, Normen) + Arbeitsblatt
+    mit Spalten aus der Vorgabe, einer ausgefuellten Beispielzeile und Luecktext-Zeilen."""
     def text_zelle(ref, wert):
         return ('<c r="%s" t="inlineStr"><is><t xml:space="preserve">%s</t></is></c>'
                 % (ref, escape(str(wert))))
@@ -210,52 +190,50 @@ def xlsx_bauen(pfad, doc, spalten, rollen_daten, namen):
                     zellen.append(zahl_zelle(ref, wert))
                 else:
                     zellen.append(text_zelle(ref, wert))
-            if zellen:
-                row_xml.append('<row r="%d">%s</row>' % (ri, "".join(zellen)))
-            else:
-                row_xml.append('<row r="%d"/>' % ri)
+            row_xml.append('<row r="%d">%s</row>' % (ri, "".join(zellen)))
         return ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
                 '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
                 '<sheetData>' + "".join(row_xml) + "</sheetData></worksheet>")
 
-    # Blatt 1: Anleitung mit Kapiteln und Luecktexten
+    spalten = spec["spalten"]
+    beispiel = spec.get("beispiel", [])
+    assert len(beispiel) == len(spalten), "Beispielzeile passt nicht zu Spalten (%s)" % doc["id"]
+
     anleitung = [
         [doc["name"]],
         ["Vorlage \u00b7 Normen-Atlas (freie Zusammenfassung, kein Normtext)"],
         [""],
-        ["1 Zweck"],
+        ["Zweck"],
         [doc["beschreibung"]],
-        ["[Zweck ergaenzen: Diese Vorlage nutzen wir, um \u2026]"],
         [""],
-        ["2 Kapitel / Inhalte dieser Vorlage"],
+        ["Inhalte / Kapitel dieser Vorlage"],
     ]
-    for i, punkt in enumerate(doc.get("inhalte", []), 1):
-        anleitung.append(["%d.1" % i if False else "Kapitel %d" % i, punkt])
+    for punkt in doc.get("inhalte", []):
+        anleitung.append(["\u2022 " + punkt])
     anleitung.append([""])
-    anleitung.append(["3 Normen-Bezug"])
-    for norm_id, refs in sorted((doc.get("normRefs") or {}).items()):
-        anleitung.append([namen.get(norm_id, norm_id), refs])
+    anleitung.append(["Hinweise zur Nutzung und Bewertung"])
+    for h in spec.get("hinweise", []):
+        anleitung.append(["\u2022 " + h])
     anleitung.append([""])
-    anleitung.append(["4 Anpassen nicht vergessen (Lueckentexte befuellen)"])
+    anleitung.append(["Anpassen nicht vergessen (Lueckentexte [ ])"])
     anleitung.append(["[Organisation eintragen]"])
-    anleitung.append(["[Skala / Kriterien / Stufen definieren]"])
+    anleitung.append(["[Skalen / Schwellen / Intervalle festlegen]"])
     anleitung.append(["[Verantwortliche Rollen eintragen]"])
-    anleitung.append(["[Intervalle und Fristen festlegen]"])
-    anleitung.append(["[Ablageort / Dokumentennummer vergeben]"])
+    anleitung.append(["[Ablageort / Dok-ID vergeben]"])
     rollen = rollen_fuer(doc, rollen_daten)
     if rollen:
         anleitung.append([""])
-        anleitung.append(["5 Passende Rollen aus dem Normen-Atlas (siehe Rollen & RACI)"])
+        anleitung.append(["Passende Rollen aus dem Normen-Atlas (Rollen & RACI)"])
         for r in rollen:
             anleitung.append([r["name"], r["pflichten"][0]])
+    anleitung.append([""])
+    anleitung.append(["Normen-Bezug"])
+    for norm_id, refs in sorted((doc.get("normRefs") or {}).items()):
+        anleitung.append([namen.get(norm_id, norm_id), refs])
 
-    # Blatt 2: Arbeitsblatt mit Spalten und Luecktext-Zeilen
-    arbeits = [spalten]
+    arbeits = [spalten, beispiel]
     for nr in range(1, LEERZEILEN + 1):
-        zeile = [nr]
-        zeile.append("[bitte eintragen]")
-        for _ in range(len(spalten) - 2):
-            zeile.append("")
+        zeile = [nr] + ["[bitte eintragen]"] + [""] * (len(spalten) - 2)
         arbeits.append(zeile)
 
     sheet1 = sheet_xml(anleitung)
@@ -313,18 +291,22 @@ def xlsx_bauen(pfad, doc, spalten, rollen_daten, namen):
 def main():
     daten = lade_json("data/dokumente.json")
     rollen_daten = lade_json("data/rollen.json")
+    specs = lade_json("data/vorlagen.json")["dokumente"]
     namen = norm_namen()
     os.makedirs(OUT, exist_ok=True)
 
     erzeugt = []
     for doc in daten["dokumente"]:
         typ = doc["typ"]
+        spec = specs.get(doc["id"])
+        if not spec:
+            raise SystemExit("data/vorlagen.json fehlt Eintrag fuer: %s" % doc["id"])
         if typ in ("richtlinie", "verfahren"):
             pfad = os.path.join(OUT, doc["id"] + ".docx")
-            docx_bauen(pfad, doc, rollen_daten, namen)
+            docx_bauen(pfad, doc, spec, rollen_daten, namen)
         elif typ in TYP_SPALTEN:
             pfad = os.path.join(OUT, doc["id"] + ".xlsx")
-            xlsx_bauen(pfad, doc, TYP_SPALTEN[typ], rollen_daten, namen)
+            xlsx_bauen(pfad, doc, spec, rollen_daten, namen)
         else:
             raise SystemExit("Unbekannter Typ: %s (%s)" % (typ, doc["id"]))
         erzeugt.append(os.path.basename(pfad))

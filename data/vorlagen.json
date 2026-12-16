@@ -1,0 +1,681 @@
+{
+  "id": "vorlagen",
+  "hinweis": "Vorstruktur je Dokument: docx-Kapitel mit formulierten Texten (freie Zusammenfassungen) und Lueckentexten [ ] zum Anpassen; xlsx mit Spalten, Hinweisen und Beispielzeile.",
+  "dokumente": {
+    "ims-handbuch": {
+      "typ": "docx",
+      "kapitel": [
+        {
+          "titel": "1 Zweck und Anwendungsbereich",
+          "text": [
+            "Dieses Handbuch beschreibt das integrierte Managementsystem (IMS) der Organisation und dient als Nachweis gegenüber Kunden, Behörden und Auditoren. Es zeigt, wie die Anforderungen der im Anwendungsbereich gelisteten Normen in einem gemeinsamen System erfüllt werden.",
+            "Anwendungsbereich: [Organisation, Standorte, Geschäftsbereiche eintragen]. Der Umfang begründet sich aus [Kontextanalyse 4.1–4.2, z. B. Kernprozesse, Standorte, Vertragsverhältnisse].",
+            "Nicht anwendbar: [Ausschlüsse mit Begründung, z. B. ISO 27001 A.7 because keine physischen Räume – gemäss A/Anhang-Anwendbarkeitserklärung]."
+          ],
+          "liste": [
+            "Im System integrierte Normen: [Liste eintragen, z. B. ISO 9001, ISO 27001, ISO 45001]",
+            "Zuständigkeit für dieses Handbuch: [Rolle eintragen]",
+            "Gültigkeit: gilt bis auf Widerruf, Review spätestens [Intervall] Monate nach Freigabe"
+          ]
+        },
+        {
+          "titel": "2 Managementsystem und Prozesslandschaft",
+          "text": [
+            "Das IMS folgt der Harmonized Structure (HS 4–10): Kontext (4), Führung (5), Planung (6), Unterstützung (7), Betrieb (8), Bewertung (9), Verbesserung (10). Die Steuerung erfolgt über den PDCA-Kreislauf.",
+            "Die Prozesslandschaft umfasst: [Führungsprozesse: …], [Kernprozesse: …], [Unterstützende Prozesse: …]. Je Prozess sind in einer Prozessbeschreibung Ziel, Ablauf, Verantwortliche, Kennzahlen und Schnittstellen dokumentiert."
+          ]
+        },
+        {
+          "titel": "3 Interessierte Parteien und Pflichten",
+          "text": [
+            "Interessierte Parteien und deren Erwartungen sind in der Kontextanalyse erfasst und werden [Intervall] überprüft. Relevante gesetzliche, behördliche und vertragliche Pflichten sind im Rechtsregister gelistet.",
+            "Wichtigste Parteien: [Kunden – erwarten: …], [Behörden – erwarten: …], [Mitarbeitende – erwarten: …], [Lieferanten – erwarten: …]."
+          ]
+        },
+        {
+          "titel": "4 Führung, Politik und Rollen",
+          "text": [
+            "Die Leitung hat die IMS-Politik verabschiedet und stellt Ressourcen bereit. Rollen, Verantwortlichkeiten und Befugnisse sind dokumentiert; die wichtigsten: [Geschäftsführung], [Managementsystem-Verantwortliche:r], [Risikoverantwortliche je Bereich], [Interne Auditoren].",
+            "Beschlüsse der Leitung werden über den Management-Review (HS 9.3) dokumentiert und nachverfolgt."
+          ]
+        },
+        {
+          "titel": "5 Risikomanagement und Ziele",
+          "text": [
+            "Risiken werden je Disziplin (Qualität, Umwelt, Sicherheit, Information, Kontinuität) in einem integrierten Risikoregister geführt. Bewertet wird mit [Skala, z. B. Eintrittswahrscheinlichkeit 1–5 × Auswirkung 1–5]; die Behandlung folgt den Optionen vermeiden, mindern, teilen, akzeptieren.",
+            "Abgeleitete Ziele sind SMART formuliert und im Ziel-/Maßnahmenplan mit Kennzahlen, Verantwortlichen und Terminen hinterlegt."
+          ]
+        },
+        {
+          "titel": "6 Unterstützung: Ressourcen, Kompetenz, Dokumentation",
+          "text": [
+            "Kompetenzanforderungen je Rolle sind in der Kompetenzmatrix hinterlegt; Schulungen sind geplant und ihre Wirksamkeit wird bewertet.",
+            "Dokumentierte Information ist versioniert, freigegeben und verfügbar; das Dokumentenregister listet alle gesteuerten Dokumente mit Ablage, Aufbewahrung und Löschfristen."
+          ]
+        },
+        {
+          "titel": "7 Betrieb und Notfallvorsorge",
+          "text": [
+            "Betriebliche Abläufe sind geplant und werden gesteuert; Änderungen laufen über das Änderungsmanagement.",
+            "Für Störfälle gelten die Pläne des Notfallhandbuchs; die ICT-Bereitschaft und die Geschäftskontinuität sind gemäss [ISO 27031 / ISO 22301] organisiert und werden [Intervall] geübt."
+          ]
+        },
+        {
+          "titel": "8 Bewertung: Überwachung, internes Audit, Management-Review",
+          "text": [
+            "Kennzahlen (KPIs) je Prozess werden [Intervall] erhoben und bewertet. Das interne Auditprogramm deckt alle Normen und Bereiche ab; Auditoren sind unabhängig von den geprüften Tätigkeiten.",
+            "Der Management-Review verarbeitet Eingaben aus Audits, Nichtkonformitäten, KPIs, Risiken und Änderungen und entscheidet über Verbesserungen und Ressourcen."
+          ]
+        },
+        {
+          "titel": "9 Verbesserung und Änderungshistorie",
+          "text": [
+            "Nichtkonformitäten werden mit Korrektur und Korrekturmaßnahme (Ursachenanalyse) im Verbesserungsregister verfolgt; die Wirksamkeit wird geprüft.",
+            "Änderungshistorie: [Version 1.0 – TT.MM.JJJJ – Erstausgabe – Freigabe durch: …], [Version … – …]"
+          ]
+        }
+      ]
+    },
+    "leitpolitik": {
+      "typ": "docx",
+      "kapitel": [
+        {
+          "titel": "1 Zweck",
+          "text": [
+            "Diese Leitpolitik ist die oberste, von der Geschäftsführung getragene Erklärung zum Schutz aller Informationen der Organisation. Sie gibt Richtung für alle Themen-Richtlinien, Verfahrensanweisungen und Massnahmen und gilt für [Organisation, alle Mitarbeitenden und externe Parteien eintragen]."
+          ]
+        },
+        {
+          "titel": "2 Grundsätze",
+          "text": [
+            "Informationen sind entsprechend ihrem Schutzbedarf vertraulich, integer und verfügbar zu halten (CIA). Sicherheit ist ein Geschäftsprozess, keine IT-Ansichtssache: Jede Rolle trägt Verantwortung im eigenen Wirkungsbereich.",
+            "Risikobasiert: Massnahmen folgen aus der Risikobewertung – nicht aus Gutdünken. Wirtschaftlich: Schutzaufwand steht in Verhältnis zum Schutzbedarf. Geltendes Recht und vertragliche Pflichten werden eingehalten; Verstösse werden verfolgt, Schwachstellen gemeldet werden nicht bestraft."
+          ],
+          "liste": [
+            "Wir schützen Informationen nach ihrem Schutzbedarf: [Klassifizierungsebenen eintragen, z. B. öffentlich / intern / vertraulich / geheim]",
+            "Zugriffe folgen dem Minimalprinzip (need-to-know), Berechtigungen werden [Intervall] geprüft",
+            "Sicherheitsvorfälle werden umgehend gemeldet (Kanal: [Meldekanal eintragen])",
+            "Externe Parteien und Cloud-Dienste werden vertraglich verpflichtet und überwacht"
+          ]
+        },
+        {
+          "titel": "3 Ziele",
+          "text": [
+            "Die Leitung setzt folgende messbare Ziele: [z. B. alle Sicherheitsvorfälle binnen 24h behandeln], [100% der kritischen Systeme haben getestete Wiederherstellung], [Erfüllungsgrad der Schulungspflicht ≥ 95% jährlich]."
+          ]
+        },
+        {
+          "titel": "4 Rollen und Verantwortlichkeiten",
+          "text": [
+            "Geschäftsführung: stellt Ressourcen bereit, trägt die Gesamtverantwortung und reviewt diese Politik [Intervall].",
+            "Informationssicherheits-Verantwortliche:r: koordiniert das ISMS, Risikobewertung und Massnahmen. Vorgesetzte: setzen Regeln im Team durch. Mitarbeitende: halten Regeln ein, melden Vorfälle. Datenschutz-Verantwortliche:r: beurteilt Verarbeitungen personenbezogener Daten."
+          ]
+        },
+        {
+          "titel": "5 Durchsetzung und Überprüfung",
+          "text": [
+            "Die Einhaltung wird durch interne Audits und Stichproben geprüft. Verstösse haben arbeitsrechtliche Folgen. Diese Politik wird mindestens [Intervall, z. B. jährlich] oder bei wesentlichen Änderungen überprüft."
+          ]
+        }
+      ]
+    },
+    "themen-richtlinien": {
+      "typ": "docx",
+      "kapitel": [
+        {
+          "titel": "1 Aufbau und Nutzung dieser Sammlung",
+          "text": [
+            "Für jedes relevante Thema existiert eine eigene Richtlinie nach diesem Muster: Zweck – Geltungsbereich – Regelungen – Verantwortlichkeiten – Durchsetzung – Nachweise. Die Themen-Richtlinien konkretisieren die Leitpolitik und sind deren Fußnotenwerk.",
+            "Vorhandene Themen-Richtlinien: [Liste eintragen]."
+          ]
+        },
+        {
+          "titel": "2 Muster: Zugriffskontrolle und Berechtigungen",
+          "text": [
+            "Zweck: geregelte Vergabe, Nutzung und Entzug von Zugriffen auf Systeme, Räume und Daten.",
+            "Regelungen: Zugang nur mit Genehmigung des [Systemverantwortlichen]; Berechtigungen nach dem Minimalprinzip; privilegierte Zugriffe gesondert beantragt, protokolliert und [Intervall] geprüft; Austritt oder Rollenwechsel führt zur sofortigen Anpassung.",
+            "Nachweise: Berechtigungsliste, Genehmigungen, Prüfprotokolle. Verantwortlich: [Rolle]."
+          ]
+        },
+        {
+          "titel": "3 Muster: Verschlüsselung",
+          "text": [
+            "Regelung: Vertrauliche Daten sind bei Übertragung über öffentliche Netze und bei Aufbewahrung auf mobilen Geräten verschlüsselt. Verfahren und Schlüsselverwaltung: [Standards eintragen, z. B. TLS 1.2+, AES-256]."
+          ]
+        },
+        {
+          "titel": "4 Muster: Telearbeit und mobile Geräte",
+          "text": [
+            "Regelung: Bildschirmsperre,verschlüsselte Platte, keine privaten Geräte ohne [Registrierung/Bedingungen]. Gespräche mit vertraulichem Inhalt nicht in öffentlichen Räumen. Nachhause genommene Medien: [Regelung]."
+          ]
+        },
+        {
+          "titel": "5 Muster: E-Mail und Internetnutzung",
+          "text": [
+            "Regelung: Geschäftliche Kommunikation nur über [Systeme]; private Nutzung [erlaubt / eingeschränkt / verboten]; Anhänge unbekannter Herkunft nicht öffnen; verdächtige Mails an [Meldekanal] weiterleiten."
+          ]
+        },
+        {
+          "titel": "6 Muster: Backup und Wiederherstellung",
+          "text": [
+            "Regelung: Backup-Intervalle je System im Backup-Plan; Wiederherstellungstests [Intervall] mit Protokoll; Aufbewahrung getrennt vom Produktivsystem."
+          ]
+        },
+        {
+          "titel": "7 Muster: Lieferanten und Cloud",
+          "text": [
+            "Regelung: Sicherheitsanforderungen vertraglich (siehe AVV-Muster), Leistungen jährlich bewertet, Änderungen beim Lieferanten meldepflichtig."
+          ]
+        }
+      ]
+    },
+    "notfallhandbuch": {
+      "typ": "docx",
+      "kapitel": [
+        {
+          "titel": "1 Zweck und Geltungsbereich",
+          "text": [
+            "Dieses Handbuch beschreibt Vorgehen, Rollen und Erreichbarkeiten bei Störungen und Notfällen, die den Betrieb gefährden. Ziel: Geschäftskontinuität laut BIA (kritische Prozesse: [Liste eintragen], RTO: [Wert], RPO: [Wert])."
+          ]
+        },
+        {
+          "titel": "2 Notfallorganisation und Erreichbarkeit",
+          "text": [
+            "Notfallleitung: [Name/Rolle, Vertretung]. Kommunikation im Notfall: [Kanal, z. B. Telefonkonferenz-Nummer / Messenger-Gruppe], da E-Mail/Systeme betroffen sein können. Erreichbarkeitsliste: [Rolle – Name – Telefon – Ersatzkontakt]."
+          ]
+        },
+        {
+          "titel": "3 Eskalationsstufen",
+          "text": [
+            "Stufe 1: lokale Störung, betroffenes Team löst binnen [Zeit], informiert [Rolle]. Stufe 2: Prozess beeinträchtigt, Notfallleitung entscheidet über Notbetrieb. Stufe 3: Kritischer Prozess ausgefallen oder Vertraulichkeit gefährdet – Krisenstab, Kommunikation extern, ggf. Behörden/Meldungen gemäss [Rechtsregister]."
+          ]
+        },
+        {
+          "titel": "4 Notfallprozesse je Szenario",
+          "liste": [
+            "Server-/Systemausfall: Betroffene Systeme [Liste], Sofortmaßnahmen [z. B. Umschaltung auf Ausweichsystem], Wiederanlauf nach [RTO], Verantwortlich [Rolle]",
+            "Ransomware/Malware: Isolation vom Netz, KEINE Zahlung ohne Entscheidung der Notfallleitung, Forensik und Meldung gemäss [Rechtslage], Wiederherstellung aus sauberem Backup [Backup-Stand eintragen]",
+            "Brand/Wasserschaden: Gebäude-Evacuierung vorrangig, danach Schadensaufnahme mit [Versicherung/Facility]",
+            "Personalausfall Schlüsselrolle: Vertretungsregelung gemäss Erreichbarkeitsliste",
+            "Ausfall Lieferant/Cloud: Aktivierung Ausweichprozess [beschreiben], rechtliche Prüfung"
+          ],
+          "text": [
+            "Fuer jedes Szenario gilt: Menschenleben geht immer vor Daten und Sachwerten. Erst schuetzen, dann melden (Notfallleitung), dann systematisch wieder anlaufen lassen. Je Szenario sind Sofortmassnahmen, Verantwortliche und Wiederanlaufziele (RTO) vordefiniert:"
+          ]
+        },
+        {
+          "titel": "5 Kommunikation",
+          "text": [
+            "Intern: [Kanal, Intervall Updates]. Extern: Kunden über [Kanal] durch [Rolle]; Behörden/Datenschutz: Meldepflichten gemäss [Rechtsregister, z. B. 72h-Datenschutz]. Öffentlichkeit: nur [Sprecher] gegenüber Presse."
+          ]
+        },
+        {
+          "titel": "6 Wiederanlauf und Nachbereitung",
+          "text": [
+            "Nach jedem Notfall: Nachbereicht mit Ursache, Ablauf, Massnahmen, Wirksamkeit; Eintrag im Verbesserungsregister und ggf. im Risikoregister."
+          ]
+        },
+        {
+          "titel": "7 Übungen",
+          "text": [
+            "Übungsszenarien und Intervalle: [z. B. jährliche Evakuierung, halbjährliche Restore-Übung]. Auswertung mit Massnahmen."
+          ]
+        }
+      ]
+    },
+    "risikoregister": {
+      "typ": "xlsx",
+      "spalten": [
+        "Risiko-ID",
+        "Disziplin (Q/U/S/IT/D/BC)",
+        "Risiko (Ursache → Szenario → Auswirkung)",
+        "Eintrittswahrsch. (1-5)",
+        "Auswirkung (1-5)",
+        "Risikowert (E×A)",
+        "Bewertung (Akzeptabel / Handeln)",
+        "Behandlung (vermeiden/mindern/teilen/akzeptieren)",
+        "Maßnahme",
+        "Verantwortlich",
+        "Frist",
+        "Restrisiko",
+        "Akzeptanz durch (Leitung)",
+        "Status",
+        "Nächstes Review"
+      ],
+      "beispiel": [
+        "R-001",
+        "IT",
+        "Ausfall zentraler Anwendungsserver → Bestellprozess stoppt → Umsatzverlust",
+        2,
+        4,
+        8,
+        "Handeln",
+        "mindern",
+        "Backup + Restore-Test (A.8.13), Ausweichprozess",
+        "[Name]",
+        "[TT.MM.JJJJ]",
+        "gering",
+        "[GF]",
+        "in Arbeit",
+        "[TT.MM.JJJJ]"
+      ],
+      "hinweise": [
+        "Bewertungsskala Eintrittswahrscheinlichkeit: 1 = sehr unwahrscheinlich … 5 = häufig zu erwarten.",
+        "Bewertungsskala Auswirkung: 1 = unerheblich … 5 = existenziell bedrohend.",
+        "Risikowert = E × A. Handlungsbedarf ab [Schwelle eintragen, z. B. ≥ 6].",
+        "Jedes Risiko hat genau eine:n Verantwortliche:n. Restrisiko-Akzeptanz nur durch die Leitung.",
+        "Normen-Bezug: ISO 27001 6.1.2-6.1.3, ISO 31000 6.4-6.5, ISO 27005 6-7, HS 6.1 aller Normen."
+      ]
+    },
+    "ziel-massnahmen": {
+      "typ": "xlsx",
+      "spalten": [
+        "Ziel-Nr",
+        "Norm + Kapitel",
+        "Ziel (SMART formuliert)",
+        "Kennzahl (KPI)",
+        "Startwert",
+        "Zielwert",
+        "Verantwortlich",
+        "Benötigte Ressourcen",
+        "Start",
+        "Ende",
+        "Status",
+        "Wirksamkeit geprüft (Datum/Ergebnis)"
+      ],
+      "beispiel": [
+        "Z-01",
+        "ISO 27001 6.2",
+        "Bis Ende Q4 haben 100% der kritischen Systeme einen dokumentierten, getesteten Wiederherstellungsplan",
+        "Anteil getesteter Systeme",
+        "40%",
+        "100%",
+        "[Name]",
+        "[Budget/Personal]",
+        "[TT.MM.JJJJ]",
+        "[TT.MM.JJJJ]",
+        "geplant",
+        ""
+      ],
+      "hinweise": [
+        "Ziele sind SMART: spezifisch, messbar, attraktiv, realistisch, terminiert (HS 6.2).",
+        "Kennzahlen müssen aus vorhandenen Daten erhürbar sein (HS 9.1).",
+        "Wirksamkeit der Maßnahme im Management-Review bewerten."
+      ]
+    },
+    "kompetenzmatrix": {
+      "typ": "xlsx",
+      "spalten": [
+        "Rolle / Funktion",
+        "Person",
+        "Erforderliche Kompetenz (aus Aufgabengebiet)",
+        "Ist-Stand (Nachweis)",
+        "Schulungsbedarf",
+        "Maßnahme (Schulung/Training/Onboarding)",
+        "Geplant bis",
+        "Erledigt am",
+        "Nachweis",
+        "Wirksamkeit (beobachtet am / durch wen)"
+      ],
+      "beispiel": [
+        "IT-Administrator:in",
+        "[Name]",
+        "Backup & Wiederherstellung",
+        "Zertifikat [X]",
+        "Restore-Übung",
+        "jährliche Übung",
+        "[TT.MM.JJJJ]",
+        "",
+        "Protokoll",
+        ""
+      ],
+      "hinweise": [
+        "Kompetenzanforderungen ergeben sich aus den Rollen (HS 7.2, siehe Rollen & RACI).",
+        "Wirksamkeit der Schulung bewerten (z. B. Test, beobachtetes Verhalten) – nicht nur Teilnahme."
+      ]
+    },
+    "kontext-analyse": {
+      "typ": "xlsx",
+      "spalten": [
+        "Interessiertengruppe",
+        "Wer genau (Beispiele)",
+        "Erwartungen / Anforderungen",
+        "Relevanz (hoch/mittel/gering)",
+        "Einfluss (hoch/mittel/gering)",
+        "Konsequenz für das System",
+        "Maßnahme / Umgang",
+        "Verantwortlich",
+        "Nächstes Review"
+      ],
+      "beispiel": [
+        "Kunden",
+        "[Top-5-Kunden]",
+        "Verfügbarkeit, Datenschutz, Nachweis Sicherheit (Zertifikat)",
+        "hoch",
+        "hoch",
+        "ISMS-Zertifizierung angestrebt, Availability-Ziele definieren",
+        "Jährliche Zufriedenheitsumfrage",
+        "[Name]",
+        "[TT.MM.JJJJ]"
+      ],
+      "hinweise": [
+        "4.1: interne/externe Themen (Markt, Recht, Technik, Kultur) und 4.2: interessierte Parteien gemeinsam erfassen.",
+        "Ergebnisse fliessen in Umfang (4.3), Risiken (6.1) und Rechtsregister."
+      ]
+    },
+    "rechtsregister": {
+      "typ": "xlsx",
+      "spalten": [
+        "Pflicht-ID",
+        "Typ (Gesetz/Verordnung/Vertrag)",
+        "Titel / Quelle",
+        "Gültigkeitsbereich",
+        "Kurz zusammengefasste Pflicht(en)",
+        "Relevante Prozesse",
+        "Verantwortlich",
+        "Nachweis der Einhaltung",
+        "Letzte Prüfung",
+        "Status",
+        "Risiko bei Nichteinhaltung"
+      ],
+      "beispiel": [
+        "R-DSG",
+        "Verordnung",
+        "DSGVO",
+        "Alle Verarbeitungen personenbezogener Daten",
+        "Rechtsgrundlage, Auskunft, Löschung, Meldung binnen 72h",
+        "CRM, HR",
+        "[Name]",
+        "Verarbeitungsverzeichnis, TOMs",
+        "[TT.MM.JJJJ]",
+        "erfüllt",
+        "hoch"
+      ],
+      "hinweise": [
+        "Gesetzliche, behördliche und vertragliche Pflichten getrennt ausweisen (HS 4.2, ISO 27002 5.31).",
+        "Jede Pflicht hat eine:n Verantwortliche:n und einen Nachweis der Einhaltung."
+      ]
+    },
+    "dokumentenregister": {
+      "typ": "xlsx",
+      "spalten": [
+        "Dok-ID",
+        "Titel",
+        "Typ (Richtlinie/Verfahren/Checkliste/Record)",
+        "Version",
+        "Erstellt von",
+        "Freigegeben durch",
+        "Freigabedatum",
+        "Ablageort",
+        "Zugriffsrechte",
+        "Aufbewahrung/Löschfrist",
+        "Status",
+        "Nächstes Review"
+      ],
+      "beispiel": [
+        "D-001",
+        "Leitpolitik Informationssicherheit",
+        "Richtlinie",
+        "1.0",
+        "[Name]",
+        "[GF]",
+        "[TT.MM.JJJJ]",
+        "[Pfad]",
+        "intern",
+        "[Frist]",
+        "gültig",
+        "[TT.MM.JJJJ]"
+      ],
+      "hinweise": [
+        "Dokumentierte Information muss verfügbar, geschützt und versioniert sein (HS 7.5).",
+        "Version und Freigabe je Änderung pflegen; alte Versionen kennzeichnen."
+      ]
+    },
+    "auditprogramm": {
+      "typ": "xlsx",
+      "spalten": [
+        "Audit-Nr",
+        "Norm / Kriterien",
+        "Bereich / Prozess",
+        "Auditart (System/Prozess/Verfolgungs)",
+        "Umfang",
+        "Auditor:in (unabhängig)",
+        "Geplant am",
+        "Durchgeführt am",
+        "Feststellungen / Nichtkonformitäten",
+        "Korrekturmaßnahmen",
+        "Wirksamkeit geprüft"
+      ],
+      "beispiel": [
+        "A-2026-01",
+        "ISO 27001 9.2, Annex A",
+        "IT-Betrieb",
+        "Prozessaudit",
+        "Zugriff, Backup, Vorfälle",
+        "[Name]",
+        "[TT.MM.JJJJ]",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "hinweise": [
+        "Auditoren dürfen eigene Tätigkeiten nicht prüfen (HS 9.2, ISO 19011).",
+        "Das Programm deckt alle Normen und Prozesse in [Intervall, z. B. 3 Jahren] ab."
+      ]
+    },
+    "managementbewertung": {
+      "typ": "xlsx",
+      "spalten": [
+        "Eingabe-Kategorie",
+        "Inhalt / Kennzahl",
+        "Ist-Wert",
+        "Soll-Wert",
+        "Bewertung / Trend",
+        "Entscheidung / Maßnahme",
+        "Verantwortlich",
+        "Frist",
+        "Umsetzungsstatus"
+      ],
+      "beispiel": [
+        "Audits",
+        "Umsetzung Korrekturmaßnahmen",
+        "80%",
+        "100%",
+        "verbesserungsbedürftig",
+        "Monats-Review der offenen Maßnahmen",
+        "[Name]",
+        "[TT.MM.JJJJ]",
+        "offen"
+      ],
+      "hinweise": [
+        "Eingaben nach HS 9.3: Audits, Kundenzufriedenheit, Zielerreichung, Nichtkonformitäten, KPIs, Risiko-Review, Änderungen, Verbesserungsvorschläge.",
+        "Jede Entscheidung mit Verantwortlich und Frist ins Verbesserungsregister."
+      ]
+    },
+    "verbesserungsregister": {
+      "typ": "xlsx",
+      "spalten": [
+        "Nr",
+        "Datum",
+        "Quelle (Audit/Vorfall/KPI/Idee)",
+        "Beschreibung",
+        "Ursache (5x warum / Analyse)",
+        "Maßnahme",
+        "Verantwortlich",
+        "Frist",
+        "Status",
+        "Wirksamkeitsnachweis"
+      ],
+      "beispiel": [
+        "V-01",
+        "[TT.MM.JJJJ]",
+        "Vorfall",
+        "Phishing-Mail geöffnet, Malware-Alarm",
+        "kein Training für neue Mitarbeitende",
+        "Onboarding-Pflichtschulung ergänzt",
+        "[Name]",
+        "[TT.MM.JJJJ]",
+        "umgesetzt",
+        "kein Wiederholungsfall in [Zeitraum]"
+      ],
+      "hinweise": [
+        "Korrektur (Symptom) und Korrekturmaßnahme (Ursache) trennen (HS 10.2).",
+        "Wirksamkeit erst nach [Intervall] bewerten – nicht bei Schliessen des Vorgangs."
+      ]
+    },
+    "bc-bia-vorlagen": {
+      "typ": "xlsx",
+      "spalten": [
+        "Prozess",
+        "Prozessinhaber",
+        "Beschreibung / Output",
+        "max. tolerierbare Ausfallzeit (MTPD)",
+        "Wiederanlaufziel (RTO)",
+        "Daten-Verlustziel (RPO)",
+        "Abhängigkeiten (Systeme/Lieferanten)",
+        "Auswirkung ohne Funktion (1-5)",
+        "Priorität",
+        "Continuity-Maßnahme / Ausweichprozess"
+      ],
+      "beispiel": [
+        "Bestellprozess",
+        "[Name]",
+        "Annahme & Abwicklung Kundenaufträge",
+        "8h",
+        "4h",
+        "1h",
+        "CRM, Anwendungsserver, Cloud-Provider",
+        "5",
+        "kritisch",
+        "manueller Fax-/Telefon-Notbetrieb [Regel]"
+      ],
+      "hinweise": [
+        "BIA nach ISO 22301 8.2.2: Auswirkungen über Zeit ermitteln, RTO/RPO je Prozess ableiten.",
+        "Priorität treibt Reihenfolge der Wiederanlaufpläne und der Übungen."
+      ]
+    },
+    "soa": {
+      "typ": "xlsx",
+      "spalten": [
+        "Kontrolle (ISO 27001 Annex A)",
+        "Titel der Kontrolle",
+        "Anwendbar? (ja/nein)",
+        "Begründung der (Nicht-)Anwendung",
+        "Umsetzung / Maßnahme",
+        "Status (geplant/teilweise/umgesetzt)",
+        "Nachweis",
+        "Verweis Risikoregister"
+      ],
+      "beispiel": [
+        "A.8.13",
+        "Sicherungskopien (Backup)",
+        "ja",
+        "Risiko R-001 Serverausfall",
+        "Backup-Politik + jährliche Restore-Tests",
+        "umgesetzt",
+        "Backup-Protokolle, Testberichte",
+        "R-001"
+      ],
+      "hinweise": [
+        "Die SOA dokumentiert ALLE 93 Kontrollen von Annex A inklusive Begründung von Ausschlüssen (ISO 27001 6.1.3 d)).",
+        "Ausschluss nur mit nachvollziehbarer Begründung aus der Risikobewertung."
+      ]
+    },
+    "verarbeitungsverzeichnis": {
+      "typ": "xlsx",
+      "spalten": [
+        "Verarbeitung / Vorgang",
+        "Zweck",
+        "Rechtsgrundlage",
+        "Datenkategorien",
+        "Betroffene Personengruppen",
+        "Kategorien von Empfängern",
+        "Drittlandübermittlung? (ja/nein + Garantien)",
+        "Löschfrist / Kriterien",
+        "Technische & organisatorische Maßnahmen (TOMs)",
+        "Verantwortlich",
+        "DSB-Prüfung (Datum)"
+      ],
+      "beispiel": [
+        "Bewerbungsmanagement",
+        "Personalgewinnung",
+        "Art. 26 DSGVO / § 22 AVR",
+        "Kontaktdaten, Zeugnisse, Notizen",
+        "Bewerber:innen",
+        "HR, ggf. Recruiting-Agentur",
+        "nein",
+        "6 Monate nach Absage",
+        "Zugriffsbeschränkung, Verschlüsselung",
+        "[Name]",
+        "[TT.MM.JJJJ]"
+      ],
+      "hinweise": [
+        "Je Verarbeitung einen Eintrag (ISO 27701, DSGVO Art. 30 äquivalent).",
+        "TOMs konkret benennen (Zugriff, Verschlüsselung, Löschung, Protokollierung) – nicht nur 'gegeben'."
+      ]
+    },
+    "liferanten-cloud-avv": {
+      "typ": "xlsx",
+      "spalten": [
+        "Lieferant / Dienst",
+        "Art der Leistung (Cloud-Service/Software/Person)",
+        "Verarbeitete Daten / kritische Assets",
+        "Sicherheits-Anforderungen (27002 / 27017 / 27018-Katalog)",
+        "Vertrag inkl. AVV abgeschlossen (Datum)",
+        "Zertifizierung / Reports (z. B. ISO 27001, SOC 2)",
+        "Lieferantenbewertung / letzte Prüfung",
+        "Subunternehmer geklärt",
+        "Status",
+        "Maßnahmen bei Abweichung"
+      ],
+      "beispiel": [
+        "[Cloud-Provider]",
+        "IaaS",
+        "Kundendaten (vertraulich)",
+        "Verschlüsselung, Zugriffsprotokolle, Standort EU",
+        "[TT.MM.JJJJ]",
+        "ISO 27001-Zertifikat",
+        "[TT.MM.JJJJ]",
+        "ja, Liste angefragt",
+        "aktiver Lieferant",
+        "jährliche Nachprüfung"
+      ],
+      "hinweise": [
+        "Sicherheitsanforderungen vertraglich vereinbaren und Überwachung regeln (ISO 27002 5.19–5.22).",
+        "Cloud-spezifische Punkte nach ISO 27017, personenbezogene Daten in der Cloud nach ISO 27018."
+      ]
+    },
+    "asset-management-plan": {
+      "typ": "xlsx",
+      "spalten": [
+        "Asset-ID",
+        "Asset / Anlage",
+        "Kategorie (Sachanlage/Software/Immatriell)",
+        "Lifecycle-Phase (Planung/Betrieb/Ersatz/Entsorgung)",
+        "Kritikalität / Wert",
+        "Zuständige:r Asset-Owner",
+        "Instandhaltung / Prüfintervall",
+        "Risiko-Verweis",
+        "Kosten (Anschaffung/Betrieb)",
+        "Status"
+      ],
+      "beispiel": [
+        "AST-001",
+        "Anwendungsserver",
+        "Sachanlage+Software",
+        "Betrieb",
+        "kritisch",
+        "[Name]",
+        "jährliche Wartung",
+        "R-001",
+        "[Betrag]",
+        "in Betrieb"
+      ],
+      "hinweise": [
+        "SAMP: Strategie und Rahmen für Asset Management (ISO 55001 5.3, 6.2).",
+        "Asset-Owner pflegen Zustand und Kalender; Risiken verknüpft mit Risikoregister."
+      ]
+    }
+  }
+}

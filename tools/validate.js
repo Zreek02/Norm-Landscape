@@ -126,6 +126,8 @@ function pruefeAlles() {
   }
 
   var dokIds = {};
+  var vorlagenSpec = fs.existsSync(path.join(ROOT, "data/vorlagen.json"))
+    ? leseJSON("data/vorlagen.json").dokumente : {};
   if (fs.existsSync(path.join(ROOT, "data/dokumente.json"))) {
     var dok = leseJSON("data/dokumente.json");
     (dok.dokumente || []).forEach(function (d, i) {
@@ -143,6 +145,22 @@ function pruefeAlles() {
       var datei = "vorlagen/" + d.id + (istWord ? ".docx" : ".xlsx");
       if (!fs.existsSync(path.join(ROOT, datei))) {
         fehler.push("dokumente.json " + d.id + ": Vorlage-Datei fehlt: " + datei);
+      }
+      var spec = vorlagenSpec[d.id];
+      if (!spec) fehler.push("vorlagen.json: fehlender Eintrag fuer " + d.id);
+      else if (istWord) {
+        if (!Array.isArray(spec.kapitel) || spec.kapitel.length < 3) fehler.push("vorlagen.json " + d.id + ": weniger als 3 Kapitel");
+        (spec.kapitel || []).forEach(function (k, i) {
+          if (!k.titel || !Array.isArray(k.text) || k.text.length < 1) {
+            fehler.push("vorlagen.json " + d.id + " kapitel[" + i + "]: titel/text fehlt");
+          }
+        });
+      } else {
+        if (!Array.isArray(spec.spalten) || spec.spalten.length < 5) fehler.push("vorlagen.json " + d.id + ": weniger als 5 Spalten");
+        if (Array.isArray(spec.beispiel) && spec.beispiel.length !== spec.spalten.length) {
+          fehler.push("vorlagen.json " + d.id + ": Beispielzeile passt nicht zur Spaltenzahl");
+        }
+        if (!Array.isArray(spec.hinweise) || spec.hinweise.length < 2) fehler.push("vorlagen.json " + d.id + ": weniger als 2 Hinweise");
       }
     });
   }

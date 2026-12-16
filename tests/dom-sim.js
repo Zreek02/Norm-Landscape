@@ -500,7 +500,7 @@ function assert(cond, msg) { if (!cond) { FEHLER.push("ASSERT: " + msg); console
   var raumBtns = querySelectorAll("spiel-raum-btn");
   assert(raumBtns.length === 7, "Spiel: 7 Raum-Buttons (Etagen-Navigation), gefunden " + raumBtns.length);
   var st0 = App.spielStatus();
-  assert(st0.tag === 1 && st0.slot === 1 && st0.gegenstaende === 0, "Spiel: startet bei Tag 1, Zeitfenster 1, 0 Nachweise");
+  assert(st0.tag === 1 && st0.uhr === 480 && st0.gegenstaende === 0, "Spiel: startet bei Tag 1, 08:00 Uhr, 0 Nachweise (uhr=" + st0.uhr + ")");
   assert(querySelectorAll("spiel-news-item").length >= 1, "Spiel: Ticker-Nachrichten vorhanden");
   assert(querySelectorAll("spiel-inventar-chip").length === 0, "Spiel: Inventar startet leer");
   /* In die Geschaeftsfuehrung gehen */
@@ -515,7 +515,7 @@ function assert(cond, msg) { if (!cond) { FEHLER.push("ASSERT: " + msg); console
   var st1 = App.spielStatus();
   assert(st1.gegenstaende === 1, "Spiel: Leitpolitik gesammelt (" + st1.gegenstaende + " Nachweis)");
   assert(st1.sicherheit > st0.sicherheit, "Spiel: Sicherheits-Level gestiegen (" + st0.sicherheit + "% -> " + st1.sicherheit + "%)");
-  assert(st1.slot === 2, "Spiel: Zeitfenster verbraucht (" + st1.slot + ")");
+  assert(st1.uhr === 600, "Spiel: 2 Stunden verbraucht -> 10:00 Uhr (uhr=" + st1.uhr + ")");
   assert(querySelectorAll("spiel-aktion-hinweis").length >= 1, "Spiel: gesperrte Aktion zeigt Hinweis");
   /* Komplett-Durchlauf: Raeume abgehen, alle moeglichen Aktionen/Vorfaelle abarbeiten */
   var maxRunden = 25;

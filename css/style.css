@@ -1358,3 +1358,19 @@ body { font-size: 1.02rem; line-height: 1.66; }
 .spiel-aktion.ist-dringend .spiel-aktion-btn { background: #d97706; }
 .spiel-sieg.is-verloren { border-color: #dc2626; background: #fef2f2; }
 .spiel-sieg.is-verloren .spiel-sieg-titel { color: #b91c1c; }
+
+/* === Arcade-Dialog & Spiel-Feinschliff === */
+.spiel-dialog { position: relative; margin-top: 1rem; border: 2px solid #f59e0b; background: #fffbeb; border-radius: 12px; padding: .9rem 1.1rem; }
+.spiel-dialog[hidden] { display: none; }
+.spiel-dialog-kopf { display: flex; align-items: center; gap: .7rem; margin-bottom: .6rem; }
+.spiel-dialog-portrait { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 999px; background: #eef2ff; border: 2px solid #4f46e5; font-size: 26px; flex: 0 0 auto; }
+.spiel-dialog-info { display: flex; flex-direction: column; }
+.spiel-dialog-name { font-size: 1.05rem; }
+.spiel-dialog-rolle { font-size: .8rem; color: var(--farbe-mild, #64748b); }
+.spiel-dialog-text { margin: 0 0 .7rem; font-size: .92rem; line-height: 1.6; min-height: 2.2em; }
+.spiel-dialog-wahl { display: flex; flex-direction: column; gap: .4rem; }
+.spiel-dialog-btn { text-align: left; border: 1px solid var(--farbe-linie, #cbd5e1); background: #fff; border-radius: 8px; padding: .5rem .8rem; font-size: .88rem; cursor: pointer; min-height: 42px; }
+.spiel-dialog-btn:hover:not(:disabled) { border-color: #4f46e5; }
+.spiel-dialog-btn:disabled { background: #f1f5f9; color: #64748b; cursor: not-allowed; }
+.spiel-dialog-btn.ist-dringend { border-color: #d97706; background: #ffedd5; font-weight: 700; }
+.spiel-dialog-btn.ist-zu { max-width: 180px; color: var(--farbe-mild, #64748b); }
