@@ -14,7 +14,15 @@
     iso27032: [1060, 650],
     iso27017: [180, 760],
     iso27018: [470, 790],
-    iso31010: [1060, 800]
+    iso31010: [1060, 800],
+    /* Atlas 2.0 Ergaenzungen: die 7 neueren Normen */
+    iso55001: [110, 150],
+    iso42001: [470, 90],
+    iso37001: [900, 620],
+    iso19011: [330, 500],
+    iso27005: [1060, 890],
+    iso26000: [110, 470],
+    iso22320: [680, 800]
   };
 
   App.renderNetz = function () {
@@ -27,7 +35,7 @@
       if (t !== undefined) e.textContent = t;
       return e;
     }
-    var svg = el("svg", { viewBox: "0 0 1250 850", role: "img",
+    var svg = el("svg", { viewBox: "0 0 1250 1000", role: "img",
       "aria-label": "Netzwerk der Normen mit farbcodierten Verbindungen" });
     var defs = el("defs", {});
     svg.appendChild(defs);
@@ -39,8 +47,8 @@
       var mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
       var biege = Math.min(70, Math.abs(b[0] - a[0]) * 0.18) * (mx > 500 ? 1 : -1);
       var cy = my + biege;
-      var farbeA = (App.normen[k.von] || {}).farbe || k.farbe;
-      var farbeB = (App.normen[k.zu] || {}).farbe || k.farbe;
+      var farbeA = (App.normMeta[k.von] || {}).farbe || k.farbe;
+      var farbeB = (App.normMeta[k.zu] || {}).farbe || k.farbe;
       var gid = "netz-grad-" + ki;
       var grad = el("linearGradient", { id: gid, x1: a[0], y1: a[1], x2: b[0], y2: b[1],
         gradientUnits: "userSpaceOnUse" });
@@ -83,26 +91,26 @@
       });
     }
 
-    Object.keys(App.normen).forEach(function (id) {
-      var norm = App.normen[id];
+    Object.keys(App.normMeta).forEach(function (id) {
+      var meta = App.normMeta[id];
       var pos = NETZ_POSITIONEN[id] || [500, 400];
       var x = pos[0], y = pos[1];
       var g = el("g", { class: "knoten netz-knoten", tabindex: "0", role: "button",
-        "aria-label": norm.name + " öffnen" });
+        "aria-label": meta.name + " öffnen" });
       g.appendChild(el("rect", { x: x - 105, y: y - 30, width: 210, height: 60,
-        fill: "#0f172a", stroke: norm.farbe, "stroke-width": 4, class: "netz-kachel" }));
+        fill: "#0f172a", stroke: meta.farbe, "stroke-width": 4, class: "netz-kachel" }));
       g.appendChild(el("rect", { x: x - 105, y: y - 30, width: 8, height: 60,
-        fill: norm.farbe }));
-      g.appendChild(el("text", { x: x + 8, y: y - 6, class: "netz-name", fill: "#ffffff" }, norm.name));
+        fill: meta.farbe }));
+      g.appendChild(el("text", { x: x + 8, y: y - 6, class: "netz-name", fill: "#ffffff" }, meta.name));
       g.appendChild(el("text", { x: x + 8, y: y + 14, class: "netz-unterzeile", fill: "#94a3b8" },
-        norm.kapitel.length + " Kapitel"));
+        meta.kapitel + " Kapitel"));
       var netzVorschau = null;
       var IS_TOUCH = window.matchMedia ? window.matchMedia("(pointer: coarse)").matches : false;
       function oeffnen() {
         if (IS_TOUCH && netzVorschau !== id) {
           netzVorschau = id;
           netzFokus(id);
-          App.toast(norm.name + " \u2013 nochmal tippen zum \u00f6ffnen");
+          App.toast(meta.name + " \u2013 nochmal tippen zum \u00f6ffnen");
           return;
         }
         netzVorschau = null;

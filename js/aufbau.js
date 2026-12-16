@@ -118,7 +118,7 @@
       var normZeile = el("div", "aufbau-normen");
       normZeile.appendChild(el("span", "aufbau-normen-titel", "Damit erfüllst du:"));
       Object.keys(schritt.normRefs || {}).forEach(function (normId) {
-        var norm = App.getNorm(normId);
+        var norm = App.normMeta[normId];
         if (!norm) return;
         var chip = el("button", "aufbau-norm-chip");
         chip.type = "button";

@@ -86,11 +86,21 @@ function pruefeNorm(norm, fehler, quelle) {
 function pruefeAlles() {
   var fehler = [];
   var manifest = leseJSON("data/normen/manifest.json");
-  var ids = manifest.normen || [];
-  if (!ids.length) fehler.push("manifest.json: keine Normen gelistet");
+  var eintraege = manifest.normen || [];
+  if (!eintraege.length) fehler.push("manifest.json: keine Normen gelistet");
 
+  var KATEGORIEN = { hs: true, katalog: true, leitfaden: true };
   var normen = {};
-  ids.forEach(function (id) {
+  var manifestIds = {};
+  eintraege.forEach(function (m, i) {
+    ["id", "name", "fassung", "farbe", "kategorie", "kurz"].forEach(function (p) {
+      if (!m[p]) fehler.push("manifest.json eintraege[" + i + "] Pflichtfeld fehlt: " + p);
+    });
+    if (m.farbe && !FARBE_RE.test(m.farbe)) fehler.push("manifest.json " + m.id + ": farbe kein Hex-Format: " + m.farbe);
+    if (m.kategorie && !KATEGORIEN[m.kategorie]) fehler.push("manifest.json " + m.id + ": unbekannte kategorie " + m.kategorie);
+    if (manifestIds[m.id]) fehler.push("manifest.json: doppelte Norm-ID: " + m.id);
+    manifestIds[m.id] = true;
+    var id = m.id;
     var quelle = "data/normen/" + id + ".json";
     if (!fs.existsSync(path.join(ROOT, quelle))) {
       fehler.push("manifest listet fehlende Datei: " + quelle);
@@ -98,6 +108,9 @@ function pruefeAlles() {
     }
     var norm = leseJSON(quelle);
     if (norm.id !== id) fehler.push(quelle + ': id "' + norm.id + '" != Dateiname "' + id + '"');
+    if (m.kapitel !== undefined && m.kapitel !== norm.kapitel.length) {
+      fehler.push("manifest.json " + id + ": kapitel-Zaehler " + m.kapitel + " != " + norm.kapitel.length);
+    }
     normen[id] = norm;
     pruefeNorm(norm, fehler, quelle);
   });

@@ -55,7 +55,7 @@
       normen.appendChild(el("h4", null, "Wo es steht"));
       var chips = el("div", "baustein-normen");
       Object.keys(b.normRefs || {}).forEach(function (normId) {
-        var norm = App.normen[normId];
+        var norm = App.normMeta[normId];
         if (!norm) return;
         var chip = el("button", "baustein-chip");
         chip.type = "button";

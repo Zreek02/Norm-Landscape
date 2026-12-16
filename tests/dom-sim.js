@@ -191,7 +191,8 @@ function ladeDaten() {
   fetches["data/aufbau.json"] = JSON.parse(fs.readFileSync(path.join(dir, "aufbau.json"), "utf8"));
   fetches["manifest.json"] = fetches["data/normen/manifest.json"];
   fetches["data/normen/verbindungen.json"].kanten.forEach(function () {});
-  fetches["data/normen/manifest.json"].normen.forEach(function (id) {
+  fetches["data/normen/manifest.json"].normen.forEach(function (m) {
+    var id = m.id;
     fetches["data/normen/" + id + ".json"] = JSON.parse(fs.readFileSync(path.join(dir, "normen/" + id + ".json"), "utf8"));
     fetches[id + ".json"] = fetches["data/normen/" + id + ".json"];
   });
@@ -243,8 +244,14 @@ function assert(cond, msg) { if (!cond) { FEHLER.push("ASSERT: " + msg); console
   await warte(50);
   await warte(50);
 
-  assert(App.normen && Object.keys(App.normen).length === 21, "21 Normen geladen");
+  /* Lazy-Loading: nach dem Start nur Metadaten + die aktive Norm geladen */
+  assert(App.normMeta && Object.keys(App.normMeta).length === 21, "21 Normen im Manifest (Meta)");
   assert(App.aktiveNorm, "aktive Norm gesetzt");
+  assert(Object.keys(App.normen).length === 1, "Lazy-Init: nur 1 Norm voll geladen, gefunden " + Object.keys(App.normen).length);
+  assert(typeof App.ladeNorm === "function" && typeof App.mitAllen === "function", "Lazy-Lade-API vorhanden");
+  await App.ladeAlleNormen();
+  await warte(50);
+  assert(Object.keys(App.normen).length === 21, "nach ladeAlleNormen: 21 Normen geladen, gefunden " + Object.keys(App.normen).length);
 
   /* Atlas 2.0: Start-/Dokument-/Matrix-Ansicht */
   App.ansichtWechseln("start");
@@ -350,7 +357,7 @@ assert(App.VERSION && App.VERSION.indexOf("Zoom-Pass") !== -1, "VERSION aktualis
   await warte(30);
   var kanten = querySelectorAll("netz-kante");
   var labels = querySelectorAll("netz-label");
-  assert(kanten.length === 28, "Netz: 28 Kanten, gefunden " + kanten.length);
+  assert(kanten.length === 44, "Netz: alle 44 Kanten, gefunden " + kanten.length);
   assert(labels.length > 0, "Netz: " + labels.length + " Labels vorhanden");
   assert(labels.every(function (l) { return l.hidden; }), "Netz-Labels standardmaessig versteckt");
   var kachel = querySelectorAll("netz-kachel")[0];

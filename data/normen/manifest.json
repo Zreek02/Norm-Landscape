@@ -1,25 +1,214 @@
 {
   "normen": [
-    "iso14001",
-    "iso19011",
-    "iso22301",
-    "iso22320",
-    "iso26000",
-    "iso27001",
-    "iso27002",
-    "iso27004",
-    "iso27005",
-    "iso27017",
-    "iso27018",
-    "iso27031",
-    "iso27032",
-    "iso27701",
-    "iso31000",
-    "iso31010",
-    "iso37001",
-    "iso42001",
-    "iso45001",
-    "iso55001",
-    "iso9001"
+    {
+      "id": "iso14001",
+      "name": "ISO 14001",
+      "fassung": "2015 – Umweltmanagementsystem, vollständige Harmonized Structure (Kap. 4–10)",
+      "farbe": "#15803d",
+      "kategorie": "hs",
+      "kurz": "ISO 14001 fordert ein Umweltmanagementsystem mit den klassischen HS-Kapiteln 4–10: Kontext, Führung, Planung der Umweltaspekte, Unterstüt...",
+      "kapitel": 22,
+      "zonen": 6
+    },
+    {
+      "id": "iso19011",
+      "name": "ISO 19011",
+      "fassung": "2011 – Leitfaden für das Auditen von Managementsystemen (Prinzipien, Auditprogramm, Auditdurchführung, Auditor-Kompetenz)",
+      "farbe": "#a16207",
+      "kategorie": "leitfaden",
+      "kurz": "ISO 19011 ist der Leitfaden für alle, die Managementsysteme auditieren – intern wie extern",
+      "kapitel": 9,
+      "zonen": 3
+    },
+    {
+      "id": "iso22301",
+      "name": "ISO 22301",
+      "fassung": "2012 – Betriebskontinuität (BCMS), deutsche Fassung DIN EN ISO 22301:2014-12, Harmonized Structure (Kap. 4–10)",
+      "farbe": "#0369a1",
+      "kategorie": "hs",
+      "kurz": "ISO 22301 fordert ein Managementsystem für Betriebliche Kontinuität (BCMS): Die Organisation muss kritische Prozesse kennen (Business Imp...",
+      "kapitel": 25,
+      "zonen": 6
+    },
+    {
+      "id": "iso22320",
+      "name": "ISO 22320",
+      "fassung": "2019 – Notfall- und Krisenmanagement (Leitfaden für die Reaktion auf Ereignisse)",
+      "farbe": "#d97706",
+      "kategorie": "leitfaden",
+      "kurz": "ISO 22320 ist der Leitfaden für Notfall- und Krisenmanagement: Sie beschreibt, wie Organisationen auf Ereignisse strukturiert reagieren –...",
+      "kapitel": 8,
+      "zonen": 4
+    },
+    {
+      "id": "iso26000",
+      "name": "ISO 26000",
+      "fassung": "2010 – Leitfaden zur gesellschaftlichen Verantwortung (nicht zertifizierbar)",
+      "farbe": "#dc2626",
+      "kategorie": "leitfaden",
+      "kurz": "ISO 26000 ist der internationale Leitfaden zur gesellschaftlichen Verantwortung (Social Responsibility, SR): sieben Prinzipien (Rechensch...",
+      "kapitel": 11,
+      "zonen": 3
+    },
+    {
+      "id": "iso27001",
+      "name": "ISO 27001",
+      "fassung": "2022 (Annex A: 93 Kontrollen in 4 Themen)",
+      "farbe": "#166534",
+      "kategorie": "hs",
+      "kurz": "Die ISO 27001 ist die internationale Norm für Informationssicherheitsmanagementsysteme (ISMS)",
+      "kapitel": 36,
+      "zonen": 6
+    },
+    {
+      "id": "iso27002",
+      "name": "ISO 27002",
+      "fassung": "2022 – Informationssicherheits-Kontrollen (Umsetzungsempfehlungen zu ISO 27001 Annex A)",
+      "farbe": "#475569",
+      "kategorie": "katalog",
+      "kurz": "ISO 27002 ist der Umsetzungskatalog zur ISO 27001:2022: für jede der 93 Kontrollen aus Annex A liefert die Norm Empfehlungen, Beispiele u...",
+      "kapitel": 94,
+      "zonen": 5
+    },
+    {
+      "id": "iso27004",
+      "name": "ISO 27004",
+      "fassung": "2009 – Überwachung, Messung, Analyse und Bewertung der Informationssicherheit",
+      "farbe": "#134e4a",
+      "kategorie": "katalog",
+      "kurz": "ISO 27004 ist der Leitfaden zur Messung der ISMS-Leistung: Sie präzisiert, was ISO 27001 in 9.1 fordert – ein Messmodell mit Basismessgrö...",
+      "kapitel": 6,
+      "zonen": 3
+    },
+    {
+      "id": "iso27005",
+      "name": "ISO 27005",
+      "fassung": "2013 – Informationssicherheits-Risikomanagement (Leitfaden zur 27001)",
+      "farbe": "#0e7490",
+      "kategorie": "leitfaden",
+      "kurz": "ISO 27005 ist der Risikomanagement-Leitfaden der 2700x-Familie: Sie konkretisiert, wie Informationssicherheits-Risiken gemäß ISO 27001 (K...",
+      "kapitel": 9,
+      "zonen": 5
+    },
+    {
+      "id": "iso27017",
+      "name": "ISO 27017",
+      "fassung": "2015 – Cloud-Services: Praxiskodex für Informationssicherheits-Kontrollen (ergänzt ISO 27002)",
+      "farbe": "#a21caf",
+      "kategorie": "katalog",
+      "kurz": "ISO 27017 ergänzt den ISO 27002-Maßnahmenkatalog um Cloud-spezifische Kontrollen und Umsetzungshinweise für Cloud-Anbieter (CSP) und Clou...",
+      "kapitel": 6,
+      "zonen": 4
+    },
+    {
+      "id": "iso27018",
+      "name": "ISO 27018",
+      "fassung": "2014 – Schutz personenbezogener Daten in öffentlichen Clouds (Praxiskodex, ergänzt ISO 27002)",
+      "farbe": "#be185d",
+      "kategorie": "katalog",
+      "kurz": "ISO 27018 ist der Praxiskodex für Anbieter öffentlicher Clouds, die personenbezogene Daten (PII) verarbeiten: Sie ergänzt ISO 27002 um ko...",
+      "kapitel": 6,
+      "zonen": 4
+    },
+    {
+      "id": "iso27031",
+      "name": "ISO 27031",
+      "fassung": "2011 – Leitlinien zur ICT-Bereitschaft für Betriebskontinuität (IRBC)",
+      "farbe": "#7c2d12",
+      "kategorie": "leitfaden",
+      "kurz": "ISO 27031 übersetzt Betriebskontinuität auf die ICT-Ebene (ICT Readiness for Business Continuity, IRBC): Wie stellt die Organisation sich...",
+      "kapitel": 8,
+      "zonen": 4
+    },
+    {
+      "id": "iso27032",
+      "name": "ISO 27032",
+      "fassung": "2012 – Leitlinien für Cybersecurity (Sicherheit im Cyberspace)",
+      "farbe": "#115e59",
+      "kategorie": "leitfaden",
+      "kurz": "ISO 27032 erweitert die Informationssicherheit über die Organisationsgrenze: Der Cyberspace ist ein abhängiges Geflecht aus Menschen, Ger...",
+      "kapitel": 7,
+      "zonen": 5
+    },
+    {
+      "id": "iso27701",
+      "name": "ISO 27701",
+      "fassung": "2019 (Privacy Information Management, erweitert ISO 27001)",
+      "farbe": "#7c3aed",
+      "kategorie": "hs",
+      "kurz": "Die ISO 27701 ist die internationale Norm für Managementsysteme für Datenschutz (PIMS)",
+      "kapitel": 20,
+      "zonen": 6
+    },
+    {
+      "id": "iso31000",
+      "name": "ISO 31000",
+      "fassung": "2018 – Risikomanagement, Leitlinien (Grundsätze, Rahmenwerk, Prozess)",
+      "farbe": "#b91c1c",
+      "kategorie": "leitfaden",
+      "kurz": "ISO 31000 gibt Leitlinien für Risikomanagement aller Art: Strategie, Projekte, Betrieb, Sicherheit, Finanz und Reputation",
+      "kapitel": 13,
+      "zonen": 4
+    },
+    {
+      "id": "iso31010",
+      "name": "ISO 31010",
+      "fassung": "2010 (ISO 31010:2009) – Risikomanagement – Verfahren zur Risikobeurteilung",
+      "farbe": "#4c1d95",
+      "kategorie": "leitfaden",
+      "kurz": "ISO 31010 ist der Techniken-Katalog zum Risikomanagement: Sie beschreibt das Konzept der Risikobeurteilung (Identifikation, Analyse, Bewe...",
+      "kapitel": 7,
+      "zonen": 3
+    },
+    {
+      "id": "iso37001",
+      "name": "ISO 37001",
+      "fassung": "2016 – Anti-Bestechungs-Managementsystem (Harmonized Structure, zertifizierbar)",
+      "farbe": "#9f1239",
+      "kategorie": "hs",
+      "kurz": "ISO 37001 fordert ein Managementsystem gegen Bestechung und Korruption: Prävention, Aufdeckung und Reaktion – mit Bestechungsrisiko-Analy...",
+      "kapitel": 31,
+      "zonen": 6
+    },
+    {
+      "id": "iso42001",
+      "name": "ISO 42001",
+      "fassung": "2023 (dt. Fassung 2026) – Künstliche Intelligenz – Managementsystem (AIMS, Harmonized Structure + Annex-A-Kontrollen)",
+      "farbe": "#581c87",
+      "kategorie": "hs",
+      "kurz": "ISO 42001 ist die erste zertifizierbare Managementsystem-Norm für Künstliche Intelligenz: Ein AIMS stellt sicher, dass KI verantwortungsv...",
+      "kapitel": 30,
+      "zonen": 6
+    },
+    {
+      "id": "iso45001",
+      "name": "ISO 45001",
+      "fassung": "2018",
+      "farbe": "#ea580c",
+      "kategorie": "hs",
+      "kurz": "Die ISO 45001 ist die internationale Norm für Managementsysteme für Arbeitssicherheit und Gesundheitsschutz (ASR)",
+      "kapitel": 20,
+      "zonen": 6
+    },
+    {
+      "id": "iso55001",
+      "name": "ISO 55001",
+      "fassung": "2025 – Asset-Management (Managementsystem, Harmonized Structure; SAMP & AMP als Kern-Dokumente)",
+      "farbe": "#1e6091",
+      "kategorie": "hs",
+      "kurz": "ISO 55001 fordert ein Managementsystem für Anlagen (Asset Management System, AMS): Organisationen erzielen Wert aus ihren physischen und ...",
+      "kapitel": 24,
+      "zonen": 6
+    },
+    {
+      "id": "iso9001",
+      "name": "ISO 9001",
+      "fassung": "2026 – Qualitätsmanagementsystem (EN ISO 9001:2026, ersetzt 2015 inkl. Änderung A1:2024)",
+      "farbe": "#1e40af",
+      "kategorie": "hs",
+      "kurz": "Die ISO 9001 ist die internationale Norm für Qualitätsmanagementsysteme",
+      "kapitel": 27,
+      "zonen": 6
+    }
   ]
 }

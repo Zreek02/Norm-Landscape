@@ -37,7 +37,7 @@
     box.innerHTML = "";
 
     var hero = el("div", "start-hero");
-    hero.appendChild(el("h2", "start-titel", "Alle 14 Managementnormen. Verständlich, vergleichbar, verbunden."));
+    hero.appendChild(el("h2", "start-titel", "Alle 21 Managementnormen. Verständlich, vergleichbar, verbunden."));
     hero.appendChild(el("p", "start-text",
       "Kapitel und Anforderungen als freie Zusammenfassungen – mit KPIs, Auditfragen, typischen Fehlern und den Verbindungen zwischen den Normen. " +
       "Starte mit der Suche, wähle eine Norm zum Lesen oder vergleiche Kapitel in der Matrix."));
@@ -49,16 +49,17 @@
       abschnitt.appendChild(el("p", "start-kat-text", kat.beschreibung));
       var raster = el("div", "start-raster");
       kat.normen.forEach(function (id) {
-        var norm = App.getNorm(id);
-        if (!norm) return;
+        var meta = App.meta(id);
+        if (!meta) return;
         var kachel = el("button", "start-kachel");
         kachel.type = "button";
-        kachel.style.setProperty("--norm-farbe", norm.farbe);
+        kachel.title = meta.kurz || meta.name;
+        kachel.style.setProperty("--norm-farbe", meta.farbe);
         var kopf = el("span", "start-kachel-kopf");
-        kopf.appendChild(el("strong", "start-kachel-name", norm.name));
-        kopf.appendChild(el("span", "start-kachel-fassung", norm.fassung.split("–")[0].trim()));
+        kopf.appendChild(el("strong", "start-kachel-name", meta.name));
+        kopf.appendChild(el("span", "start-kachel-fassung", meta.fassung.split("–")[0].trim()));
         kachel.appendChild(kopf);
-        kachel.appendChild(el("span", "start-kachel-zahl", norm.kapitel.length + " Kapitel · " + norm.karte.zonen.length + " Zonen"));
+        kachel.appendChild(el("span", "start-kachel-zahl", meta.kapitel + " Kapitel · " + meta.zonen + " Zonen"));
         kachel.appendChild(el("span", "start-kachel-cta", "Norm lesen →"));
         kachel.addEventListener("click", function () {
           App.showNorm(id, null, null);

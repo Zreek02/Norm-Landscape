@@ -1,13 +1,19 @@
 (function () {
   "use strict";
   App.showNorm = function (normId, kapitelId, routeId) {
-    var norm = App.getNorm(normId);
-    if (!norm) {
-      var erste = Object.keys(App.normen)[0];
+    var ziel = normId;
+    if (!App.normMeta[normId]) {
+      var erste = Object.keys(App.normMeta)[0];
       if (!erste) return;
-      normId = erste;
-      norm = App.normen[erste];
+      ziel = erste;
     }
+    /* Lazy-Loading: Norm ggf. erst nachladen, dann anzeigen */
+    App.mitNorm(ziel, function (norm) {
+      if (norm) showNormGeladen(norm, kapitelId, routeId);
+    });
+  };
+
+  function showNormGeladen(norm, kapitelId, routeId) {
     App.aktiveNorm = norm;
     App.karte.route = routeId || null;
     App.kpisAn(App.karte.kpis);
@@ -16,7 +22,7 @@
     document.getElementById("norm-einleitung").textContent = norm.name + " (" + jahr + ") · Normen-Atlas";
     document.title = "Normen-Atlas – " + norm.name;
 
-    renderTabs(normId);
+    renderTabs(norm.id);
     renderRouten(norm);
     renderEbenen(norm);
     renderBaum(norm);
@@ -25,7 +31,7 @@
     App.selectKapitel(kapitelId || null);
     if (App.ansicht === "dok") App.renderDok();
     window.dispatchEvent(new CustomEvent("norm-geladen", { detail: { norm: norm } }));
-  };
+  }
 
   App.selectKapitel = function (kapitelId) {
     App.aktivesKapitel = kapitelId || null;
@@ -89,10 +95,11 @@
     document.getElementById("schnitt-container").hidden = ansicht !== "schnitt";
     if (ansicht === "start") App.renderStart();
     if (ansicht === "dok") App.renderDok();
-    if (ansicht === "matrix") App.renderMatrix();
+    /* datenintensive Ansichten: erst alle Normen (lazy) nachladen, dann rendern */
+    if (ansicht === "matrix") App.mitAllen(function () { if (App.ansicht === "matrix") App.renderMatrix(); });
     if (ansicht === "dokumente") App.renderDokumente();
     if (ansicht === "aufbau") App.renderAufbau();
-    if (ansicht === "schnitt") App.renderSchnitt();
+    if (ansicht === "schnitt") App.mitAllen(function () { if (App.ansicht === "schnitt") App.renderSchnitt(); });
     var tabs = document.querySelectorAll(".ansicht-tab");
     for (var i = 0; i < tabs.length; i++) {
       var aktiv = tabs[i].getAttribute("data-ansicht") === ansicht;
@@ -101,13 +108,17 @@
     }
     if (ansicht === "netz") App.renderNetz();
     if (ansicht === "bausteine") App.renderBausteine();
-    if (ansicht === "cluster") App.clusterStart();
+    if (ansicht === "cluster") App.mitAllen(function () { if (App.ansicht === "cluster") App.clusterStart(); });
     else App.clusterStop();
   };
 
   App.vergleichsNorm = null;
   App.vergleichSetzen = function (normId) {
     App.vergleichsNorm = normId || null;
+    if (normId && !App.normen[normId]) {
+      /* Vergleichsnorm lazy nachladen, damit die Karte sie abgleichen kann */
+      App.ladeNorm(normId).catch(function () { /* Fehler wurde schon geloggt */ });
+    }
     App.sitzungSpeichern();
     window.dispatchEvent(new CustomEvent("vergleich-geaendert", { detail: { normId: App.vergleichsNorm } }));
   };
@@ -139,27 +150,27 @@
     aus.value = "";
     aus.textContent = "Vergleich: aus";
     sel.appendChild(aus);
-    Object.keys(App.normen).forEach(function (id) {
+    Object.keys(App.normMeta).forEach(function (id) {
       if (id === aktiveId) return;
       var o = document.createElement("option");
       o.value = id;
-      o.textContent = "Vergleich mit " + App.normen[id].name;
+      o.textContent = "Vergleich mit " + App.normMeta[id].name;
       sel.appendChild(o);
     });
     sel.value = App.vergleichsNorm && App.vergleichsNorm !== aktiveId ? App.vergleichsNorm : "";
-    sel.hidden = Object.keys(App.normen).length < 2;
+    sel.hidden = Object.keys(App.normMeta).length < 2;
   }
 
   function renderTabs(aktiveId) {
     var nav = document.getElementById("norm-tabs");
     nav.innerHTML = "";
     renderVergleich(aktiveId);
-    Object.keys(App.normen).forEach(function (id) {
-      var norm = App.normen[id];
+    Object.keys(App.normMeta).forEach(function (id) {
+      var meta = App.normMeta[id];
       var b = document.createElement("button");
       b.type = "button";
       b.className = "norm-tab" + (id === aktiveId ? " is-aktiv" : "");
-      b.textContent = norm.name;
+      b.textContent = meta.name;
       b.setAttribute("aria-pressed", id === aktiveId ? "true" : "false");
       b.addEventListener("click", function () {
         App.showNorm(id, null, null);
@@ -263,7 +274,10 @@
   var sucheTimer = null;
   function suche(text) {
     clearTimeout(sucheTimer);
-    sucheTimer = setTimeout(function () { sucheAusfuehren(text); }, 120);
+    sucheTimer = setTimeout(function () {
+      /* Suche braucht alle Kapitel -> ggf. lazy nachladen */
+      App.mitAllen(function () { sucheAusfuehren(text); });
+    }, 120);
   }
 
   function sucheAusfuehren(text) {
@@ -274,8 +288,9 @@
     window.dispatchEvent(new CustomEvent("suche-geaendert", { detail: { filter: q.length >= 2 ? q : null } }));
     if (q.length < 2) { box.hidden = true; return; }
     var treffer = [];
-    Object.keys(App.normen).forEach(function (id) {
+    Object.keys(App.normMeta).forEach(function (id) {
       var norm = App.normen[id];
+      if (!norm) return;
       norm.kapitel.forEach(function (k) {
         var felder = [k.titel, k.kernaussage].concat(k.kpis || [], k.auditfragen || []);
         if (felder.some(function (f) { return f && f.toLowerCase().indexOf(q) !== -1; })) {
@@ -395,7 +410,7 @@
 
     document.getElementById("vergleich-select").addEventListener("change", function (ev) {
       App.vergleichSetzen(ev.target.value || null);
-      if (ev.target.value) App.toast("HLS-Vergleich mit " + App.normen[ev.target.value].name +
+      if (ev.target.value) App.toast("HLS-Vergleich mit " + (App.meta(ev.target.value) || {}).name +
         ": grün = gemeinsame Klauseln, bernstein = normspezifisch");
     });
 
@@ -415,6 +430,7 @@
     function hashBehandeln() {
       var p = App.parseHash();
       if (!p) return;
+      if (!App.normMeta[p.norm]) return;
       if (App.ansicht !== (p.route ? "karte" : "dok")) App.ansichtWechseln(p.route ? "karte" : "dok");
       App.showNorm(p.norm, p.kapitel, p.route);
       if (p.kapitel && p.route) window.dispatchEvent(new CustomEvent("deep-link-fokus", { detail: { kapitelId: p.kapitel } }));
@@ -451,19 +467,22 @@
     App.loadManifest().then(function () {
       var gespeichert = App.sitzungLesen();
       var p = App.parseHash();
-      if (p) {
+      if (p && App.normMeta[p.norm]) {
         App.ansichtWechseln(p.route ? "karte" : "dok");
         App.showNorm(p.norm, p.kapitel, p.route);
         if (p.kapitel && p.route) window.dispatchEvent(new CustomEvent("deep-link-fokus", { detail: { kapitelId: p.kapitel } }));
         if (p.kapitel && !p.route) App.dokFokussieren(p.kapitel);
-      } else if (gespeichert && gespeichert.norm && App.getNorm(gespeichert.norm)) {
+      } else if (gespeichert && gespeichert.norm && App.normMeta[gespeichert.norm]) {
         if (gespeichert.kpis) App.karte.kpis = true;
         if (gespeichert.ebene) App.karte.ebene = gespeichert.ebene;
-        if (gespeichert.vergleich && App.getNorm(gespeichert.vergleich)) App.vergleichsNorm = gespeichert.vergleich;
+        if (gespeichert.vergleich && App.normMeta[gespeichert.vergleich]) App.vergleichsNorm = gespeichert.vergleich;
+        if (App.vergleichsNorm && !App.normen[App.vergleichsNorm]) {
+          App.ladeNorm(App.vergleichsNorm).catch(function () {});
+        }
         App.showNorm(gespeichert.norm, null, null);
         App.ansichtWechseln(gespeichert.ansicht || "start");
       } else {
-        var erste = Object.keys(App.normen)[0];
+        var erste = Object.keys(App.normMeta)[0];
         if (erste) App.showNorm(erste, null, null);
         App.ansichtWechseln("start");
       }

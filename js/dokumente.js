@@ -62,7 +62,7 @@
       var normZeile = el("div", "dokument-normen");
       normZeile.appendChild(el("span", "dokument-normen-titel", "Normen darin:"));
       Object.keys(d.normRefs || {}).forEach(function (normId) {
-        var norm = App.getNorm(normId);
+        var norm = App.normMeta[normId];
         if (!norm) return;
         var chip = el("button", "dokument-chip");
         chip.type = "button";

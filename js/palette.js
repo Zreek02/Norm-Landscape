@@ -65,10 +65,15 @@
   }
 
   function renderListe(q) {
+    var App = window.App;
+    /* Palette durchsucht alle Normen: ggf. erst lazy nachladen */
+    if (App && !App.alleNormenGeladen()) {
+      App.mitAllen(function () { renderListe(q); });
+      return;
+    }
     eintraege = [];
     aktivIdx = 0;
     liste.innerHTML = "";
-    var App = window.App;
     var hat = false;
 
     if (App && App.merkzettel) {
