@@ -520,6 +520,9 @@ function assert(cond, msg) { if (!cond) { FEHLER.push("ASSERT: " + msg); console
   await warte(5);
   assert(querySelectorAll("spiel-hilfe-zeile").length === 0, "Spiel: Hilfe-Overlay schliesst wieder");
   assert(querySelectorAll("spiel-figur").length === 1, "Spiel: Figur-Wechsel-Button vorhanden");
+  assert(querySelectorAll("spiel-hud-chip").length >= 5, "Spiel: HTML-Statusbar mit HUD-Chips (Tag/Phase/Sicherheit/Ruf/Budget), gefunden " + querySelectorAll("spiel-hud-chip").length);
+  var chip0 = querySelectorAll("spiel-hud-chip")[0];
+  assert(chip0.children.length === 2 && /Tag/.test(chip0.children[0].textContent || ""), "Spiel: erster Chip zeigt den Spieltag");
   var pauseBtn = querySelectorAll("spiel-pause")[0];
   pauseBtn.dispatchEvent({ type: "click", target: pauseBtn });
   await warte(5);

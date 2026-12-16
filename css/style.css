@@ -1403,3 +1403,22 @@ body { font-size: 1.02rem; line-height: 1.66; }
 .spiel-hilfe-zeile { margin: .35rem 0; font-size: .95rem; }
 @media (max-width: 780px) { .spiel-dpad { justify-content: center; } }
 .spiel-btn-icon { vertical-align: -4px; margin-right: 4px; image-rendering: pixelated; }
+
+/* Web-Optimierung & Design-Pass Spiel */
+.spiel-hud { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .55rem; }
+.spiel-hud-chip { display: inline-flex; align-items: center; gap: .35rem; border: 1px solid var(--farbe-linie, #e2e8f0); background: #fff; border-radius: 999px; padding: .22rem .65rem; font-size: .85rem; }
+.spiel-hud-chip .spiel-hud-label { font-weight: 700; color: #64748b; font-size: .72rem; text-transform: uppercase; letter-spacing: .04em; }
+.spiel-hud-chip.ist-tag, .spiel-hud-chip.ist-phase { background: #eef2ff; border-color: #c7d2fe; }
+.spiel-hud-chip.ist-budget { background: #ecfdf5; border-color: #a7f3d0; }
+.spiel-canvas { image-rendering: pixelated; touch-action: none; }
+.spiel-ctrl-btn:focus-visible, .spiel-dpad-btn:focus-visible, .spiel-raum-btn:focus-visible,
+.spiel-aktion-btn:focus-visible, .spiel-dialog-btn:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+.spiel-dialog { max-height: 62vh; overflow: auto; }
+@media (max-width: 780px) {
+  .spiel-dpad-btn { min-width: 52px; min-height: 52px; font-size: 1.3rem; }
+  .spiel-hud-chip { font-size: .8rem; }
+  .spiel-toolbar .spiel-ctrl-btn { flex: 1 1 auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spiel-dpad-btn, .spiel-ctrl-btn { transition: none; }
+}

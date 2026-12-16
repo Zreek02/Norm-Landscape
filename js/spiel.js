@@ -463,6 +463,28 @@
     return b;
   }
 
+  /* HTML-Statusbar: scharfer, barrierefreier Text statt kleiner Canvas-Schrift */
+  function statusbarBauen(box) {
+    var bar = el("div", "spiel-hud");
+    function chip(cls, label, wert) {
+      var c = el("span", "spiel-hud-chip " + cls);
+      c.appendChild(el("b", "spiel-hud-label", label));
+      c.appendChild(el("span", "spiel-hud-wert", wert));
+      return c;
+    }
+    bar.appendChild(chip("ist-tag", "Tag", stand.tag + "/" + regeln().tage + " \u00b7 " + uhrText()));
+    if (phasenListe().length) {
+      bar.appendChild(chip("ist-phase", "Phase", Math.min(aktuellePhase() + 1, phasenListe().length) + "/" + phasenListe().length));
+    }
+    var sicher = chip("ist-sicherheit", "Sicherheit", stand.sicherheit + "%");
+    bar.appendChild(sicher);
+    var ruf = chip("ist-ruf", "Ruf", stand.ruf + "/100");
+    bar.appendChild(ruf);
+    bar.appendChild(chip("ist-budget", "Budget", euro(stand.budget)));
+    bar.appendChild(chip("ist-klein", "Vorf\u00e4lle/Termine", stand.vorfaelle.length + "/" + aktiveTermine().length));
+    box.appendChild(bar);
+  }
+
   /* Bildschirm-Steuerung (Maus/Touch): Pfeile + E */
   function dpadBauen(box) {
     var pad = el("div", "spiel-dpad");
@@ -577,6 +599,8 @@
     portrait.alt = "Portrait " + raum.npc.name;
     portrait.width = 44;
     portrait.height = 44;
+    portrait.decoding = "async";
+    portrait.loading = "lazy";
     kopf.appendChild(portrait);
     var info = el("div", "spiel-dialog-info");
     info.appendChild(el("strong", "spiel-dialog-name", raum.npc.name));
@@ -1214,6 +1238,9 @@
       "\u{1f9d9} Figur: " + (stand.charakter === "w" ? "Frau" : "Mann"),
       "Spielfigur wechseln", figurWechseln));
     links.appendChild(toolbar);
+    var hudBox = el("div", "spiel-hud-box");
+    statusbarBauen(hudBox);
+    links.appendChild(hudBox);
     var canvasWrap = el("div", "spiel-canvas-wrap");
     var canvas = document.createElement("canvas");
     canvas.id = "spiel-canvas";
