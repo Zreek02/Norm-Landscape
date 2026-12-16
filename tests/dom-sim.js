@@ -507,6 +507,33 @@ function assert(cond, msg) { if (!cond) { FEHLER.push("ASSERT: " + msg); console
   assert(st0.phase === 1, "Spiel: Aufbau startet bei Phase 1 Kontext & Fuehrung (phase=" + st0.phase + ")");
   assert(querySelectorAll("spiel-phase").length === 5, "Spiel: 5 Aufbau-Phasen in der Checkliste, gefunden " + querySelectorAll("spiel-phase").length);
   assert(querySelectorAll("spiel-phase.ist-aktiv").length === 1, "Spiel: genau 1 aktive Phase markiert");
+  /* Standard-Browser-Game-Features: Maus-Buttons + Tastatur-Features */
+  assert(querySelectorAll("spiel-dpad-btn").length === 5, "Spiel: D-Pad mit 5 Knoepfen fuer Maus/Touch, gefunden " + querySelectorAll("spiel-dpad-btn").length);
+  assert(querySelectorAll("spiel-pause").length === 1, "Spiel: Pause-Button vorhanden (Taste P)");
+  assert(querySelectorAll("spiel-hilfe").length === 1, "Spiel: Hilfe-Button vorhanden (Taste H)");
+  var hilfeBtn = querySelectorAll("spiel-hilfe")[0];
+  hilfeBtn.dispatchEvent({ type: "click", target: hilfeBtn });
+  await warte(5);
+  assert(querySelectorAll("spiel-hilfe-zeile").length >= 4, "Spiel: Hilfe-Overlay oeffnet mit Steuerung & Regeln");
+  var wegBtn = querySelectorAll("spiel-hilfe-box .ist-zu")[0] || querySelectorAll("spiel-ctrl-btn.ist-zu")[0];
+  wegBtn.dispatchEvent({ type: "click", target: wegBtn });
+  await warte(5);
+  assert(querySelectorAll("spiel-hilfe-zeile").length === 0, "Spiel: Hilfe-Overlay schliesst wieder");
+  assert(querySelectorAll("spiel-figur").length === 1, "Spiel: Figur-Wechsel-Button vorhanden");
+  var pauseBtn = querySelectorAll("spiel-pause")[0];
+  pauseBtn.dispatchEvent({ type: "click", target: pauseBtn });
+  await warte(5);
+  assert(App.spielStatus().pausiert === true, "Spiel: Pause-Klick pausiert das Spiel");
+  pauseBtn.dispatchEvent({ type: "click", target: pauseBtn });
+  await warte(5);
+  assert(App.spielStatus().pausiert === false, "Spiel: zweiter Pause-Klick setzt fort");
+  var figurBtn = querySelectorAll("spiel-figur")[0];
+  figurBtn.dispatchEvent({ type: "click", target: figurBtn });
+  await warte(5);
+  assert(App.spielStatus().charakter === "w", "Spiel: Figur-Wechsel auf Frau (charakter=" + App.spielStatus().charakter + ")");
+  figurBtn.dispatchEvent({ type: "click", target: figurBtn });
+  await warte(5);
+  assert(App.spielStatus().charakter === "m", "Spiel: Figur-Wechsel zurueck auf Mann");
   assert(querySelectorAll("spiel-news-item").length >= 1, "Spiel: Ticker-Nachrichten vorhanden");
   assert(querySelectorAll("spiel-inventar-chip").length === 0, "Spiel: Inventar startet leer");
   /* In die Geschaeftsfuehrung gehen */

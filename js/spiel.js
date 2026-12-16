@@ -36,6 +36,8 @@
   var meldung = "";
   var dialogOffen = false;
   var schreibTimer = null;
+  var pausiert = false;
+  var hilfeOffen = false;
 
   /* Designer-Grafiken (lazy geladen, mit Fallback auf prozedurale Zeichnung) */
   var grafiken = {};   /* id -> { img, ok } */
@@ -420,8 +422,66 @@
   }
 
   /* Fuer Tests/Debug: Spielzeit um Stunden springen lassen (loest Tagesende aus) */
+  /* ---------------- Standard-Browser-Game-Features ---------------- */
+  function pauseUmschalten() {
+    if (stand.status !== "laeuft") return;
+    pausiert = !pausiert;
+    App.toast(pausiert ? "Pause - die Uhr steht. P oder Klick zum Weiterspielen." : "Weiter geht's!");
+    App.renderSpiel();
+  }
+
+  function figurWechseln() {
+    stand.charakter = stand.charakter === "w" ? "m" : "w";
+    speichern();
+    App.toast(stand.charakter === "w" ? "Spielfigur: Frau" : "Spielfigur: Mann");
+    App.renderSpiel();
+  }
+
+  function vollbildUmschalten(cWrap) {
+    try {
+      if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
+      else if (cWrap.requestFullscreen) cWrap.requestFullscreen();
+      else if (cWrap.webkitRequestFullscreen) cWrap.webkitRequestFullscreen();
+      else App.toast("Vollbild wird von diesem Browser nicht unterstuetzt.");
+    } catch (e) { App.toast("Vollbild nicht verfuegbar."); }
+  }
+
+  function steuerKnopf(cls, text, titel, fn) {
+    var b = el("button", "spiel-ctrl-btn " + cls);
+    b.type = "button";
+    b.textContent = text;
+    b.title = titel;
+    b.addEventListener("click", fn);
+    return b;
+  }
+
+  /* Bildschirm-Steuerung (Maus/Touch): Pfeile + E */
+  function dpadBauen(box) {
+    var pad = el("div", "spiel-dpad");
+    [["ArrowLeft", "\u2190"], ["ArrowDown", "\u2193"], ["ArrowUp", "\u2191"], ["ArrowRight", "\u2192"]].forEach(function (paar) {
+      var b = steuerKnopf("spiel-dpad-btn", paar[1], "Laufen/Aufzug", function () {
+        tasten[paar[0]] = true;
+        setTimeout(function () { tasten[paar[0]] = false; }, 350);
+      });
+      b.addEventListener("mousedown", function () { tasten[paar[0]] = true; });
+      b.addEventListener("mouseup", function () { tasten[paar[0]] = false; });
+      b.addEventListener("touchstart", function (ev) { if (ev && ev.preventDefault) ev.preventDefault(); tasten[paar[0]] = true; });
+      b.addEventListener("touchend", function () { tasten[paar[0]] = false; });
+      b.dataset.key = paar[0];
+      pad.appendChild(b);
+    });
+    var eBtn = steuerKnopf("spiel-dpad-btn ist-e", "E", "Interagieren / sprechen", function () {
+      tasten["e"] = true;
+      setTimeout(function () { tasten["e"] = false; }, 200);
+      interagieren();
+    });
+    pad.appendChild(eBtn);
+    box.appendChild(pad);
+  }
+
   App.spielZeitSpringen = function (stunden) {
     if (stand.status !== "laeuft") return;
+    pausiert = false;
     stand.uhr += (stunden || 1) * 60;
     if (stand.uhr >= UHR_ENDE) tagEnde();
     else speichern();
@@ -432,15 +492,24 @@
       ruf: stand.ruf, raum: stand.raum, gegenstaende: stand.gegenstaende.length,
       vorfaelle: stand.vorfaelle.length, termine: aktiveTermine().length,
       budget: stand.budget, gekauft: stand.gekauft.length, angebote: stand.angebote.length,
+      charakter: stand.charakter || "m", pausiert: pausiert,
       phase: phasenListe().length ? Math.min(aktuellePhase() + 1, phasenListe().length) : 0 };
   };
   App.spielDaten = function () { return App.spiel; };
 
   /* ---------------- Tastatur ---------------- */
   function tasteRunter(ev) {
-    if (App.ansicht !== "spiel" || dialogOffen) return;
+    if (App.ansicht !== "spiel") return;
     var zielTag = ev.target && ev.target.tagName;
     if (zielTag === "INPUT" || zielTag === "TEXTAREA" || zielTag === "SELECT") return;
+    /* Standard-Browser-Game-Tasten: ESC schliesst, P pausiert, H hilft */
+    if (ev.key === "Escape") {
+      if (dialogOffen || hilfeOffen) { dialogSchliessen(); hilfeOffen = false; App.renderSpiel(); }
+      return;
+    }
+    if (ev.key === "p" || ev.key === "P") { pauseUmschalten(); return; }
+    if (ev.key === "h" || ev.key === "H") { hilfeOffen = !hilfeOffen; App.renderSpiel(); return; }
+    if (dialogOffen || hilfeOffen) return;
     tasten[ev.key] = true;
     if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", " ", "e", "E"].indexOf(ev.key) !== -1) {
       ev.preventDefault();
@@ -450,7 +519,7 @@
   function tasteHoch(ev) { tasten[ev.key] = false; }
 
   function tastenLesen() {
-    if (dialogOffen || stand.status !== "laeuft") { spieler.laeuft = false; return; }
+    if (dialogOffen || hilfeOffen || pausiert || stand.status !== "laeuft") { spieler.laeuft = false; return; }
     ziel = null; /* Tastatur ueberschreibt Klick-Navigation */
     var links = tasten.ArrowLeft || tasten.a || tasten.A;
     var rechts = tasten.ArrowRight || tasten.d || tasten.D;
@@ -477,6 +546,7 @@
   }
 
   function interagieren() {
+    if (pausiert || hilfeOffen || stand.status !== "laeuft") return;
     var raum = raumAmOrt(spieler.etage, spieler.x);
     if (!raum || stand.status !== "laeuft") return;
     stand.raum = raum.id;
@@ -703,7 +773,7 @@
     rahmen += 1;
     ctx.save();
     ctx.scale(2, 2);   /* hochaufgeloest zeichnen */
-    if (stand.status === "laeuft" && !dialogOffen) {
+    if (stand.status === "laeuft" && !dialogOffen && !hilfeOffen && !pausiert) {
       stand.uhr += ZEIT_PRO_FRAME;
       if (stand.uhr >= UHR_ENDE) tagEnde();
     }
@@ -739,7 +809,7 @@
     }
 
     /* Klick-Navigation */
-    if (ziel && !dialogOffen && stand.status === "laeuft") {
+    if (ziel && !dialogOffen && !hilfeOffen && !pausiert && stand.status === "laeuft") {
       if (spieler.etage !== ziel.etage) {
         if (spieler.x > AUFZUG_BIS) spieler.x -= 2.6;
         else if (spieler.x < AUFZUG_VON) spieler.x += 2.6;
@@ -823,7 +893,9 @@
 
     /* Spielfigur: Designer-Charakter als Sprite, sonst Pixel-Maennchen */
     spieler.schritt += spieler.laeuft ? 0.3 : 0.06;
-    var heldBild = grafik("spieler", "spiel-assets/char-spieler.png");
+    var heldBild = stand.charakter === "w"
+      ? grafik("spielerin", "spiel-assets/char-spielerin.png")
+      : grafik("spieler", "spiel-assets/char-spieler.png");
     var fuellY = etageY(spieler.etage) + ETAGEN_H - 12;
     if (heldBild) {
       var h = 52 + Math.sin(spieler.schritt) * (spieler.laeuft ? 2.5 : 0.8);
@@ -879,6 +951,18 @@
       " \u00b7 Vorfaelle " + stand.vorfaelle.length, 720, 24);
     ctx.fillText("laufend " + euro(laufendeKosten()) + "/Tag \u00b7 Nachweise " + stand.gegenstaende.length, 720, 42);
     ctx.fillText("Ziel: " + r.auditSchwelle + "% bis Tag " + r.tage + " \u00b7 Einnahme: " + euro(oeko().einnahmeJeSicherheitsPunkt) + "/% Sicherheit", 14, 44);
+
+    /* Pause-Anzeige (Standard-Feature) */
+    if (pausiert && stand.status === "laeuft") {
+      ctx.fillStyle = "rgba(2,6,23,0.55)";
+      ctx.fillRect(0, HUD_H, CANVAS_W, CANVAS_H - HUD_H - TICKER_H);
+      ctx.fillStyle = "#fbbf24";
+      ctx.font = "bold 28px sans-serif";
+      ctx.fillText("\u23f8 PAUSE", CANVAS_W / 2 - 70, HUD_H + (CANVAS_H - HUD_H - TICKER_H) / 2);
+      ctx.fillStyle = "#e2e8f0";
+      ctx.font = "13px sans-serif";
+      ctx.fillText("Taste P oder Pause-Button klicken", CANVAS_W / 2 - 105, HUD_H + (CANVAS_H - HUD_H - TICKER_H) / 2 + 28);
+    }
 
     /* Ticker */
     ctx.fillStyle = "#111827";
@@ -1084,6 +1168,16 @@
 
     var flaeche = el("div", "spiel-flaeche");
     var links = el("div", "spiel-links");
+    /* Toolbar: Standard-Browser-Game-Buttons */
+    var toolbar = el("div", "spiel-toolbar");
+    toolbar.appendChild(steuerKnopf("spiel-pause", pausiert ? "\u25b6 Weiter" : "\u23f8 Pause",
+      "Pause (Taste P)", pauseUmschalten));
+    toolbar.appendChild(steuerKnopf("spiel-hilfe", "? Hilfe",
+      "Steuerung & Regeln (Taste H)", function () { hilfeOffen = !hilfeOffen; App.renderSpiel(); }));
+    toolbar.appendChild(steuerKnopf("spiel-figur",
+      "\u{1f9d9} Figur: " + (stand.charakter === "w" ? "Frau" : "Mann"),
+      "Spielfigur wechseln", figurWechseln));
+    links.appendChild(toolbar);
     var canvasWrap = el("div", "spiel-canvas-wrap");
     var canvas = document.createElement("canvas");
     canvas.id = "spiel-canvas";
@@ -1106,7 +1200,20 @@
       }
     });
     canvasWrap.appendChild(canvas);
+    /* Vollbild (Standard-Browser-Game-Feature) */
+    toolbar.appendChild(steuerKnopf("spiel-vollbild", "\u26f6 Vollbild",
+      "Vollbild an/aus (ESC beendet)", function () { vollbildUmschalten(canvasWrap); }));
+    /* Maus-Hover: Zeiger ueber begehbaren Raeumen */
+    canvas.addEventListener("mousemove", function (ev) {
+      if (stand.status !== "laeuft" || !canvas.getBoundingClientRect) return;
+      var rect = canvas.getBoundingClientRect();
+      var fy = rect.height ? (ev.clientY - rect.top) / rect.height : 0;
+      var drin = fy * CANVAS_H > HUD_H && fy * CANVAS_H < CANVAS_H - TICKER_H;
+      canvas.style.cursor = drin ? "pointer" : "default";
+    });
     links.appendChild(canvasWrap);
+    /* Bildschirm-Steuerung fuer Maus & Touch (Standard-Gamepad-Layout) */
+    dpadBauen(links);
 
     var raumNav = el("div", "spiel-raum-nav");
     raumButtonsRendern(raumNav);
@@ -1163,6 +1270,26 @@
     if (meldung) rechts.appendChild(el("p", "spiel-meldung", meldung));
     flaeche.appendChild(rechts);
     box.appendChild(flaeche);
+
+    /* Hilfe-Overlay (Standard: Anleitung jederzeit per H oder Klick) */
+    if (hilfeOffen) {
+      var hilfe = el("div", "spiel-hilfe-box");
+      hilfe.appendChild(el("h3", "spiel-hilfe-titel", "Steuerung & Spielregeln"));
+      hilfe.appendChild(el("p", "spiel-hilfe-zeile",
+        "\u2328\ufe0f Tastatur: Pfeiltasten/WASD laufen \u00b7 im Aufzugsschacht \u2191/\u2193 fahren \u00b7 E sprechen \u00b7 P Pause \u00b7 H Hilfe \u00b7 ESC schliessen"));
+      hilfe.appendChild(el("p", "spiel-hilfe-zeile",
+        "\ud83d\udda1 Maus/Touch: Raeume im Bild anklicken (Figur laeuft hin), D-Pad-Knepfe unten, Buttons in der Raumliste"));
+      hilfe.appendChild(el("p", "spiel-hilfe-zeile",
+        "\ud83c\udfaf Ziel: In 30 Tagen 70% Sicherheit + Risikoregister & Leitpolitik fuer das Audit - in 5 echten ISMS-Phasen."));
+      hilfe.appendChild(el("p", "spiel-hilfe-zeile",
+        "\ud83d\udcb0 Oekonomie: Einnahmen folgen der Sicherheit, Massnahmen kosten Geld (Markt rotiert!), verpasste Termine = Konventionalstrafe + Ruf-Verlust."));
+      var weg = el("button", "spiel-ctrl-btn ist-zu");
+      weg.type = "button";
+      weg.textContent = "Schliessen (ESC)";
+      weg.addEventListener("click", function () { hilfeOffen = false; App.renderSpiel(); });
+      hilfe.appendChild(weg);
+      box.appendChild(hilfe);
+    }
 
     /* Dialog-Overlay (versteckt bis Interaktion) */
     var dialog = el("div", "spiel-dialog");

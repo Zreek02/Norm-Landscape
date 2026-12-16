@@ -1388,3 +1388,17 @@ body { font-size: 1.02rem; line-height: 1.66; }
 /* Designer-Icons & Charaktere im Spiel */
 .spiel-phasen-icon { vertical-align: -4px; image-rendering: pixelated; }
 .spiel-dialog-portrait-img { width: 44px; height: 44px; border-radius: 8px; image-rendering: pixelated; }
+
+/* Standard-Browser-Game-Features: Toolbar, D-Pad, Hilfe */
+.spiel-toolbar { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .5rem; }
+.spiel-ctrl-btn { border: 1px solid var(--farbe-linie, #e2e8f0); background: #fff; color: #1e293b; border-radius: 8px; padding: .35rem .7rem; font-size: .92rem; cursor: pointer; }
+.spiel-ctrl-btn:hover { background: #eff6ff; border-color: #93c5fd; }
+.spiel-ctrl-btn.ist-zu { margin-top: .6rem; }
+.spiel-dpad { display: flex; gap: .35rem; margin: .5rem 0 .8rem; justify-content: center; }
+.spiel-dpad-btn { min-width: 44px; min-height: 44px; border-radius: 10px; border: 1px solid var(--farbe-linie, #e2e8f0); background: #fff; font-size: 1.15rem; cursor: pointer; touch-action: manipulation; user-select: none; }
+.spiel-dpad-btn:active { background: #bfdbfe; }
+.spiel-dpad-btn.ist-e { background: #1d4ed8; color: #fff; font-weight: 700; border-color: #1d4ed8; }
+.spiel-hilfe { border: 1px solid #93c5fd; border-radius: 12px; background: #eff6ff; padding: 1rem 1.2rem; margin-bottom: 1rem; }
+.spiel-hilfe-titel { margin: 0 0 .5rem; }
+.spiel-hilfe-zeile { margin: .35rem 0; font-size: .95rem; }
+@media (max-width: 780px) { .spiel-dpad { justify-content: center; } }
