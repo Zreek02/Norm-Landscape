@@ -91,7 +91,13 @@ CI: `.github/workflows/test.yml` führt alle drei Checks bei jedem Push/PR auf `
 
 - `js/map.js` – Gebäude-Karte (SVG-Grundriss mit Flügeln, Räumen, Korridorwegen, Routen-Laufweg)
 - `js/cluster.js` – Cluster-Karte (Canvas-Engine: Kamera, Pan/Zoom, semantischer Zoom, Hit-Testing, Tooltips)
-- `js/app.js` – Routing, Norm-Wechsler, Suche, Norm-Netz
+- `js/app.js` – Orchestrator: Ansichtswechsel, Norm-Tabs, Routen/Ebenen/Baum-Rendering, Suche, Init
+- `js/state.js` – zentraler Zustand (App-Objekt), Session-/Lesezeichen-Persistenz, Toast
+- `js/data.js` – Datenzugriff: Manifest laden, Norm/Kapitel/Route finden
+- `js/router.js` – Hash-Routing (Deep-Links `#norm/kapitel`, `#norm/route/x`)
+- `js/netz.js` – Norm-Netz (Kacheln + farbcodierte Verbindungen)
+- `js/bausteine.js` – Grundbausteine-Ansicht
+- `js/schnitt.js` – Zusammenschau-Ansicht (normenübergreifende Themen)
 - `js/detail.js` – Detailpanel mit Accordions
 
 ## Deep-Links

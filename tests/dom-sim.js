@@ -225,7 +225,8 @@ function praefix() {
   global.clearTimeout = ECHT_CLEAR_TIMEOUT;
 }
 
-["js/app.js", "js/map.js", "js/detail.js", "js/cluster.js", "js/palette.js"].forEach(function (f) {
+["js/state.js", "js/data.js", "js/router.js", "js/app.js", "js/map.js", "js/detail.js", "js/cluster.js",
+ "js/palette.js", "js/netz.js", "js/bausteine.js", "js/schnitt.js"].forEach(function (f) {
   var src = fs.readFileSync(path.join(ROOT, f), "utf8");
   try { (0, eval)(src); console.log("geladen:", f); }
   catch (e) { FEHLER.push(f + ": " + e.message + "\n" + e.stack.split("\n").slice(0, 4).join("\n")); }

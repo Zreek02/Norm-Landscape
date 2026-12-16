@@ -1,0 +1,82 @@
+(function () {
+  "use strict";
+  var App = {
+    normen: {},
+    aktiveNorm: null,
+    ansicht: "karte",
+    karte: { kpis: false, route: null, ebene: "alles" },
+    aktivesKapitel: null,
+    verbindungen: { kanten: [] }
+  };
+  window.App = App;
+
+  App.VERSION = "2026-12-15 / Zoom-Pass, UX-Pass 2026 (Palette, Minimap, Lesezeichen, PWA), Risiko & BCM (ISO 31000/22301), Grundbausteine, Zusammenschau, ISO-2700x-Familie & 31010, 22301:2012, 9001:2026";
+
+
+  App.reduzierteBewegung = function () {
+    return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  };
+
+  /* Sichere Storage-Helfer (werfen z. B. im file://- oder Testkontext) */
+  function storageLies(speicher, schluessel) {
+    try { var roh = speicher.getItem(schluessel); return roh ? JSON.parse(roh) : null; }
+    catch (e) { return null; }
+  }
+  function storageSchreib(speicher, schluessel, wert) {
+    try { speicher.setItem(schluessel, JSON.stringify(wert)); } catch (e) { /* ignorieren */ }
+  }
+
+  /* === Sitzungs-Persistenz: Norm, Ansicht, Einstellungen === */
+  var SPEICHER_SITZUNG = "normen-atlas-sitzung";
+
+  function sitzungSpeichern() {
+    storageSchreib(window.sessionStorage, SPEICHER_SITZUNG, {
+      norm: App.aktiveNorm ? App.aktiveNorm.id : null,
+      ansicht: App.ansicht,
+      kpis: App.karte.kpis,
+      ebene: App.karte.ebene,
+      vergleich: App.vergleichsNorm
+    });
+  }
+
+  function sitzungLesen() {
+    return storageLies(window.sessionStorage, SPEICHER_SITZUNG);
+  }
+
+  /* === Lesezeichen: gemerkte Kapitel (localStorage) === */
+  var SPEICHER_MERKZETTEL = "normen-atlas-merkzettel";
+
+  App.merkzettel = function () {
+    return storageLies(window.localStorage, SPEICHER_MERKZETTEL) || [];
+  };
+
+  App.istGemerkt = function (normId, kapitelId) {
+    return App.merkzettel().some(function (m) {
+      return m.normId === normId && m.kapitelId === kapitelId;
+    });
+  };
+
+  App.merkenUmschalten = function (normId, kapitelId) {
+    var liste = App.merkzettel();
+    var neu = liste.filter(function (m) {
+      return !(m.normId === normId && m.kapitelId === kapitelId);
+    });
+    var entfernt = neu.length !== liste.length;
+    if (!entfernt) neu.push({ normId: normId, kapitelId: kapitelId });
+    storageSchreib(window.localStorage, SPEICHER_MERKZETTEL, neu);
+    window.dispatchEvent(new CustomEvent("merkzettel-geaendert", { detail: { normId: normId, kapitelId: kapitelId, gemerkt: !entfernt } }));
+    return !entfernt;
+  };
+
+
+  App.toast = function (text) {
+    var t = document.getElementById("toast");
+    t.textContent = text;
+    t.hidden = false;
+    clearTimeout(App._toastTimer);
+    App._toastTimer = setTimeout(function () { t.hidden = true; }, 2200);
+  };
+  App.sitzungSpeichern = sitzungSpeichern;
+  App.sitzungLesen = sitzungLesen;
+
+})();
