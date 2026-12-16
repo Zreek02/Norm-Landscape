@@ -87,7 +87,7 @@ Die Seite ist inhaltszentriert umgebaut – die Karten bleiben als Explorer-Ansi
 - **Dokumente (neu)**: Dokumentenliste für den integrierten Betrieb – 17 praktische Dokumente (Richtlinien, Verfahrensanweisungen, Checklisten, Excel-Pläne & Programme, Register & Nachweise) mit Typ-Filter und je Dokument die Normen-Chips mit Kapitel-Verweisen, die es erfüllt (z. B. Risikoregister → ISO 9001 6.1, ISO 27001 6.1.2–6.1.3, ISO 22301 8.2.3 …). Daten: `data/dokumente.json`.
 - **Vergleichs-Matrix**: HS-Kapitel 4–10 als Zeilen, die 6 zertifizierbaren HS-Normen als Spalten – zeigt Gleichtbarkeit auf einen Blick; Zellen verlinken direkt in die Dokument-Ansicht.
 - **Deep-Links** mit Kapitel öffnen die Dokument-Ansicht und springen ins Kapitel; Routen-Links öffnen die Karte.
-- **Vergleichs-Matrix**: Spalten frei wählbar (Auswahl wird pro Session gemerkt), Zeilen-Highlight, Zellen verlinken die Dokument-Ansicht.
+- **Vergleichs-Matrix**: 6 HS-Normen per exaktem Kapitel-Match plus 8 Leitfaden-Normen als thematische Spalten (gestrichelt gekennzeichnet) – alle 14 Spalten frei wählbar (Session-Merken), Zeilen-Highlight, Zellen verlinken die Dokument-Ansicht.
 - **Drucken/PDF**: Button in „Norm lesen" – vor dem Druck öffnen sich alle Kapitel automatisch (sauberes Druckbild ohne Sidebar).
 - Header zeigt einen Brotkrumen („ISO 9001 (2026) · Normen-Atlas"); Vergleich/KPI/Legende erscheinen nur noch in der Karten-Ansicht; ESC schließt das mobile Menü, Klick außerhalb ebenfalls.
 
@@ -152,7 +152,7 @@ CI: `.github/workflows/test.yml` führt alle drei Checks bei jedem Push/PR auf `
 
 - **ISO 31000 (Risikomanagement)**: Leitlinien-Norm (nicht zertifizierbar) mit 13 Kapiteln – Grundsätze (Kap. 4), Rahmenwerk (5.1–5.6) und Risikoprozess (6.2–6.7). 4 Zonen, 16 Kanten, 2 Routen (Risikoprozess-Reise, Rahmenwerk-Reise). Liefert die Risikologik für die 6.1-Bewertungen aller HLS-Normen.
 - **ISO 22301 (Business Continuity)**: Betriebskontinuitäts-Managementsystem nach Harmonized Structure mit 25 Kapiteln (4.1–10.3), inkl. BIA & Risikobewertung (8.2), BC-Strategien (8.3), Pläne & Verfahren (8.4), Übungsprogramm (8.5). 6 Zonen, 24 Kanten, 3 Routen (u. a. Notfall-Reise).
-- **ISO 27002:2022 (Maßnahmenkatalog)**: Umsetzungsempfehlungen zu den 93 Annex-A-Kontrollen der 27001:2022, gruppiert in 13 Kapitel (Nutzung/Attribute, Organisatorisch 5.x, Menschen 6.x, Physisch 7.x, Technologie 8.x). 5 Zonen, 16 Kanten, 2 Routen.
+- **ISO 27002:2022 (Maßnahmenkatalog)**: **alle 93 Kontrollen einzeln** (5.1–5.37 organisatorisch, 6.1–6.8 Menschen, 7.1–7.14 physisch, 8.1–8.34 technologisch) – je Kontrolle Kernaussage, Anforderungen, Umsetzung, Nachweise, Auditfragen, KPIs und typische Fehler; plus ein Kapitel zur Katalog-Nutzung (Attribute, Themen-Richtlinien, SoA). Karte auf Themenebene (14 Knoten), 2 Routen.
 - **ISO 27004:2009 (ISM-Messung)**: Leitfaden zum Messmodell für 9.1 der 27001 – Basismessgrößen, Indikatoren, Entscheidungskriterien, Messprogramm. 6 Kapitel, 3 Zonen, 7 Kanten, 1 Route.
 - **ISO 27017:2015 (Cloud-Sicherheit)**: Praxiskodex, der die 27002 um Cloud-Kontrollen ergänzt (Rollenverteilung CSP/Kunde, Mandantentrennung, Provider-Zugriffe, Exit). 6 Kapitel, 4 Zonen, 7 Kanten, 1 Route.
 - **ISO 27018:2014 (Cloud-Datenschutz)**: Praxiskodex für PII in öffentlichen Clouds – Weisung, Einwilligung, Transparenz, Subunternehmer, Meldefristen. 6 Kapitel, 4 Zonen, 6 Kanten, 1 Route.

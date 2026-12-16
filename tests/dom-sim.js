@@ -262,8 +262,16 @@ function assert(cond, msg) { if (!cond) { FEHLER.push("ASSERT: " + msg); console
   var matrixZellen = querySelectorAll("matrix-link");
   assert(matrixZellen.length > 80, "Matrix: " + matrixZellen.length + " verlinkbare Zellen");
   var wahlKaesten = querySelectorAll("matrix-wahl-eintrag");
-  assert(wahlKaesten.length === 6, "Matrix: 6 Spalten-Wahl-Eintraege, gefunden " + wahlKaesten.length);
-  var volleZahl = matrixZellen.length;
+  assert(wahlKaesten.length === 14, "Matrix: 14 Spalten-Wahl-Eintraege (6 HS + 8 Leitfaden), gefunden " + wahlKaesten.length);
+  /* ISO 27002 als Leitfaden-Spalte dazuschalten -> thematische Zellen erscheinen */
+  var cb27002 = wahlKaesten[6].children ? wahlKaesten[6].children[0] : null;
+  assert(cb27002 && cb27002.type === "checkbox", "Matrix: ISO-27002-Checkbox gefunden");
+  cb27002.checked = true;
+  cb27002.dispatchEvent({ type: "change", target: cb27002 });
+  await warte(20);
+  var themenZellen = querySelectorAll("ist-thematisch");
+  assert(themenZellen.length > 0, "Matrix: " + themenZellen.length + " thematische Zellen (Leitfaden-Spalte)");
+  var volleZahl = querySelectorAll("matrix-link").length;
   /* ISO 1401 abwaehlen -> weniger Zellen */
   var cb14001 = wahlKaesten[1].children ? wahlKaesten[1].children[0] : null;
   assert(cb14001 && cb14001.type === "checkbox", "Matrix: Checkbox im Wahl-Eintrag gefunden");
@@ -279,6 +287,13 @@ function assert(cond, msg) { if (!cond) { FEHLER.push("ASSERT: " + msg); console
   assert(typeof App.dokFokussieren === "function", "dokFokussieren vorhanden");
   assert(ids["vergleich-select"].hidden === true, "Vergleich in Nicht-Karten-Ansicht versteckt");
   assert(ids["karten-legende-details"].hidden === true, "Legende in Nicht-Karten-Ansicht versteckt");
+  /* ISO 27002: alle 93 Kontrollen + Nutzung = 94 Kapitel */
+  App.showNorm("iso27002", null, null);
+  App.ansichtWechseln("dok");
+  await warte(20);
+  var dok27002 = querySelectorAll("dok-kapitel");
+  assert(dok27002.length === 94, "ISO 27002: 94 Kapitel-Accordions (1 Nutzung + 93 Kontrollen), gefunden " + dok27002.length);
+  App.showNorm("iso9001", null, null);
   App.ansichtWechseln("karte");
   await warte(20);
   assert(ids["karten-legende-details"].hidden === false, "Legende in Karten-Ansicht sichtbar");

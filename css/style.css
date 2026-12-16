@@ -1043,3 +1043,7 @@ body[data-ansicht="dokumente"] .arbeitsbereich { grid-template-columns: minmax(0
 .dokument-chip-ref { color: var(--farbe-mild); font-variant-numeric: tabular-nums; }
 @media (max-width: 900px) { .dokumente-raster { grid-template-columns: 1fr; } }
 @media print { .dokumente-container { display: none !important; } }
+
+/* Matrix: thematische Zellen (Leitfaden-Normen) erkennbar machen */
+.matrix-zelle.ist-thematisch { background: #f0f9ff; border-left: 2px dotted var(--norm-farbe, #4f46e5); }
+.matrix-zelle.ist-thematisch .matrix-zelle-titel { font-style: italic; }

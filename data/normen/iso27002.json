@@ -3,7 +3,7 @@
   "name": "ISO 27002",
   "fassung": "2022 – Informationssicherheits-Kontrollen (Umsetzungsempfehlungen zu ISO 27001 Annex A)",
   "farbe": "#475569",
-  "einleitung": "ISO 27002 ist der Umsetzungskatalog zur ISO 27001:2022: für jede der 93 Kontrollen aus Annex A liefert sie Empfehlungen, Beispiele und Umsetzungshinweise. Sie ist nicht zertifizierbar, sondern ein Leitfaden. Neu in 2022: Attribute pro Kontrolle (Kontrolletyp, Informationssicherheitseigenschaften, Cyber-Sicherheitskonzepte, Operationalitäts-, Sicherheits-Domänen) und der Ansatz der themenbezogenen Richtlinien (topic-specific policies).",
+  "einleitung": "ISO 27002 ist der Umsetzungskatalog zur ISO 27001:2022: für jede der 93 Kontrollen aus Annex A liefert die Norm Empfehlungen, Beispiele und Umsetzungshinweise, hier als freie Zusammenfassungen je Kontrolle – gruppiert in die vier Themen Organisatorisch (Kap. 5, Kontrollen 5.1–5.37), Menschen (Kap. 6, 6.1–6.8), Physisch (Kap. 7, 7.1–7.14) und Technologisch (Kap. 8, 8.1–8.34). Sie ist nicht zertifizierbar, sondern ein Leitfaden; die Auswahl erfolgt risikobasiert über die SoA.",
   "kapitel": [
     {
       "id": "kapitel-4",
@@ -39,94 +39,538 @@
     },
     {
       "id": "kapitel-5-1",
-      "ref": "5.1–5.8",
-      "titel": "Sicherheitsrichtlinien, Rollen & Projektsicherheit",
+      "ref": "5.1",
+      "titel": "Sicherheitsrichtlinien",
       "zone": "O",
-      "kernaussage": "Themenbezogene Richtlinien (5.1) sind das Herzstück: pro Thema (Zugriff, Cloud, Fernarbeit …) eine kurze, von der Leitung freigegebene Richtlinie. Dazu kommen Rollen und Verantwortlichkeiten (5.2–5.4), Kontakte zu Behörden und Interessengruppen (5.5–5.6), Bedrohungsaufklärung (5.7) und Informationssicherheit in Projekten (5.8).",
+      "kernaussage": "Die Leitung definiert, genehmigt, veröffentlicht und pflegt themenbezogene Sicherheitsrichtlinien; sie sind allen relevanten Personen zugänglich und regelmäßig zu prüfen.",
       "anforderungen": [
-        "themenbezogene Richtlinien definieren, freigeben, veröffentlichen, prüfen",
-        "Rollen und Verantwortlichkeiten zuweisen",
-        "Bedrohungsinformationen sammeln und in Projekten berücksichtigen"
+        "Richtlinien/Rollen dokumentieren und von der Leitung freigeben lassen",
+        "Regeln an Betroffene kommunizieren und Einhaltung prüfen"
       ],
       "umsetzung": [
-        "Richtlinien-Masterliste mit Prüffristen je Thema",
-        "ISB-/Rollenmatrix mit Benennung und Vertretung",
-        "Sicherheitsmeilensteine in Projektvorlagen"
+        "Kurz-Richtlinie je Thema mit Freigabedatum und Prüffrist",
+        "Verantwortliche benennen, Awareness sicherstellen"
       ],
       "nachweise": [
-        "themenbezogene Richtlinien mit Freigabevermerk",
-        "Projektsicherheits-Nachweise"
+        "freigegebene Richtlinie mit Versionierung",
+        "Prüf-/Kommunikationsnachweis"
       ],
       "auditfragen": [
-        "Welche themenbezogenen Richtlinien existieren und wann wurden sie geprüft?",
-        "Wie gelangen Bedrohungsinformationen in Ihre Maßnahmen?"
+        "Wann wurde die Regel zuletzt geprüft?",
+        "Wer ist verantwortlich und wer informiert die Betroffenen?"
       ],
       "kpis": [
         "100 % der Richtlinien innerhalb der Prüffrist"
       ],
       "fehler": [
-        "eine monolithische 80-Seiten-Richtlinie statt themenbezogener Richtlinien",
-        "Projekte ohne Sicherheitsmeilensteine"
+        "Richtlinie existiert nur auf dem Papier",
+        "keine Kommunikation an die Betroffenen"
+      ]
+    },
+    {
+      "id": "kapitel-5-2",
+      "ref": "5.2",
+      "titel": "Rollen und Verantwortlichkeiten",
+      "zone": "O",
+      "kernaussage": "Zentral definierte und dokumentierte Rollen und Verantwortlichkeiten für die Informationssicherheit – für alle Management-, Ausführungs- und Prüfaufgaben.",
+      "anforderungen": [
+        "Richtlinien/Rollen dokumentieren und von der Leitung freigeben lassen",
+        "Regeln an Betroffene kommunizieren und Einhaltung prüfen"
+      ],
+      "umsetzung": [
+        "Kurz-Richtlinie je Thema mit Freigabedatum und Prüffrist",
+        "Verantwortliche benennen, Awareness sicherstellen"
+      ],
+      "nachweise": [
+        "freigegebene Richtlinie mit Versionierung",
+        "Prüf-/Kommunikationsnachweis"
+      ],
+      "auditfragen": [
+        "Wann wurde die Regel zuletzt geprüft?",
+        "Wer ist verantwortlich und wer informiert die Betroffenen?"
+      ],
+      "kpis": [
+        "100 % der Richtlinien innerhalb der Prüffrist"
+      ],
+      "fehler": [
+        "Richtlinie existiert nur auf dem Papier",
+        "keine Kommunikation an die Betroffenen"
+      ]
+    },
+    {
+      "id": "kapitel-5-3",
+      "ref": "5.3",
+      "titel": "Aufgabentrennung",
+      "zone": "O",
+      "kernaussage": "Kollidierende Aufgaben und Zuständigkeitsbereiche sind zu trennen, so dass niemand alleinige, unkontrollierte Macht über kritische Prozesse hat (Vier-Augen-Prinzip).",
+      "anforderungen": [
+        "Richtlinien/Rollen dokumentieren und von der Leitung freigeben lassen",
+        "Regeln an Betroffene kommunizieren und Einhaltung prüfen"
+      ],
+      "umsetzung": [
+        "Kurz-Richtlinie je Thema mit Freigabedatum und Prüffrist",
+        "Verantwortliche benennen, Awareness sicherstellen"
+      ],
+      "nachweise": [
+        "freigegebene Richtlinie mit Versionierung",
+        "Prüf-/Kommunikationsnachweis"
+      ],
+      "auditfragen": [
+        "Wann wurde die Regel zuletzt geprüft?",
+        "Wer ist verantwortlich und wer informiert die Betroffenen?"
+      ],
+      "kpis": [
+        "100 % der Richtlinien innerhalb der Prüffrist"
+      ],
+      "fehler": [
+        "Richtlinie existiert nur auf dem Papier",
+        "keine Kommunikation an die Betroffenen"
+      ]
+    },
+    {
+      "id": "kapitel-5-4",
+      "ref": "5.4",
+      "titel": "Verantwortlichkeiten der Leitung",
+      "zone": "O",
+      "kernaussage": "Die Leitung sorgt dafür, dass Sicherheitsverantwortlichkeiten sicher zugewiesen und praktiziert werden – security leadership bis in die Fachbereiche.",
+      "anforderungen": [
+        "Richtlinien/Rollen dokumentieren und von der Leitung freigeben lassen",
+        "Regeln an Betroffene kommunizieren und Einhaltung prüfen"
+      ],
+      "umsetzung": [
+        "Kurz-Richtlinie je Thema mit Freigabedatum und Prüffrist",
+        "Verantwortliche benennen, Awareness sicherstellen"
+      ],
+      "nachweise": [
+        "freigegebene Richtlinie mit Versionierung",
+        "Prüf-/Kommunikationsnachweis"
+      ],
+      "auditfragen": [
+        "Wann wurde die Regel zuletzt geprüft?",
+        "Wer ist verantwortlich und wer informiert die Betroffenen?"
+      ],
+      "kpis": [
+        "100 % der Richtlinien innerhalb der Prüffrist"
+      ],
+      "fehler": [
+        "Richtlinie existiert nur auf dem Papier",
+        "keine Kommunikation an die Betroffenen"
+      ]
+    },
+    {
+      "id": "kapitel-5-5",
+      "ref": "5.5",
+      "titel": "Kontakt zu Behörden",
+      "zone": "O",
+      "kernaussage": "Kontakte zu zuständigen Behörden (Polizei, Regulierer, CERT) sind zu pflegen, damit im Ernstfall und bei Meldepflichten sofort reagiert werden kann.",
+      "anforderungen": [
+        "Richtlinien/Rollen dokumentieren und von der Leitung freigeben lassen",
+        "Regeln an Betroffene kommunizieren und Einhaltung prüfen"
+      ],
+      "umsetzung": [
+        "Kurz-Richtlinie je Thema mit Freigabedatum und Prüffrist",
+        "Verantwortliche benennen, Awareness sicherstellen"
+      ],
+      "nachweise": [
+        "freigegebene Richtlinie mit Versionierung",
+        "Prüf-/Kommunikationsnachweis"
+      ],
+      "auditfragen": [
+        "Wann wurde die Regel zuletzt geprüft?",
+        "Wer ist verantwortlich und wer informiert die Betroffenen?"
+      ],
+      "kpis": [
+        "100 % der Richtlinien innerhalb der Prüffrist"
+      ],
+      "fehler": [
+        "Richtlinie existiert nur auf dem Papier",
+        "keine Kommunikation an die Betroffenen"
+      ]
+    },
+    {
+      "id": "kapitel-5-6",
+      "ref": "5.6",
+      "titel": "Kontakt zu Interessengruppen",
+      "zone": "O",
+      "kernaussage": "Mitgliedschaften und Kontakte in Sicherheits-Foren und Branchengruppen ermöglichen Wissensaustausch und frühe Warnungen.",
+      "anforderungen": [
+        "Richtlinien/Rollen dokumentieren und von der Leitung freigeben lassen",
+        "Regeln an Betroffene kommunizieren und Einhaltung prüfen"
+      ],
+      "umsetzung": [
+        "Kurz-Richtlinie je Thema mit Freigabedatum und Prüffrist",
+        "Verantwortliche benennen, Awareness sicherstellen"
+      ],
+      "nachweise": [
+        "freigegebene Richtlinie mit Versionierung",
+        "Prüf-/Kommunikationsnachweis"
+      ],
+      "auditfragen": [
+        "Wann wurde die Regel zuletzt geprüft?",
+        "Wer ist verantwortlich und wer informiert die Betroffenen?"
+      ],
+      "kpis": [
+        "100 % der Richtlinien innerhalb der Prüffrist"
+      ],
+      "fehler": [
+        "Richtlinie existiert nur auf dem Papier",
+        "keine Kommunikation an die Betroffenen"
+      ]
+    },
+    {
+      "id": "kapitel-5-7",
+      "ref": "5.7",
+      "titel": "Bedrohungsaufklärung",
+      "zone": "O",
+      "kernaussage": "Relevante Bedrohungsinformationen (Feeds, Warnungen, Schwachstellen-Infos) werden gesammelt, bewertet und in Maßnahmen übersetzt.",
+      "anforderungen": [
+        "Richtlinien/Rollen dokumentieren und von der Leitung freigeben lassen",
+        "Regeln an Betroffene kommunizieren und Einhaltung prüfen"
+      ],
+      "umsetzung": [
+        "Kurz-Richtlinie je Thema mit Freigabedatum und Prüffrist",
+        "Verantwortliche benennen, Awareness sicherstellen"
+      ],
+      "nachweise": [
+        "freigegebene Richtlinie mit Versionierung",
+        "Prüf-/Kommunikationsnachweis"
+      ],
+      "auditfragen": [
+        "Wann wurde die Regel zuletzt geprüft?",
+        "Wer ist verantwortlich und wer informiert die Betroffenen?"
+      ],
+      "kpis": [
+        "100 % der Richtlinien innerhalb der Prüffrist"
+      ],
+      "fehler": [
+        "Richtlinie existiert nur auf dem Papier",
+        "keine Kommunikation an die Betroffenen"
+      ]
+    },
+    {
+      "id": "kapitel-5-8",
+      "ref": "5.8",
+      "titel": "Informationssicherheit im Projektmanagement",
+      "zone": "O",
+      "kernaussage": "Informationssicherheit ist in alle Projektarten zu integrieren: Risikobewertung je Projektphase, Sicherheitsmeilensteine und Freigaben.",
+      "anforderungen": [
+        "Richtlinien/Rollen dokumentieren und von der Leitung freigeben lassen",
+        "Regeln an Betroffene kommunizieren und Einhaltung prüfen"
+      ],
+      "umsetzung": [
+        "Kurz-Richtlinie je Thema mit Freigabedatum und Prüffrist",
+        "Verantwortliche benennen, Awareness sicherstellen"
+      ],
+      "nachweise": [
+        "freigegebene Richtlinie mit Versionierung",
+        "Prüf-/Kommunikationsnachweis"
+      ],
+      "auditfragen": [
+        "Wann wurde die Regel zuletzt geprüft?",
+        "Wer ist verantwortlich und wer informiert die Betroffenen?"
+      ],
+      "kpis": [
+        "100 % der Richtlinien innerhalb der Prüffrist"
+      ],
+      "fehler": [
+        "Richtlinie existiert nur auf dem Papier",
+        "keine Kommunikation an die Betroffenen"
       ]
     },
     {
       "id": "kapitel-5-9",
-      "ref": "5.9–5.14",
-      "titel": "Vermögenswerte & Informationsklassifizierung",
+      "ref": "5.9",
+      "titel": "Inventar der Informationen und zugehörigen Assets",
       "zone": "O",
-      "kernaussage": "Alle informationsverarbeitenden Ressourcen sind zu inventarisieren (5.9) und Besitzern zuzuordnen (5.10). Informationen werden klassifiziert (5.12), gekennzeichnet (5.13) und Regelungen für die Übertragung festgelegt (5.14). Rückgabe bei Ausscheiden ist geregelt (5.11).",
+      "kernaussage": "Alle informationsverarbeitenden Ressourcen (Informationen, Software, Hardware, Dienste) werden inventarisiert und Eigentümern zugeordnet.",
       "anforderungen": [
-        "Inventar mit Verantwortlichen führen",
-        "Klassifizierungsschema festlegen und anwenden",
-        "Übertragungsregeln für alle Kanäle"
+        "Assets und Informationen erfassen und Verantwortliche zuordnen",
+        "Klassifizierung und Handhabungsregeln konsequent anwenden"
       ],
       "umsetzung": [
-        "CMDB/Asset-Inventar mit Lebenszyklus-Status",
-        "Klassifizierung mit 3–4 Stufen und Behandlungsregeln je Stufe",
-        "Kennzeichnungs- und Versandregelungen"
+        "Asset-Inventar (CMDB) mit Lebenszyklus-Status pflegen",
+        "Klassifizierungsschema mit Behandlungsregeln je Stufe"
       ],
       "nachweise": [
-        "Asset-Inventar",
-        "Klassifizierungsschema und Kennzeichnungsregeln"
+        "aktuelles Inventar",
+        "Klassifizierungs- und Kennzeichnungsregeln"
       ],
       "auditfragen": [
-        "Wo liegt Ihr Inventar und wann wurde es geprüft?",
-        "Wie erkennen Mitarbeiter die Klassifizierung einer Datei?"
+        "Wie erkennt ein Mitarbeiter die Klassifizierung einer Datei?",
+        "Wo liegt das Inventar und wer pflegt es?"
       ],
       "kpis": [
-        "Inventar vollständig, weniger als 5 % ungeprüfte Einträge"
+        "Inventar vollständig und geprüft"
       ],
       "fehler": [
         "klassifiziert, aber nie gekennzeichnet",
-        "Inventar nur bei der Erst-Zertifizierung gepflegt"
+        "Inventar nach Zertifizierung verrottet"
+      ]
+    },
+    {
+      "id": "kapitel-5-10",
+      "ref": "5.10",
+      "titel": "Zulässige Nutzung von Informationen und Assets",
+      "zone": "O",
+      "kernaussage": "Regeln für die zulässige Nutzung (inkl. Internet/E-Mail/Dienste) sind dokumentiert, kommuniziert und ihre Einhaltung überwacht.",
+      "anforderungen": [
+        "Assets und Informationen erfassen und Verantwortliche zuordnen",
+        "Klassifizierung und Handhabungsregeln konsequent anwenden"
+      ],
+      "umsetzung": [
+        "Asset-Inventar (CMDB) mit Lebenszyklus-Status pflegen",
+        "Klassifizierungsschema mit Behandlungsregeln je Stufe"
+      ],
+      "nachweise": [
+        "aktuelles Inventar",
+        "Klassifizierungs- und Kennzeichnungsregeln"
+      ],
+      "auditfragen": [
+        "Wie erkennt ein Mitarbeiter die Klassifizierung einer Datei?",
+        "Wo liegt das Inventar und wer pflegt es?"
+      ],
+      "kpis": [
+        "Inventar vollständig und geprüft"
+      ],
+      "fehler": [
+        "klassifiziert, aber nie gekennzeichnet",
+        "Inventar nach Zertifizierung verrottet"
+      ]
+    },
+    {
+      "id": "kapitel-5-11",
+      "ref": "5.11",
+      "titel": "Rückgabe von Assets",
+      "zone": "O",
+      "kernaussage": "Beim Ausscheiden oder Rollenwechsel sind alle Assets (Geräte, Zugänge, Dokumente) zurückzugeben bzw. zu löschen.",
+      "anforderungen": [
+        "Assets und Informationen erfassen und Verantwortliche zuordnen",
+        "Klassifizierung und Handhabungsregeln konsequent anwenden"
+      ],
+      "umsetzung": [
+        "Asset-Inventar (CMDB) mit Lebenszyklus-Status pflegen",
+        "Klassifizierungsschema mit Behandlungsregeln je Stufe"
+      ],
+      "nachweise": [
+        "aktuelles Inventar",
+        "Klassifizierungs- und Kennzeichnungsregeln"
+      ],
+      "auditfragen": [
+        "Wie erkennt ein Mitarbeiter die Klassifizierung einer Datei?",
+        "Wo liegt das Inventar und wer pflegt es?"
+      ],
+      "kpis": [
+        "Inventar vollständig und geprüft"
+      ],
+      "fehler": [
+        "klassifiziert, aber nie gekennzeichnet",
+        "Inventar nach Zertifizierung verrottet"
+      ]
+    },
+    {
+      "id": "kapitel-5-12",
+      "ref": "5.12",
+      "titel": "Klassifizierung von Informationen",
+      "zone": "O",
+      "kernaussage": "Informationen werden nach Schutzbedarf (Vertraulichkeit, Integrität, Verfügbarkeit) klassifiziert; das Schema ist konsistent anzuwenden.",
+      "anforderungen": [
+        "Assets und Informationen erfassen und Verantwortliche zuordnen",
+        "Klassifizierung und Handhabungsregeln konsequent anwenden"
+      ],
+      "umsetzung": [
+        "Asset-Inventar (CMDB) mit Lebenszyklus-Status pflegen",
+        "Klassifizierungsschema mit Behandlungsregeln je Stufe"
+      ],
+      "nachweise": [
+        "aktuelles Inventar",
+        "Klassifizierungs- und Kennzeichnungsregeln"
+      ],
+      "auditfragen": [
+        "Wie erkennt ein Mitarbeiter die Klassifizierung einer Datei?",
+        "Wo liegt das Inventar und wer pflegt es?"
+      ],
+      "kpis": [
+        "Inventar vollständig und geprüft"
+      ],
+      "fehler": [
+        "klassifiziert, aber nie gekennzeichnet",
+        "Inventar nach Zertifizierung verrottet"
+      ]
+    },
+    {
+      "id": "kapitel-5-13",
+      "ref": "5.13",
+      "titel": "Kennzeichnung von Informationen",
+      "zone": "O",
+      "kernaussage": "Entsprechend dem Klassifizierungsschema werden Informationen gekennzeichnet – physisch und elektronisch, im gesamten Lebenszyklus.",
+      "anforderungen": [
+        "Assets und Informationen erfassen und Verantwortliche zuordnen",
+        "Klassifizierung und Handhabungsregeln konsequent anwenden"
+      ],
+      "umsetzung": [
+        "Asset-Inventar (CMDB) mit Lebenszyklus-Status pflegen",
+        "Klassifizierungsschema mit Behandlungsregeln je Stufe"
+      ],
+      "nachweise": [
+        "aktuelles Inventar",
+        "Klassifizierungs- und Kennzeichnungsregeln"
+      ],
+      "auditfragen": [
+        "Wie erkennt ein Mitarbeiter die Klassifizierung einer Datei?",
+        "Wo liegt das Inventar und wer pflegt es?"
+      ],
+      "kpis": [
+        "Inventar vollständig und geprüft"
+      ],
+      "fehler": [
+        "klassifiziert, aber nie gekennzeichnet",
+        "Inventar nach Zertifizierung verrottet"
+      ]
+    },
+    {
+      "id": "kapitel-5-14",
+      "ref": "5.14",
+      "titel": "Übertragung von Informationen",
+      "zone": "O",
+      "kernaussage": "Für alle Übertragungsarten (E-Mail, Datenträger, APIs) gelten Übertragungsregeln, die Vertraulichkeit und Integrität sichern.",
+      "anforderungen": [
+        "Assets und Informationen erfassen und Verantwortliche zuordnen",
+        "Klassifizierung und Handhabungsregeln konsequent anwenden"
+      ],
+      "umsetzung": [
+        "Asset-Inventar (CMDB) mit Lebenszyklus-Status pflegen",
+        "Klassifizierungsschema mit Behandlungsregeln je Stufe"
+      ],
+      "nachweise": [
+        "aktuelles Inventar",
+        "Klassifizierungs- und Kennzeichnungsregeln"
+      ],
+      "auditfragen": [
+        "Wie erkennt ein Mitarbeiter die Klassifizierung einer Datei?",
+        "Wo liegt das Inventar und wer pflegt es?"
+      ],
+      "kpis": [
+        "Inventar vollständig und geprüft"
+      ],
+      "fehler": [
+        "klassifiziert, aber nie gekennzeichnet",
+        "Inventar nach Zertifizierung verrottet"
       ]
     },
     {
       "id": "kapitel-5-15",
-      "ref": "5.15–5.18",
-      "titel": "Zugriffssteuerung & Identitätsmanagement",
+      "ref": "5.15",
+      "titel": "Zugriffssteuerung",
       "zone": "O",
-      "kernaussage": "Zugriffsregeln (5.15) bilden die Basis: Der gesamte Identitätslebenszyklus ist zu steuern (5.16), Authentifizierungsinformationen sind verwaltet (5.17), und Zugriffsrechte werden bereitgestellt, geprüft, geändert und entzogen (5.18).",
+      "kernaussage": "Physische und logische Zugriffsregeln auf Informationen und Assets werden auf Basis von Geschäfts- und Sicherheitsanforderungen etabliert.",
       "anforderungen": [
-        "physische und logische Zugriffsregeln etablieren",
-        "Identitätslebenszyklus verwalten",
-        "Rechte Provisioning, Review und Entzug"
+        "Zugriffsregeln auf Basis von Need-to-know etablieren",
+        "Rechte-Lifecycle (Anlegen, Ändern, Entziehen) gesteuert umsetzen"
       ],
       "umsetzung": [
-        "Zugriffsrichtlinie mit Need-to-know",
-        "Joiner-Mover-Leaver-Prozess mit IT und HR",
-        "quartalsweise Rechte-Reviews für kritische Systeme"
+        "Joiner-Mover-Leaver-Prozess mit IT und HR koppeln",
+        "periodische Rechte-Reviews für kritische Systeme"
       ],
       "nachweise": [
         "Zugriffsrichtlinie",
-        "Review-Protokolle der Berechtigungen"
+        "Review-Protokolle"
       ],
       "auditfragen": [
-        "Wie schnell entziehen Sie Rechte nach Austritt?",
+        "Wie schnell entfallen Rechte nach Austritt?",
         "Wann war das letzte Berechtigungsreview?"
       ],
       "kpis": [
-        "Entzug innerhalb von 24 h nach Austritt"
+        "Rechte-Entzug < 24 h nach Austritt"
+      ],
+      "fehler": [
+        "Rechte ohne periodisches Review",
+        "Wissenskonten ohne Besitzer"
+      ]
+    },
+    {
+      "id": "kapitel-5-16",
+      "ref": "5.16",
+      "titel": "Identitätsmanagement",
+      "zone": "O",
+      "kernaussage": "Der gesamte Identitätslebenszyklus (anlegen, ändern, löschen) ist für alle Identitäten inkl. Maschinenkonten gesteuert.",
+      "anforderungen": [
+        "Zugriffsregeln auf Basis von Need-to-know etablieren",
+        "Rechte-Lifecycle (Anlegen, Ändern, Entziehen) gesteuert umsetzen"
+      ],
+      "umsetzung": [
+        "Joiner-Mover-Leaver-Prozess mit IT und HR koppeln",
+        "periodische Rechte-Reviews für kritische Systeme"
+      ],
+      "nachweise": [
+        "Zugriffsrichtlinie",
+        "Review-Protokolle"
+      ],
+      "auditfragen": [
+        "Wie schnell entfallen Rechte nach Austritt?",
+        "Wann war das letzte Berechtigungsreview?"
+      ],
+      "kpis": [
+        "Rechte-Entzug < 24 h nach Austritt"
+      ],
+      "fehler": [
+        "Rechte ohne periodisches Review",
+        "Wissenskonten ohne Besitzer"
+      ]
+    },
+    {
+      "id": "kapitel-5-17",
+      "ref": "5.17",
+      "titel": "Authentifizierungsinformationen",
+      "zone": "O",
+      "kernaussage": "Ausgabe und Verwaltung von Authentifizierungsinformationen (Passwörter, Schlüssel, Tokens) folgen kontrollierten Prozessen.",
+      "anforderungen": [
+        "Zugriffsregeln auf Basis von Need-to-know etablieren",
+        "Rechte-Lifecycle (Anlegen, Ändern, Entziehen) gesteuert umsetzen"
+      ],
+      "umsetzung": [
+        "Joiner-Mover-Leaver-Prozess mit IT und HR koppeln",
+        "periodische Rechte-Reviews für kritische Systeme"
+      ],
+      "nachweise": [
+        "Zugriffsrichtlinie",
+        "Review-Protokolle"
+      ],
+      "auditfragen": [
+        "Wie schnell entfallen Rechte nach Austritt?",
+        "Wann war das letzte Berechtigungsreview?"
+      ],
+      "kpis": [
+        "Rechte-Entzug < 24 h nach Austritt"
+      ],
+      "fehler": [
+        "Rechte ohne periodisches Review",
+        "Wissenskonten ohne Besitzer"
+      ]
+    },
+    {
+      "id": "kapitel-5-18",
+      "ref": "5.18",
+      "titel": "Zugriffsrechte",
+      "zone": "O",
+      "kernaussage": "Zugriffsrechte werden bereitgestellt, geprüft, geändert und entzogen – anhand themenbezogener Richtlinien und Need-to-know.",
+      "anforderungen": [
+        "Zugriffsregeln auf Basis von Need-to-know etablieren",
+        "Rechte-Lifecycle (Anlegen, Ändern, Entziehen) gesteuert umsetzen"
+      ],
+      "umsetzung": [
+        "Joiner-Mover-Leaver-Prozess mit IT und HR koppeln",
+        "periodische Rechte-Reviews für kritische Systeme"
+      ],
+      "nachweise": [
+        "Zugriffsrichtlinie",
+        "Review-Protokolle"
+      ],
+      "auditfragen": [
+        "Wie schnell entfallen Rechte nach Austritt?",
+        "Wann war das letzte Berechtigungsreview?"
+      ],
+      "kpis": [
+        "Rechte-Entzug < 24 h nach Austritt"
       ],
       "fehler": [
         "Rechte ohne periodisches Review",
@@ -135,51 +579,167 @@
     },
     {
       "id": "kapitel-5-19",
-      "ref": "5.19–5.23",
-      "titel": "Lieferantenbeziehungen & Cloud-Services",
+      "ref": "5.19",
+      "titel": "Informationssicherheit in Lieferantenbeziehungen",
       "zone": "O",
-      "kernaussage": "Risiken aus Produkten und Dienstleistungen von Lieferanten sind zu steuern (5.19–5.21), Lieferantenleistungen laufend zu überwachen (5.22). Für Cloud-Services (5.23) sind Prozesse für Beschaffung, Nutzung, Verwaltung und Exit zu etablieren – inkl. Rückgabe der Daten beim Austritt.",
+      "kernaussage": "Risiken aus Lieferantenprodukten und -diensten sind mit definierten Prozessen zu steuern.",
       "anforderungen": [
-        "Sicherheitsanforderungen in Lieferantenvereinbarungen",
-        "ICT-Lieferkette steuern",
-        "Cloud-Nutzung inkl. Exit-Strategie regeln"
+        "Lieferanten risikobasiert einstufen und Vereinbarungen treffen",
+        "Leistungen und Cloud-Nutzung fortlaufend überwachen"
       ],
       "umsetzung": [
-        "Lieferanteneinstufung und Sicherheitsklauseln im Vertrag",
-        "Cloud-Richtlinie (zulässige Dienste, Datenklassen, Exit)",
-        "jährliche Lieferanten-Reviews"
+        "Security-Klauseln im Vertrag (inkl. Meldepflichten)",
+        "Cloud-Richtlinie mit zulässigen Diensten und Exit-Plan"
       ],
       "nachweise": [
         "Lieferantenverträge mit Sicherheitsklauseln",
-        "Cloud-Richtlinie und Exit-Plan"
+        "jährliche Lieferanten-Reviews"
       ],
       "auditfragen": [
-        "Wie überwachen Sie die Sicherheitsleistung Ihrer Lieferanten?",
-        "Was passiert mit Ihren Daten beim Cloud-Exit?"
+        "Wie überwachen Sie die Sicherheitsleistung des Lieferanten?",
+        "Was passiert mit den Daten beim Cloud-Exit?"
       ],
       "kpis": [
         "100 % der kritischen Lieferanten mit Security-Klausel"
       ],
       "fehler": [
-        "Cloud-Dienste ohne Freigabe (Schatten-IT)",
+        "Schatten-IT ohne Freigabe",
+        "kein Exit-Plan"
+      ]
+    },
+    {
+      "id": "kapitel-5-20",
+      "ref": "5.20",
+      "titel": "Sicherheitsanforderungen in Lieferantenvereinbarungen",
+      "zone": "O",
+      "kernaussage": "Mit jedem Lieferanten werden je Beziehungsart die relevanten Sicherheitsanforderungen vereinbart.",
+      "anforderungen": [
+        "Lieferanten risikobasiert einstufen und Vereinbarungen treffen",
+        "Leistungen und Cloud-Nutzung fortlaufend überwachen"
+      ],
+      "umsetzung": [
+        "Security-Klauseln im Vertrag (inkl. Meldepflichten)",
+        "Cloud-Richtlinie mit zulässigen Diensten und Exit-Plan"
+      ],
+      "nachweise": [
+        "Lieferantenverträge mit Sicherheitsklauseln",
+        "jährliche Lieferanten-Reviews"
+      ],
+      "auditfragen": [
+        "Wie überwachen Sie die Sicherheitsleistung des Lieferanten?",
+        "Was passiert mit den Daten beim Cloud-Exit?"
+      ],
+      "kpis": [
+        "100 % der kritischen Lieferanten mit Security-Klausel"
+      ],
+      "fehler": [
+        "Schatten-IT ohne Freigabe",
+        "kein Exit-Plan"
+      ]
+    },
+    {
+      "id": "kapitel-5-21",
+      "ref": "5.21",
+      "titel": "Sicherheit in der ICT-Lieferkette",
+      "zone": "O",
+      "kernaussage": "Risiken entlang der ICT-Lieferkette (Sub-Lieferanten, Komponenten) werden identifiziert und gesteuert.",
+      "anforderungen": [
+        "Lieferanten risikobasiert einstufen und Vereinbarungen treffen",
+        "Leistungen und Cloud-Nutzung fortlaufend überwachen"
+      ],
+      "umsetzung": [
+        "Security-Klauseln im Vertrag (inkl. Meldepflichten)",
+        "Cloud-Richtlinie mit zulässigen Diensten und Exit-Plan"
+      ],
+      "nachweise": [
+        "Lieferantenverträge mit Sicherheitsklauseln",
+        "jährliche Lieferanten-Reviews"
+      ],
+      "auditfragen": [
+        "Wie überwachen Sie die Sicherheitsleistung des Lieferanten?",
+        "Was passiert mit den Daten beim Cloud-Exit?"
+      ],
+      "kpis": [
+        "100 % der kritischen Lieferanten mit Security-Klausel"
+      ],
+      "fehler": [
+        "Schatten-IT ohne Freigabe",
+        "kein Exit-Plan"
+      ]
+    },
+    {
+      "id": "kapitel-5-22",
+      "ref": "5.22",
+      "titel": "Überwachung und Änderungsmanagement von Lieferantenleistungen",
+      "zone": "O",
+      "kernaussage": "Lieferantenleistungen werden regelmäßig überwacht, geprüft und Änderungen verwaltet.",
+      "anforderungen": [
+        "Lieferanten risikobasiert einstufen und Vereinbarungen treffen",
+        "Leistungen und Cloud-Nutzung fortlaufend überwachen"
+      ],
+      "umsetzung": [
+        "Security-Klauseln im Vertrag (inkl. Meldepflichten)",
+        "Cloud-Richtlinie mit zulässigen Diensten und Exit-Plan"
+      ],
+      "nachweise": [
+        "Lieferantenverträge mit Sicherheitsklauseln",
+        "jährliche Lieferanten-Reviews"
+      ],
+      "auditfragen": [
+        "Wie überwachen Sie die Sicherheitsleistung des Lieferanten?",
+        "Was passiert mit den Daten beim Cloud-Exit?"
+      ],
+      "kpis": [
+        "100 % der kritischen Lieferanten mit Security-Klausel"
+      ],
+      "fehler": [
+        "Schatten-IT ohne Freigabe",
+        "kein Exit-Plan"
+      ]
+    },
+    {
+      "id": "kapitel-5-23",
+      "ref": "5.23",
+      "titel": "Informationssicherheit bei Cloud-Diensten",
+      "zone": "O",
+      "kernaussage": "Prozesse für Beschaffung, Nutzung, Verwaltung und Exit von Cloud-Diensten sind an den Sicherheitsanforderungen auszurichten.",
+      "anforderungen": [
+        "Lieferanten risikobasiert einstufen und Vereinbarungen treffen",
+        "Leistungen und Cloud-Nutzung fortlaufend überwachen"
+      ],
+      "umsetzung": [
+        "Security-Klauseln im Vertrag (inkl. Meldepflichten)",
+        "Cloud-Richtlinie mit zulässigen Diensten und Exit-Plan"
+      ],
+      "nachweise": [
+        "Lieferantenverträge mit Sicherheitsklauseln",
+        "jährliche Lieferanten-Reviews"
+      ],
+      "auditfragen": [
+        "Wie überwachen Sie die Sicherheitsleistung des Lieferanten?",
+        "Was passiert mit den Daten beim Cloud-Exit?"
+      ],
+      "kpis": [
+        "100 % der kritischen Lieferanten mit Security-Klausel"
+      ],
+      "fehler": [
+        "Schatten-IT ohne Freigabe",
         "kein Exit-Plan"
       ]
     },
     {
       "id": "kapitel-5-24",
-      "ref": "5.24–5.28",
-      "titel": "Sicherheitsvorfälle & Beweise",
+      "ref": "5.24",
+      "titel": "Vorfallmanagement: Planung und Vorbereitung",
       "zone": "O",
-      "kernaussage": "Die Organisation plant und bereitet das Ereignismanagement vor (5.24), bewertet Ereignisse und stuft sie zu Vorfällen ein (5.25), reagiert nach Verfahren (5.26), lernt aus Vorfällen (5.27) und sichert Beweise (5.28). Vorbereitung schlägt Improvisation.",
+      "kernaussage": "Das Vorfallmanagement ist zu planen: Prozesse, Rollen und Verantwortlichkeiten werden definiert und kommuniziert.",
       "anforderungen": [
-        "Ereignis-Management-Prozess mit Rollen und Eskalation",
-        "Bewertung und Einordnung von Ereignissen",
-        "Verfahren zur Reaktion, Verbesserung und Beweissicherung"
+        "Vorfallprozess mit Rollen und Eskalation vorbereiten",
+        "Ereignisse bewerten, Vorfälle verfahrensgerecht behandeln"
       ],
       "umsetzung": [
-        "Vorfallplan mit Eskalationsstufen und Bereitschaft",
-        "Vorfall-Ticket-System mit Kategorien und SLA",
-        "Lessons-Learned-Termine nach jedem Vorfall"
+        "Eskalationsstufen und Bereitschaftsplan festlegen",
+        "Vorfalltickets mit Kategorien und Lessons Learned"
       ],
       "nachweise": [
         "Vorfallplan und Protokolle",
@@ -190,28 +750,146 @@
         "Was hat der letzte Vorfall am System verändert?"
       ],
       "kpis": [
-        "Ernstfall-Reaktionszeit < 60 Minuten"
+        "Reaktionszeit < 60 Minuten"
       ],
       "fehler": [
-        "keine vorbereiteten Verfahren, nur Ad-hoc-Feuerwehr",
+        "nur Ad-hoc-Feuerwehr",
+        "Vorfälle ohne Nachbereitung"
+      ]
+    },
+    {
+      "id": "kapitel-5-25",
+      "ref": "5.25",
+      "titel": "Bewertung und Entscheidung über Ereignisse",
+      "zone": "O",
+      "kernaussage": "Sicherheitsereignisse werden bewertet und entschieden, ob sie als Sicherheitsvorfall eingestuft werden.",
+      "anforderungen": [
+        "Vorfallprozess mit Rollen und Eskalation vorbereiten",
+        "Ereignisse bewerten, Vorfälle verfahrensgerecht behandeln"
+      ],
+      "umsetzung": [
+        "Eskalationsstufen und Bereitschaftsplan festlegen",
+        "Vorfalltickets mit Kategorien und Lessons Learned"
+      ],
+      "nachweise": [
+        "Vorfallplan und Protokolle",
+        "Beweissicherungs-Verfahren"
+      ],
+      "auditfragen": [
+        "Wie üben Sie den Ernstfall?",
+        "Was hat der letzte Vorfall am System verändert?"
+      ],
+      "kpis": [
+        "Reaktionszeit < 60 Minuten"
+      ],
+      "fehler": [
+        "nur Ad-hoc-Feuerwehr",
+        "Vorfälle ohne Nachbereitung"
+      ]
+    },
+    {
+      "id": "kapitel-5-26",
+      "ref": "5.26",
+      "titel": "Reaktion auf Sicherheitsvorfälle",
+      "zone": "O",
+      "kernaussage": "Auf eingestufte Vorfälle ist anhand dokumentierter Verfahren zu reagieren.",
+      "anforderungen": [
+        "Vorfallprozess mit Rollen und Eskalation vorbereiten",
+        "Ereignisse bewerten, Vorfälle verfahrensgerecht behandeln"
+      ],
+      "umsetzung": [
+        "Eskalationsstufen und Bereitschaftsplan festlegen",
+        "Vorfalltickets mit Kategorien und Lessons Learned"
+      ],
+      "nachweise": [
+        "Vorfallplan und Protokolle",
+        "Beweissicherungs-Verfahren"
+      ],
+      "auditfragen": [
+        "Wie üben Sie den Ernstfall?",
+        "Was hat der letzte Vorfall am System verändert?"
+      ],
+      "kpis": [
+        "Reaktionszeit < 60 Minuten"
+      ],
+      "fehler": [
+        "nur Ad-hoc-Feuerwehr",
+        "Vorfälle ohne Nachbereitung"
+      ]
+    },
+    {
+      "id": "kapitel-5-27",
+      "ref": "5.27",
+      "titel": "Lernen aus Sicherheitsvorfällen",
+      "zone": "O",
+      "kernaussage": "Erkenntnisse aus Vorfällen werden genutzt, um Kontrollen und deren Wirksamkeit zu stärken.",
+      "anforderungen": [
+        "Vorfallprozess mit Rollen und Eskalation vorbereiten",
+        "Ereignisse bewerten, Vorfälle verfahrensgerecht behandeln"
+      ],
+      "umsetzung": [
+        "Eskalationsstufen und Bereitschaftsplan festlegen",
+        "Vorfalltickets mit Kategorien und Lessons Learned"
+      ],
+      "nachweise": [
+        "Vorfallplan und Protokolle",
+        "Beweissicherungs-Verfahren"
+      ],
+      "auditfragen": [
+        "Wie üben Sie den Ernstfall?",
+        "Was hat der letzte Vorfall am System verändert?"
+      ],
+      "kpis": [
+        "Reaktionszeit < 60 Minuten"
+      ],
+      "fehler": [
+        "nur Ad-hoc-Feuerwehr",
+        "Vorfälle ohne Nachbereitung"
+      ]
+    },
+    {
+      "id": "kapitel-5-28",
+      "ref": "5.28",
+      "titel": "Sicherung von Beweisen",
+      "zone": "O",
+      "kernaussage": "Verfahren zur Identifizierung, Sammlung und Aufbewahrung von Beweismitteln sichern forensische Verwertbarkeit.",
+      "anforderungen": [
+        "Vorfallprozess mit Rollen und Eskalation vorbereiten",
+        "Ereignisse bewerten, Vorfälle verfahrensgerecht behandeln"
+      ],
+      "umsetzung": [
+        "Eskalationsstufen und Bereitschaftsplan festlegen",
+        "Vorfalltickets mit Kategorien und Lessons Learned"
+      ],
+      "nachweise": [
+        "Vorfallplan und Protokolle",
+        "Beweissicherungs-Verfahren"
+      ],
+      "auditfragen": [
+        "Wie üben Sie den Ernstfall?",
+        "Was hat der letzte Vorfall am System verändert?"
+      ],
+      "kpis": [
+        "Reaktionszeit < 60 Minuten"
+      ],
+      "fehler": [
+        "nur Ad-hoc-Feuerwehr",
         "Vorfälle ohne Nachbereitung"
       ]
     },
     {
       "id": "kapitel-5-29",
-      "ref": "5.29–5.30",
-      "titel": "Informationssicherheit bei Unterbrechungen & ICT-Kontinuität",
+      "ref": "5.29",
+      "titel": "Informationssicherheit bei Unterbrechungen",
       "zone": "O",
-      "kernaussage": "Während Störungen ist Informationssicherheit auf angemessenem Niveau aufrechtzuerhalten (5.29) – Notfälle sind kein Freibrief. Die ICT-Bereitschaft für Betriebskontinuität (5.30) ist auf Basis der BCMS-Ziele zu planen, umzusetzen, zu warten und zu testen (Brücke zu ISO 22301 und ISO 27031).",
+      "kernaussage": "Die Organisation plant, wie Informationssicherheit während Störungen auf angemessenem Niveau aufrechterhalten wird.",
       "anforderungen": [
         "Sicherheitsniveau bei Störungen planen",
-        "ICT-Bereitschaft an BC-Ziele koppeln",
-        "Regelmäßige Tests der ICT-Kontinuität"
+        "ICT-Bereitschaft an Kontinuitätsziele koppeln und testen"
       ],
       "umsetzung": [
-        "Notfall-Sicherheitsmaßnahmen (zugriff, Logging auch im Notbetrieb)",
-        "Failover- und Wiederanlaufkonzepte je kritischem Dienst",
-        "IT-Notfallübungen mit BCM abstimmen"
+        "Notfall-Sicherheitsmaßnahmen definieren (Zugriff, Logging im Notbetrieb)",
+        "Failover-/Wiederanlaufkonzepte je kritischem Dienst"
       ],
       "nachweise": [
         "ICT-Kontinuitätsplan",
@@ -219,31 +897,59 @@
       ],
       "auditfragen": [
         "Wie bleibt die Sicherheit im Notbetrieb gewährleistet?",
-        "Wann wurde der ICT-Failover zuletzt getestet?"
+        "Wann lief der letzte Failover-Test?"
       ],
       "kpis": [
         "ICT-Kontinuität mindestens jährlich getestet"
       ],
       "fehler": [
-        "Notfallbetrieb ohne Zugriffskontrolle",
-        "Backups vorhanden, Restore nie geprüft"
+        "Backups vorhanden, Restore nie geprüft",
+        "Notbetrieb ohne Zugriffskontrolle"
+      ]
+    },
+    {
+      "id": "kapitel-5-30",
+      "ref": "5.30",
+      "titel": "ICT-Bereitschaft für Betriebskontinuität",
+      "zone": "O",
+      "kernaussage": "Die ICT-Bereitschaft wird an den Kontinuitätszielen ausgerichtet geplant, umgesetzt, gepflegt und getestet.",
+      "anforderungen": [
+        "Sicherheitsniveau bei Störungen planen",
+        "ICT-Bereitschaft an Kontinuitätsziele koppeln und testen"
+      ],
+      "umsetzung": [
+        "Notfall-Sicherheitsmaßnahmen definieren (Zugriff, Logging im Notbetrieb)",
+        "Failover-/Wiederanlaufkonzepte je kritischem Dienst"
+      ],
+      "nachweise": [
+        "ICT-Kontinuitätsplan",
+        "Test- und Übungsberichte"
+      ],
+      "auditfragen": [
+        "Wie bleibt die Sicherheit im Notbetrieb gewährleistet?",
+        "Wann lief der letzte Failover-Test?"
+      ],
+      "kpis": [
+        "ICT-Kontinuität mindestens jährlich getestet"
+      ],
+      "fehler": [
+        "Backups vorhanden, Restore nie geprüft",
+        "Notbetrieb ohne Zugriffskontrolle"
       ]
     },
     {
       "id": "kapitel-5-31",
-      "ref": "5.31–5.37",
-      "titel": "Recht, Compliance & unabhängige Überprüfung",
+      "ref": "5.31",
+      "titel": "Gesetzliche und vertragliche Anforderungen",
       "zone": "O",
-      "kernaussage": "Gesetzliche, behördliche und vertragliche Anforderungen sind zu identifizieren und aktuell zu halten (5.31), ergänzt um geistiges Eigentum (5.32), Schutz von Aufzeichnungen (5.33) und Datenschutz/PII (5.34). Unabhängige Reviews (5.35), Regelmäßige Compliance-Prüfungen (5.36) und dokumentierte Betriebsverfahren (5.37) schließen den Kreis.",
+      "kernaussage": "Alle relevanten gesetzlichen, behördlichen und vertraglichen Anforderungen sind zu identifizieren und aktuell zu halten.",
       "anforderungen": [
-        "Rechtsregister führen und Änderungen überwachen",
-        "Datenschutz- und PII-Anforderungen erfüllen",
-        "regelmäßige unabhängige Reviews und Compliance-Checks"
+        "Pflichten identifizieren, aktuell halten und Einhaltung prüfen",
+        "unabhängige Reviews der Sicherheitsumsetzung durchführen"
       ],
       "umsetzung": [
         "Rechtsregister mit Verantwortlichen und Fristen",
-        "Verfahrensverzeichnis Datenschutz, TOM-Liste",
-        "Jahresplan: Pentest, unabhängige Reviews, Compliance-Audits"
+        "Jahresplan: Pentest, unabhängiges Review, Compliance-Audits"
       ],
       "nachweise": [
         "Rechtsregister",
@@ -257,56 +963,832 @@
         "Rechtsregister 100 % aktuell"
       ],
       "fehler": [
-        "Compliance nur als papieriges Register",
+        "Compliance nur als Papier",
         "kein unabhängiger Blick von außen"
       ]
     },
     {
-      "id": "kapitel-6",
-      "ref": "6.1–6.8",
-      "titel": "Personenkontrollen",
-      "zone": "M",
-      "kernaussage": "Vorbereitende Überprüfungen (6.1), Vertragsbedingungen (6.2), Sicherheitsbewusstsein und Schulung (6.3), Disziplinarverfahren (6.4), Pflichten nach Beendigung (6.5), Vertraulichkeitsvereinbarungen (6.6), Fernarbeit (6.7) und die Meldepflicht für Sicherheitsereignisse (6.8) adressieren den Menschen als stärksten und schwächsten Faktor.",
+      "id": "kapitel-5-32",
+      "ref": "5.32",
+      "titel": "Rechte an geistigem Eigentum",
+      "zone": "O",
+      "kernaussage": "Verfahren zum Schutz geistigen Eigentums (Lizenzen, Urheberrechte) sind umzusetzen.",
       "anforderungen": [
-        "Screening vor und während der Beschäftigung",
-        "Sicherheitsbewusstsein je Rolle schulen",
-        "Meldekanal für Ereignisse etablieren"
+        "Pflichten identifizieren, aktuell halten und Einhaltung prüfen",
+        "unabhängige Reviews der Sicherheitsumsetzung durchführen"
       ],
       "umsetzung": [
-        "Onboarding/Offboarding-Checkliste inkl. Rückgabe und Entzug",
-        "rollenbasierte Schulungsplanung mit Auffrischung",
-        "niedrigschwelliger Meldekanal (No-blame-Kultur)"
+        "Rechtsregister mit Verantwortlichen und Fristen",
+        "Jahresplan: Pentest, unabhängiges Review, Compliance-Audits"
+      ],
+      "nachweise": [
+        "Rechtsregister",
+        "Review- und Pentest-Berichte"
+      ],
+      "auditfragen": [
+        "Wo erkennen Sie neue rechtliche Anforderungen?",
+        "Wann fand die letzte unabhängige Überprüfung statt?"
+      ],
+      "kpis": [
+        "Rechtsregister 100 % aktuell"
+      ],
+      "fehler": [
+        "Compliance nur als Papier",
+        "kein unabhängiger Blick von außen"
+      ]
+    },
+    {
+      "id": "kapitel-5-33",
+      "ref": "5.33",
+      "titel": "Schutz von Aufzeichnungen",
+      "zone": "O",
+      "kernaussage": "Aufzeichnungen sind vor Verlust, Zerstörung, Fälschung und unbefugtem Zugriff zu schützen.",
+      "anforderungen": [
+        "Pflichten identifizieren, aktuell halten und Einhaltung prüfen",
+        "unabhängige Reviews der Sicherheitsumsetzung durchführen"
+      ],
+      "umsetzung": [
+        "Rechtsregister mit Verantwortlichen und Fristen",
+        "Jahresplan: Pentest, unabhängiges Review, Compliance-Audits"
+      ],
+      "nachweise": [
+        "Rechtsregister",
+        "Review- und Pentest-Berichte"
+      ],
+      "auditfragen": [
+        "Wo erkennen Sie neue rechtliche Anforderungen?",
+        "Wann fand die letzte unabhängige Überprüfung statt?"
+      ],
+      "kpis": [
+        "Rechtsregister 100 % aktuell"
+      ],
+      "fehler": [
+        "Compliance nur als Papier",
+        "kein unabhängiger Blick von außen"
+      ]
+    },
+    {
+      "id": "kapitel-5-34",
+      "ref": "5.34",
+      "titel": "Datenschutz und Schutz personenbezogener Daten",
+      "zone": "O",
+      "kernaussage": "Anforderungen an Datenschutz und PII-Schutz sind zu identifizieren und gemäß Gesetz und Vertrag zu erfüllen.",
+      "anforderungen": [
+        "Pflichten identifizieren, aktuell halten und Einhaltung prüfen",
+        "unabhängige Reviews der Sicherheitsumsetzung durchführen"
+      ],
+      "umsetzung": [
+        "Rechtsregister mit Verantwortlichen und Fristen",
+        "Jahresplan: Pentest, unabhängiges Review, Compliance-Audits"
+      ],
+      "nachweise": [
+        "Rechtsregister",
+        "Review- und Pentest-Berichte"
+      ],
+      "auditfragen": [
+        "Wo erkennen Sie neue rechtliche Anforderungen?",
+        "Wann fand die letzte unabhängige Überprüfung statt?"
+      ],
+      "kpis": [
+        "Rechtsregister 100 % aktuell"
+      ],
+      "fehler": [
+        "Compliance nur als Papier",
+        "kein unabhängiger Blick von außen"
+      ]
+    },
+    {
+      "id": "kapitel-5-35",
+      "ref": "5.35",
+      "titel": "Unabhängige Überprüfung der Informationssicherheit",
+      "zone": "O",
+      "kernaussage": "Der Sicherheitsansatz und seine Umsetzung sind unabhängig und in geplanten Abständen zu prüfen.",
+      "anforderungen": [
+        "Pflichten identifizieren, aktuell halten und Einhaltung prüfen",
+        "unabhängige Reviews der Sicherheitsumsetzung durchführen"
+      ],
+      "umsetzung": [
+        "Rechtsregister mit Verantwortlichen und Fristen",
+        "Jahresplan: Pentest, unabhängiges Review, Compliance-Audits"
+      ],
+      "nachweise": [
+        "Rechtsregister",
+        "Review- und Pentest-Berichte"
+      ],
+      "auditfragen": [
+        "Wo erkennen Sie neue rechtliche Anforderungen?",
+        "Wann fand die letzte unabhängige Überprüfung statt?"
+      ],
+      "kpis": [
+        "Rechtsregister 100 % aktuell"
+      ],
+      "fehler": [
+        "Compliance nur als Papier",
+        "kein unabhängiger Blick von außen"
+      ]
+    },
+    {
+      "id": "kapitel-5-36",
+      "ref": "5.36",
+      "titel": "Einhaltung von Richtlinien und Standards",
+      "zone": "O",
+      "kernaussage": "Die Einhaltung der Sicherheitsrichtlinien und -regeln ist regelmäßig zu überprüfen.",
+      "anforderungen": [
+        "Pflichten identifizieren, aktuell halten und Einhaltung prüfen",
+        "unabhängige Reviews der Sicherheitsumsetzung durchführen"
+      ],
+      "umsetzung": [
+        "Rechtsregister mit Verantwortlichen und Fristen",
+        "Jahresplan: Pentest, unabhängiges Review, Compliance-Audits"
+      ],
+      "nachweise": [
+        "Rechtsregister",
+        "Review- und Pentest-Berichte"
+      ],
+      "auditfragen": [
+        "Wo erkennen Sie neue rechtliche Anforderungen?",
+        "Wann fand die letzte unabhängige Überprüfung statt?"
+      ],
+      "kpis": [
+        "Rechtsregister 100 % aktuell"
+      ],
+      "fehler": [
+        "Compliance nur als Papier",
+        "kein unabhängiger Blick von außen"
+      ]
+    },
+    {
+      "id": "kapitel-5-37",
+      "ref": "5.37",
+      "titel": "Dokumentierte Betriebsverfahren",
+      "zone": "O",
+      "kernaussage": "Betriebsverfahren für Informationsverarbeitungsanlagen sind dokumentiert und verfügbar zu machen.",
+      "anforderungen": [
+        "Pflichten identifizieren, aktuell halten und Einhaltung prüfen",
+        "unabhängige Reviews der Sicherheitsumsetzung durchführen"
+      ],
+      "umsetzung": [
+        "Rechtsregister mit Verantwortlichen und Fristen",
+        "Jahresplan: Pentest, unabhängiges Review, Compliance-Audits"
+      ],
+      "nachweise": [
+        "Rechtsregister",
+        "Review- und Pentest-Berichte"
+      ],
+      "auditfragen": [
+        "Wo erkennen Sie neue rechtliche Anforderungen?",
+        "Wann fand die letzte unabhängige Überprüfung statt?"
+      ],
+      "kpis": [
+        "Rechtsregister 100 % aktuell"
+      ],
+      "fehler": [
+        "Compliance nur als Papier",
+        "kein unabhängiger Blick von außen"
+      ]
+    },
+    {
+      "id": "kapitel-6-1",
+      "ref": "6.1",
+      "titel": "Überprüfung vor der Beschäftigung",
+      "zone": "M",
+      "kernaussage": "Vorangehende Hintergrundprüfungen aller künftigen Mitarbeiter sind vor dem Beitritt und fortlaufend durchzuführen – proportional zum Risiko.",
+      "anforderungen": [
+        "Screening und vertragliche Bindung vor Beschäftigung",
+        "Awareness und Meldekanal etablieren"
+      ],
+      "umsetzung": [
+        "Onboarding-/Offboarding-Checklisten inkl. Rückgabe und Entzug",
+        "rollenbasierte Schulungsplanung, No-blame-Meldekanal"
       ],
       "nachweise": [
         "Schulungsnachweise",
-        "Vertraulichkeits- und Arbeitsverträge"
+        "Verträge und NDAs"
       ],
       "auditfragen": [
         "Wie schulen Sie neue Mitarbeiter?",
         "Wem melden Ihre Mitarbeiter einen Verdachtsfall?"
       ],
       "kpis": [
-        "Schulungsquote 100 %, Phishing-Klickrate < 5 %"
+        "Schulungsquote 100 %"
       ],
       "fehler": [
-        "Awareness-Kampagnen ohne Erfolgsmessung",
+        "Awareness ohne Erfolgsmessung",
         "kein klarer Meldekanal"
       ]
     },
     {
-      "id": "kapitel-7",
-      "ref": "7.1–7.14",
-      "titel": "Physische Kontrollen",
-      "zone": "P",
-      "kernaussage": "Sicherheitsperimeter (7.1), Zutrittskontrollen (7.2), Schutz von Räumen (7.3), Überwachung (7.4), Umgebungsschutz (7.5), Arbeiten in Sicherungsbereichen (7.6), Clear Desk/Clear Screen (7.7), Aufstellung und Schutz der Geräte (7.8–7.9), Datenträger (7.10), Versorgung (7.11), Verkabelung (7.12), Wartung (7.13) und sichere Entsorgung (7.14).",
+      "id": "kapitel-6-2",
+      "ref": "6.2",
+      "titel": "Arbeitsvertragliche Vereinbarungen",
+      "zone": "M",
+      "kernaussage": "Arbeitsverträge regeln die Sicherheitsverantwortungen von Mitarbeiter und Organisation.",
       "anforderungen": [
-        "physische Perimeter und Zutritt steuern",
-        "Clear-Desk/Clear-Screen durchsetzen",
-        "sichere Entsorgung von Datenträgern"
+        "Screening und vertragliche Bindung vor Beschäftigung",
+        "Awareness und Meldekanal etablieren"
+      ],
+      "umsetzung": [
+        "Onboarding-/Offboarding-Checklisten inkl. Rückgabe und Entzug",
+        "rollenbasierte Schulungsplanung, No-blame-Meldekanal"
+      ],
+      "nachweise": [
+        "Schulungsnachweise",
+        "Verträge und NDAs"
+      ],
+      "auditfragen": [
+        "Wie schulen Sie neue Mitarbeiter?",
+        "Wem melden Ihre Mitarbeiter einen Verdachtsfall?"
+      ],
+      "kpis": [
+        "Schulungsquote 100 %"
+      ],
+      "fehler": [
+        "Awareness ohne Erfolgsmessung",
+        "kein klarer Meldekanal"
+      ]
+    },
+    {
+      "id": "kapitel-6-3",
+      "ref": "6.3",
+      "titel": "Bewusstsein, Schulung und Training",
+      "zone": "M",
+      "kernaussage": "Mitarbeiter und Beteiligte erhalten angemessene Sicherheitsschulungen und regelmäßige Updates der relevanten Richtlinien.",
+      "anforderungen": [
+        "Screening und vertragliche Bindung vor Beschäftigung",
+        "Awareness und Meldekanal etablieren"
+      ],
+      "umsetzung": [
+        "Onboarding-/Offboarding-Checklisten inkl. Rückgabe und Entzug",
+        "rollenbasierte Schulungsplanung, No-blame-Meldekanal"
+      ],
+      "nachweise": [
+        "Schulungsnachweise",
+        "Verträge und NDAs"
+      ],
+      "auditfragen": [
+        "Wie schulen Sie neue Mitarbeiter?",
+        "Wem melden Ihre Mitarbeiter einen Verdachtsfall?"
+      ],
+      "kpis": [
+        "Schulungsquote 100 %"
+      ],
+      "fehler": [
+        "Awareness ohne Erfolgsmessung",
+        "kein klarer Meldekanal"
+      ]
+    },
+    {
+      "id": "kapitel-6-4",
+      "ref": "6.4",
+      "titel": "Disziplinarverfahren",
+      "zone": "M",
+      "kernaussage": "Ein Disziplinarverfahren für Sicherheitsverstöße ist formalisiert und zu kommunizieren.",
+      "anforderungen": [
+        "Screening und vertragliche Bindung vor Beschäftigung",
+        "Awareness und Meldekanal etablieren"
+      ],
+      "umsetzung": [
+        "Onboarding-/Offboarding-Checklisten inkl. Rückgabe und Entzug",
+        "rollenbasierte Schulungsplanung, No-blame-Meldekanal"
+      ],
+      "nachweise": [
+        "Schulungsnachweise",
+        "Verträge und NDAs"
+      ],
+      "auditfragen": [
+        "Wie schulen Sie neue Mitarbeiter?",
+        "Wem melden Ihre Mitarbeiter einen Verdachtsfall?"
+      ],
+      "kpis": [
+        "Schulungsquote 100 %"
+      ],
+      "fehler": [
+        "Awareness ohne Erfolgsmessung",
+        "kein klarer Meldekanal"
+      ]
+    },
+    {
+      "id": "kapitel-6-5",
+      "ref": "6.5",
+      "titel": "Verantwortlichkeiten nach Beendigung/Änderung",
+      "zone": "M",
+      "kernaussage": "Auch nach Beendigung oder Änderung des Beschäftigungsverhältnisses fortgeltende Sicherheitspflichten sind durchzusetzen.",
+      "anforderungen": [
+        "Screening und vertragliche Bindung vor Beschäftigung",
+        "Awareness und Meldekanal etablieren"
+      ],
+      "umsetzung": [
+        "Onboarding-/Offboarding-Checklisten inkl. Rückgabe und Entzug",
+        "rollenbasierte Schulungsplanung, No-blame-Meldekanal"
+      ],
+      "nachweise": [
+        "Schulungsnachweise",
+        "Verträge und NDAs"
+      ],
+      "auditfragen": [
+        "Wie schulen Sie neue Mitarbeiter?",
+        "Wem melden Ihre Mitarbeiter einen Verdachtsfall?"
+      ],
+      "kpis": [
+        "Schulungsquote 100 %"
+      ],
+      "fehler": [
+        "Awareness ohne Erfolgsmessung",
+        "kein klarer Meldekanal"
+      ]
+    },
+    {
+      "id": "kapitel-6-6",
+      "ref": "6.6",
+      "titel": "Vertraulichkeits- oder Geheimhaltungsvereinbarungen",
+      "zone": "M",
+      "kernaussage": "NDAs werden identifiziert, dokumentiert, geprüft und von allen Beteiligten unterschrieben.",
+      "anforderungen": [
+        "Screening und vertragliche Bindung vor Beschäftigung",
+        "Awareness und Meldekanal etablieren"
+      ],
+      "umsetzung": [
+        "Onboarding-/Offboarding-Checklisten inkl. Rückgabe und Entzug",
+        "rollenbasierte Schulungsplanung, No-blame-Meldekanal"
+      ],
+      "nachweise": [
+        "Schulungsnachweise",
+        "Verträge und NDAs"
+      ],
+      "auditfragen": [
+        "Wie schulen Sie neue Mitarbeiter?",
+        "Wem melden Ihre Mitarbeiter einen Verdachtsfall?"
+      ],
+      "kpis": [
+        "Schulungsquote 100 %"
+      ],
+      "fehler": [
+        "Awareness ohne Erfolgsmessung",
+        "kein klarer Meldekanal"
+      ]
+    },
+    {
+      "id": "kapitel-6-7",
+      "ref": "6.7",
+      "titel": "Telearbeit",
+      "zone": "M",
+      "kernaussage": "Beim Arbeiten außerhalb der Räume sind Schutzmaßnahmen für die dort genutzten Informationen umzusetzen.",
+      "anforderungen": [
+        "Screening und vertragliche Bindung vor Beschäftigung",
+        "Awareness und Meldekanal etablieren"
+      ],
+      "umsetzung": [
+        "Onboarding-/Offboarding-Checklisten inkl. Rückgabe und Entzug",
+        "rollenbasierte Schulungsplanung, No-blame-Meldekanal"
+      ],
+      "nachweise": [
+        "Schulungsnachweise",
+        "Verträge und NDAs"
+      ],
+      "auditfragen": [
+        "Wie schulen Sie neue Mitarbeiter?",
+        "Wem melden Ihre Mitarbeiter einen Verdachtsfall?"
+      ],
+      "kpis": [
+        "Schulungsquote 100 %"
+      ],
+      "fehler": [
+        "Awareness ohne Erfolgsmessung",
+        "kein klarer Meldekanal"
+      ]
+    },
+    {
+      "id": "kapitel-6-8",
+      "ref": "6.8",
+      "titel": "Meldung von Sicherheitsereignissen",
+      "zone": "M",
+      "kernaussage": "Ein niedrigschwelliger Mechanismus ermöglicht es Mitarbeitern, beobachtete oder vermutete Ereignisse zeitnah zu melden.",
+      "anforderungen": [
+        "Screening und vertragliche Bindung vor Beschäftigung",
+        "Awareness und Meldekanal etablieren"
+      ],
+      "umsetzung": [
+        "Onboarding-/Offboarding-Checklisten inkl. Rückgabe und Entzug",
+        "rollenbasierte Schulungsplanung, No-blame-Meldekanal"
+      ],
+      "nachweise": [
+        "Schulungsnachweise",
+        "Verträge und NDAs"
+      ],
+      "auditfragen": [
+        "Wie schulen Sie neue Mitarbeiter?",
+        "Wem melden Ihre Mitarbeiter einen Verdachtsfall?"
+      ],
+      "kpis": [
+        "Schulungsquote 100 %"
+      ],
+      "fehler": [
+        "Awareness ohne Erfolgsmessung",
+        "kein klarer Meldekanal"
+      ]
+    },
+    {
+      "id": "kapitel-7-1",
+      "ref": "7.1",
+      "titel": "Physische Sicherheitsperimeter",
+      "zone": "P",
+      "kernaussage": "Sicherheitsperimeter schützen Bereiche mit Informationen und zugehörigen Assets.",
+      "anforderungen": [
+        "Perimeter und Zutritt steuern und protokollieren",
+        "Clear-Desk/Clear-Screen und sichere Entsorgung durchsetzen"
       ],
       "umsetzung": [
         "Zutrittssystem mit Protokollierung und Besucherbegleitung",
-        "Verschluss- und Serverschrank-Pflicht, Bildschirmsperren",
+        "zertifizierte Datenlöschung/Entsorgung mit Nachweis"
+      ],
+      "nachweise": [
+        "Zutrittsprotokolle",
+        "Entsorgungsnachweise"
+      ],
+      "auditfragen": [
+        "Wer darf den Serverraum betreten und wie wird es protokolliert?",
+        "Wie entsorgen Sie defekte Festplatten?"
+      ],
+      "kpis": [
+        "100 % der Sicherungsbereiche mit Zutrittsprotokoll"
+      ],
+      "fehler": [
+        "offene Türen in Sicherungsbereichen",
+        "Datenträger im Hausmüll"
+      ]
+    },
+    {
+      "id": "kapitel-7-2",
+      "ref": "7.2",
+      "titel": "Physischer Zutritt",
+      "zone": "P",
+      "kernaussage": "Sicherheitsbereiche werden durch Zutrittskontrollen und kontrollierte Zugangspunkte geschützt.",
+      "anforderungen": [
+        "Perimeter und Zutritt steuern und protokollieren",
+        "Clear-Desk/Clear-Screen und sichere Entsorgung durchsetzen"
+      ],
+      "umsetzung": [
+        "Zutrittssystem mit Protokollierung und Besucherbegleitung",
+        "zertifizierte Datenlöschung/Entsorgung mit Nachweis"
+      ],
+      "nachweise": [
+        "Zutrittsprotokolle",
+        "Entsorgungsnachweise"
+      ],
+      "auditfragen": [
+        "Wer darf den Serverraum betreten und wie wird es protokolliert?",
+        "Wie entsorgen Sie defekte Festplatten?"
+      ],
+      "kpis": [
+        "100 % der Sicherungsbereiche mit Zutrittsprotokoll"
+      ],
+      "fehler": [
+        "offene Türen in Sicherungsbereichen",
+        "Datenträger im Hausmüll"
+      ]
+    },
+    {
+      "id": "kapitel-7-3",
+      "ref": "7.3",
+      "titel": "Sicherung von Büro-, Server- und Funktionsräumen",
+      "zone": "P",
+      "kernaussage": "Physische Sicherheit für Räume und Einrichtungen ist zu konzipieren und umzusetzen (Schlüsselvergabe, Wanddurchbrüche, Mini-RZ).",
+      "anforderungen": [
+        "Perimeter und Zutritt steuern und protokollieren",
+        "Clear-Desk/Clear-Screen und sichere Entsorgung durchsetzen"
+      ],
+      "umsetzung": [
+        "Zutrittssystem mit Protokollierung und Besucherbegleitung",
+        "zertifizierte Datenlöschung/Entsorgung mit Nachweis"
+      ],
+      "nachweise": [
+        "Zutrittsprotokolle",
+        "Entsorgungsnachweise"
+      ],
+      "auditfragen": [
+        "Wer darf den Serverraum betreten und wie wird es protokolliert?",
+        "Wie entsorgen Sie defekte Festplatten?"
+      ],
+      "kpis": [
+        "100 % der Sicherungsbereiche mit Zutrittsprotokoll"
+      ],
+      "fehler": [
+        "offene Türen in Sicherungsbereichen",
+        "Datenträger im Hausmüll"
+      ]
+    },
+    {
+      "id": "kapitel-7-4",
+      "ref": "7.4",
+      "titel": "Physische Sicherheitsüberwachung",
+      "zone": "P",
+      "kernaussage": "Räumlichkeiten werden kontinuierlich auf unbefugten physischen Zugang überwacht.",
+      "anforderungen": [
+        "Perimeter und Zutritt steuern und protokollieren",
+        "Clear-Desk/Clear-Screen und sichere Entsorgung durchsetzen"
+      ],
+      "umsetzung": [
+        "Zutrittssystem mit Protokollierung und Besucherbegleitung",
+        "zertifizierte Datenlöschung/Entsorgung mit Nachweis"
+      ],
+      "nachweise": [
+        "Zutrittsprotokolle",
+        "Entsorgungsnachweise"
+      ],
+      "auditfragen": [
+        "Wer darf den Serverraum betreten und wie wird es protokolliert?",
+        "Wie entsorgen Sie defekte Festplatten?"
+      ],
+      "kpis": [
+        "100 % der Sicherungsbereiche mit Zutrittsprotokoll"
+      ],
+      "fehler": [
+        "offene Türen in Sicherungsbereichen",
+        "Datenträger im Hausmüll"
+      ]
+    },
+    {
+      "id": "kapitel-7-5",
+      "ref": "7.5",
+      "titel": "Schutz vor physischen und Umgebungsbedrohungen",
+      "zone": "P",
+      "kernaussage": "Schutz vor Naturkatastrophen und anderen absichtlichen oder unabsichtlichen physischen Bedrohungen ist gezielt zu planen.",
+      "anforderungen": [
+        "Perimeter und Zutritt steuern und protokollieren",
+        "Clear-Desk/Clear-Screen und sichere Entsorgung durchsetzen"
+      ],
+      "umsetzung": [
+        "Zutrittssystem mit Protokollierung und Besucherbegleitung",
+        "zertifizierte Datenlöschung/Entsorgung mit Nachweis"
+      ],
+      "nachweise": [
+        "Zutrittsprotokolle",
+        "Entsorgungsnachweise"
+      ],
+      "auditfragen": [
+        "Wer darf den Serverraum betreten und wie wird es protokolliert?",
+        "Wie entsorgen Sie defekte Festplatten?"
+      ],
+      "kpis": [
+        "100 % der Sicherungsbereiche mit Zutrittsprotokoll"
+      ],
+      "fehler": [
+        "offene Türen in Sicherungsbereichen",
+        "Datenträger im Hausmüll"
+      ]
+    },
+    {
+      "id": "kapitel-7-6",
+      "ref": "7.6",
+      "titel": "Arbeiten in Sicherheitsbereichen",
+      "zone": "P",
+      "kernaussage": "Für Tätigkeiten in Sicherheitsbereichen gelten zusätzliche Schutzmaßnahmen (Begleitung, Verbot von Geräten, Foto-Regeln).",
+      "anforderungen": [
+        "Perimeter und Zutritt steuern und protokollieren",
+        "Clear-Desk/Clear-Screen und sichere Entsorgung durchsetzen"
+      ],
+      "umsetzung": [
+        "Zutrittssystem mit Protokollierung und Besucherbegleitung",
+        "zertifizierte Datenlöschung/Entsorgung mit Nachweis"
+      ],
+      "nachweise": [
+        "Zutrittsprotokolle",
+        "Entsorgungsnachweise"
+      ],
+      "auditfragen": [
+        "Wer darf den Serverraum betreten und wie wird es protokolliert?",
+        "Wie entsorgen Sie defekte Festplatten?"
+      ],
+      "kpis": [
+        "100 % der Sicherungsbereiche mit Zutrittsprotokoll"
+      ],
+      "fehler": [
+        "offene Türen in Sicherungsbereichen",
+        "Datenträger im Hausmüll"
+      ]
+    },
+    {
+      "id": "kapitel-7-7",
+      "ref": "7.7",
+      "titel": "Aufgeräumter Arbeitsplatz, gesperrter Bildschirm",
+      "zone": "P",
+      "kernaussage": "Clear-Desk- und Clear-Screen-Regeln sind definiert und durchzusetzen – auch für Drucker und Whiteboards.",
+      "anforderungen": [
+        "Perimeter und Zutritt steuern und protokollieren",
+        "Clear-Desk/Clear-Screen und sichere Entsorgung durchsetzen"
+      ],
+      "umsetzung": [
+        "Zutrittssystem mit Protokollierung und Besucherbegleitung",
+        "zertifizierte Datenlöschung/Entsorgung mit Nachweis"
+      ],
+      "nachweise": [
+        "Zutrittsprotokolle",
+        "Entsorgungsnachweise"
+      ],
+      "auditfragen": [
+        "Wer darf den Serverraum betreten und wie wird es protokolliert?",
+        "Wie entsorgen Sie defekte Festplatten?"
+      ],
+      "kpis": [
+        "100 % der Sicherungsbereiche mit Zutrittsprotokoll"
+      ],
+      "fehler": [
+        "offene Türen in Sicherungsbereichen",
+        "Datenträger im Hausmüll"
+      ]
+    },
+    {
+      "id": "kapitel-7-8",
+      "ref": "7.8",
+      "titel": "Aufstellung und Schutz von Geräten",
+      "zone": "P",
+      "kernaussage": "Geräte werden sicher platziert und geschützt (Umgebung, Zugriff, Störquellen).",
+      "anforderungen": [
+        "Perimeter und Zutritt steuern und protokollieren",
+        "Clear-Desk/Clear-Screen und sichere Entsorgung durchsetzen"
+      ],
+      "umsetzung": [
+        "Zutrittssystem mit Protokollierung und Besucherbegleitung",
+        "zertifizierte Datenlöschung/Entsorgung mit Nachweis"
+      ],
+      "nachweise": [
+        "Zutrittsprotokolle",
+        "Entsorgungsnachweise"
+      ],
+      "auditfragen": [
+        "Wer darf den Serverraum betreten und wie wird es protokolliert?",
+        "Wie entsorgen Sie defekte Festplatten?"
+      ],
+      "kpis": [
+        "100 % der Sicherungsbereiche mit Zutrittsprotokoll"
+      ],
+      "fehler": [
+        "offene Türen in Sicherungsbereichen",
+        "Datenträger im Hausmüll"
+      ]
+    },
+    {
+      "id": "kapitel-7-9",
+      "ref": "7.9",
+      "titel": "Sicherheit von Assets außerhalb der Räume",
+      "zone": "P",
+      "kernaussage": "Außerhalb der Räume genutzte Assets (Laptops, Datenträger) sind gesondert zu schützen.",
+      "anforderungen": [
+        "Perimeter und Zutritt steuern und protokollieren",
+        "Clear-Desk/Clear-Screen und sichere Entsorgung durchsetzen"
+      ],
+      "umsetzung": [
+        "Zutrittssystem mit Protokollierung und Besucherbegleitung",
+        "zertifizierte Datenlöschung/Entsorgung mit Nachweis"
+      ],
+      "nachweise": [
+        "Zutrittsprotokolle",
+        "Entsorgungsnachweise"
+      ],
+      "auditfragen": [
+        "Wer darf den Serverraum betreten und wie wird es protokolliert?",
+        "Wie entsorgen Sie defekte Festplatten?"
+      ],
+      "kpis": [
+        "100 % der Sicherungsbereiche mit Zutrittsprotokoll"
+      ],
+      "fehler": [
+        "offene Türen in Sicherungsbereichen",
+        "Datenträger im Hausmüll"
+      ]
+    },
+    {
+      "id": "kapitel-7-10",
+      "ref": "7.10",
+      "titel": "Datenträger",
+      "zone": "P",
+      "kernaussage": "Datenträger werden über den gesamten Lebenszyklus (Beschaffung, Nutzung, Transport, Entsorgung) gemanagt.",
+      "anforderungen": [
+        "Perimeter und Zutritt steuern und protokollieren",
+        "Clear-Desk/Clear-Screen und sichere Entsorgung durchsetzen"
+      ],
+      "umsetzung": [
+        "Zutrittssystem mit Protokollierung und Besucherbegleitung",
+        "zertifizierte Datenlöschung/Entsorgung mit Nachweis"
+      ],
+      "nachweise": [
+        "Zutrittsprotokolle",
+        "Entsorgungsnachweise"
+      ],
+      "auditfragen": [
+        "Wer darf den Serverraum betreten und wie wird es protokolliert?",
+        "Wie entsorgen Sie defekte Festplatten?"
+      ],
+      "kpis": [
+        "100 % der Sicherungsbereiche mit Zutrittsprotokoll"
+      ],
+      "fehler": [
+        "offene Türen in Sicherungsbereichen",
+        "Datenträger im Hausmüll"
+      ]
+    },
+    {
+      "id": "kapitel-7-11",
+      "ref": "7.11",
+      "titel": "Versorgungseinrichtungen",
+      "zone": "P",
+      "kernaussage": "Informationsverarbeitung ist vor Strom- und Versorgungsausfällen zu schützen (USV, Generatoren, Klimatisierung).",
+      "anforderungen": [
+        "Perimeter und Zutritt steuern und protokollieren",
+        "Clear-Desk/Clear-Screen und sichere Entsorgung durchsetzen"
+      ],
+      "umsetzung": [
+        "Zutrittssystem mit Protokollierung und Besucherbegleitung",
+        "zertifizierte Datenlöschung/Entsorgung mit Nachweis"
+      ],
+      "nachweise": [
+        "Zutrittsprotokolle",
+        "Entsorgungsnachweise"
+      ],
+      "auditfragen": [
+        "Wer darf den Serverraum betreten und wie wird es protokolliert?",
+        "Wie entsorgen Sie defekte Festplatten?"
+      ],
+      "kpis": [
+        "100 % der Sicherungsbereiche mit Zutrittsprotokoll"
+      ],
+      "fehler": [
+        "offene Türen in Sicherungsbereichen",
+        "Datenträger im Hausmüll"
+      ]
+    },
+    {
+      "id": "kapitel-7-12",
+      "ref": "7.12",
+      "titel": "Verkabelungssicherheit",
+      "zone": "P",
+      "kernaussage": "Strom-, Daten- und Servicekabel sind vor Abhören, Störungen und Beschädigung zu schützen.",
+      "anforderungen": [
+        "Perimeter und Zutritt steuern und protokollieren",
+        "Clear-Desk/Clear-Screen und sichere Entsorgung durchsetzen"
+      ],
+      "umsetzung": [
+        "Zutrittssystem mit Protokollierung und Besucherbegleitung",
+        "zertifizierte Datenlöschung/Entsorgung mit Nachweis"
+      ],
+      "nachweise": [
+        "Zutrittsprotokolle",
+        "Entsorgungsnachweise"
+      ],
+      "auditfragen": [
+        "Wer darf den Serverraum betreten und wie wird es protokolliert?",
+        "Wie entsorgen Sie defekte Festplatten?"
+      ],
+      "kpis": [
+        "100 % der Sicherungsbereiche mit Zutrittsprotokoll"
+      ],
+      "fehler": [
+        "offene Türen in Sicherungsbereichen",
+        "Datenträger im Hausmüll"
+      ]
+    },
+    {
+      "id": "kapitel-7-13",
+      "ref": "7.13",
+      "titel": "Gerätewartung",
+      "zone": "P",
+      "kernaussage": "Geräte sind korrekt zu warten, um Verfügbarkeit und Integrität zu sichern.",
+      "anforderungen": [
+        "Perimeter und Zutritt steuern und protokollieren",
+        "Clear-Desk/Clear-Screen und sichere Entsorgung durchsetzen"
+      ],
+      "umsetzung": [
+        "Zutrittssystem mit Protokollierung und Besucherbegleitung",
+        "zertifizierte Datenlöschung/Entsorgung mit Nachweis"
+      ],
+      "nachweise": [
+        "Zutrittsprotokolle",
+        "Entsorgungsnachweise"
+      ],
+      "auditfragen": [
+        "Wer darf den Serverraum betreten und wie wird es protokolliert?",
+        "Wie entsorgen Sie defekte Festplatten?"
+      ],
+      "kpis": [
+        "100 % der Sicherungsbereiche mit Zutrittsprotokoll"
+      ],
+      "fehler": [
+        "offene Türen in Sicherungsbereichen",
+        "Datenträger im Hausmüll"
+      ]
+    },
+    {
+      "id": "kapitel-7-14",
+      "ref": "7.14",
+      "titel": "Sichere Entsorgung oder Wiederverwendung",
+      "zone": "P",
+      "kernaussage": "Vor Entsorgung oder Weitergabe sind Speichermedien geprüft und sicher zu löschen/zerstören.",
+      "anforderungen": [
+        "Perimeter und Zutritt steuern und protokollieren",
+        "Clear-Desk/Clear-Screen und sichere Entsorgung durchsetzen"
+      ],
+      "umsetzung": [
+        "Zutrittssystem mit Protokollierung und Besucherbegleitung",
         "zertifizierte Datenlöschung/Entsorgung mit Nachweis"
       ],
       "nachweise": [
@@ -327,26 +1809,204 @@
     },
     {
       "id": "kapitel-8-1",
-      "ref": "8.1–8.7",
-      "titel": "Endgeräte & privilegierte Zugriffe",
+      "ref": "8.1",
+      "titel": "Endgeräte der Nutzer",
       "zone": "T",
-      "kernaussage": "Schutz von Endgeräten (8.1), Restriktion privilegierter Rechte (8.2), Informationszugriffsbeschränkung (8.3), Quellcode-Zugriff (8.4), sichere Authentifizierung inkl. MFA (8.5), Kapazitätsmanagement (8.6) und Malware-Schutz (8.7) schützen den Zugang zur Informationstechnologie.",
+      "kernaussage": "Informationen auf, mit oder über Endgeräten (Laptops, Handys, Tablets) sind zu schützen.",
       "anforderungen": [
-        "Endgeräte verwalten und verschlüsseln (MDM)",
-        "privilegierte Rechte minimal halten",
-        "sichere Authentifizierung erzwingen"
+        "Endgeräte verwalten, verschlüsseln und administrieren",
+        "Authentifizierung (MFA) erzwingen und Zugriffe beschränken"
       ],
       "umsetzung": [
         "MDM mit Verschlüsselungs- und Sperrrichtlinie",
-        "PIM/PAM mit Sitzungsprotokollen",
-        "MFA für alle externen und administrativen Zugänge"
+        "PAM mit Sitzungsprotokollen, MFA für alle Admin-Zugänge"
       ],
       "nachweise": [
         "Geräte-Inventar mit MDM-Status",
         "Privilegient-Reviews"
       ],
       "auditfragen": [
-        "Wie viele Administrator-Konten existieren und wer prüft sie?",
+        "Wie viele Admin-Konten existieren und wer prüft sie?",
+        "Ist MFA für Remote-Zugänge Pflicht?"
+      ],
+      "kpis": [
+        "MFA-Abdeckung 100 % für Admin-Zugänge"
+      ],
+      "fehler": [
+        "Dauerhafte Admin-Rechte für Alltagstätigkeiten",
+        "Fernzugriff ohne MFA"
+      ]
+    },
+    {
+      "id": "kapitel-8-2",
+      "ref": "8.2",
+      "titel": "Privilegierte Zugriffsrechte",
+      "zone": "T",
+      "kernaussage": "Vergabe und Nutzung privilegierter Rechte sind einzuschränken und zu steuern (PAM, Protokollierung).",
+      "anforderungen": [
+        "Endgeräte verwalten, verschlüsseln und administrieren",
+        "Authentifizierung (MFA) erzwingen und Zugriffe beschränken"
+      ],
+      "umsetzung": [
+        "MDM mit Verschlüsselungs- und Sperrrichtlinie",
+        "PAM mit Sitzungsprotokollen, MFA für alle Admin-Zugänge"
+      ],
+      "nachweise": [
+        "Geräte-Inventar mit MDM-Status",
+        "Privilegient-Reviews"
+      ],
+      "auditfragen": [
+        "Wie viele Admin-Konten existieren und wer prüft sie?",
+        "Ist MFA für Remote-Zugänge Pflicht?"
+      ],
+      "kpis": [
+        "MFA-Abdeckung 100 % für Admin-Zugänge"
+      ],
+      "fehler": [
+        "Dauerhafte Admin-Rechte für Alltagstätigkeiten",
+        "Fernzugriff ohne MFA"
+      ]
+    },
+    {
+      "id": "kapitel-8-3",
+      "ref": "8.3",
+      "titel": "Einschränkung des Informationszugriffs",
+      "zone": "T",
+      "kernaussage": "Der Zugriff auf Informationen ist an den Zugriffsregeln auszurichten – auch in Applikationen und Datenbanken.",
+      "anforderungen": [
+        "Endgeräte verwalten, verschlüsseln und administrieren",
+        "Authentifizierung (MFA) erzwingen und Zugriffe beschränken"
+      ],
+      "umsetzung": [
+        "MDM mit Verschlüsselungs- und Sperrrichtlinie",
+        "PAM mit Sitzungsprotokollen, MFA für alle Admin-Zugänge"
+      ],
+      "nachweise": [
+        "Geräte-Inventar mit MDM-Status",
+        "Privilegient-Reviews"
+      ],
+      "auditfragen": [
+        "Wie viele Admin-Konten existieren und wer prüft sie?",
+        "Ist MFA für Remote-Zugänge Pflicht?"
+      ],
+      "kpis": [
+        "MFA-Abdeckung 100 % für Admin-Zugänge"
+      ],
+      "fehler": [
+        "Dauerhafte Admin-Rechte für Alltagstätigkeiten",
+        "Fernzugriff ohne MFA"
+      ]
+    },
+    {
+      "id": "kapitel-8-4",
+      "ref": "8.4",
+      "titel": "Zugriff auf Quellcode",
+      "zone": "T",
+      "kernaussage": "Lese-/Schreibzugriff auf Quellcode, Entwicklungs-Tools und Bibliotheken ist gesteuert zu verwalten.",
+      "anforderungen": [
+        "Endgeräte verwalten, verschlüsseln und administrieren",
+        "Authentifizierung (MFA) erzwingen und Zugriffe beschränken"
+      ],
+      "umsetzung": [
+        "MDM mit Verschlüsselungs- und Sperrrichtlinie",
+        "PAM mit Sitzungsprotokollen, MFA für alle Admin-Zugänge"
+      ],
+      "nachweise": [
+        "Geräte-Inventar mit MDM-Status",
+        "Privilegient-Reviews"
+      ],
+      "auditfragen": [
+        "Wie viele Admin-Konten existieren und wer prüft sie?",
+        "Ist MFA für Remote-Zugänge Pflicht?"
+      ],
+      "kpis": [
+        "MFA-Abdeckung 100 % für Admin-Zugänge"
+      ],
+      "fehler": [
+        "Dauerhafte Admin-Rechte für Alltagstätigkeiten",
+        "Fernzugriff ohne MFA"
+      ]
+    },
+    {
+      "id": "kapitel-8-5",
+      "ref": "8.5",
+      "titel": "Sichere Authentifizierung",
+      "zone": "T",
+      "kernaussage": "Sichere Authentifizierungstechnologien (MFA, Zertifikate) sind nach Zugriffsregeln umzusetzen.",
+      "anforderungen": [
+        "Endgeräte verwalten, verschlüsseln und administrieren",
+        "Authentifizierung (MFA) erzwingen und Zugriffe beschränken"
+      ],
+      "umsetzung": [
+        "MDM mit Verschlüsselungs- und Sperrrichtlinie",
+        "PAM mit Sitzungsprotokollen, MFA für alle Admin-Zugänge"
+      ],
+      "nachweise": [
+        "Geräte-Inventar mit MDM-Status",
+        "Privilegient-Reviews"
+      ],
+      "auditfragen": [
+        "Wie viele Admin-Konten existieren und wer prüft sie?",
+        "Ist MFA für Remote-Zugänge Pflicht?"
+      ],
+      "kpis": [
+        "MFA-Abdeckung 100 % für Admin-Zugänge"
+      ],
+      "fehler": [
+        "Dauerhafte Admin-Rechte für Alltagstätigkeiten",
+        "Fernzugriff ohne MFA"
+      ]
+    },
+    {
+      "id": "kapitel-8-6",
+      "ref": "8.6",
+      "titel": "Kapazitätsmanagement",
+      "zone": "T",
+      "kernaussage": "Ressourcennutzung wird überwacht und an aktuellen und erwarteten Anforderungen ausgerichtet.",
+      "anforderungen": [
+        "Endgeräte verwalten, verschlüsseln und administrieren",
+        "Authentifizierung (MFA) erzwingen und Zugriffe beschränken"
+      ],
+      "umsetzung": [
+        "MDM mit Verschlüsselungs- und Sperrrichtlinie",
+        "PAM mit Sitzungsprotokollen, MFA für alle Admin-Zugänge"
+      ],
+      "nachweise": [
+        "Geräte-Inventar mit MDM-Status",
+        "Privilegient-Reviews"
+      ],
+      "auditfragen": [
+        "Wie viele Admin-Konten existieren und wer prüft sie?",
+        "Ist MFA für Remote-Zugänge Pflicht?"
+      ],
+      "kpis": [
+        "MFA-Abdeckung 100 % für Admin-Zugänge"
+      ],
+      "fehler": [
+        "Dauerhafte Admin-Rechte für Alltagstätigkeiten",
+        "Fernzugriff ohne MFA"
+      ]
+    },
+    {
+      "id": "kapitel-8-7",
+      "ref": "8.7",
+      "titel": "Schutz vor Schadsoftware",
+      "zone": "T",
+      "kernaussage": "Anti-Malware-Maßnahmen sind implementiert und werden durch Nutzerwissen unterstützt.",
+      "anforderungen": [
+        "Endgeräte verwalten, verschlüsseln und administrieren",
+        "Authentifizierung (MFA) erzwingen und Zugriffe beschränken"
+      ],
+      "umsetzung": [
+        "MDM mit Verschlüsselungs- und Sperrrichtlinie",
+        "PAM mit Sitzungsprotokollen, MFA für alle Admin-Zugänge"
+      ],
+      "nachweise": [
+        "Geräte-Inventar mit MDM-Status",
+        "Privilegient-Reviews"
+      ],
+      "auditfragen": [
+        "Wie viele Admin-Konten existieren und wer prüft sie?",
         "Ist MFA für Remote-Zugänge Pflicht?"
       ],
       "kpis": [
@@ -359,19 +2019,17 @@
     },
     {
       "id": "kapitel-8-8",
-      "ref": "8.8–8.17",
-      "titel": "Systemhärtung, Backup & Protokolle",
+      "ref": "8.8",
+      "titel": "Management technischer Schwachstellen",
       "zone": "T",
-      "kernaussage": "Technische Schwachstellen (8.8), Konfigurationsmanagement (8.9), Datenlöschung (8.10), Data Masking (8.11), Verhinderung von Datenabfluss (8.12), Backups mit Test (8.13), Redundanz (8.14), Protokollierung (8.15), Überwachung (8.16) und Zeit-Synchronisation (8.17) bilden den betrieblichen Kern der Technologie-Kontrollen.",
+      "kernaussage": "Informationen zu technischen Schwachstellen werden beschafft, die Exposition bewertet und Maßnahmen ergriffen.",
       "anforderungen": [
-        "Schwachstellen-Management mit Fristen je Kritikalität",
-        "Konfigurations- und Härtungsstandards",
-        "Protokollierung mit geschützten, synchronisierten Logs"
+        "Schwachstellen und Konfigurationen systematisch managen",
+        "Backups, Protokolle und Schutzmaßnahmen betreiben"
       ],
       "umsetzung": [
         "regelmäßiges Scannen und Patch-Management mit SLA",
-        "Gold-Images/Baselines je Systemklasse",
-        "SIEM mit Alarmierung auf kritische Ereignisse"
+        "SIEM mit Alarmierung, Restore-Tests"
       ],
       "nachweise": [
         "Scan- und Patch-Berichte",
@@ -382,101 +2040,1071 @@
         "Wann haben Sie zuletzt einen Restore getestet?"
       ],
       "kpis": [
-        "kritische Patches < 14 Tage, Restore-Test jährlich"
+        "kritische Patches < 14 Tage"
       ],
       "fehler": [
-        "Backups ohne Wiederherstellungstest",
-        "Logs ohne Zeitabgleich (unbrauchbar als Beweis)"
+        "Logs ohne Zeitabgleich",
+        "Backups ohne Wiederherstellungstest"
+      ]
+    },
+    {
+      "id": "kapitel-8-9",
+      "ref": "8.9",
+      "titel": "Konfigurationsmanagement",
+      "zone": "T",
+      "kernaussage": "Konfigurationen von Hardware, Software, Diensten und Netzen sind festzulegen, zu dokumentieren und zu überwachen.",
+      "anforderungen": [
+        "Schwachstellen und Konfigurationen systematisch managen",
+        "Backups, Protokolle und Schutzmaßnahmen betreiben"
+      ],
+      "umsetzung": [
+        "regelmäßiges Scannen und Patch-Management mit SLA",
+        "SIEM mit Alarmierung, Restore-Tests"
+      ],
+      "nachweise": [
+        "Scan- und Patch-Berichte",
+        "Log-Management-Konzept"
+      ],
+      "auditfragen": [
+        "Wie lange dauert das Patchen kritischer Systeme?",
+        "Wann haben Sie zuletzt einen Restore getestet?"
+      ],
+      "kpis": [
+        "kritische Patches < 14 Tage"
+      ],
+      "fehler": [
+        "Logs ohne Zeitabgleich",
+        "Backups ohne Wiederherstellungstest"
+      ]
+    },
+    {
+      "id": "kapitel-8-10",
+      "ref": "8.10",
+      "titel": "Löschen von Informationen",
+      "zone": "T",
+      "kernaussage": "Nicht mehr benötigte Informationen sind den Löschregeln entsprechend zu löschen.",
+      "anforderungen": [
+        "Schwachstellen und Konfigurationen systematisch managen",
+        "Backups, Protokolle und Schutzmaßnahmen betreiben"
+      ],
+      "umsetzung": [
+        "regelmäßiges Scannen und Patch-Management mit SLA",
+        "SIEM mit Alarmierung, Restore-Tests"
+      ],
+      "nachweise": [
+        "Scan- und Patch-Berichte",
+        "Log-Management-Konzept"
+      ],
+      "auditfragen": [
+        "Wie lange dauert das Patchen kritischer Systeme?",
+        "Wann haben Sie zuletzt einen Restore getestet?"
+      ],
+      "kpis": [
+        "kritische Patches < 14 Tage"
+      ],
+      "fehler": [
+        "Logs ohne Zeitabgleich",
+        "Backups ohne Wiederherstellungstest"
+      ]
+    },
+    {
+      "id": "kapitel-8-11",
+      "ref": "8.11",
+      "titel": "Datenmaskierung",
+      "zone": "T",
+      "kernaussage": "Datenmaskierung wird entsprechend Richtlinien und Gesetzgebung angewendet (Testdaten, Auswertungen).",
+      "anforderungen": [
+        "Schwachstellen und Konfigurationen systematisch managen",
+        "Backups, Protokolle und Schutzmaßnahmen betreiben"
+      ],
+      "umsetzung": [
+        "regelmäßiges Scannen und Patch-Management mit SLA",
+        "SIEM mit Alarmierung, Restore-Tests"
+      ],
+      "nachweise": [
+        "Scan- und Patch-Berichte",
+        "Log-Management-Konzept"
+      ],
+      "auditfragen": [
+        "Wie lange dauert das Patchen kritischer Systeme?",
+        "Wann haben Sie zuletzt einen Restore getestet?"
+      ],
+      "kpis": [
+        "kritische Patches < 14 Tage"
+      ],
+      "fehler": [
+        "Logs ohne Zeitabgleich",
+        "Backups ohne Wiederherstellungstest"
+      ]
+    },
+    {
+      "id": "kapitel-8-12",
+      "ref": "8.12",
+      "titel": "Verhinderung von Datenabfluss",
+      "zone": "T",
+      "kernaussage": "DLP-Maßnahmen schützen Systeme, Netze und Geräte vor dem Abfluss sensibler Informationen.",
+      "anforderungen": [
+        "Schwachstellen und Konfigurationen systematisch managen",
+        "Backups, Protokolle und Schutzmaßnahmen betreiben"
+      ],
+      "umsetzung": [
+        "regelmäßiges Scannen und Patch-Management mit SLA",
+        "SIEM mit Alarmierung, Restore-Tests"
+      ],
+      "nachweise": [
+        "Scan- und Patch-Berichte",
+        "Log-Management-Konzept"
+      ],
+      "auditfragen": [
+        "Wie lange dauert das Patchen kritischer Systeme?",
+        "Wann haben Sie zuletzt einen Restore getestet?"
+      ],
+      "kpis": [
+        "kritische Patches < 14 Tage"
+      ],
+      "fehler": [
+        "Logs ohne Zeitabgleich",
+        "Backups ohne Wiederherstellungstest"
+      ]
+    },
+    {
+      "id": "kapitel-8-13",
+      "ref": "8.13",
+      "titel": "Sicherungskopien (Backup)",
+      "zone": "T",
+      "kernaussage": "Backups von Informationen, Software und Systemen werden vorgehalten und regelmäßig getestet.",
+      "anforderungen": [
+        "Schwachstellen und Konfigurationen systematisch managen",
+        "Backups, Protokolle und Schutzmaßnahmen betreiben"
+      ],
+      "umsetzung": [
+        "regelmäßiges Scannen und Patch-Management mit SLA",
+        "SIEM mit Alarmierung, Restore-Tests"
+      ],
+      "nachweise": [
+        "Scan- und Patch-Berichte",
+        "Log-Management-Konzept"
+      ],
+      "auditfragen": [
+        "Wie lange dauert das Patchen kritischer Systeme?",
+        "Wann haben Sie zuletzt einen Restore getestet?"
+      ],
+      "kpis": [
+        "kritische Patches < 14 Tage"
+      ],
+      "fehler": [
+        "Logs ohne Zeitabgleich",
+        "Backups ohne Wiederherstellungstest"
+      ]
+    },
+    {
+      "id": "kapitel-8-14",
+      "ref": "8.14",
+      "titel": "Redundanz der Informationsverarbeitung",
+      "zone": "T",
+      "kernaussage": "Informationsverarbeitung ist ausreichend redundant auszulegen (Verfügbarkeitsanforderungen).",
+      "anforderungen": [
+        "Schwachstellen und Konfigurationen systematisch managen",
+        "Backups, Protokolle und Schutzmaßnahmen betreiben"
+      ],
+      "umsetzung": [
+        "regelmäßiges Scannen und Patch-Management mit SLA",
+        "SIEM mit Alarmierung, Restore-Tests"
+      ],
+      "nachweise": [
+        "Scan- und Patch-Berichte",
+        "Log-Management-Konzept"
+      ],
+      "auditfragen": [
+        "Wie lange dauert das Patchen kritischer Systeme?",
+        "Wann haben Sie zuletzt einen Restore getestet?"
+      ],
+      "kpis": [
+        "kritische Patches < 14 Tage"
+      ],
+      "fehler": [
+        "Logs ohne Zeitabgleich",
+        "Backups ohne Wiederherstellungstest"
+      ]
+    },
+    {
+      "id": "kapitel-8-15",
+      "ref": "8.15",
+      "titel": "Protokollierung",
+      "zone": "T",
+      "kernaussage": "Protokolle zu Aktivitäten, Ausnahmen und Fehlern werden erzeugt, gespeichert, geschützt und analysiert.",
+      "anforderungen": [
+        "Schwachstellen und Konfigurationen systematisch managen",
+        "Backups, Protokolle und Schutzmaßnahmen betreiben"
+      ],
+      "umsetzung": [
+        "regelmäßiges Scannen und Patch-Management mit SLA",
+        "SIEM mit Alarmierung, Restore-Tests"
+      ],
+      "nachweise": [
+        "Scan- und Patch-Berichte",
+        "Log-Management-Konzept"
+      ],
+      "auditfragen": [
+        "Wie lange dauert das Patchen kritischer Systeme?",
+        "Wann haben Sie zuletzt einen Restore getestet?"
+      ],
+      "kpis": [
+        "kritische Patches < 14 Tage"
+      ],
+      "fehler": [
+        "Logs ohne Zeitabgleich",
+        "Backups ohne Wiederherstellungstest"
+      ]
+    },
+    {
+      "id": "kapitel-8-16",
+      "ref": "8.16",
+      "titel": "Überwachung von Aktivitäten",
+      "zone": "T",
+      "kernaussage": "Netze, Systeme und Anwendungen werden auf Anomalien überwacht und Vorfälle bewertet.",
+      "anforderungen": [
+        "Schwachstellen und Konfigurationen systematisch managen",
+        "Backups, Protokolle und Schutzmaßnahmen betreiben"
+      ],
+      "umsetzung": [
+        "regelmäßiges Scannen und Patch-Management mit SLA",
+        "SIEM mit Alarmierung, Restore-Tests"
+      ],
+      "nachweise": [
+        "Scan- und Patch-Berichte",
+        "Log-Management-Konzept"
+      ],
+      "auditfragen": [
+        "Wie lange dauert das Patchen kritischer Systeme?",
+        "Wann haben Sie zuletzt einen Restore getestet?"
+      ],
+      "kpis": [
+        "kritische Patches < 14 Tage"
+      ],
+      "fehler": [
+        "Logs ohne Zeitabgleich",
+        "Backups ohne Wiederherstellungstest"
+      ]
+    },
+    {
+      "id": "kapitel-8-17",
+      "ref": "8.17",
+      "titel": "Zeitsynchronisation",
+      "zone": "T",
+      "kernaussage": "Uhren der Systeme sind mit genehmigten Zeitquellen zu synchronisieren (Beweiskette, Korrelation).",
+      "anforderungen": [
+        "Schwachstellen und Konfigurationen systematisch managen",
+        "Backups, Protokolle und Schutzmaßnahmen betreiben"
+      ],
+      "umsetzung": [
+        "regelmäßiges Scannen und Patch-Management mit SLA",
+        "SIEM mit Alarmierung, Restore-Tests"
+      ],
+      "nachweise": [
+        "Scan- und Patch-Berichte",
+        "Log-Management-Konzept"
+      ],
+      "auditfragen": [
+        "Wie lange dauert das Patchen kritischer Systeme?",
+        "Wann haben Sie zuletzt einen Restore getestet?"
+      ],
+      "kpis": [
+        "kritische Patches < 14 Tage"
+      ],
+      "fehler": [
+        "Logs ohne Zeitabgleich",
+        "Backups ohne Wiederherstellungstest"
       ]
     },
     {
       "id": "kapitel-8-18",
-      "ref": "8.18–8.34",
-      "titel": "Netzwerk, Kryptografie & sichere Entwicklung",
+      "ref": "8.18",
+      "titel": "Nutzung privilegierter Dienstprogramme",
       "zone": "T",
-      "kernaussage": "Der Block deckt Nutzersoftware (8.18), Installationen (8.19), Netzwerksicherheit (8.20–8.23 inkl. Web-Filter), Kryptografie und Schlüsselverwaltung (8.24) sowie den ganzen Lebenszyklus der Entwicklung ab (8.25–8.33: Anforderung, Architektur, Secure Coding, Tests, Outsourcing, Trennung der Umgebungen, Änderungsmanagement, Testdaten) bis zum Schutz bei Audit-Tests (8.34).",
+      "kernaussage": "Nutzung von Dienstprogrammen, die Kontrollen umgehen können, ist einzuschränken und streng zu steuern.",
       "anforderungen": [
-        "Netzsegmentierung und Filterung",
-        "Kryptografie-Richtlinie inkl. Schlüsselverwaltung",
-        "Secure Development Lifecycle etablieren"
+        "Netze segmentieren und Dienste sicher betreiben",
+        "Kryptografie und Schlüssel geregelt einsetzen"
       ],
       "umsetzung": [
         "Netz-Zonen-Konzept mit Filterregeln",
-        "Schlüsselverwaltung (HSM/KMS) mit Rotation",
-        "SAST/DAST-Pipeline und Code-Reviews"
+        "Schlüsselverwaltung (HSM/KMS) mit Rotation"
       ],
       "nachweise": [
         "Netzwerkdiagramm und Regelbasis",
-        "Entwicklungsstandards, Testberichte"
+        "Kryptografie-Richtlinie"
+      ],
+      "auditfragen": [
+        "Wie trennen Sie Ihre Netze?",
+        "Wie werden Kryptoschlüssel rotiert?"
+      ],
+      "kpis": [
+        "100 % der kritischen Systeme in segmentierten Zonen"
+      ],
+      "fehler": [
+        "eine große flache Netzzone",
+        "Schlüssel ohne Verfallsdatum"
+      ]
+    },
+    {
+      "id": "kapitel-8-19",
+      "ref": "8.19",
+      "titel": "Softwareinstallation auf Betriebssystemen",
+      "zone": "T",
+      "kernaussage": "Verfahren und Maßnahmen sichern die Installation von Software auf produktiven Systemen.",
+      "anforderungen": [
+        "Netze segmentieren und Dienste sicher betreiben",
+        "Kryptografie und Schlüssel geregelt einsetzen"
+      ],
+      "umsetzung": [
+        "Netz-Zonen-Konzept mit Filterregeln",
+        "Schlüsselverwaltung (HSM/KMS) mit Rotation"
+      ],
+      "nachweise": [
+        "Netzwerkdiagramm und Regelbasis",
+        "Kryptografie-Richtlinie"
+      ],
+      "auditfragen": [
+        "Wie trennen Sie Ihre Netze?",
+        "Wie werden Kryptoschlüssel rotiert?"
+      ],
+      "kpis": [
+        "100 % der kritischen Systeme in segmentierten Zonen"
+      ],
+      "fehler": [
+        "eine große flache Netzzone",
+        "Schlüssel ohne Verfallsdatum"
+      ]
+    },
+    {
+      "id": "kapitel-8-20",
+      "ref": "8.20",
+      "titel": "Netzsicherheit",
+      "zone": "T",
+      "kernaussage": "Netze und Netzkomponenten sind zu sichern, zu verwalten und zu steuern.",
+      "anforderungen": [
+        "Netze segmentieren und Dienste sicher betreiben",
+        "Kryptografie und Schlüssel geregelt einsetzen"
+      ],
+      "umsetzung": [
+        "Netz-Zonen-Konzept mit Filterregeln",
+        "Schlüsselverwaltung (HSM/KMS) mit Rotation"
+      ],
+      "nachweise": [
+        "Netzwerkdiagramm und Regelbasis",
+        "Kryptografie-Richtlinie"
+      ],
+      "auditfragen": [
+        "Wie trennen Sie Ihre Netze?",
+        "Wie werden Kryptoschlüssel rotiert?"
+      ],
+      "kpis": [
+        "100 % der kritischen Systeme in segmentierten Zonen"
+      ],
+      "fehler": [
+        "eine große flache Netzzone",
+        "Schlüssel ohne Verfallsdatum"
+      ]
+    },
+    {
+      "id": "kapitel-8-21",
+      "ref": "8.21",
+      "titel": "Sicherheit von Netzdiensten",
+      "zone": "T",
+      "kernaussage": "Sicherheitsmechanismen, Servicelevel und Anforderungen von Netzdiensten sind festzulegen und zu überwachen.",
+      "anforderungen": [
+        "Netze segmentieren und Dienste sicher betreiben",
+        "Kryptografie und Schlüssel geregelt einsetzen"
+      ],
+      "umsetzung": [
+        "Netz-Zonen-Konzept mit Filterregeln",
+        "Schlüsselverwaltung (HSM/KMS) mit Rotation"
+      ],
+      "nachweise": [
+        "Netzwerkdiagramm und Regelbasis",
+        "Kryptografie-Richtlinie"
+      ],
+      "auditfragen": [
+        "Wie trennen Sie Ihre Netze?",
+        "Wie werden Kryptoschlüssel rotiert?"
+      ],
+      "kpis": [
+        "100 % der kritischen Systeme in segmentierten Zonen"
+      ],
+      "fehler": [
+        "eine große flache Netzzone",
+        "Schlüssel ohne Verfallsdatum"
+      ]
+    },
+    {
+      "id": "kapitel-8-22",
+      "ref": "8.22",
+      "titel": "Netzsegmentierung",
+      "zone": "T",
+      "kernaussage": "Informationsdienste, Nutzer und Systeme sind im Netz zu trennen (Zonen, VLAN, Microsegmentierung).",
+      "anforderungen": [
+        "Netze segmentieren und Dienste sicher betreiben",
+        "Kryptografie und Schlüssel geregelt einsetzen"
+      ],
+      "umsetzung": [
+        "Netz-Zonen-Konzept mit Filterregeln",
+        "Schlüsselverwaltung (HSM/KMS) mit Rotation"
+      ],
+      "nachweise": [
+        "Netzwerkdiagramm und Regelbasis",
+        "Kryptografie-Richtlinie"
+      ],
+      "auditfragen": [
+        "Wie trennen Sie Ihre Netze?",
+        "Wie werden Kryptoschlüssel rotiert?"
+      ],
+      "kpis": [
+        "100 % der kritischen Systeme in segmentierten Zonen"
+      ],
+      "fehler": [
+        "eine große flache Netzzone",
+        "Schlüssel ohne Verfallsdatum"
+      ]
+    },
+    {
+      "id": "kapitel-8-23",
+      "ref": "8.23",
+      "titel": "Web-Filterung",
+      "zone": "T",
+      "kernaussage": "Der Zugriff auf externe Websites wird verwaltet, um die Exposition gegenüber Schadcode zu reduzieren.",
+      "anforderungen": [
+        "Netze segmentieren und Dienste sicher betreiben",
+        "Kryptografie und Schlüssel geregelt einsetzen"
+      ],
+      "umsetzung": [
+        "Netz-Zonen-Konzept mit Filterregeln",
+        "Schlüsselverwaltung (HSM/KMS) mit Rotation"
+      ],
+      "nachweise": [
+        "Netzwerkdiagramm und Regelbasis",
+        "Kryptografie-Richtlinie"
+      ],
+      "auditfragen": [
+        "Wie trennen Sie Ihre Netze?",
+        "Wie werden Kryptoschlüssel rotiert?"
+      ],
+      "kpis": [
+        "100 % der kritischen Systeme in segmentierten Zonen"
+      ],
+      "fehler": [
+        "eine große flache Netzzone",
+        "Schlüssel ohne Verfallsdatum"
+      ]
+    },
+    {
+      "id": "kapitel-8-24",
+      "ref": "8.24",
+      "titel": "Einsatz von Kryptografie",
+      "zone": "T",
+      "kernaussage": "Regeln für den wirksamen Einsatz von Kryptografie inklusive Schlüsselmanagement sind umzusetzen.",
+      "anforderungen": [
+        "Netze segmentieren und Dienste sicher betreiben",
+        "Kryptografie und Schlüssel geregelt einsetzen"
+      ],
+      "umsetzung": [
+        "Netz-Zonen-Konzept mit Filterregeln",
+        "Schlüsselverwaltung (HSM/KMS) mit Rotation"
+      ],
+      "nachweise": [
+        "Netzwerkdiagramm und Regelbasis",
+        "Kryptografie-Richtlinie"
+      ],
+      "auditfragen": [
+        "Wie trennen Sie Ihre Netze?",
+        "Wie werden Kryptoschlüssel rotiert?"
+      ],
+      "kpis": [
+        "100 % der kritischen Systeme in segmentierten Zonen"
+      ],
+      "fehler": [
+        "eine große flache Netzzone",
+        "Schlüssel ohne Verfallsdatum"
+      ]
+    },
+    {
+      "id": "kapitel-8-25",
+      "ref": "8.25",
+      "titel": "Sicherer Entwicklungslebenszyklus",
+      "zone": "T",
+      "kernaussage": "Regeln für die sichere Entwicklung von Software und Systemen sind festzulegen und anzuwenden.",
+      "anforderungen": [
+        "Sicheren Entwicklungslebenszyklus etablieren",
+        "Änderungen testen, trennen und steuern"
+      ],
+      "umsetzung": [
+        "SAST/DAST-Pipeline und Code-Reviews",
+        "Trennung der Umgebungen, Change-Management"
+      ],
+      "nachweise": [
+        "Entwicklungsstandards, Testberichte",
+        "Freigaben und Änderungsprotokolle"
       ],
       "auditfragen": [
         "Wie trennen Sie Entwicklung, Test und Produktion?",
-        "Wie werden Kryptoschlüssel rotiert?"
+        "Welche Sicherheitstests läuft jedes Release?"
       ],
       "kpis": [
         "100 % der Releases mit Security-Tests"
       ],
       "fehler": [
         "Produktionsdaten im Testsystem",
-        "Schlüssel ohne Verfallsdatum"
+        "Releases ohne Änderungsfreigabe"
+      ]
+    },
+    {
+      "id": "kapitel-8-26",
+      "ref": "8.26",
+      "titel": "Sicherheitsanforderungen an Anwendungen",
+      "zone": "T",
+      "kernaussage": "Sicherheitsanforderungen sind bei Entwicklung oder Beschaffung von Anwendungen zu definieren und freizugeben.",
+      "anforderungen": [
+        "Sicheren Entwicklungslebenszyklus etablieren",
+        "Änderungen testen, trennen und steuern"
+      ],
+      "umsetzung": [
+        "SAST/DAST-Pipeline und Code-Reviews",
+        "Trennung der Umgebungen, Change-Management"
+      ],
+      "nachweise": [
+        "Entwicklungsstandards, Testberichte",
+        "Freigaben und Änderungsprotokolle"
+      ],
+      "auditfragen": [
+        "Wie trennen Sie Entwicklung, Test und Produktion?",
+        "Welche Sicherheitstests läuft jedes Release?"
+      ],
+      "kpis": [
+        "100 % der Releases mit Security-Tests"
+      ],
+      "fehler": [
+        "Produktionsdaten im Testsystem",
+        "Releases ohne Änderungsfreigabe"
+      ]
+    },
+    {
+      "id": "kapitel-8-27",
+      "ref": "8.27",
+      "titel": "Sichere Architektur- und Ingenieursprinzipien",
+      "zone": "T",
+      "kernaussage": "Grundsätze für sichere Systeme sind zu etablieren und auf jede Entwicklung anzuwenden.",
+      "anforderungen": [
+        "Sicheren Entwicklungslebenszyklus etablieren",
+        "Änderungen testen, trennen und steuern"
+      ],
+      "umsetzung": [
+        "SAST/DAST-Pipeline und Code-Reviews",
+        "Trennung der Umgebungen, Change-Management"
+      ],
+      "nachweise": [
+        "Entwicklungsstandards, Testberichte",
+        "Freigaben und Änderungsprotokolle"
+      ],
+      "auditfragen": [
+        "Wie trennen Sie Entwicklung, Test und Produktion?",
+        "Welche Sicherheitstests läuft jedes Release?"
+      ],
+      "kpis": [
+        "100 % der Releases mit Security-Tests"
+      ],
+      "fehler": [
+        "Produktionsdaten im Testsystem",
+        "Releases ohne Änderungsfreigabe"
+      ]
+    },
+    {
+      "id": "kapitel-8-28",
+      "ref": "8.28",
+      "titel": "Sicheres Programmieren (Secure Coding)",
+      "zone": "T",
+      "kernaussage": "Prinzipien sicheren Programmierens sind in der Softwareentwicklung anzuwenden.",
+      "anforderungen": [
+        "Sicheren Entwicklungslebenszyklus etablieren",
+        "Änderungen testen, trennen und steuern"
+      ],
+      "umsetzung": [
+        "SAST/DAST-Pipeline und Code-Reviews",
+        "Trennung der Umgebungen, Change-Management"
+      ],
+      "nachweise": [
+        "Entwicklungsstandards, Testberichte",
+        "Freigaben und Änderungsprotokolle"
+      ],
+      "auditfragen": [
+        "Wie trennen Sie Entwicklung, Test und Produktion?",
+        "Welche Sicherheitstests läuft jedes Release?"
+      ],
+      "kpis": [
+        "100 % der Releases mit Security-Tests"
+      ],
+      "fehler": [
+        "Produktionsdaten im Testsystem",
+        "Releases ohne Änderungsfreigabe"
+      ]
+    },
+    {
+      "id": "kapitel-8-29",
+      "ref": "8.29",
+      "titel": "Sicherheitstests in Entwicklung und Abnahme",
+      "zone": "T",
+      "kernaussage": "Sicherheitstests sind im Lebenszyklus definiert und umzusetzen (SAST/DAST/Pentest).",
+      "anforderungen": [
+        "Sicheren Entwicklungslebenszyklus etablieren",
+        "Änderungen testen, trennen und steuern"
+      ],
+      "umsetzung": [
+        "SAST/DAST-Pipeline und Code-Reviews",
+        "Trennung der Umgebungen, Change-Management"
+      ],
+      "nachweise": [
+        "Entwicklungsstandards, Testberichte",
+        "Freigaben und Änderungsprotokolle"
+      ],
+      "auditfragen": [
+        "Wie trennen Sie Entwicklung, Test und Produktion?",
+        "Welche Sicherheitstests läuft jedes Release?"
+      ],
+      "kpis": [
+        "100 % der Releases mit Security-Tests"
+      ],
+      "fehler": [
+        "Produktionsdaten im Testsystem",
+        "Releases ohne Änderungsfreigabe"
+      ]
+    },
+    {
+      "id": "kapitel-8-30",
+      "ref": "8.30",
+      "titel": "Ausgelagerte Entwicklung",
+      "zone": "T",
+      "kernaussage": "Ausgelagerte Entwicklungsleistungen sind zu steuern, zu überwachen und zu prüfen.",
+      "anforderungen": [
+        "Sicheren Entwicklungslebenszyklus etablieren",
+        "Änderungen testen, trennen und steuern"
+      ],
+      "umsetzung": [
+        "SAST/DAST-Pipeline und Code-Reviews",
+        "Trennung der Umgebungen, Change-Management"
+      ],
+      "nachweise": [
+        "Entwicklungsstandards, Testberichte",
+        "Freigaben und Änderungsprotokolle"
+      ],
+      "auditfragen": [
+        "Wie trennen Sie Entwicklung, Test und Produktion?",
+        "Welche Sicherheitstests läuft jedes Release?"
+      ],
+      "kpis": [
+        "100 % der Releases mit Security-Tests"
+      ],
+      "fehler": [
+        "Produktionsdaten im Testsystem",
+        "Releases ohne Änderungsfreigabe"
+      ]
+    },
+    {
+      "id": "kapitel-8-31",
+      "ref": "8.31",
+      "titel": "Trennung von Entwicklungs-, Test- und Produktivumgebung",
+      "zone": "T",
+      "kernaussage": "Entwicklungs-, Test- und Produktivumgebungen sind zu trennen und zu sichern.",
+      "anforderungen": [
+        "Sicheren Entwicklungslebenszyklus etablieren",
+        "Änderungen testen, trennen und steuern"
+      ],
+      "umsetzung": [
+        "SAST/DAST-Pipeline und Code-Reviews",
+        "Trennung der Umgebungen, Change-Management"
+      ],
+      "nachweise": [
+        "Entwicklungsstandards, Testberichte",
+        "Freigaben und Änderungsprotokolle"
+      ],
+      "auditfragen": [
+        "Wie trennen Sie Entwicklung, Test und Produktion?",
+        "Welche Sicherheitstests läuft jedes Release?"
+      ],
+      "kpis": [
+        "100 % der Releases mit Security-Tests"
+      ],
+      "fehler": [
+        "Produktionsdaten im Testsystem",
+        "Releases ohne Änderungsfreigabe"
+      ]
+    },
+    {
+      "id": "kapitel-8-32",
+      "ref": "8.32",
+      "titel": "Änderungsmanagement",
+      "zone": "T",
+      "kernaussage": "Änderungen an Systemen und Einrichtungen unterliegen Änderungsmanagement-Verfahren.",
+      "anforderungen": [
+        "Sicheren Entwicklungslebenszyklus etablieren",
+        "Änderungen testen, trennen und steuern"
+      ],
+      "umsetzung": [
+        "SAST/DAST-Pipeline und Code-Reviews",
+        "Trennung der Umgebungen, Change-Management"
+      ],
+      "nachweise": [
+        "Entwicklungsstandards, Testberichte",
+        "Freigaben und Änderungsprotokolle"
+      ],
+      "auditfragen": [
+        "Wie trennen Sie Entwicklung, Test und Produktion?",
+        "Welche Sicherheitstests läuft jedes Release?"
+      ],
+      "kpis": [
+        "100 % der Releases mit Security-Tests"
+      ],
+      "fehler": [
+        "Produktionsdaten im Testsystem",
+        "Releases ohne Änderungsfreigabe"
+      ]
+    },
+    {
+      "id": "kapitel-8-33",
+      "ref": "8.33",
+      "titel": "Testinformationen",
+      "zone": "T",
+      "kernaussage": "Testinformationen sind gezielt auszuwählen, zu schützen und zu verwalten (kein Produktiv-PII im Test).",
+      "anforderungen": [
+        "Sicheren Entwicklungslebenszyklus etablieren",
+        "Änderungen testen, trennen und steuern"
+      ],
+      "umsetzung": [
+        "SAST/DAST-Pipeline und Code-Reviews",
+        "Trennung der Umgebungen, Change-Management"
+      ],
+      "nachweise": [
+        "Entwicklungsstandards, Testberichte",
+        "Freigaben und Änderungsprotokolle"
+      ],
+      "auditfragen": [
+        "Wie trennen Sie Entwicklung, Test und Produktion?",
+        "Welche Sicherheitstests läuft jedes Release?"
+      ],
+      "kpis": [
+        "100 % der Releases mit Security-Tests"
+      ],
+      "fehler": [
+        "Produktionsdaten im Testsystem",
+        "Releases ohne Änderungsfreigabe"
+      ]
+    },
+    {
+      "id": "kapitel-8-34",
+      "ref": "8.34",
+      "titel": "Schutz von Systemen bei Audit-Tests",
+      "zone": "T",
+      "kernaussage": "Audit-Tests an operativen Systemen sind zu planen und mit der Leitung abzustimmen.",
+      "anforderungen": [
+        "Sicheren Entwicklungslebenszyklus etablieren",
+        "Änderungen testen, trennen und steuern"
+      ],
+      "umsetzung": [
+        "SAST/DAST-Pipeline und Code-Reviews",
+        "Trennung der Umgebungen, Change-Management"
+      ],
+      "nachweise": [
+        "Entwicklungsstandards, Testberichte",
+        "Freigaben und Änderungsprotokolle"
+      ],
+      "auditfragen": [
+        "Wie trennen Sie Entwicklung, Test und Produktion?",
+        "Welche Sicherheitstests läuft jedes Release?"
+      ],
+      "kpis": [
+        "100 % der Releases mit Security-Tests"
+      ],
+      "fehler": [
+        "Produktionsdaten im Testsystem",
+        "Releases ohne Änderungsfreigabe"
       ]
     }
   ],
   "karte": {
     "zonen": [
-      { "id": "N", "name": "Nutzung (Kap. 4)", "farbe": "#475569", "fuellung": "#f1f5f9", "rect": [20, 20, 460, 150] },
-      { "id": "O", "name": "Organisatorisch (Kap. 5)", "farbe": "#0e7490", "fuellung": "#cffafe", "rect": [20, 190, 460, 430] },
-      { "id": "M", "name": "Menschen (Kap. 6)", "farbe": "#b45309", "fuellung": "#fef3c7", "rect": [500, 20, 480, 150] },
-      { "id": "P", "name": "Physisch (Kap. 7)", "farbe": "#9d174d", "fuellung": "#fce7f3", "rect": [500, 190, 480, 150] },
-      { "id": "T", "name": "Technologie (Kap. 8)", "farbe": "#4d7c0f", "fuellung": "#ecfccb", "rect": [500, 360, 480, 260] }
+      {
+        "id": "N",
+        "name": "Nutzung (Kap. 4)",
+        "farbe": "#475569",
+        "fuellung": "#f1f5f9",
+        "rect": [
+          20,
+          20,
+          460,
+          150
+        ]
+      },
+      {
+        "id": "O",
+        "name": "Organisatorisch (Kap. 5)",
+        "farbe": "#0e7490",
+        "fuellung": "#cffafe",
+        "rect": [
+          20,
+          190,
+          460,
+          430
+        ]
+      },
+      {
+        "id": "M",
+        "name": "Menschen (Kap. 6)",
+        "farbe": "#b45309",
+        "fuellung": "#fef3c7",
+        "rect": [
+          500,
+          20,
+          480,
+          150
+        ]
+      },
+      {
+        "id": "P",
+        "name": "Physisch (Kap. 7)",
+        "farbe": "#9d174d",
+        "fuellung": "#fce7f3",
+        "rect": [
+          500,
+          190,
+          480,
+          150
+        ]
+      },
+      {
+        "id": "T",
+        "name": "Technologie (Kap. 8)",
+        "farbe": "#4d7c0f",
+        "fuellung": "#ecfccb",
+        "rect": [
+          500,
+          360,
+          480,
+          260
+        ]
+      }
     ],
     "knoten": [
-      { "id": "aufbau", "kapitelId": "kapitel-4", "zone": "N" },
-      { "id": "richtlinien", "kapitelId": "kapitel-5-1", "zone": "O" },
-      { "id": "vermoegenswerte", "kapitelId": "kapitel-5-9", "zone": "O" },
-      { "id": "zugriff", "kapitelId": "kapitel-5-15", "zone": "O" },
-      { "id": "lieferanten", "kapitelId": "kapitel-5-19", "zone": "O" },
-      { "id": "vorfälle", "kapitelId": "kapitel-5-24", "zone": "O" },
-      { "id": "kontinuität", "kapitelId": "kapitel-5-29", "zone": "O" },
-      { "id": "compliance", "kapitelId": "kapitel-5-31", "zone": "O" },
-      { "id": "personen", "kapitelId": "kapitel-6", "zone": "M" },
-      { "id": "physisch", "kapitelId": "kapitel-7", "zone": "P" },
-      { "id": "endgeraete", "kapitelId": "kapitel-8-1", "zone": "T" },
-      { "id": "haertung", "kapitelId": "kapitel-8-8", "zone": "T" },
-      { "id": "entwicklung", "kapitelId": "kapitel-8-18", "zone": "T" }
+      {
+        "id": "aufbau",
+        "kapitelId": "kapitel-4",
+        "zone": "N"
+      },
+      {
+        "id": "richtlinien",
+        "kapitelId": "kapitel-5-1",
+        "zone": "O"
+      },
+      {
+        "id": "vermoegenswerte",
+        "kapitelId": "kapitel-5-9",
+        "zone": "O"
+      },
+      {
+        "id": "zugriff",
+        "kapitelId": "kapitel-5-15",
+        "zone": "O"
+      },
+      {
+        "id": "lieferanten",
+        "kapitelId": "kapitel-5-19",
+        "zone": "O"
+      },
+      {
+        "id": "vorfälle",
+        "kapitelId": "kapitel-5-24",
+        "zone": "O"
+      },
+      {
+        "id": "kontinuitaet",
+        "kapitelId": "kapitel-5-29",
+        "zone": "O"
+      },
+      {
+        "id": "compliance",
+        "kapitelId": "kapitel-5-31",
+        "zone": "O"
+      },
+      {
+        "id": "personen",
+        "kapitelId": "kapitel-6-1",
+        "zone": "M"
+      },
+      {
+        "id": "physisch",
+        "kapitelId": "kapitel-7-1",
+        "zone": "P"
+      },
+      {
+        "id": "endgeraete",
+        "kapitelId": "kapitel-8-1",
+        "zone": "T"
+      },
+      {
+        "id": "haertung",
+        "kapitelId": "kapitel-8-8",
+        "zone": "T"
+      },
+      {
+        "id": "betrieb",
+        "kapitelId": "kapitel-8-18",
+        "zone": "T"
+      },
+      {
+        "id": "entwicklung",
+        "kapitelId": "kapitel-8-25",
+        "zone": "T"
+      }
     ],
     "kanten": [
-      { "von": "aufbau", "zu": "richtlinien", "label": "Der Katalog wird über themenbezogene Richtlinien nutzbar" },
-      { "von": "richtlinien", "zu": "zugriff", "label": "Die Richtlinien geben die Zugriffsregeln vor" },
-      { "von": "richtlinien", "zu": "compliance", "label": "Compliance-Anforderungen münden in Richtlinien" },
-      { "von": "vermoegenswerte", "zu": "zugriff", "label": "Klassifizierung bestimmt Schutzbedarf der Zugriffe" },
-      { "von": "vermoegenswerte", "zu": "physisch", "label": "Geräte und Datenträger brauchen physischen Schutz" },
-      { "von": "vermoegenswerte", "zu": "haertung", "label": "Assets und ihre Systeme sind zu härten und zu sichern" },
-      { "von": "lieferanten", "zu": "vorfälle", "label": "Lieferanten-Ereignisse fließen ins Vorfallmanagement" },
-      { "von": "lieferanten", "zu": "compliance", "label": "Verträge sichern rechtliche Anforderungen ab" },
-      { "von": "personen", "zu": "vorfälle", "label": "Mitarbeiter melden Ereignisse (6.8)" },
-      { "von": "personen", "zu": "richtlinien", "label": "Schulungen verankern die Richtlinien" },
-      { "von": "endgeraete", "zu": "haertung", "label": "Geräte-Schutz und Systemhärtung greifen ineinander" },
-      { "von": "haertung", "zu": "entwicklung", "label": "Konfigurationsstandards gelten auch für Releases" },
-      { "von": "entwicklung", "zu": "vorfälle", "label": "Schwachstellen aus Releases werden zu Ereignissen" },
-      { "von": "vorfälle", "zu": "kontinuität", "label": "Große Vorfälle laufen in die Kontinuitätsplanung" },
-      { "von": "kontinuität", "zu": "haertung", "label": "Backup und Redundanz sichern den Wiederanlauf" },
-      { "von": "compliance", "zu": "aufbau", "label": "Erkenntnisse ändern die Kontrollauswahl (SoA)" }
+      {
+        "von": "aufbau",
+        "zu": "richtlinien",
+        "label": "Der Katalog wird über themenbezogene Richtlinien nutzbar"
+      },
+      {
+        "von": "richtlinien",
+        "zu": "zugriff",
+        "label": "Richtlinien geben die Zugriffsregeln vor"
+      },
+      {
+        "von": "richtlinien",
+        "zu": "compliance",
+        "label": "Compliance-Anforderungen münden in Richtlinien"
+      },
+      {
+        "von": "vermoegenswerte",
+        "zu": "zugriff",
+        "label": "Klassifizierung bestimmt den Schutzbedarf"
+      },
+      {
+        "von": "vermoegenswerte",
+        "zu": "physisch",
+        "label": "Geräte und Datenträger brauchen physischen Schutz"
+      },
+      {
+        "von": "vermoegenswerte",
+        "zu": "haertung",
+        "label": "Assets und Systeme sind zu härten"
+      },
+      {
+        "von": "lieferanten",
+        "zu": "vorfälle",
+        "label": "Lieferanten-Ereignisse fließen ins Vorfallmanagement"
+      },
+      {
+        "von": "lieferanten",
+        "zu": "compliance",
+        "label": "Verträge sichern Pflichten ab"
+      },
+      {
+        "von": "personen",
+        "zu": "vorfälle",
+        "label": "Mitarbeiter melden Ereignisse (6.8)"
+      },
+      {
+        "von": "personen",
+        "zu": "richtlinien",
+        "label": "Schulungen verankern die Richtlinien"
+      },
+      {
+        "von": "endgeraete",
+        "zu": "haertung",
+        "label": "Geräteschutz und Härtung greifen ineinander"
+      },
+      {
+        "von": "haertung",
+        "zu": "betrieb",
+        "label": "Konfigurationsstandards gelten für den Betrieb"
+      },
+      {
+        "von": "betrieb",
+        "zu": "entwicklung",
+        "label": "Betriebsregeln gelten auch für Releases"
+      },
+      {
+        "von": "entwicklung",
+        "zu": "vorfälle",
+        "label": "Schwachstellen aus Releases werden zu Vorfällen"
+      },
+      {
+        "von": "vorfälle",
+        "zu": "kontinuitaet",
+        "label": "Große Vorfälle laufen in die Kontinuitätsplanung"
+      },
+      {
+        "von": "kontinuitaet",
+        "zu": "haertung",
+        "label": "Backup und Redundanz sichern den Wiederanlauf"
+      },
+      {
+        "von": "compliance",
+        "zu": "aufbau",
+        "label": "Erkenntnisse ändern die Kontrollauswahl (SoA)"
+      }
     ],
     "routen": [
       {
         "id": "kontrollwahl",
         "name": "Von der Richtlinie zur Kontrolle",
-        "beschreibung": "Vom Katalog-Aufbau über Richtlinien und Klassifizierung bis zu Umsetzung und SoA-Rückfluss.",
-        "knoten": ["aufbau", "richtlinien", "vermoegenswerte", "zugriff", "compliance"],
-        "paare": [["aufbau","richtlinien"],["richtlinien","vermoegenswerte"],["vermoegenswerte","zugriff"],["zugriff","compliance"]]
+        "beschreibung": "Vom Katalog-Aufbau über Richtlinien und Klassifizierung bis zur SoA.",
+        "knoten": [
+          "aufbau",
+          "richtlinien",
+          "vermoegenswerte",
+          "zugriff",
+          "compliance"
+        ],
+        "paare": [
+          [
+            "aufbau",
+            "richtlinien"
+          ],
+          [
+            "richtlinien",
+            "vermoegenswerte"
+          ],
+          [
+            "vermoegenswerte",
+            "zugriff"
+          ],
+          [
+            "zugriff",
+            "compliance"
+          ]
+        ]
       },
       {
         "id": "vorfall",
         "name": "Vorfall- und Notfall-Reise",
-        "beschreibung": "Von der Erkennung über Vorfälle bis zur ICT-Kontinuität und Systemwiederherstellung.",
-        "knoten": ["personen", "vorfälle", "kontinuität", "haertung"],
-        "paare": [["personen","vorfälle"],["vorfälle","kontinuität"],["kontinuität","haertung"]]
+        "beschreibung": "Von der Erkennung über Vorfälle bis zur ICT-Kontinuität.",
+        "knoten": [
+          "personen",
+          "vorfälle",
+          "kontinuitaet",
+          "haertung"
+        ],
+        "paare": [
+          [
+            "personen",
+            "vorfälle"
+          ],
+          [
+            "vorfälle",
+            "kontinuitaet"
+          ],
+          [
+            "kontinuitaet",
+            "haertung"
+          ]
+        ]
       }
     ]
   }

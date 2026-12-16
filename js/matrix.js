@@ -3,8 +3,50 @@
 
   /* === Vergleichs-Matrix: HS-Kapitel je Norm nebeneinander === */
 
-  /* Alle moeglichen Matrix-Spalten (HS-strukturierte Normen) */
-  var ALLE_SPALTEN = ["iso9001", "iso14001", "iso45001", "iso27001", "iso22301", "iso27701"];
+  /* Alle moeglichen Matrix-Spalten: 6 HS-Normen (exakte Kapitel-Matches)
+     und 8 Leitfaden-Normen (thematische Zuordnung, s. THEMATIK) */
+  var HS_SPALTEN = ["iso9001", "iso14001", "iso45001", "iso27001", "iso22301", "iso27701"];
+  var ALLE_SPALTEN = HS_SPALTEN.concat(["iso27002", "iso27004", "iso27017", "iso27018",
+    "iso27031", "iso27032", "iso31000", "iso31010"]);
+
+  /* Thematische Zuordnung: HS-Kapitel -> passendes Kapitel einer Leitfaden-Norm */
+  var THEMATIK = {
+    iso27002: {
+      "4.1": "kapitel-4", "4.2": "kapitel-4", "4.3": "kapitel-4", "4.4": "kapitel-4",
+      "5.1": "kapitel-5-1", "5.2": "kapitel-5-1", "5.3": "kapitel-5-2",
+      "6.1": "kapitel-4", "6.2": "kapitel-5-1", "6.3": "kapitel-5-8",
+      "7.2": "kapitel-6-3", "7.3": "kapitel-6-2", "7.4": "kapitel-6-7", "7.5": "kapitel-5-37",
+      "8.1": "kapitel-8-19", "9.1": "kapitel-8-16", "9.2": "kapitel-5-35",
+      "9.3": "kapitel-5-36", "10.2": "kapitel-5-27", "10.3": "kapitel-5-27"
+    },
+    iso27004: {
+      "6.2": "kapitel-7", "9.1": "kapitel-5-1", "9.2": "kapitel-8",
+      "9.3": "kapitel-9", "10.2": "kapitel-10", "10.3": "kapitel-10"
+    },
+    iso27017: {
+      "4.2": "kapitel-4", "5.2": "kapitel-6", "6.1": "kapitel-4",
+      "7.5": "kapitel-8", "8.1": "kapitel-12-14", "9.1": "kapitel-16-17"
+    },
+    iso27018: {
+      "4.2": "kapitel-4", "5.2": "kapitel-5-7", "6.1": "kapitel-8-10",
+      "8.1": "kapitel-12", "9.1": "kapitel-14-16"
+    },
+    iso27031: {
+      "6.1": "kapitel-6-3", "8.1": "kapitel-7-2", "8.2": "kapitel-7-2",
+      "9.1": "kapitel-8"
+    },
+    iso27032: {
+      "4.1": "kapitel-10", "6.1": "kapitel-10", "7.4": "kapitel-11-3",
+      "8.1": "kapitel-12", "9.1": "kapitel-13"
+    },
+    iso31000: {
+      "4.1": "kapitel-6-3", "4.2": "kapitel-6-3", "4.3": "kapitel-5-2",
+      "6.1": "kapitel-6-4", "9.1": "kapitel-6-6", "10.3": "kapitel-5-6"
+    },
+    iso31010: {
+      "6.1": "kapitel-5", "8.2": "kapitel-b9"
+    }
+  };
   var SPEICHER_MATRIX = "normen-atlas-matrix";
 
   function leseSpalten() {
@@ -13,7 +55,7 @@
       var roh = window.sessionStorage.getItem(SPEICHER_MATRIX);
       if (roh) auswahl = JSON.parse(roh);
     } catch (e) { auswahl = null; }
-    if (!auswahl || !auswahl.length) return ALLE_SPALTEN.slice();
+    if (!auswahl || !auswahl.length) return HS_SPALTEN.slice();
     return auswahl.filter(function (id) { return ALLE_SPALTEN.indexOf(id) !== -1; });
   }
 
@@ -111,8 +153,17 @@
 
       normen.forEach(function (n) {
         var k = refCache[n.id][ref];
+        if (!k && THEMATIK[n.id] && THEMATIK[n.id][ref]) {
+          var tn = App.getNorm(n.id);
+          if (tn) {
+            for (var ci = 0; ci < tn.kapitel.length; ci++) {
+              if (tn.kapitel[ci].id === THEMATIK[n.id][ref]) { k = tn.kapitel[ci]; break; }
+            }
+          }
+        }
         var zelle = el("td", "matrix-zelle");
         if (k) {
+          if (THEMATIK[n.id] && THEMATIK[n.id][ref]) zelle.classList.add("ist-thematisch");
           zelle.classList.add("ist-da");
           var b = el("button", "matrix-link");
           b.type = "button";
