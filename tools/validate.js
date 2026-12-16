@@ -142,6 +142,36 @@ function pruefeAlles() {
     });
   }
 
+  if (fs.existsSync(path.join(ROOT, "data/rollen.json"))) {
+    var ro = leseJSON("data/rollen.json");
+    var rollenIds = {};
+    (ro.rollen || []).forEach(function (r, i) {
+      ["id", "name", "kurz", "pflichten", "normRefs"].forEach(function (p) {
+        if (!r[p]) fehler.push("rollen.json rollen[" + i + "] Pflichtfeld fehlt: " + p);
+      });
+      if (rollenIds[r.id]) fehler.push("rollen.json: doppelte Rollen-ID " + r.id);
+      rollenIds[r.id] = true;
+      if (!Array.isArray(r.pflichten) || r.pflichten.length < 3) fehler.push("rollen.json " + r.id + ": weniger als 3 Pflichten");
+      Object.keys(r.normRefs || {}).forEach(function (id) {
+        if (!normen[id]) fehler.push("rollen.json " + r.id + ": unbekannte Norm " + id);
+      });
+    });
+    var BUCHSTABEN = { R: true, A: true, C: true, I: true };
+    (ro.raci || []).forEach(function (z, i) {
+      if (!z.aktivitaet) fehler.push("rollen.json raci[" + i + "]: aktivitaet fehlt");
+      var anzahlA = 0;
+      Object.keys(z.zuordnung || {}).forEach(function (rid) {
+        var wert = z.zuordnung[rid];
+        if (!rollenIds[rid]) fehler.push("rollen.json raci[" + i + "]: unbekannte Rolle " + rid);
+        if (!BUCHSTABEN[wert]) fehler.push("rollen.json raci[" + i + "]: ungueltiger RACI-Buchstabe " + wert);
+        if (wert === "A") anzahlA += 1;
+      });
+      if (anzahlA !== 1) fehler.push("rollen.json raci[" + i + "]: genau 1 A erwartet, gefunden " + anzahlA);
+    });
+    if ((ro.rollen || []).length < 8) fehler.push("rollen.json: weniger als 8 Rollen");
+    if ((ro.raci || []).length < 8) fehler.push("rollen.json: weniger als 8 RACI-Zeilen");
+  }
+
   if (fs.existsSync(path.join(ROOT, "data/tour.json"))) {
     var tr = leseJSON("data/tour.json");
     (tr.schritte || []).forEach(function (st, i) {

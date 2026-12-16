@@ -61,6 +61,15 @@
         console.warn("Lerninhalte uebersprungen:", e);
         App.lernen = null;
       }));
+      proms.push(fetch("data/rollen.json").then(function (r) {
+        if (!r.ok) throw new Error("rollen.json nicht ladbar");
+        return r.json();
+      }).then(function (ro) {
+        App.rollen = ro;
+      }).catch(function (e) {
+        console.warn("Rollen uebersprungen:", e);
+        App.rollen = null;
+      }));
       proms.push(fetch("data/tour.json").then(function (r) {
         if (!r.ok) throw new Error("tour.json nicht ladbar");
         return r.json();

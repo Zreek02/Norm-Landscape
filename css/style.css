@@ -1203,3 +1203,40 @@ body[data-ansicht="aufbau"] .arbeitsbereich { grid-template-columns: minmax(0, 1
 .tour-nav { display: flex; gap: .6rem; }
 .tour-nav-zurueck { margin-right: auto; }
 .tour-fehler { color: var(--farbe-mild, #475569); }
+
+/* === Rollen & RACI === */
+.rollen-container { max-width: 1080px; }
+.rollen-kopf { margin-bottom: 1.1rem; }
+.rollen-titel { margin: 0 0 .3rem; font-size: 1.5rem; }
+.rollen-einleitung { margin: 0; color: var(--farbe-mild, #475569); font-size: .92rem; }
+.rollen-unter-titel { margin: 0 0 .6rem; font-size: 1.1rem; }
+.rollen-hinweis { margin: 0 0 .8rem; font-size: .85rem; color: var(--farbe-mild, #475569); }
+.raci-legende-chip { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; border-radius: 6px; font-weight: 800; font-size: .8rem; padding: 0 .3rem; }
+.raci-legende-chip.raci-R { background: #ecfdf5; color: #047857; border: 1px solid #047857; }
+.raci-legende-chip.raci-A { background: #fef2f2; color: #b91c1c; border: 1px solid #b91c1c; }
+.raci-legende-chip.raci-C { background: #fffbeb; color: #b45309; border: 1px solid #b45309; }
+.raci-legende-chip.raci-I { background: #f1f5f9; color: #475569; border: 1px solid #64748b; }
+.rollen-raci-scroll { overflow-x: auto; margin-bottom: 1.6rem; border: 1px solid var(--farbe-linie, #e2e8f0); border-radius: 10px; background: #fff; }
+.rollen-raci-tabelle { border-collapse: collapse; width: 100%; font-size: .8rem; }
+.rollen-raci-tabelle th, .rollen-raci-tabelle td { border: 1px solid var(--farbe-linie, #eef2f7); padding: .4rem .5rem; vertical-align: middle; }
+.rollen-raci-kopf { writing-mode: vertical-rl; transform: rotate(180deg); font-size: .74rem; min-width: 34px; text-align: left; background: #f8fafc; font-weight: 700; }
+.rollen-raci-ecke { font-size: .72rem; color: var(--farbe-mild, #64748b); background: #f8fafc; }
+.rollen-raci-aktivitaet { text-align: left; font-size: .8rem; font-weight: 600; max-width: 300px; position: sticky; left: 0; background: #fff; z-index: 2; }
+.rollen-raci-zelle { text-align: center; font-weight: 800; width: 36px; }
+.rollen-raci-zelle.raci-zelle-A { background: #fee2e2; color: #b91c1c; }
+.rollen-raci-zelle.raci-zelle-R { background: #d1fae5; color: #047857; }
+.rollen-raci-zelle.raci-zelle-C { background: #fef3c7; color: #b45309; }
+.rollen-raci-zelle.raci-zelle-I { background: #e2e8f0; color: #475569; }
+.rollen-raci-zelle.raci-zelle-leer { color: #cbd5e1; font-weight: 400; }
+.rollen-raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: .9rem; }
+.rolle-karte { border: 1px solid var(--farbe-linie, #e2e8f0); border-radius: 12px; background: #fff; padding: .9rem 1rem; }
+.rolle-name { margin: 0 0 .25rem; font-size: 1rem; }
+.rolle-kurz { margin: 0 0 .6rem; font-size: .84rem; color: var(--farbe-mild, #475569); line-height: 1.45; }
+.rolle-pflichten { margin: 0 0 .7rem; padding-left: 1.1rem; font-size: .86rem; line-height: 1.5; }
+.rolle-pflicht { margin-bottom: .25rem; }
+.rolle-normen { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; }
+.rolle-normen-titel { font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--farbe-mild, #64748b); font-weight: 700; width: 100%; margin-bottom: .1rem; }
+.rolle-norm-chip { display: inline-flex; align-items: baseline; gap: .35rem; border-left: 3px solid var(--norm-farbe, #475569); background: #f8fafc; border-radius: 4px; padding: .18rem .45rem; cursor: pointer; font-size: .76rem; }
+.rolle-norm-chip-name { font-weight: 700; }
+.rolle-norm-chip-ref { color: var(--farbe-mild, #64748b); font-size: .72rem; }
+.rollen-fehler { color: var(--farbe-mild, #475569); }

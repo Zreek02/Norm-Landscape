@@ -96,6 +96,7 @@ Die Seite ist inhaltszentriert umgebaut – die Karten bleiben als Explorer-Ansi
 
 Die aktuelle Version wird automatisch über GitHub Pages deployed: **https://zreek02.github.io/Norm-Landscape/** – jeder Merge nach `main` aktualisiert die Live-Seite automatisch.
 
+- **Rollen & RACI (neu)**: Einheitliches Rollenmodell über alle Normen – 12 Rollen (Leitung, MS-Beauftragte, Risikoverantwortliche, CISO, Datenschutz, Qualität, Arbeitsschutz, BCM, interne Auditoren, Prozess-/Asset-Owner, Mitarbeitende, Lieferanten) mit Pflichten und Norm-Chips (»Wo es steht«), plus RACI-Matrix mit 11 Schlüsselaktivitäten (je Zeile genau ein Accountable). Daten: `data/rollen.json`, Modul: `js/rollen.js`.
 - **Risiko-Tour (neu)**: Geführte Erkundung der Verbindungen – ein Serverausfall wandert als Risiko durch 8 Stationen (ISO 9001 6.1 → 31000 → 31010 → 27001 6.1 → 27002 8.13 → 27031 → 22301 8.2 → 19011). Pro Station: Story-Text, Merkzeile, Norm-Chip und Kapitel-Link; Fortschritt lokal gespeichert. Daten: `data/tour.json`, Modul: `js/tour.js` (im Tab „Vergleichen & Verbinden“).
 - **Lernen (neu)**: Einstieg ohne Vorwissen in 5 Grundlagen-Kapiteln (Was ist ein Managementsystem?, PDCA, Harmonized Structure, Risikodenke, Zertifizierbar vs. Leitfaden) mit PDCA-Kreisgrafik, dazu 15 Glossar-Begriffe, Lernkarten je Norm (Kapitel zuordnen, Fortschritt lokal gespeichert) und Quiz je Norm (Auditfragen den Kapiteln zuordnen, Bestwert lokal gespeichert). Daten: `data/lernen.json`, Modul: `js/lernen.js`.
 

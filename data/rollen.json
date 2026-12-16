@@ -1,0 +1,274 @@
+{
+  "id": "rollen",
+  "titel": "Rollen & Verantwortlichkeiten",
+  "einleitung": "Ein einheitliches Rollenmodell \u00fcber alle Normen: Wer f\u00fchrt, wer macht, wer wird gefragt, wer wird informiert? Die RACI-Matrix zeigt es je Schl\u00fcsselaktivit\u00e4t.",
+  "raciLegende": {
+    "R": "Responsible \u2013 f\u00fchrt die T\u00e4tigkeit aus",
+    "A": "Accountable \u2013 verantwortlich f\u00fcr das Ergebnis (genau eine Rolle je T\u00e4tigkeit)",
+    "C": "Consulted \u2013 wird beigezogen, liefert Input",
+    "I": "Informed \u2013 wird informiert, hat aber keine Mitentscheidung"
+  },
+  "rollen": [
+    {
+      "id": "leitung",
+      "name": "Leitung / Top-Management",
+      "kurz": "Gesch\u00e4ftsf\u00fchrung, Inhaber, Vorstand \u2013 tragen die Gesamtverantwortung f\u00fcr das Managementsystem.",
+      "pflichten": [
+        "Politik und Ziele festlegen und daf\u00fcr sorgen, dass sie kompatibel mit der strategischen Ausrichtung sind",
+        "Ressourcen bereitstellen und Integration des Managementsystems in die Gesch\u00e4ftsprozesse fordern",
+        "Rollen, Verantwortlichkeiten und Befugnisse zuweisen (HS 5.3)",
+        "Management-Review durchf\u00fchren (HS 9.3) und Wirksamkeit bewerten"
+      ],
+      "normRefs": {
+        "iso9001": "5.1\u20135.3",
+        "iso14001": "5.1\u20135.3",
+        "iso45001": "5.1\u20135.4",
+        "iso27001": "5.1\u20135.3",
+        "iso22301": "5.1\u20135.4",
+        "iso27701": "5.1\u20135.5",
+        "iso55001": "5.1\u20135.3",
+        "iso42001": "5.1\u20135.3",
+        "iso37001": "5.1\u20135.3",
+        "iso26000": "6.2"
+      }
+    },
+    {
+      "id": "ms-beauftragter",
+      "name": "Managementsystem-Verantwortliche(r)",
+      "kurz": "Koordiniert das (integrierte) Managementsystem im Alltag \u2013 in kleinen Organisationen oft eine Person f\u00fcr mehrere Normen.",
+      "pflichten": [
+        "Dokumentierte Information erstellen, versionieren und verf\u00fcgbar halten (HS 7.5)",
+        "Interessierte Parteien und Pflichten erfassen und aktuell halten (HS 4.2)",
+        "Interne Audits planen und die Umsetzung der Korrekturma\u00dfnahmen verfolgen",
+        "Berichte f\u00fcr den Management-Review aufbereiten"
+      ],
+      "normRefs": {
+        "iso9001": "5.3, 7.5, 9.2",
+        "iso14001": "5.3, 7.5",
+        "iso45001": "5.3, 7.5",
+        "iso27001": "5.3, 7.5",
+        "iso22301": "5.3, 7.5",
+        "iso27701": "5.5, 7.5",
+        "iso55001": "5.3, 7.5",
+        "iso42001": "5.3, 7.5",
+        "iso37001": "5.3, 7.5",
+        "iso19011": "5.6 (Auditprogramm-Verantwortliche)"
+      }
+    },
+    {
+      "id": "risikoverantwortliche",
+      "name": "Risikoverantwortliche (Risiko-Owner)",
+      "kurz": "Jedes Risiko im Register hat eine konkrete Eigent\u00fcmerin oder einen Eigent\u00fcmer \u2013 fachlich, nicht zentral.",
+      "pflichten": [
+        "Risiken ihres Bereichs identifizieren und bewerten (mit der gew\u00e4hlten Technik, z. B. Matrix)",
+        "Behandlungsma\u00dfnahmen vereinbaren, umsetzen und deren Wirksamkeit belegen",
+        "Restrisiken zur Entscheidung vorlegen, wenn Behandlung teuer oder unvollst\u00e4ndig ist",
+        "Bei Eintritt des Ereignisses: Sofortma\u00dfnahmen und Eskalation"
+      ],
+      "normRefs": {
+        "iso31000": "5.5 (Rahmenwerk), 6.4\u20136.5",
+        "iso31010": "6.5\u20136.7",
+        "iso27001": "6.1.2\u20136.1.3",
+        "iso27005": "6.1\u20136.3",
+        "iso9001": "6.1",
+        "iso45001": "6.1.2",
+        "iso22301": "8.2.2"
+      }
+    },
+    {
+      "id": "ciso",
+      "name": "Informationssicherheits-Verantwortliche(r) (z. B. CISO/ISB)",
+      "kurz": "Fachliche Stimme f\u00fcr Informationssicherheit \u2013 koordiniert ISMS-Risiken, Kontrollen und Vorf\u00e4lle.",
+      "pflichten": [
+        "ISMS-Risikobewertung koordinieren und Annex-A-Kontrollauswahl begr\u00fcnden",
+        "Sicherheitsrichtlinien pflegen und die Befolgung \u00fcberwachen (27002 5.36)",
+        "Sicherheitsvorf\u00e4lle bewerten und Reaktion steuern (27002 5.24\u20135.26)",
+        "Unabh\u00e4ngige \u00dcberpr\u00fcfungen der Informationssicherheit veranlassen (27002 5.35)"
+      ],
+      "normRefs": {
+        "iso27001": "5.2\u20135.3, 6.1",
+        "iso27002": "5.2, 5.24\u20135.26, 5.35\u20135.36",
+        "iso27701": "5.4\u20135.5, 6.x (PIMS-Verantwortung)",
+        "iso27031": "5.1\u20135.3",
+        "iso27032": "5\u20137"
+      }
+    },
+    {
+      "id": "datenschutz",
+      "name": "Datenschutz-Verantwortliche(r) (DSB/PIMS)",
+      "kurz": "F\u00fcr die Verarbeitung personenbezogener Daten \u2013 quasi das Gegenst\u00fcck des CISO f\u00fcr den Datenschutz.",
+      "pflichten": [
+        "Zweckbindung, Rechtm\u00e4\u00dfigkeit und Erforderlichkeit von Verarbeitungen beurteilen",
+        "Datenschutz-Risiken ins integrierte Risikoregister einspeisen",
+        "Auskunfts- und L\u00f6schprozesse sicherstellen, Aufzeichnungen f\u00fchren (27002 5.33\u20135.34)",
+        "Als Interessierte Partei (Beh\u00f6rde) Kontaktstelle sein"
+      ],
+      "normRefs": {
+        "iso27701": "4\u20137 (PIMS-Anforderungen)",
+        "iso27002": "5.31, 5.33\u20135.34",
+        "iso27018": "4\u201311 (Cloud-Verarbeitung personenbezogener Daten)"
+      }
+    },
+    {
+      "id": "qualitaet",
+      "name": "Qualit\u00e4tsverantwortliche(r)",
+      "kurz": "Prozesslandkarte, Fehlerkultur und kontinuierliche Verbesserung im QM \u2013 klassischer QMB.",
+      "pflichten": [
+        "Prozesslandkarte und Qualit\u00e4tsziele pflegen, Kennzahlen auswerten",
+        "Nichtkonformit\u00e4ten erfassen und Korrekturma\u00dfnahmen verfolgen (HS 10.2)",
+        "Kundenanforderungen und -zufriedenheit systematisch auswerten (9001 9.1.2)",
+        "Zertifizierungs- und \u00dcberwachungsaudits organisatorisch begleiten"
+      ],
+      "normRefs": {
+        "iso9001": "4.4, 6.2, 9.1.2, 10.2\u201310.3",
+        "iso19011": "7.1\u20137.6"
+      }
+    },
+    {
+      "id": "arbeitsschutz",
+      "name": "Arbeitsschutz-Verantwortliche(r) (z. B. Sifa)",
+      "kurz": "Gef\u00e4hrdungen f\u00fcr Menschen bei der Arbeit bewerten und Schutzma\u00dfnahmen steuern.",
+      "pflichten": [
+        "Gef\u00e4hrdungsbeurteilungen je Arbeitsplatz durchf\u00fchren und aktuell halten (45001 6.1.2)",
+        "Mitarbeiterinnen und Mitarbeiter zu Gef\u00e4hrdungen befragen und einbeziehen (45001 5.4)",
+        "Vorf\u00e4lle und Beinahe-Vorf\u00e4lle auswerten, Ma\u00dfnahmen verfolgen (45001 10.2)",
+        "Gesetzliche Arbeitsschutz-Pflichten im Rechtsregister nachweisen"
+      ],
+      "normRefs": {
+        "iso45001": "5.4, 6.1.2, 8.1.2, 10.2",
+        "iso26000": "6.7 (Menschenrechte/Arbeitspraktiken)"
+      }
+    },
+    {
+      "id": "bcm-verantwortlicher",
+      "name": "Continuity-Verantwortliche(r) (BCM)",
+      "kurz": "Betriebskontinuit\u00e4t: kritische Prozesse, Ausfallfolgen, Notfallpl\u00e4ne und \u00dcbungen.",
+      "pflichten": [
+        "Business Impact Analysis je kritischem Prozess durchf\u00fchren (22301 8.2.2)",
+        "Continuity-Strategien und Notfallpl\u00e4ne erstellen (22301 8.4)",
+        "\u00dcbungen planen, durchf\u00fchren und auswerten (22301 8.5)",
+        "ICT-Bereitschaft mit der IT abstimmen (27031)"
+      ],
+      "normRefs": {
+        "iso22301": "8.2, 8.4\u20138.5",
+        "iso27031": "5.1\u20135.3, 7\u20138",
+        "iso22320": "5\u20138 (Krisenmanagement-Strukturen)"
+      }
+    },
+    {
+      "id": "auditor",
+      "name": "Interne Auditorinnen und Auditoren",
+      "kurz": "Pr\u00fcfen unabh\u00e4ngig \u2013 d\u00fcrfen ihre eigenen T\u00e4tigkeiten nicht selbst auditieren.",
+      "pflichten": [
+        "Auditprogramm und Auditkriterien festlegen (19011 5\u20136)",
+        "Audit nach Leitfaden durchf\u00fchren: Nachweise stichprobenartig pr\u00fcfen (HS 9.2)",
+        "Feststellungen unvoreingenommen dokumentieren, Unparteilichkeit wahren",
+        "Wirksamkeit der Korrekturma\u00dfnahmen als Verfolgungsaudit pr\u00fcfen"
+      ],
+      "normRefs": {
+        "iso19011": "4\u20137 (kompletter Leitfaden)",
+        "iso9001": "9.2",
+        "iso27001": "9.2, 6.1.3 (Unabh\u00e4ngigkeit)",
+        "iso22301": "9.2",
+        "iso45001": "9.2"
+      }
+    },
+    {
+      "id": "prozessowner",
+      "name": "Prozess- und Asset-Verantwortliche",
+      "kurz": "Fachliche Eigent\u00fcmer je Prozess, System oder Asset \u2013 ohne sie l\u00e4uft nichts im Betrieb.",
+      "pflichten": [
+        "Ihre Prozesse beschreiben, betreuen und verbessern (9001 4.4)",
+        "Assets und Systeme im Inventar f\u00fchren, Klassifizierung zuordnen (27002 5.9, 5.12)",
+        "Betriebliche Kontrollen umsetzen (Backups, Berechtigungen, Protokollierung)",
+        "Bei St\u00f6rungen erste Diagnose und Eskalation zum Vorfallmanagement"
+      ],
+      "normRefs": {
+        "iso9001": "4.4, 8.1",
+        "iso27002": "5.9, 5.12, 8.9, 8.13",
+        "iso55001": "5\u20138 (Asset-Management-Lebenszyklus)"
+      }
+    },
+    {
+      "id": "mitarbeitende",
+      "name": "Alle Mitarbeitenden",
+      "kurz": "Jede Norm verlangt Bewusstsein und Mitwirkung \u2013 das System lebt vom Verhalten aller.",
+      "pflichten": [
+        "Schulungen und Sensibilisierung mitmachen (HS 7.2\u20137.3, 27002 6.3)",
+        "Sicherheits- und Informationsereignisse melden (27002 6.8)",
+        "Regeln der zul\u00e4ssigen Nutzung beachten (27002 5.10, 7.7, 7.9)",
+        "Vorschl\u00e4ge zur Verbesserung einbringen (HS 10.1)"
+      ],
+      "normRefs": {
+        "iso9001": "7.2\u20137.3",
+        "iso27001": "7.2\u20137.3",
+        "iso27002": "5.10, 6.3, 6.8, 7.7, 7.9",
+        "iso45001": "5.4, 7.2\u20137.3",
+        "iso22301": "7.2\u20137.3"
+      }
+    },
+    {
+      "id": "lieferanten",
+      "name": "Externe Parteien & Lieferanten",
+      "kurz": "Dienstleister, Cloud-Anbieter, Hersteller \u2013 nachweislich gemanagt statt vertrauensbasiert vergessen.",
+      "pflichten": [
+        "Sicherheitsanforderungen vertraglich vereinbaren (27002 5.19\u20135.20)",
+        "Lieferkette und deren \u00c4nderungen \u00fcberwachen (27002 5.21\u20135.22)",
+        "Cloud-Dienste nach Kodex behandeln (27017/27018)",
+        "Leistungen bewerten und als Interessierte Partei ins 4.2-Register aufnehmen"
+      ],
+      "normRefs": {
+        "iso27002": "5.19\u20135.23",
+        "iso27017": "9\u201312 (Cloud-spezifisch)",
+        "iso27018": "4\u201311",
+        "iso9001": "8.4 (extern bereitgestellte Prozesse)"
+      }
+    }
+  ],
+  "raci": [
+    {
+      "aktivitaet": "Politik & Ziele festlegen (HS 5.2, 6.2)",
+      "zuordnung": { "leitung": "A", "ms-beauftragter": "C", "ciso": "C", "qualitaet": "C", "mitarbeitende": "I" }
+    },
+    {
+      "aktivitaet": "Risiken bewerten & Behandlung entscheiden (HS 6.1)",
+      "zuordnung": { "leitung": "A", "risikoverantwortliche": "R", "ms-beauftragter": "C", "ciso": "C", "arbeitsschutz": "C", "prozessowner": "C", "mitarbeitende": "I" }
+    },
+    {
+      "aktivitaet": "Kontrollen & Ma\u00dfnahmen umsetzen (z. B. Backup, Berechtigungen)",
+      "zuordnung": { "ciso": "A", "prozessowner": "R", "risikoverantwortliche": "C", "mitarbeitende": "R", "leitung": "I" }
+    },
+    {
+      "aktivitaet": "Dokumentierte Information steuern (HS 7.5)",
+      "zuordnung": { "ms-beauftragter": "A", "prozessowner": "R", "leitung": "I", "auditor": "I" }
+    },
+    {
+      "aktivitaet": "Interessierte Parteien & Pflichten erfassen (HS 4.1\u20134.2)",
+      "zuordnung": { "leitung": "A", "ms-beauftragter": "R", "datenschutz": "C", "arbeitsschutz": "C", "lieferanten": "C" }
+    },
+    {
+      "aktivitaet": "Interne Audits durchf\u00fchren (HS 9.2)",
+      "zuordnung": { "leitung": "A", "auditor": "R", "ms-beauftragter": "C", "ciso": "I", "qualitaet": "I" }
+    },
+    {
+      "aktivitaet": "Management-Review durchf\u00fchren (HS 9.3)",
+      "zuordnung": { "leitung": "A", "ms-beauftragter": "R", "ciso": "C", "qualitaet": "C", "bcm-verantwortlicher": "C", "mitarbeitende": "I" }
+    },
+    {
+      "aktivitaet": "Nichtkonformit\u00e4t & Korrekturma\u00dfnahme (HS 10.2)",
+      "zuordnung": { "prozessowner": "R", "ms-beauftragter": "A", "leitung": "I", "risikoverantwortliche": "C", "mitarbeitende": "I" }
+    },
+    {
+      "aktivitaet": "Notfall- & Continuity-\u00dcbungen (22301 8.5)",
+      "zuordnung": { "bcm-verantwortlicher": "A", "prozessowner": "R", "ciso": "C", "leitung": "I", "mitarbeitende": "R" }
+    },
+    {
+      "aktivitaet": "Sicherheitsvorfall bewerten & reagieren (27002 5.24\u20135.26)",
+      "zuordnung": { "ciso": "A", "prozessowner": "R", "risikoverantwortliche": "C", "bcm-verantwortlicher": "C", "leitung": "I", "mitarbeitende": "R" }
+    },
+    {
+      "aktivitaet": "Lieferanten & Cloud-Dienste \u00fcberwachen (27002 5.19\u20135.22)",
+      "zuordnung": { "prozessowner": "A", "ms-beauftragter": "C", "ciso": "C", "datenschutz": "C", "lieferanten": "R", "leitung": "I" }
+    }
+  ]
+}

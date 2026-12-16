@@ -107,7 +107,7 @@ var ids = {};
  "route-close", "route-tempo", "route-status", "route-leiste", "vergleich-select", "build-stand",
  "norm-tabs", "karten-legende", "map-steuerung", "routen-chips", "karte-container", "cluster-container",
  "cluster-canvas", "netz-container", "baum-container", "schnitt-container", "bausteine-container", "palette-trigger", "detail", "toast", "ansicht-reset", "pane", "norm-einleitung", "ebenen-chips",
- "start-container", "dok-container", "matrix-container", "dokumente-container", "aufbau-container", "lernen-container", "tour-container", "quiz-bereich", "quiz-best", "karten-bereich", "quiz-start", "seiten-nav", "nav-toggle", "norm-gruppe-titel", "karten-legende-details"
+ "start-container", "dok-container", "matrix-container", "dokumente-container", "aufbau-container", "lernen-container", "tour-container", "rollen-container", "quiz-bereich", "quiz-best", "karten-bereich", "quiz-start", "seiten-nav", "nav-toggle", "norm-gruppe-titel", "karten-legende-details"
 ].forEach(function (id) { ids[id] = new Element("div"); });
 ids["cluster-canvas"] = new Element("canvas");
 ids["cluster-canvas"].clientWidth = 1000; ids["cluster-canvas"].clientHeight = 600;
@@ -191,6 +191,7 @@ function ladeDaten() {
   fetches["data/aufbau.json"] = JSON.parse(fs.readFileSync(path.join(dir, "aufbau.json"), "utf8"));
   fetches["data/lernen.json"] = JSON.parse(fs.readFileSync(path.join(dir, "lernen.json"), "utf8"));
   fetches["data/tour.json"] = JSON.parse(fs.readFileSync(path.join(dir, "tour.json"), "utf8"));
+  fetches["data/rollen.json"] = JSON.parse(fs.readFileSync(path.join(dir, "rollen.json"), "utf8"));
   fetches["manifest.json"] = fetches["data/normen/manifest.json"];
   fetches["data/normen/verbindungen.json"].kanten.forEach(function () {});
   fetches["data/normen/manifest.json"].normen.forEach(function (m) {
@@ -230,7 +231,7 @@ function praefix() {
   global.clearTimeout = ECHT_CLEAR_TIMEOUT;
 }
 
-["js/state.js", "js/data.js", "js/router.js", "js/start.js", "js/dok.js", "js/matrix.js", "js/dokumente.js", "js/aufbau.js", "js/lernen.js", "js/tour.js", "js/app.js",
+["js/state.js", "js/data.js", "js/router.js", "js/start.js", "js/dok.js", "js/matrix.js", "js/dokumente.js", "js/aufbau.js", "js/lernen.js", "js/tour.js", "js/rollen.js", "js/app.js",
  "js/map.js", "js/detail.js", "js/cluster.js", "js/palette.js", "js/netz.js", "js/bausteine.js", "js/schnitt.js"].forEach(function (f) {
   var src = fs.readFileSync(path.join(ROOT, f), "utf8");
   try { (0, eval)(src); console.log("geladen:", f); }
@@ -450,6 +451,27 @@ function assert(cond, msg) { if (!cond) { FEHLER.push("ASSERT: " + msg); console
   tourKapBtn.dispatchEvent({ type: "click", target: tourKapBtn });
   await warte(50);
   assert(App.ansicht === "dok" && App.aktiveNorm && App.aktiveNorm.id === "iso9001", "Tour: Kapitel-Oeffnen wechselt zur Norm in der Dok-Ansicht (" + App.aktiveNorm.id + ")");
+
+  /* Rollen & RACI */
+  App.ansichtWechseln("rollen");
+  await warte(20);
+  assert(typeof App.renderRollen === "function", "Rollen: renderRollen vorhanden");
+  var rollenKarten = querySelectorAll("rolle-karte");
+  assert(rollenKarten.length === 12, "Rollen: 12 Rollenkarten, gefunden " + rollenKarten.length);
+  var raciZeilen = querySelectorAll("rollen-raci-zeile");
+  assert(raciZeilen.length === 11, "RACI: 11 Aktivitaeten (Zeilen), gefunden " + raciZeilen.length);
+  var alleOk = raciZeilen.every(function (zeile) {
+    var as = zeile.children.filter(function (z) { return z.classList.contains("raci-zelle-A"); });
+    return as.length === 1;
+  });
+  assert(alleOk, "RACI: jede Zeile hat genau 1 Accountable (A)");
+  var legende = querySelectorAll("raci-legende-chip");
+  assert(legende.length === 4, "RACI: 4 Legenden-Chips (R/A/C/I), gefunden " + legende.length);
+  var rollenChips = querySelectorAll("rolle-norm-chip");
+  assert(rollenChips.length > 30, "Rollen: " + rollenChips.length + " Norm-Chips ueber alle Rollen");
+  rollenChips[0].dispatchEvent({ type: "click", target: rollenChips[0] });
+  await warte(20);
+  assert(App.ansicht === "dok", "Rollen: Chip-Klick oeffnet die Dok-Ansicht (" + App.ansicht + ")");
 
 assert(App.VERSION && App.VERSION.indexOf("2026-12-16") !== -1, "VERSION aktualisiert: " + (App.VERSION || ""));
 assert(App.VERSION && App.VERSION.indexOf("Zusammenschau") !== -1, "VERSION aktualisiert: " + (App.VERSION || ""));
