@@ -52,6 +52,15 @@
         console.warn("Aufbau uebersprungen:", e);
         App.aufbau = null;
       }));
+      proms.push(fetch("data/lernen.json").then(function (r) {
+        if (!r.ok) throw new Error("lernen.json nicht ladbar");
+        return r.json();
+      }).then(function (l) {
+        App.lernen = l;
+      }).catch(function (e) {
+        console.warn("Lerninhalte uebersprungen:", e);
+        App.lernen = null;
+      }));
       proms.push(fetch("data/normen/verbindungen.json").then(function (r) {
         if (!r.ok) throw new Error("verbindungen.json nicht ladbar");
         return r.json();

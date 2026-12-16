@@ -107,7 +107,7 @@ var ids = {};
  "route-close", "route-tempo", "route-status", "route-leiste", "vergleich-select", "build-stand",
  "norm-tabs", "karten-legende", "map-steuerung", "routen-chips", "karte-container", "cluster-container",
  "cluster-canvas", "netz-container", "baum-container", "schnitt-container", "bausteine-container", "palette-trigger", "detail", "toast", "ansicht-reset", "pane", "norm-einleitung", "ebenen-chips",
- "start-container", "dok-container", "matrix-container", "dokumente-container", "aufbau-container", "seiten-nav", "nav-toggle", "norm-gruppe-titel", "karten-legende-details"
+ "start-container", "dok-container", "matrix-container", "dokumente-container", "aufbau-container", "lernen-container", "quiz-bereich", "quiz-best", "karten-bereich", "quiz-start", "seiten-nav", "nav-toggle", "norm-gruppe-titel", "karten-legende-details"
 ].forEach(function (id) { ids[id] = new Element("div"); });
 ids["cluster-canvas"] = new Element("canvas");
 ids["cluster-canvas"].clientWidth = 1000; ids["cluster-canvas"].clientHeight = 600;
@@ -189,6 +189,7 @@ function ladeDaten() {
   fetches["data/bausteine.json"] = JSON.parse(fs.readFileSync(path.join(dir, "bausteine.json"), "utf8"));
   fetches["data/dokumente.json"] = JSON.parse(fs.readFileSync(path.join(dir, "dokumente.json"), "utf8"));
   fetches["data/aufbau.json"] = JSON.parse(fs.readFileSync(path.join(dir, "aufbau.json"), "utf8"));
+  fetches["data/lernen.json"] = JSON.parse(fs.readFileSync(path.join(dir, "lernen.json"), "utf8"));
   fetches["manifest.json"] = fetches["data/normen/manifest.json"];
   fetches["data/normen/verbindungen.json"].kanten.forEach(function () {});
   fetches["data/normen/manifest.json"].normen.forEach(function (m) {
@@ -228,7 +229,7 @@ function praefix() {
   global.clearTimeout = ECHT_CLEAR_TIMEOUT;
 }
 
-["js/state.js", "js/data.js", "js/router.js", "js/start.js", "js/dok.js", "js/matrix.js", "js/dokumente.js", "js/aufbau.js", "js/app.js",
+["js/state.js", "js/data.js", "js/router.js", "js/start.js", "js/dok.js", "js/matrix.js", "js/dokumente.js", "js/aufbau.js", "js/lernen.js", "js/app.js",
  "js/map.js", "js/detail.js", "js/cluster.js", "js/palette.js", "js/netz.js", "js/bausteine.js", "js/schnitt.js"].forEach(function (f) {
   var src = fs.readFileSync(path.join(ROOT, f), "utf8");
   try { (0, eval)(src); console.log("geladen:", f); }
@@ -351,6 +352,67 @@ function assert(cond, msg) { if (!cond) { FEHLER.push("ASSERT: " + msg); console
   assert(erledigte.length === 1, "Aufbau: Aufgabe abgehakt -> Fortschritt sichtbar (" + erledigte.length + " erledigt)");
   App.ansichtWechseln("karte");
   await warte(20);
+
+  /* Lernen-Ansicht: Einstieg, Glossar, Lernkarten, Quiz */
+  App.ansichtWechseln("lernen");
+  await warte(20);
+  assert(typeof App.renderLernen === "function", "Lernen: renderLernen vorhanden");
+  var einstiegKapitel = querySelectorAll("lern-einstieg-kapitel");
+  assert(einstiegKapitel.length === 5, "Lernen: 5 Einstiegs-Kapitel, gefunden " + einstiegKapitel.length);
+  assert(querySelectorAll("lern-pdca-name").length === 4, "Lernen: PDCA-Kreis mit 4 Segmenten");
+  /* Tab-Wechsel zu Glossar */
+  var glossarTab = null;
+  querySelectorAll("lern-tab").forEach(function (t) {
+    if (t.dataset.lernTab === "glossar") glossarTab = t;
+  });
+  assert(glossarTab, "Lernen: Tab Glossar gefunden");
+  glossarTab.dispatchEvent({ type: "click", target: glossarTab });
+  await warte(20);
+  var glossarBegriffe = querySelectorAll("lern-glossar-begriff");
+  assert(glossarBegriffe.length >= 10, "Lernen: " + glossarBegriffe.length + " Glossar-Begriffe");
+  /* Tab-Wechsel zu Lernkarten */
+  var kartenTab = null;
+  querySelectorAll("lern-tab").forEach(function (t) {
+    if (t.dataset.lernTab === "karten") kartenTab = t;
+  });
+  assert(kartenTab, "Lernen: Tab Lernkarten gefunden");
+  kartenTab.dispatchEvent({ type: "click", target: kartenTab });
+  await warte(20);
+  var karte = querySelectorAll("lern-karte");
+  assert(karte.length === 1, "Lernen: Lernkarte gerendert");
+  karte[0].dispatchEvent({ type: "click", target: karte[0] });
+  await warte(20);
+  assert(querySelectorAll("lern-karte-titel").length === 1, "Lernen: Karte umgedreht (Titel sichtbar)");
+  /* (kein Debug) */
+  var gewusstBtn = querySelectorAll("lern-karten-btn").filter(function (b) { return b.classList.contains("ist-gewusst"); })[0];
+  assert(gewusstBtn, "Lernen: Gewusst-Button vorhanden");
+  gewusstBtn.dispatchEvent({ type: "click", target: gewusstBtn });
+  await warte(20);
+  var zaehler = querySelectorAll("lern-karten-zaehler")[0];
+  assert(zaehler && zaehler.textContent.indexOf("1 gewusst") !== -1, "Lernen: Fortschritt gespeichert (" + (zaehler && zaehler.textContent) + ")");
+  /* Quiz: Frage + 4 Optionen + richtige Antwort */
+  var quizTab = null;
+  querySelectorAll("lern-tab").forEach(function (t) {
+    if (t.dataset.lernTab === "quiz") quizTab = t;
+  });
+  assert(quizTab, "Lernen: Tab Quiz gefunden");
+  quizTab.dispatchEvent({ type: "click", target: quizTab });
+  await warte(20);
+  var startBtn = querySelectorAll("lern-quiz-start")[0];
+  assert(startBtn, "Lernen: Quiz-Start-Button vorhanden");
+  startBtn.dispatchEvent({ type: "click", target: startBtn });
+  await warte(20);
+  var frage = querySelectorAll("lern-quiz-frage");
+  assert(frage.length === 1, "Lernen: Quiz-Frage gerendert");
+  var optionen = querySelectorAll("lern-quiz-option");
+  assert(optionen.length === 4, "Lernen: 4 Antwort-Optionen, gefunden " + optionen.length);
+  var richtige = optionen.filter(function (o) { return o.dataset.richtig === "1"; });
+  assert(richtige.length === 1, "Lernen: genau 1 richtige Option");
+  richtige[0].dispatchEvent({ type: "click", target: richtige[0] });
+  await warte(20);
+  var feedback = querySelectorAll("lern-quiz-feedback");
+  assert(feedback.length === 1 && feedback[0].classList.contains("ist-richtig"), "Lernen: richtig beantwortet -> Feedback");
+
 assert(App.VERSION && App.VERSION.indexOf("2026-12-16") !== -1, "VERSION aktualisiert: " + (App.VERSION || ""));
 assert(App.VERSION && App.VERSION.indexOf("Zusammenschau") !== -1, "VERSION aktualisiert: " + (App.VERSION || ""));
 assert(App.VERSION && App.VERSION.indexOf("Zoom-Pass") !== -1, "VERSION aktualisiert: " + (App.VERSION || ""));

@@ -142,6 +142,22 @@ function pruefeAlles() {
     });
   }
 
+  if (fs.existsSync(path.join(ROOT, "data/lernen.json"))) {
+    var ler = leseJSON("data/lernen.json");
+    (ler.einstieg || []).forEach(function (k, i) {
+      ["id", "titel", "merke", "absaetze"].forEach(function (p) {
+        if (!k[p]) fehler.push("lernen.json einstieg[" + i + "] Pflichtfeld fehlt: " + p);
+      });
+      if (!Array.isArray(k.absaetze) || k.absaetze.length < 2) fehler.push("lernen.json einstieg[" + i + "]: weniger als 2 Absaetze");
+    });
+    (ler.glossar || []).forEach(function (g, i) {
+      ["begriff", "erklaerung"].forEach(function (p) {
+        if (!g[p]) fehler.push("lernen.json glossar[" + i + "] Pflichtfeld fehlt: " + p);
+      });
+    });
+    if ((ler.glossar || []).length < 10) fehler.push("lernen.json: weniger als 10 Glossar-Begriffe");
+  }
+
   if (fs.existsSync(path.join(ROOT, "data/aufbau.json"))) {
     var auf = leseJSON("data/aufbau.json");
     var schritte = auf.schritte || [];

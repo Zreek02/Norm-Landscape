@@ -1,0 +1,84 @@
+{
+  "id": "lernen",
+  "titel": "Lernen",
+  "einleitung": "Von null auf Managementsystem: Grundlagen ohne Vorwissen, Begriffe zum Nachschlagen, Lernkarten und Quiz je Norm.",
+  "einstieg": [
+    {
+      "id": "e1-managementsystem",
+      "nr": 1,
+      "titel": "Was ist ein Managementsystem?",
+      "absaetze": [
+        "Ein Managementsystem ist die Art, wie eine Organisation wiederholt und nachvollziehbar steuert, was sie tut: Ziele setzen, Verantwortungen festlegen, Risiken behandeln, Abläufe regeln, Ergebnisse prüfen und daraus lernen. Es ist kein Ordner und keine Software – es ist die betriebliche Routine, die sicherstellt, dass Wichtiges nicht vom Zufall abhängt.",
+        "Gute Metapher: Die Organisation ist ein Haus, die Norm ist die Bauordnung. Die Bauordnung sagt nicht, wie dein Haus aussehen muss – sie sagt, welche Tragfähigkeit, Brandschutz und Statik nachzuweisen sind. Ein Managementsystem ist dann dein konkreter Bauplan plus der Nachweis, dass danach gebaut wurde.",
+        "ISO-Normen sind international abgestimmte Bauordnungen für Organisationsthemen: Qualität (9001), Umwelt (14001), Arbeitsschutz (45001), Informationssicherheit (27001), Notfall (22301) und mehr. Wer eine davon einmal verstanden hat, kennt das Grundmuster aller."
+      ],
+      "merke": "Managementsystem = wiederholbare Steuerungs-Routine statt Zufall. Norm = Bauordnung, nicht Bauplan.",
+      "weiter": "Sieh dir die Grundbausteine an: 8 Themen, die praktisch jede Norm verlangt."
+    },
+    {
+      "id": "e2-pdca",
+      "nr": 2,
+      "titel": "PDCA – der Motor hinter jeder ISO",
+      "absaetze": [
+        "Fast alle Managementnormen folgen demselben Kreislauf: Plan (planen) – Do (umsetzen) – Check (prüfen) – Act (verbessern). Das Prinzip stammt vom Qualitätsmanagement und steckt strukturell in den Kapiteln 4 bis 10 jeder Harmonized Structure.",
+        "Plan: Kontext und Interessierte analysieren (Kap. 4), Führung und Politik festlegen (Kap. 5), Risiken und Ziele planen (Kap. 6). Do: Ressourcen, Kompetenz, Kommunikation und Betrieb umsetzen (Kap. 7–8). Check: überwachen, messen, intern auditieren, Management-Review (Kap. 9). Act: Nichtkonformitäten korrigieren und das ganze System fortlaufend verbessern (Kap. 10).",
+        "Der Kreislauf läuft endlos: Jede Runde macht das System ein Stück reifer. Ein Audit prüft deshalb nie nur « gibt es ein Dokument? », sondern „läuft der Kreis und hinterlässt er Spuren?"
+      ],
+      "merke": "Kapitel 4–10 = Plan–Do–Check–Act. Ohne Kreislauf (Plan ohne Check, Check ohne Act) kein Managementsystem.",
+      "weiter": "Lös ein paar Lernkarten, bis PDCA sitzt – oder lies weiter zur Harmonized Structure."
+    },
+    {
+      "id": "e3-hs",
+      "nr": 3,
+      "titel": "Harmonized Structure – warum alle Normen gleich aufgebaut sind",
+      "absaetze": [
+        "Die zertifizierbaren Normen verwenden gemeinsame Kapitelüberschriften, die Harmonized Structure (HS, früher High Level Structure): 4 Kontext der Organisation, 5 Führung, 6 Planung, 7 Unterstützung, 8 Betrieb, 9 Bewertung der Leistung, 10 Verbesserung.",
+        "Das ist der größte Beschleuniger fürs Lernen: Einmal verstanden, wie « 6.1 Risiken und Chancen » funktioniert, verstehst du es in ISO 9001, 14001, 27001, 45001, 22301, 27701, 55001, 42001 und 37001 gleichzeitig – nur der Risikotyp ändert sich (Fehler, Umweltfolge, Gefährdung, Angriff, Unterbrechung).",
+        "Praktischer Nutzen: Managementsysteme lassen sich integrieren. Ein Prozess « Interessierte Parteien analysieren » (4.2), ein Risikoregister (6.1) und ein internes Audit (9.2) können für mehrere Normen gemeinsam geführt werden. Die Vergleichs-Matrix im Atlas zeigt genau diese Gleicheit Kapitel für Kapitel."
+      ],
+      "merke": "Eine Struktur lernen = neun Normen verstehen. Gleiche Kapitel = integrierbares System (IMS).",
+      "weiter": "Öffne die Vergleichs-Matrix und schau dir die Zeilen 4 bis 10 an."
+    },
+    {
+      "id": "e4-risikodenke",
+      "nr": 4,
+      "titel": "Risikodenke – Normen verbieten nichts, sie steuern Risiken",
+      "absaetze": [
+        "Managementnormen schreiben selten vor, was konkret zu tun ist. Sie verlangen, dass die Organisation Risiken erkennt, bewertet, behandelt und die Behandlung überwacht. Wie viel Sicherheit, Qualität oder Continuity « genug » ist, entscheidet die Organisation selbst – begründet und dokumentiert.",
+        "Beispiel ISO 27001: Erst die Risikobewertung (6.1.2) bestimmt, welche der 93 Kontrollen aus Annex A überhaupt anzuwenden sind. Ohne Risikoregister ist die Auswahl der Kontrollen willkürlich – das ist der häufigste Auditbefund.",
+        "Risikomanagement selbst ist normübergreifend geregelt: ISO 31000 liefert die Grundsätze und den Prozess, ISO 31010 den Werkzeugkasten der Bewertungstechniken. Wer ein Risikoregister sauber führt, bedient damit praktisch alle HS-Normen gleichzeitig."
+      ],
+      "merke": "Erst Risiko bewerten, dann Maßnahmen wählen. Das Risikoregister ist das Herz des integrierten Systems.",
+      "weiter": "Im Norm-Netz siehst du, wie 31000 und 31010 mit allen HS-Normen verbunden sind."
+    },
+    {
+      "id": "e5-zertifizierung",
+      "nr": 5,
+      "titel": "Zertifizierbar, Kodex oder Leitfaden – was bringt dir was?",
+      "absaetze": [
+        "Drei Norm-Typen im Atlas: (1) Zertifizierbare Managementsystem-Normen (9001, 14001, 45001, 27001, 22301, 27701, 55001, 42001, 37001) – prüffähig per Audit, mit Zertifikat als Nachweis gegenüber Kunden und Behörden. (2) Kataloge und Kodizes (27002, 27004, 27017, 27018) – Empfehlungs- und Messkataloge, die die Kontrollen eines Managementsystems füllen; 27017 für Cloud, 27018 für personenbezogene Daten in der Cloud. (3) Leitfäden (31000, 31010, 19011, 27005, 27031, 27032, 26000, 22320) – Methodik ohne Zertifikat: Risikogrundsätze, Bewertungstechniken, Audit-Ausführung, Krisenmanagement.",
+        "Typischer Aufbau: Managementsystem-Norm + passender Katalog + passende Leitfäden. Für Informationssicherheit z. B. 27001 (System) + 27002 (93 Kontrollen) + 27005 (Risiko) + 19011 (Audits).",
+        "Zertifikate sind freiwillig – der eigentliche Wert ist das funktionierende System. Das Zertifikat macht es nur sichtbar und überprüfbar."
+      ],
+      "merke": "HS-Norm zertifizieren, mit Katalog füllen, mit Leitfäden vertiefen. Zertifikat = Nachweis, nicht der Zweck.",
+      "weiter": "Starte jetzt das Quiz für deine erste Norm – am besten ISO 27001."
+    }
+  ],
+  "glossar": [
+    { "begriff": "Annex A", "erklaerung": "Anhang einer Managementsystem-Norm mit dem Kontrollkatalog. Bei ISO 27001:2022 die 93 Informationssicherheits-Kontrollen, aufgeteilt in Organisatorisch (A.5), Menschen (A.6), Physisch (A.7), Technologisch (A.8). Behandelt wird nur, was die Risikobewertung begründet." },
+    { "begriff": "HS (Harmonized Structure)", "erklaerung": "Gemeinsame Kapitelstruktur (4–10) aller zertifizierbaren ISO-Managementsystem-Normen: Kontext, Führung, Planung, Unterstützung, Betrieb, Bewertung, Verbesserung. Früher High Level Structure (HLS)." },
+    { "begriff": "PDCA", "erklaerung": "Plan–Do–Check–Act: der fortlaufende Verbesserungskreislauf, der strukturell den HS-Kapiteln 4–10 zugrunde liegt." },
+    { "begriff": "ISMS", "erklaerung": "Informationssicherheits-Managementsystem nach ISO 27001: System zum Steuern von Risiken für Vertraulichkeit, Integrität und Verfügbarkeit von Informationen." },
+    { "begriff": "IMS", "erklaerung": "Integriertes Managementsystem: mehrere Normen (z. B. 9001 + 27001 + 45001) in einem gemeinsamen System mit gemeinsamen Prozessen, Risikoregister und Audits." },
+    { "begriff": "Kontrolle", "erklaerung": "Einzelne Maßnahme aus einem Katalog (z. B. ISO 27002), die ein Risiko behandelt. Eine Norm verlangt keine bestimmte Kontrolle – die Auswahl folgt aus der Risikobewertung." },
+    { "begriff": "Risikobewertung", "erklaerung": "Systematisches Identifizieren, Analysieren und Bewerten von Risiken (ISO 27001 6.1.2, ISO 31000 Prozess). Grundlage für jede Behandlungsentscheidung." },
+    { "begriff": "Audit", "erklaerung": "Systematische, unabhängige Prüfung, ob ein Managementsystem die Anforderungen erfüllt und wirksam ist. Intern (9.2) oder als Zertifizierungsaudit; durchgeführt nach ISO 19011." },
+    { "begriff": "Management-Review", "erklaerung": "Regelmäßige Bewertung des Managementsystems durch die Leitung (HS 9.3): Eingaben wie Auditergebnisse, Nichtkonformitäten, Ziele; Entscheidungen zu Ressourcen und Verbesserung." },
+    { "begriff": "Nichtkonformität", "erklaerung": "Nichterfüllung einer Anforderung. Verlangt Korrektur (das Problem beheben) und Korrekturmaßnahme (die Ursache beheben) – dokumentiert nach HS 10.2." },
+    { "begriff": "KPI", "erklaerung": "Kennzahl zur Messung der Wirksamkeit (HS 9.1). Beispiel ISMS: Anzahl Vorfälle, Prozent umgesetzter Kontrollen, mittlere Wiederherstellungszeit." },
+    { "begriff": "Interessierte Partei", "erklaerung": "Person oder Organisation, die vom System betroffen ist oder es beeinflussen kann (Kunden, Behörden, Mitarbeiter, Lieferanten). Erwartungen sind in HS 4.2 zu erfassen." },
+    { "begriff": "Dokumentierte Information", "erklaerung": "HS-Begriff für gesteuerte Informationen: Politik, Ziele, Verfahren, Nachweise. Muss verfügbar, geschützt und versioniert sein (HS 7.5)." },
+    { "begriff": "Kontinuität (BCM)", "erklaerung": "Fähigkeit, kritische Abläufe bei Unterbrechungen aufrechterhalten zu halten (ISO 22301) und die ICT-Bereitschaft dafür zu sichern (ISO 27031)." },
+    { "begriff": "Leitfaden", "erklaerung": "Nicht zertifizierbare Norm mit Empfehlungen und Methodik (z. B. ISO 31000 Risikomanagement, ISO 19011 Audit). Liefert das Wissen, die HS-Norm liefert die Struktur." }
+  ]
+}

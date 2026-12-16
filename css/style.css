@@ -1093,3 +1093,60 @@ body[data-ansicht="aufbau"] .arbeitsbereich { grid-template-columns: minmax(0, 1
    beim Nachladen der Startinhalte nie im sichtbaren Bereich springt
    (Cumulative Layout Shift ~0). */
 .arbeitsbereich { min-height: 100vh; box-sizing: border-box; }
+
+/* === Lernen-Ansicht: Grundlagen, Lernkarten, Quiz, Glossar === */
+.lernen-container { max-width: 880px; }
+.lern-kopf { margin-bottom: 1.2rem; }
+.lern-titel { margin: 0 0 .3rem; font-size: 1.6rem; }
+.lern-einleitung { margin: 0; color: var(--farbe-mild, #475569); font-size: .95rem; }
+.lern-tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.2rem; }
+.lern-tab { border: 1px solid var(--farbe-linie, #e2e8f0); background: #fff; padding: .45rem .9rem; border-radius: 999px; cursor: pointer; font-size: .88rem; min-height: 40px; }
+.lern-tab.is-aktiv { background: var(--farbe-akzent, #4f46e5); border-color: var(--farbe-akzent, #4f46e5); color: #fff; font-weight: 600; }
+.lern-unter-titel { margin: 0 0 .5rem; font-size: 1.05rem; }
+.lern-hinweis { margin: 0 0 .9rem; color: var(--farbe-mild, #475569); font-size: .88rem; }
+
+.lern-einstieg-pdca { display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap; margin-bottom: 1.2rem; }
+.lern-pdca { width: 260px; height: 260px; flex: 0 0 auto; }
+.lern-pdca-name { font-size: 22px; font-weight: 700; }
+.lern-pdca-hs { font-size: 12px; }
+.lern-pdca-text { flex: 1 1 240px; margin: 0; font-size: .9rem; color: var(--farbe-text, #0f172a); }
+.lern-einstieg-kapitel { border: 1px solid var(--farbe-linie, #e2e8f0); border-radius: 10px; margin-bottom: .7rem; background: #fff; }
+.lern-einstieg-kopf { display: flex; align-items: center; gap: .6rem; padding: .7rem .9rem; cursor: pointer; font-weight: 600; }
+.lern-einstieg-nr { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 999px; background: var(--farbe-akzent, #4f46e5); color: #fff; font-size: .82rem; flex: 0 0 auto; }
+.lern-einstieg-text { margin: .6rem 1rem; font-size: .92rem; line-height: 1.55; }
+.lern-merke { margin: .7rem 1rem .3rem; padding: .5rem .7rem; background: #eef2ff; border-left: 4px solid var(--farbe-akzent, #4f46e5); border-radius: 6px; font-size: .9rem; }
+.lern-weiter { margin: .3rem 1rem .8rem; color: var(--farbe-mild, #475569); font-size: .84rem; }
+
+.lern-norm-wahl { display: flex; align-items: center; gap: .5rem; margin-bottom: 1rem; font-size: .88rem; }
+.lern-norm-select { padding: .35rem .5rem; border-radius: 6px; border: 1px solid var(--farbe-linie, #cbd5e1); background: #fff; min-height: 38px; }
+
+.lern-karte { display: flex; flex-direction: column; gap: .6rem; width: 100%; max-width: 560px; border: 2px solid var(--farbe-akzent, #4f46e5); border-radius: 14px; background: #fff; padding: 1.4rem; min-height: 150px; cursor: pointer; text-align: left; margin-bottom: .8rem; }
+.lern-karte-ref { font-size: 1.5rem; font-weight: 700; color: var(--farbe-akzent, #4f46e5); }
+.lern-karte-hilfe { color: var(--farbe-mild, #475569); font-size: .86rem; }
+.lern-karte-titel { font-size: 1.05rem; }
+.lern-karte-text { font-size: .9rem; line-height: 1.5; }
+.lern-karten-leiste { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.lern-karten-zaehler { font-size: .84rem; color: var(--farbe-mild, #475569); margin-right: auto; }
+.lern-karten-btn { border: 0; border-radius: 999px; padding: .45rem 1rem; cursor: pointer; font-size: .88rem; min-height: 40px; }
+.lern-karten-btn.ist-gewusst { background: #059669; color: #fff; }
+.lern-karten-btn.ist-nicht { background: #e2e8f0; color: #0f172a; }
+.lern-karten-leer { font-size: .9rem; color: var(--farbe-mild, #475569); }
+
+.lern-quiz-zaehler { font-size: .82rem; color: var(--farbe-mild, #475569); margin: 0 0 .4rem; }
+.lern-quiz-frage { font-size: 1.02rem; font-weight: 600; margin: 0 0 .8rem; }
+.lern-quiz-optionen { display: grid; gap: .5rem; max-width: 560px; }
+.lern-quiz-option { border: 1px solid var(--farbe-linie, #cbd5e1); background: #fff; border-radius: 8px; padding: .6rem .8rem; cursor: pointer; text-align: left; font-size: .9rem; min-height: 40px; }
+.lern-quiz-option:hover { border-color: var(--farbe-akzent, #4f46e5); }
+.lern-quiz-option.ist-richtig { border-color: #059669; background: #ecfdf5; }
+.lern-quiz-option.ist-falsch { border-color: #dc2626; background: #fef2f2; }
+.lern-quiz-feedback { margin: .8rem 0 .3rem; font-size: .9rem; font-weight: 600; }
+.lern-quiz-feedback.ist-richtig { color: #059669; }
+.lern-quiz-feedback.ist-falsch { color: #dc2626; }
+.lern-quiz-ergebnis { font-size: 1rem; font-weight: 600; }
+.lern-quiz-best { font-size: .84rem; color: var(--farbe-mild, #475569); }
+.lern-quiz-start { margin-bottom: .5rem; }
+
+.lern-glossar-liste { display: grid; gap: .55rem 1.4rem; }
+.lern-glossar-begriff { font-weight: 700; color: var(--farbe-akzent, #4f46e5); font-size: .92rem; }
+.lern-glossar-text { margin: .1rem 0 .5rem; font-size: .9rem; line-height: 1.5; }
+.lern-fehler { color: var(--farbe-mild, #475569); }

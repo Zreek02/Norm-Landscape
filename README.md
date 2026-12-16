@@ -96,6 +96,8 @@ Die Seite ist inhaltszentriert umgebaut – die Karten bleiben als Explorer-Ansi
 
 Die aktuelle Version wird automatisch über GitHub Pages deployed: **https://zreek02.github.io/Norm-Landscape/** – jeder Merge nach `main` aktualisiert die Live-Seite automatisch.
 
+- **Lernen (neu)**: Einstieg ohne Vorwissen in 5 Grundlagen-Kapiteln (Was ist ein Managementsystem?, PDCA, Harmonized Structure, Risikodenke, Zertifizierbar vs. Leitfaden) mit PDCA-Kreisgrafik, dazu 15 Glossar-Begriffe, Lernkarten je Norm (Kapitel zuordnen, Fortschritt lokal gespeichert) und Quiz je Norm (Auditfragen den Kapiteln zuordnen, Bestwert lokal gespeichert). Daten: `data/lernen.json`, Modul: `js/lernen.js`.
+
 ## Performance: Lazy-Loading
 
 Die 21 Norm-JSONs (zusammen ~600 KB) werden **nicht mehr beim Start geladen**:
