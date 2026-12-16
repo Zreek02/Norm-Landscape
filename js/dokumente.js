@@ -85,8 +85,8 @@
       var dl = el("a", "dokument-download ctrl-btn");
       dl.href = datei;
       dl.setAttribute("download", d.id + (istWord ? ".docx" : ".xlsx"));
-      dl.textContent = "\u2b07 Vorlage " + (istWord ? "als Word (.docx)" : "als Excel (.xlsx)");
-      dl.title = "Vorlage herunterladen und direkt ausfuellen";
+      dl.textContent = "\u2b07 Vorlage " + (istWord ? "als Word (.docx)" : "als Excel (.xlsx)") + " \u2013 mit Kapiteln & L\u00fcckentexten";
+      dl.title = "Vorlage mit vorstrukturierter Kapitel-Struktur und [Lueckentext]-Platzhaltern zum Befuellen und Anpassen";
       var dlZeile = el("div", "dokument-download-zeile");
       dlZeile.appendChild(dl);
       karte.appendChild(dlZeile);
