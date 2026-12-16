@@ -1,0 +1,454 @@
+{
+  "id": "iso19011",
+  "name": "ISO 19011",
+  "fassung": "2011 – Leitfaden für das Auditen von Managementsystemen (Prinzipien, Auditprogramm, Auditdurchführung, Auditor-Kompetenz)",
+  "farbe": "#a16207",
+  "einleitung": "ISO 19011 ist der Leitfaden für alle, die Managementsysteme auditieren – intern wie extern. Sie definiert sechs Audit-Prinzipien (u. a. Integrität, faire Darstellung, Sorgfalt, Vertraulichkeit, Unabhängigkeit, evidenzbasiertes Vorgehen), das Management von Auditprogrammen (Planung, Ressourcen, Aufzeichnungen, Überwachung) und den Ablauf eines Audits von der Initiierung über Vorbereitung und Durchführung bis Bericht und Nachverfolgung. Ideal mit einem integrierten Auditprogramm über alle Normen (siehe Atlas-Dokumentenliste).",
+  "kapitel": [
+    {
+      "id": "kapitel-4",
+      "ref": "4",
+      "titel": "Audit-Prinzipien",
+      "zone": "P",
+      "kernaussage": "Sechs Prinzipien: Integrität, faire Darstellung, Sorgfalt (professional care), Unabhängigkeit, evidenzbasierter Ansatz, Vertraulichkeit – die Grundlage für glaubwürdige Audits.",
+      "anforderungen": [
+        "Prinzipien in alle Audit-Prozesse verankern",
+        "Auditor-Verhalten danach ausrichten"
+      ],
+      "umsetzung": [
+        "Auditor-Charta/Verhaltenskodex",
+        "Schulung der Auditoren"
+      ],
+      "nachweise": [
+        "Charta",
+        "Schulungsnachweise"
+      ],
+      "auditfragen": [
+        "Wie sichern Sie die Unabhängigkeit der Auditoren ab?",
+        "Wie gehen Sie mit vertraulichen Informationen um?"
+      ],
+      "kpis": [
+        "100 % der Auditoren geschult/verpflichtet"
+      ],
+      "fehler": [
+        "Audits als reine Formalität",
+        "befangene Auditoren"
+      ]
+    },
+    {
+      "id": "kapitel-5",
+      "ref": "5",
+      "titel": "Auditprogramm managen",
+      "zone": "P",
+      "kernaussage": "Ein Auditprogramm planen, umsetzen, überwachen und verbessern: Ziele, Umfang, Häufigkeit, Methoden, Ressourcen, Verantwortliche und Aufzeichnungen je Audit festlegen – über alle Normen hinweg integriert.",
+      "anforderungen": [
+        "Ziele und Umfang des Auditprogramms festlegen",
+        "Ressourcen und Kompetenzen planen",
+        "Programm überwachen und bewerten"
+      ],
+      "umsetzung": [
+        "Jahres-Auditplan (Prozess × Norm × Auditor × Termin)",
+        "Auditoren-Auswahl und -Qualifikation",
+        "Programm-Review mit Kennzahlen"
+      ],
+      "nachweise": [
+        "Auditprogramm",
+        "Auditorenliste mit Qualifikation",
+        "Programm-Reviews"
+      ],
+      "auditfragen": [
+        "Wie bestimmen Sie Auditumfang und -häufigkeit?",
+        "Woran messen Sie Ihr Auditprogramm?"
+      ],
+      "kpis": [
+        "100 % der geplanten Audits durchgeführt"
+      ],
+      "fehler": [
+        "Audits nur wegen Zertifizierung",
+        "keine Programm-Überwachung"
+      ]
+    },
+    {
+      "id": "kapitel-6",
+      "ref": "6",
+      "titel": "Audit durchführen",
+      "zone": "D",
+      "kernaussage": "Der Ablauf eines Audits: Initiierung (Ziele, Umfang, Kriterien, Machbarkeit), Vorbereitung (Dokumentenprüfung, Auditplan, Checkliste), Durchführung (Eröffnungs-, informationsgewinnende und Abschluss-Sitzung; Beweissammlung; Verfahren der Kommunikation), Bericht und Nachverfolgung.",
+      "anforderungen": [
+        "Audit planen und kommunizieren",
+        "Beweise objektiv sammeln (Interview, Beobachtung, Stichproben)",
+        "Feststellungen und Schlussfolgerungen dokumentieren"
+      ],
+      "umsetzung": [
+        "Standard-Ablaufplan und Checklisten je Norm",
+        "Eröffnungs-/Abschluss-Sitzungen als Ritual",
+        "Findings mit Nachweis und Kriterium belegen"
+      ],
+      "nachweise": [
+        "Auditplan",
+        "Auditbericht",
+        "Nachweise/Checklisten"
+      ],
+      "auditfragen": [
+        "Wie bilden Sie eine Stichprobe?",
+        "Wie gehen Sie mit Diskrepanzen zwischen Aussage und Nachweis um?"
+      ],
+      "kpis": [
+        "Abschlussbericht < 10 Arbeitstage",
+        "Rechtslage: Empfehlungen umgesetzt >= 90 %"
+      ],
+      "fehler": [
+        "Audit ohne Checkliste und Kriterien",
+        "Feststellungen ohne Nachweis"
+      ]
+    },
+    {
+      "id": "kapitel-6-2",
+      "ref": "6.2",
+      "titel": "Audit initiieren",
+      "zone": "D",
+      "kernaussage": "Audit-Ziele, -Kriterien und -Umfang festlegen; Machbarkeit prüfen; Auditteam bestimmen; Kontakt zum Auditierten aufnehmen – die Weichen für ein glaubwürdiges Audit stellen.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflichten umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-6-3",
+      "ref": "6.3",
+      "titel": "Audit vorbereiten",
+      "zone": "D",
+      "kernaussage": "Vorbereitende Dokumentenprüfung, Auditplan (Zeitplan, Zuordnung der Auditoren), Arbeitsdokumente (Checklisten, Formulare) erstellen.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflichten umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-6-4",
+      "ref": "6.4",
+      "titel": "Auditdurchführung vor Ort",
+      "zone": "D",
+      "kernaussage": "Vor-Ort-Aktivitäten: Eröffnungssitzung, Datensammlung und -verifizierung, Kommunikation, Findings, Abschluss-Sitzung – Fokus auf Prozess-Wirksamkeit statt Papierverschieben.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflichten umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-6-5",
+      "ref": "6.5",
+      "titel": "Audit-Bericht",
+      "zone": "D",
+      "kernaussage": "Bericht erstellen und verteilen: Ziele, Kriterien, Feststellungen (Konformität/Nichtkonformität), Schlussfolgerungen – vollständig, genau, objektiv, termingerecht.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflichten umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-6-6",
+      "ref": "6.6",
+      "titel": "Nachverfolgung (Follow-up)",
+      "zone": "D",
+      "kernaussage": "Korrekturmaßnahmen zu Feststellungen verfolgen und deren Wirksamkeit bewerten; Abschluss des Audits dokumentieren.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflichten umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-7",
+      "ref": "7",
+      "titel": "Kompetenz und Bewertung der Auditoren",
+      "zone": "K",
+      "kernaussage": "Allgemeine und spezifische Kompetenz von Auditoren (Kenntnisse der Norm, Branche, Methoden), persönliches Verhalten und systematische Bewertung – Auswahl, Entwicklung und Fortschreibung der Auditor-Kompetenz.",
+      "anforderungen": [
+        "Kompetenzanforderungen je Auditart definieren",
+        "Auditor-Auswahl und Entwicklung managen",
+        "Kompetenzbewertung dokumentieren"
+      ],
+      "umsetzung": [
+        "Kompetenzmatrix für Auditoren",
+        "Peer-Reviews und Co-Audits",
+        "Fortbildung planen"
+      ],
+      "nachweise": [
+        "Kompetenzmatrix",
+        "Bewertungsprotokolle"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie Norm-Kenntnisse je Audit sicher?",
+        "Wie entwickeln Sie neue Auditoren?"
+      ],
+      "kpis": [
+        "je Audit-Matrix: Qualifikation passt"
+      ],
+      "fehler": [
+        "Auditors willkürlich zugeteilt",
+        "keine Kompetenzentwicklung"
+      ]
+    }
+  ],
+  "karte": {
+    "zonen": [
+      {
+        "id": "P",
+        "name": "Prinzipien & Programm (4–5)",
+        "farbe": "#a16207",
+        "fuellung": "#fef3c7",
+        "rect": [
+          20,
+          20,
+          460,
+          240
+        ]
+      },
+      {
+        "id": "D",
+        "name": "Durchführung (6)",
+        "farbe": "#0891b2",
+        "fuellung": "#cffafe",
+        "rect": [
+          20,
+          280,
+          460,
+          300
+        ]
+      },
+      {
+        "id": "K",
+        "name": "Kompetenz (7)",
+        "farbe": "#6d28d9",
+        "fuellung": "#ede9fe",
+        "rect": [
+          500,
+          20,
+          480,
+          200
+        ]
+      }
+    ],
+    "knoten": [
+      {
+        "id": "prinzipien",
+        "kapitelId": "kapitel-4",
+        "zone": "P"
+      },
+      {
+        "id": "programm",
+        "kapitelId": "kapitel-5",
+        "zone": "P"
+      },
+      {
+        "id": "initiierung",
+        "kapitelId": "kapitel-6-2",
+        "zone": "D"
+      },
+      {
+        "id": "vorbereitung",
+        "kapitelId": "kapitel-6-3",
+        "zone": "D"
+      },
+      {
+        "id": "durchfuehrung",
+        "kapitelId": "kapitel-6-4",
+        "zone": "D"
+      },
+      {
+        "id": "bericht",
+        "kapitelId": "kapitel-6-5",
+        "zone": "D"
+      },
+      {
+        "id": "followup",
+        "kapitelId": "kapitel-6-6",
+        "zone": "D"
+      },
+      {
+        "id": "kompetenz",
+        "kapitelId": "kapitel-7",
+        "zone": "K"
+      }
+    ],
+    "kanten": [
+      {
+        "von": "prinzipien",
+        "zu": "programm",
+        "label": "Prinzipien prägen das Programm"
+      },
+      {
+        "von": "programm",
+        "zu": "initiierung",
+        "label": "Das Programm startet den Audit"
+      },
+      {
+        "von": "initiierung",
+        "zu": "vorbereitung",
+        "label": "Initiierung führt zur Vorbereitung"
+      },
+      {
+        "von": "vorbereitung",
+        "zu": "durchfuehrung",
+        "label": "Vorbereitung mündet in die Durchführung"
+      },
+      {
+        "von": "durchfuehrung",
+        "zu": "bericht",
+        "label": "Findings fließen in den Bericht"
+      },
+      {
+        "von": "bericht",
+        "zu": "followup",
+        "label": "Der Bericht begründet die Nachverfolgung"
+      },
+      {
+        "von": "kompetenz",
+        "zu": "programm",
+        "label": "Kompetenz bestimmt die Auditor-Auswahl"
+      },
+      {
+        "von": "kompetenz",
+        "zu": "durchfuehrung",
+        "label": "Auditor-Kompetenz wirkt in der Durchführung"
+      },
+      {
+        "von": "followup",
+        "zu": "programm",
+        "label": "Erkenntnisse verbessern das Programm"
+      }
+    ],
+    "routen": [
+      {
+        "id": "audit",
+        "name": "Eine Audit-Reise",
+        "beschreibung": "Vom Programm über Initiierung und Vorbereitung bis zum Bericht und Follow-up.",
+        "knoten": [
+          "programm",
+          "initiierung",
+          "vorbereitung",
+          "durchfuehrung",
+          "bericht",
+          "followup"
+        ],
+        "paare": [
+          [
+            "programm",
+            "initiierung"
+          ],
+          [
+            "initiierung",
+            "vorbereitung"
+          ],
+          [
+            "vorbereitung",
+            "durchfuehrung"
+          ],
+          [
+            "durchfuehrung",
+            "bericht"
+          ],
+          [
+            "bericht",
+            "followup"
+          ]
+        ]
+      }
+    ]
+  }
+}

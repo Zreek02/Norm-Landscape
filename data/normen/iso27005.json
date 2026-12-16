@@ -1,0 +1,475 @@
+{
+  "id": "iso27005",
+  "name": "ISO 27005",
+  "fassung": "2013 – Informationssicherheits-Risikomanagement (Leitfaden zur 27001)",
+  "farbe": "#0e7490",
+  "einleitung": "ISO 27005 ist der Risikomanagement-Leitfaden der 2700x-Familie: Sie konkretisiert, wie Informationssicherheits-Risiken gemäß ISO 27001 (Klausel 6.1.2/6.1.3) identifiziert, bewertet und behandelt werden – Risikokriterien, Bewertungsraster, Behandlungsoptionen, Akzeptanz und fortlaufende Überwachung. Inhaltlich nutzt sie die Logik der ISO 31000 und die Techniken der ISO 31010.",
+  "kapitel": [
+    {
+      "id": "kapitel-5",
+      "ref": "5",
+      "titel": "Kontext festlegen",
+      "zone": "K",
+      "kernaussage": "Risikokriterien (Wahrscheinlichkeit/Auswirkung), Rolle der Interessensgruppen, Grundwerte der Sicherheit (Vertraulichkeit, Integrität, Verfügbarkeit) und Kriterien für Risikoakzeptanz definieren – Grundlage jeder Bewertung.",
+      "anforderungen": [
+        "Risikokriterien und Akzeptanzregeln festlegen",
+        "Rollen/Verantwortlichkeiten fürs Risikomanagement definieren"
+      ],
+      "umsetzung": [
+        "Kriterienkatalog mit Skalen (an 31000/31010 orientiert)",
+        "Beschreibung der Bewertungsraster"
+      ],
+      "nachweise": [
+        "Risikokriterien-Dokument",
+        "Rollenmatrix"
+      ],
+      "auditfragen": [
+        "Welche Skalen nutzen Sie und warum?",
+        "Wer darf Risiken akzeptieren?"
+      ],
+      "kpis": [
+        "Kriterien dokumentiert und gelebt"
+      ],
+      "fehler": [
+        "Skalen ohne Definition",
+        "Akzeptanzentscheidung ohne Regelung"
+      ]
+    },
+    {
+      "id": "kapitel-6",
+      "ref": "6",
+      "titel": "Risikobewertung (Identifikation, Analyse, Bewertung)",
+      "zone": "B",
+      "kernaussage": "Risiken identifizieren (Assets, Bedrohungen, Schwachstellen, Szenarien), analysieren (Konsequenzen, Wahrscheinlichkeit) und gegen Kriterien bewerten (Priorisierung).",
+      "anforderungen": [
+        "Risiken systematisch identifizieren",
+        "Realistische Szenarien bewerten",
+        "Ergebnisse priorisieren"
+      ],
+      "umsetzung": [
+        "Risikoregister je IT-Asset und Szenario",
+        "Bewertungsraster je Disziplin",
+        "Workshops mit Fachabteilungen"
+      ],
+      "nachweise": [
+        "Risikoregister",
+        "Bewertungsprotokolle"
+      ],
+      "auditfragen": [
+        "Wie aktuell ist Ihre Risikoanalyse?",
+        "Wie priorisieren Sie?"
+      ],
+      "kpis": [
+        "Register aktuell (< 12 Monate)"
+      ],
+      "fehler": [
+        "Einmal-Analyse ohne Pflege",
+        "nur IT-Sicht, keine Geschäftsszenarien"
+      ]
+    },
+    {
+      "id": "kapitel-6-1",
+      "ref": "6.1",
+      "titel": "Risikoidentifikation",
+      "zone": "B",
+      "kernaussage": "Was kann passieren, wo und warum: Assets, Bedrohungen, Schwachstellen, existierende Kontrollen und mögliche Konsequenzen erfassen – Szenario- statt Checklistenblick.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflichten umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-6-2",
+      "ref": "6.2",
+      "titel": "Risikoanalyse",
+      "zone": "B",
+      "kernaussage": "Konsequenzen und Eintrittswahrscheinlichkeiten je Szenario einschätzen (qualitativ oder quantitativ) und Risikoniveau bestimmen.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflichten umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-6-3",
+      "ref": "6.3",
+      "titel": "Risikobewertung & Priorisierung",
+      "zone": "B",
+      "kernaussage": "Ergebnisse gegen Kriterien vergleichen und priorisieren – die Grundlage für die Behandlungsentscheidung.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflichten umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-7",
+      "ref": "7",
+      "titel": "Risikobehandlung",
+      "zone": "T",
+      "kernaussage": "Optionen wählen (modifizieren, behalten, vermeiden, teilen), Kontrollen festlegen, Restrisiko ermitteln und akzeptieren lassen – direkt gekoppelt an 27001 6.1.3 und die SoA.",
+      "anforderungen": [
+        "Optionen bewerten und auswählen",
+        "Kontrollen je Szenario dokumentieren",
+        "Restrisiko von der Leitung akzeptieren lassen"
+      ],
+      "umsetzung": [
+        "Behandlungsplan mit Optionenvergleich",
+        "SoA-Verweis je Risiko",
+        "Akzeptanzprotokoll"
+      ],
+      "nachweise": [
+        "Behandlungsplan",
+        "SoA",
+        "Akzeptanzprotokolle"
+      ],
+      "auditfragen": [
+        "Wie begründen Sie die Auswahl der Kontrollen?",
+        "Wer akzeptiert Restrisiken?"
+      ],
+      "kpis": [
+        "100 % Top-Risiken mit Behandlungsplan"
+      ],
+      "fehler": [
+        "Kontrollen ohne Risikobezug",
+        "Restrisiko ohne Aktenlage"
+      ]
+    },
+    {
+      "id": "kapitel-8",
+      "ref": "8",
+      "titel": "Risikoakzeptanz",
+      "zone": "T",
+      "kernaussage": "Restrisiken formal akzeptieren und dokumentieren (inkl. Datum, Entscheidungsträger) – Wiederbewertung, wenn sich Rahmen ändern.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflichten umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-9",
+      "ref": "9",
+      "titel": "Risikokommunikation",
+      "zone": "W",
+      "kernaussage": "Risiken mit Stakeholdern konsultieren und kommunizieren; Entscheider regelmäßig über Risiko-Lage informieren (Radar/Cockpit).",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflichten umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-10",
+      "ref": "10",
+      "titel": "Überwachung und Bewertung",
+      "zone": "V",
+      "kernaussage": "Risikomanagement fortlaufend überwachen: Register aktuell halten, Kontroll-Wirksamkeit prüfen, bei Änderungen neu bewerten – Risikomanagement als Prozess, nicht Projekt.",
+      "anforderungen": [
+        "Regelmäßige Reviews (mind. jährlich)",
+        "Änderungsgetriebene Neubewertung",
+        "Risiko-KPIs im Berichtswesen"
+      ],
+      "umsetzung": [
+        "Review-Termine im Kalender",
+        "Risiko-KPIs im Managementbericht"
+      ],
+      "nachweise": [
+        "Review-Protokolle",
+        "Radar-Berichte"
+      ],
+      "auditfragen": [
+        "Wann wurde das Register zuletzt geprüft?",
+        "Welche Risiken haben sich verändert?"
+      ],
+      "kpis": [
+        "mind. 1 Review je Jahr"
+      ],
+      "fehler": [
+        "Register eingefroren",
+        "Reviews ohne Konsequenzen"
+      ]
+    }
+  ],
+  "karte": {
+    "zonen": [
+      {
+        "id": "K",
+        "name": "Kontext (5)",
+        "farbe": "#0e7490",
+        "fuellung": "#cffafe",
+        "rect": [
+          20,
+          20,
+          460,
+          160
+        ]
+      },
+      {
+        "id": "B",
+        "name": "Bewertung (6)",
+        "farbe": "#b91c1c",
+        "fuellung": "#fee2e2",
+        "rect": [
+          20,
+          200,
+          460,
+          260
+        ]
+      },
+      {
+        "id": "T",
+        "name": "Behandlung (7–8)",
+        "farbe": "#0891b2",
+        "fuellung": "#cffafe",
+        "rect": [
+          500,
+          20,
+          480,
+          200
+        ]
+      },
+      {
+        "id": "W",
+        "name": "Kommunikation (9)",
+        "farbe": "#6d28d9",
+        "fuellung": "#ede9fe",
+        "rect": [
+          500,
+          240,
+          480,
+          100
+        ]
+      },
+      {
+        "id": "V",
+        "name": "Überwachung (10)",
+        "farbe": "#4d7c0f",
+        "fuellung": "#ecfccb",
+        "rect": [
+          500,
+          360,
+          480,
+          120
+        ]
+      }
+    ],
+    "knoten": [
+      {
+        "id": "kontext",
+        "kapitelId": "kapitel-5",
+        "zone": "K"
+      },
+      {
+        "id": "identifikation",
+        "kapitelId": "kapitel-6-1",
+        "zone": "B"
+      },
+      {
+        "id": "analyse",
+        "kapitelId": "kapitel-6-2",
+        "zone": "B"
+      },
+      {
+        "id": "bewertung",
+        "kapitelId": "kapitel-6-3",
+        "zone": "B"
+      },
+      {
+        "id": "behandlung",
+        "kapitelId": "kapitel-7",
+        "zone": "T"
+      },
+      {
+        "id": "akzeptanz",
+        "kapitelId": "kapitel-8",
+        "zone": "T"
+      },
+      {
+        "id": "kommunikation",
+        "kapitelId": "kapitel-9",
+        "zone": "W"
+      },
+      {
+        "id": "ueberwachung",
+        "kapitelId": "kapitel-10",
+        "zone": "V"
+      }
+    ],
+    "kanten": [
+      {
+        "von": "kontext",
+        "zu": "identifikation",
+        "label": "Kriterien begründen die Identifikation"
+      },
+      {
+        "von": "identifikation",
+        "zu": "analyse",
+        "label": "Szenarien werden analysiert"
+      },
+      {
+        "von": "analyse",
+        "zu": "bewertung",
+        "label": "Niveaus werden bewertet und priorisiert"
+      },
+      {
+        "von": "bewertung",
+        "zu": "behandlung",
+        "label": "Priorisierte Risiken werden behandelt"
+      },
+      {
+        "von": "behandlung",
+        "zu": "akzeptanz",
+        "label": "Restrisiken werden akzeptiert"
+      },
+      {
+        "von": "akzeptanz",
+        "zu": "ueberwachung",
+        "label": "Akzeptierte Risiken bleiben überwacht"
+      },
+      {
+        "von": "ueberwachung",
+        "zu": "identifikation",
+        "label": "Erkenntnisse aktualisieren die Identifikation"
+      },
+      {
+        "von": "kommunikation",
+        "zu": "bewertung",
+        "label": "Konsultation schärft die Bewertung"
+      }
+    ],
+    "routen": [
+      {
+        "id": "prozess",
+        "name": "Risikoprozess-Reise",
+        "beschreibung": "Kontext → Identifikation → Analyse → Bewertung → Behandlung → Akzeptanz → Überwachung.",
+        "knoten": [
+          "kontext",
+          "identifikation",
+          "analyse",
+          "bewertung",
+          "behandlung",
+          "akzeptanz",
+          "ueberwachung"
+        ],
+        "paare": [
+          [
+            "kontext",
+            "identifikation"
+          ],
+          [
+            "identifikation",
+            "analyse"
+          ],
+          [
+            "analyse",
+            "bewertung"
+          ],
+          [
+            "bewertung",
+            "behandlung"
+          ],
+          [
+            "behandlung",
+            "akzeptanz"
+          ],
+          [
+            "akzeptanz",
+            "ueberwachung"
+          ]
+        ]
+      }
+    ]
+  }
+}

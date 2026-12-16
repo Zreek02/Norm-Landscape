@@ -32,7 +32,10 @@
         "iso45001": "4.1–4.2",
         "iso27701": "4.1–4.2",
         "iso22301": "4.1–4.2",
-        "iso31000": "6.3 Umfang, Kontext und Kriterien"
+        "iso31000": "6.3 Umfang, Kontext und Kriterien",
+        "iso55001": "4.1–4.2",
+        "iso42001": "4.1–4.2",
+        "iso37001": "4.1–4.2"
       }
     },
     {
@@ -64,7 +67,10 @@
         "iso45001": "4.3–4.4",
         "iso27701": "4.3–4.4",
         "iso22301": "4.3–4.4",
-        "iso31000": "5.2–5.4 Rahmenwerk"
+        "iso31000": "5.2–5.4 Rahmenwerk",
+        "iso55001": "4.3–4.4",
+        "iso42001": "4.3–4.4",
+        "iso37001": "4.3–4.4"
       }
     },
     {
@@ -96,7 +102,11 @@
         "iso45001": "5.1–5.3",
         "iso27701": "5.1–5.3",
         "iso22301": "5.1–5.4",
-        "iso31000": "5.1 Leitung und Verpflichtung"
+        "iso31000": "5.1 Leitung und Verpflichtung",
+        "iso55001": "5.1–5.3",
+        "iso42001": "5.1–5.3",
+        "iso37001": "5.1–5.3",
+        "iso26000": "4–5 (SR-Prinzipien, Stakeholder)"
       }
     },
     {
@@ -129,7 +139,11 @@
         "iso27701": "6.1–6.3",
         "iso22301": "6.1–6.2, 8.2 BIA",
         "iso31000": "6.4–6.5 Bewertung & Behandlung",
-        "iso31010": "B.2–B.12 Verfahren zur Risikobeurteilung"
+        "iso31010": "B.2–B.12 Verfahren zur Risikobeurteilung",
+        "iso55001": "6.1–6.2 (Anlagen-Risiken, SAMP-Ziele)",
+        "iso42001": "6.1–6.2 (KI-Risiken, -Ziele)",
+        "iso37001": "6.1 (Bestechungsrisiken)",
+        "iso27005": "5–7 (IS-Risikoprozess)"
       }
     },
     {
@@ -161,7 +175,10 @@
         "iso45001": "7.1–7.5",
         "iso27701": "7.1–7.5",
         "iso22301": "7.1–7.5",
-        "iso31000": "6.2 Kommunikation & Konsultation, 6.7 Aufzeichnung"
+        "iso31000": "6.2 Kommunikation & Konsultation, 6.7 Aufzeichnung",
+        "iso55001": "7.1–7.5",
+        "iso42001": "7.1–7.5",
+        "iso37001": "7.1–7.5"
       }
     },
     {
@@ -198,7 +215,11 @@
         "iso27031": "7.2–7.4 (Umsetzung & Pläne)",
         "iso27032": "12 (Cybersecurity-Kontrollen)",
         "iso27017": "11–14 (Cloud-Betrieb)",
-        "iso27018": "12 (PII-Betrieb)"
+        "iso27018": "12 (PII-Betrieb)",
+        "iso55001": "8.1–8.3 (Anlagenbetrieb)",
+        "iso42001": "8.1–8.3 (KI-Lebenszyklus)",
+        "iso37001": "8.1–8.9 (Kontrollen, Due Diligence)",
+        "iso22320": "6–7 (Ereignisführung)"
       }
     },
     {
@@ -231,7 +252,11 @@
         "iso27701": "9.1–9.3",
         "iso22301": "9.1–9.3",
         "iso31000": "6.6 Überwachung und Überprüfung, 5.5 Bewertung des Rahmenwerks",
-        "iso27004": "5–10 (Messmodell & KPIs)"
+        "iso27004": "5–10 (Messmodell & KPIs)",
+        "iso55001": "9.1–9.3",
+        "iso42001": "9.1–9.3",
+        "iso37001": "9.1–9.3",
+        "iso19011": "5–6 (Auditprogramm & -durchführung)"
       }
     },
     {
@@ -263,7 +288,10 @@
         "iso45001": "10.1–10.3",
         "iso27701": "10.1–10.2",
         "iso22301": "10.1–10.2",
-        "iso31000": "5.6 Verbesserung des Rahmenwerks"
+        "iso31000": "5.6 Verbesserung des Rahmenwerks",
+        "iso55001": "10.1–10.3",
+        "iso42001": "10.1–10.3",
+        "iso37001": "10.1–10.3"
       }
     }
   ]

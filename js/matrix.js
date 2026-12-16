@@ -5,9 +5,10 @@
 
   /* Alle moeglichen Matrix-Spalten: 6 HS-Normen (exakte Kapitel-Matches)
      und 8 Leitfaden-Normen (thematische Zuordnung, s. THEMATIK) */
-  var HS_SPALTEN = ["iso9001", "iso14001", "iso45001", "iso27001", "iso22301", "iso27701"];
-  var ALLE_SPALTEN = HS_SPALTEN.concat(["iso27002", "iso27004", "iso27017", "iso27018",
-    "iso27031", "iso27032", "iso31000", "iso31010"]);
+  var HS_SPALTEN = ["iso9001", "iso14001", "iso45001", "iso27001", "iso22301", "iso27701",
+    "iso55001", "iso42001", "iso37001"];
+  var ALLE_SPALTEN = HS_SPALTEN.concat(["iso27002", "iso27004", "iso27005", "iso27017", "iso27018",
+    "iso27031", "iso27032", "iso31000", "iso31010", "iso19011", "iso26000", "iso22320"]);
 
   /* Thematische Zuordnung: HS-Kapitel -> passendes Kapitel einer Leitfaden-Norm */
   var THEMATIK = {
@@ -45,6 +46,17 @@
     },
     iso31010: {
       "6.1": "kapitel-5", "8.2": "kapitel-b9"
+    },
+    iso19011: {
+      "9.2": "kapitel-5", "9.3": "kapitel-5", "10.2": "kapitel-6-6", "7.2": "kapitel-7"
+    },
+    iso26000: {
+      "4.2": "kapitel-5", "5.1": "kapitel-4", "5.3": "kapitel-4",
+      "6.1": "kapitel-6-5", "7.4": "kapitel-6-3", "8.1": "kapitel-6-4"
+    },
+    iso22320: {
+      "5.1": "kapitel-5", "8.1": "kapitel-7", "8.2": "kapitel-7",
+      "10.2": "kapitel-8", "6.1": "kapitel-6"
     }
   };
   var SPEICHER_MATRIX = "normen-atlas-matrix";

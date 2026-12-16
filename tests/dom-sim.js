@@ -190,8 +190,7 @@ function ladeDaten() {
   fetches["data/dokumente.json"] = JSON.parse(fs.readFileSync(path.join(dir, "dokumente.json"), "utf8"));
   fetches["manifest.json"] = fetches["data/normen/manifest.json"];
   fetches["data/normen/verbindungen.json"].kanten.forEach(function () {});
-  ["iso9001", "iso27001", "iso27002", "iso27004", "iso14001", "iso45001", "iso27701",
-   "iso22301", "iso27031", "iso27032", "iso27017", "iso27018", "iso31000", "iso31010"].forEach(function (id) {
+  fetches["data/normen/manifest.json"].normen.forEach(function (id) {
     fetches["data/normen/" + id + ".json"] = JSON.parse(fs.readFileSync(path.join(dir, "normen/" + id + ".json"), "utf8"));
     fetches[id + ".json"] = fetches["data/normen/" + id + ".json"];
   });
@@ -243,14 +242,14 @@ function assert(cond, msg) { if (!cond) { FEHLER.push("ASSERT: " + msg); console
   await warte(50);
   await warte(50);
 
-  assert(App.normen && Object.keys(App.normen).length === 14, "14 Normen geladen");
+  assert(App.normen && Object.keys(App.normen).length === 21, "21 Normen geladen");
   assert(App.aktiveNorm, "aktive Norm gesetzt");
 
   /* Atlas 2.0: Start-/Dokument-/Matrix-Ansicht */
   App.ansichtWechseln("start");
   await warte(20);
   var kacheln = querySelectorAll("start-kachel");
-  assert(kacheln.length === 14, "Start: 14 Norm-Kacheln, gefunden " + kacheln.length);
+  assert(kacheln.length === 21, "Start: 21 Norm-Kacheln, gefunden " + kacheln.length);
   App.ansichtWechseln("dok");
   await warte(20);
   var dokKapitel = querySelectorAll("dok-kapitel");
@@ -262,9 +261,9 @@ function assert(cond, msg) { if (!cond) { FEHLER.push("ASSERT: " + msg); console
   var matrixZellen = querySelectorAll("matrix-link");
   assert(matrixZellen.length > 80, "Matrix: " + matrixZellen.length + " verlinkbare Zellen");
   var wahlKaesten = querySelectorAll("matrix-wahl-eintrag");
-  assert(wahlKaesten.length === 14, "Matrix: 14 Spalten-Wahl-Eintraege (6 HS + 8 Leitfaden), gefunden " + wahlKaesten.length);
+  assert(wahlKaesten.length === 21, "Matrix: 21 Spalten-Wahl-Eintraege (9 HS + 12 Begleit-Normen), gefunden " + wahlKaesten.length);
   /* ISO 27002 als Leitfaden-Spalte dazuschalten -> thematische Zellen erscheinen */
-  var cb27002 = wahlKaesten[6].children ? wahlKaesten[6].children[0] : null;
+  var cb27002 = wahlKaesten[9].children ? wahlKaesten[9].children[0] : null;
   assert(cb27002 && cb27002.type === "checkbox", "Matrix: ISO-27002-Checkbox gefunden");
   cb27002.checked = true;
   cb27002.dispatchEvent({ type: "change", target: cb27002 });
@@ -302,7 +301,7 @@ function assert(cond, msg) { if (!cond) { FEHLER.push("ASSERT: " + msg); console
   App.ansichtWechseln("dokumente");
   await warte(20);
   var dokKarten = querySelectorAll("dokument-karte");
-  assert(dokKarten.length === 17, "Dokumente: 17 Karten, gefunden " + dokKarten.length);
+  assert(dokKarten.length === 18, "Dokumente: 18 Karten (inkl. SAMP/AMP), gefunden " + dokKarten.length);
   var dokChips = querySelectorAll("dokument-chip");
   assert(dokChips.length > 40, "Dokumente: " + dokChips.length + " Norm-Chips gesamt");
   var dokFilter = querySelectorAll("dokumente-filter-btn");

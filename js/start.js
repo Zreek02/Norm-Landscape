@@ -8,7 +8,7 @@
       id: "hs",
       name: "Managementsystem-Normen (Harmonized Structure)",
       beschreibung: "Zertifizierbare HS-Normen mit den Kapiteln 4–10: Kontext, Führung, Planung, Unterstützung, Betrieb, Bewertung, Verbesserung.",
-      normen: ["iso9001", "iso14001", "iso45001", "iso27001", "iso22301", "iso27701"]
+      normen: ["iso9001", "iso14001", "iso45001", "iso27001", "iso22301", "iso27701", "iso55001", "iso42001", "iso37001"]
     },
     {
       id: "katalog",
@@ -20,7 +20,7 @@
       id: "leitfaden",
       name: "Leitfäden & Methoden",
       beschreibung: "Nicht zertifizierbare Leitlinien: Risikomethodik, Techniken, ICT-Kontinuität, Cybersecurity.",
-      normen: ["iso31000", "iso31010", "iso27031", "iso27032"]
+      normen: ["iso31000", "iso31010", "iso27031", "iso27032", "iso19011", "iso27005", "iso26000", "iso22320"]
     }
   ];
 

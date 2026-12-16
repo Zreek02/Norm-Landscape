@@ -1,0 +1,1176 @@
+{
+  "id": "iso42001",
+  "name": "ISO 42001",
+  "fassung": "2023 (dt. Fassung 2026) – Künstliche Intelligenz – Managementsystem (AIMS, Harmonized Structure + Annex-A-Kontrollen)",
+  "farbe": "#581c87",
+  "einleitung": "ISO 42001 ist die erste zertifizierbare Managementsystem-Norm für Künstliche Intelligenz: Ein AIMS stellt sicher, dass KI verantwortungsvoll entwickelt, betrieben und überwacht wird – mit Risikomanagement, Folgenabschätzung, menschlicher Aufsicht und Daten-/Modell-Controllen (Annex A). Sie folgt der Harmonized Structure und verzahnt sich damit direkt mit 27001 (Sicherheit), 27701 (Datenschutz) und dem EU AI Act; der Atlas fasst die Annex-A-Kontrollen thematisch zusammen.",
+  "kapitel": [
+    {
+      "id": "kapitel-4-1",
+      "ref": "4.1",
+      "titel": "Kontext der Organisation",
+      "zone": "E",
+      "kernaussage": "Interne und externe Themen bestimmen, die KI-Einsatz und -Auswirkungen betreffen – inkl. Interessenskonflikte und ethischer Erwartungen.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-4-2",
+      "ref": "4.2",
+      "titel": "Bedürfnisse und Erwartungen interessierter Parteien",
+      "zone": "E",
+      "kernaussage": "Parteien mit Blick auf KI bestimmen: Nutzer, Betroffene, Regulierer – deren Anforderungen (inkl. KI-Act-Pflichten) in Anforderungen überführen.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-4-3",
+      "ref": "4.3",
+      "titel": "Anwendungsbereich des KI-Managementsystems",
+      "zone": "E",
+      "kernaussage": "Grenzen des AIMS festlegen: welche KI-Systeme, Anwendungsfälle und Lebenszyklusphasen umfasst sind.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-4-4",
+      "ref": "4.4",
+      "titel": "KI-Managementsystem",
+      "zone": "E",
+      "kernaussage": "AIMS mit Prozessen und Wechselwirkungen aufbauen und verbessern – die Klammer um Entwicklung, Betrieb und Überwachung von KI.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-5-1",
+      "ref": "5.1",
+      "titel": "Führung und Verpflichtung",
+      "zone": "L",
+      "kernaussage": "Leitung zeigt Commitment für verantwortungsvolle KI: Ressourcen, Ethik-Kultur, Integration in Unternehmensprozesse.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-5-2",
+      "ref": "5.2",
+      "titel": "KI-Politik",
+      "zone": "L",
+      "kernaussage": "Politik mit Leitplanken für verantwortungsvolle KI: Transparenz, Fairness, Datenschutz, menschliche Aufsicht (Human Oversight).",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-5-3",
+      "ref": "5.3",
+      "titel": "Rollen, Verantwortlichkeiten, Befugnisse",
+      "zone": "L",
+      "kernaussage": "Rollen für KI-Verantwortliche, Modell-Eigentümer, Datenverantwortliche und Oversight-Funktionen definieren.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-6-1",
+      "ref": "6.1",
+      "titel": "Risiken und Chancen des AIMS",
+      "zone": "P",
+      "kernaussage": "Risiken und Chancen durch KI bestimmen: Bias, Erklärbarkeit, Sicherheit, Beschäftigungseffekte – auch Chancen (Effizienz, neue Produkte).",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-6-2",
+      "ref": "6.2",
+      "titel": "KI-Ziele und Planung",
+      "zone": "P",
+      "kernaussage": "Messbare Ziele für verantwortungsvolle KI ableiten (u. a. aus EU-KI-Verordnung) und planen.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-6-3",
+      "ref": "6.3",
+      "titel": "Planung von Änderungen",
+      "zone": "P",
+      "kernaussage": "Änderungen an KI-Systemen und am AIMS geplant durchführen (Modell-Updates, Retraining).",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-7-1",
+      "ref": "7.1",
+      "titel": "Ressourcen",
+      "zone": "U",
+      "kernaussage": "Ressourcen für KI bereitstellen: Daten, Rechenleistung, Fachwissen, externe Expertise.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-7-2",
+      "ref": "7.2",
+      "titel": "Kompetenz",
+      "zone": "U",
+      "kernaussage": "KI-Kompetenzen sicherstellen: Datenqualifikation, Modellverständnis, Ethics-Know-how – inkl. Schulungsnachweisen.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-7-3",
+      "ref": "7.3",
+      "titel": "Bewusstsein",
+      "zone": "U",
+      "kernaussage": "Mitarbeiter verstehen KI-Politik, Chancen und Risiken von KI und ihr Verhalten im Umgang.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-7-4",
+      "ref": "7.4",
+      "titel": "Kommunikation",
+      "zone": "U",
+      "kernaussage": "Kommunikation über KI intern und extern (Transparenz gegenüber Nutzern und Betroffenen).",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-7-5",
+      "ref": "7.5",
+      "titel": "Dokumentierte Information",
+      "zone": "U",
+      "kernaussage": "AIMS-Dokumentation lenken: Modellkarten, Datensätze, Entscheidungen, KI-System-Beschreibungen.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-8-1",
+      "ref": "8.1",
+      "titel": "Betriebliche Planung und Steuerung",
+      "zone": "B",
+      "kernaussage": "KI-Lebenszyklusprozesse steuern: Datenaufbereitung, Entwicklung, Test, Betrieb, Monitoring.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-8-2",
+      "ref": "8.2",
+      "titel": "KI-Folgenabschätzung",
+      "zone": "B",
+      "kernaussage": "Auswirkungen von KI-Systemen bewerten (auf Menschen, Rechte, Gesellschaft) und dokumentieren – Herleitung von Maßnahmen.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-8-3",
+      "ref": "8.3",
+      "titel": "KI-System-Lebenszyklus",
+      "zone": "B",
+      "kernaussage": "Anforderungen an den gesamten Lebenszyklus: Datenqualität, Modellentwicklung, Validierung, Deployment, Stilllegung.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-9-1",
+      "ref": "9.1",
+      "titel": "Überwachung und Messung",
+      "zone": "W",
+      "kernaussage": "AIMS und KI-Systeme überwachen (Leistung, Bias, Drift) und auswerten.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-9-2",
+      "ref": "9.2",
+      "titel": "Internes Audit",
+      "zone": "W",
+      "kernaussage": "Regelmäßige Audits prüfen AIMS-Konformität und Wirksamkeit – ideal gemeinsam mit 27001.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-9-3",
+      "ref": "9.3",
+      "titel": "Managementbewertung",
+      "zone": "W",
+      "kernaussage": "Die Leitung bewertet das AIMS (inkl. KI-Risiken, Vorfälle, Folgenabschätzungen) und beschließt Verbesserungen.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-10-1",
+      "ref": "10.1",
+      "titel": "Verbesserung",
+      "zone": "V",
+      "kernaussage": "Chancen zur Verbesserung von AIMS und KI-Systemen nutzen.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-10-2",
+      "ref": "10.2",
+      "titel": "Nichtkonformität und Korrekturmaßnahme",
+      "zone": "V",
+      "kernaussage": "Abweichungen (Bias-Vorfälle, Modellfehler) korrigieren und Ursachen beheben.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-10-3",
+      "ref": "10.3",
+      "titel": "Fortlaufende Verbesserung",
+      "zone": "V",
+      "kernaussage": "KVP des AIMS: Reifegrad des verantwortungsvollen KI-Einsatzes steigern.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-annex-5",
+      "ref": "A-5",
+      "titel": "Annex A: Verantwortungsvolle KI (Kontrollen 5.1–5.6)",
+      "zone": "B",
+      "kernaussage": "Kontrollen der Annex A Gruppe 5: KI-Richtlinien, Rollen, Folgenabschätzung, Daten- und modellbezogene Prozesse, menschliche Aufsicht, weiteres 27001-taugliche Verzahnung.",
+      "anforderungen": [
+        "KI-Kontrollen auswählen, umsetzen und dokumentieren",
+        "Abgleich mit 27001-Kontrollen für Doppel-Nutzung"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-annex-6",
+      "ref": "A-6",
+      "titel": "Annex A: Ressourcen & Daten (Kontrollen 6.1–6.9)",
+      "zone": "B",
+      "kernaussage": "Kontrollen zu Datenqualität, Datensätzen, Datenverwaltung und KI-Ressourcen – inkl. Bias-Prüfung von Daten.",
+      "anforderungen": [
+        "Datenherkunft, -qualität und Bias-Maßnahmen managen",
+        "Datenlebenszyklus dokumentieren"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-annex-7",
+      "ref": "A-7",
+      "titel": "Annex A: Modell & Betrieb (Kontrollen 7.1–7.13)",
+      "zone": "B",
+      "kernaussage": "Kontrollen zu Modellentwicklung, Validierung, Test, Deployment, Monitoring und Versionskontrolle – die technische KI-Kontrollebene.",
+      "anforderungen": [
+        "Modellvalidierung und -monitoring etablieren",
+        "Änderungen an Modellen dokumentieren"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-annex-8",
+      "ref": "A-8",
+      "titel": "Annex A: Zulieferer & Risiko (Kontrollen 8.1–8.2)",
+      "zone": "B",
+      "kernaussage": "Kontrollen für KI-Zulieferer und Verknüpfung zum Risikomanagement.",
+      "anforderungen": [
+        "KI-Dienstleister vertraglich binden",
+        "Risikoprozess auf KI anwenden"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-annex-9",
+      "ref": "A-9",
+      "titel": "Annex A: KI-Sicherheit (Kontrollen 9.1–9.6)",
+      "zone": "B",
+      "kernaussage": "Kontrollen für die Sicherheit von KI-Systemen (Angriffe auf Modelle/Daten, Resilienz, Verifizierbarkeit) – Brücke zur ISO 27001.",
+      "anforderungen": [
+        "KI-Sicherheitsrisiken bewerten und schützen",
+        "Sicherheitsvorfälle auf KI erweitern"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-annex-10",
+      "ref": "A-10",
+      "titel": "Annex A: Verbesserung (10.1)",
+      "zone": "B",
+      "kernaussage": "Kontrolle zur fortlaufenden Verbesserung des AIMS.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    }
+  ],
+  "karte": {
+    "zonen": [
+      {
+        "id": "E",
+        "name": "Eingang & Kontext (4)",
+        "farbe": "#581c87",
+        "fuellung": "#ede9fe",
+        "rect": [
+          20,
+          20,
+          460,
+          150
+        ]
+      },
+      {
+        "id": "L",
+        "name": "Leitung & Planung (5–6)",
+        "farbe": "#9d174d",
+        "fuellung": "#fce7f3",
+        "rect": [
+          20,
+          190,
+          460,
+          260
+        ]
+      },
+      {
+        "id": "U",
+        "name": "Unterstützung (7)",
+        "farbe": "#b45309",
+        "fuellung": "#fef3c7",
+        "rect": [
+          20,
+          470,
+          460,
+          160
+        ]
+      },
+      {
+        "id": "B",
+        "name": "KI-Betrieb & Annex (8, A)",
+        "farbe": "#0891b2",
+        "fuellung": "#cffafe",
+        "rect": [
+          500,
+          20,
+          480,
+          240
+        ]
+      },
+      {
+        "id": "W",
+        "name": "Bewertung (9)",
+        "farbe": "#4d7c0f",
+        "fuellung": "#ecfccb",
+        "rect": [
+          500,
+          280,
+          480,
+          160
+        ]
+      },
+      {
+        "id": "V",
+        "name": "Verbesserung (10)",
+        "farbe": "#ea580c",
+        "fuellung": "#ffedd5",
+        "rect": [
+          500,
+          460,
+          480,
+          120
+        ]
+      }
+    ],
+    "knoten": [
+      {
+        "id": "kontext",
+        "kapitelId": "kapitel-4-1",
+        "zone": "E"
+      },
+      {
+        "id": "parteien",
+        "kapitelId": "kapitel-4-2",
+        "zone": "E"
+      },
+      {
+        "id": "umfang",
+        "kapitelId": "kapitel-4-3",
+        "zone": "E"
+      },
+      {
+        "id": "aims",
+        "kapitelId": "kapitel-4-4",
+        "zone": "E"
+      },
+      {
+        "id": "leitung",
+        "kapitelId": "kapitel-5-1",
+        "zone": "L"
+      },
+      {
+        "id": "ki-politik",
+        "kapitelId": "kapitel-5-2",
+        "zone": "L"
+      },
+      {
+        "id": "rollen",
+        "kapitelId": "kapitel-5-3",
+        "zone": "L"
+      },
+      {
+        "id": "ki-risiken",
+        "kapitelId": "kapitel-6-1",
+        "zone": "L"
+      },
+      {
+        "id": "ki-ziele",
+        "kapitelId": "kapitel-6-2",
+        "zone": "L"
+      },
+      {
+        "id": "kompetenz",
+        "kapitelId": "kapitel-7-2",
+        "zone": "U"
+      },
+      {
+        "id": "bewusstsein",
+        "kapitelId": "kapitel-7-3",
+        "zone": "U"
+      },
+      {
+        "id": "ki-lebenszyklus",
+        "kapitelId": "kapitel-8-3",
+        "zone": "B"
+      },
+      {
+        "id": "folgen",
+        "kapitelId": "kapitel-8-2",
+        "zone": "B"
+      },
+      {
+        "id": "annex-datamodelle",
+        "kapitelId": "kapitel-annex-7",
+        "zone": "B"
+      },
+      {
+        "id": "annex-sicherheit",
+        "kapitelId": "kapitel-annex-9",
+        "zone": "B"
+      },
+      {
+        "id": "monitoring",
+        "kapitelId": "kapitel-9-1",
+        "zone": "W"
+      },
+      {
+        "id": "bewertung",
+        "kapitelId": "kapitel-9-3",
+        "zone": "W"
+      },
+      {
+        "id": "kvp",
+        "kapitelId": "kapitel-10-3",
+        "zone": "V"
+      }
+    ],
+    "kanten": [
+      {
+        "von": "kontext",
+        "zu": "parteien",
+        "label": "KI-Kontext bestimmt betroffene Parteien"
+      },
+      {
+        "von": "parteien",
+        "zu": "umfang",
+        "label": "Anforderungen (u. a. AI Act) grenzen den AIMS-Umfang ein"
+      },
+      {
+        "von": "leitung",
+        "zu": "ki-politik",
+        "label": "Die Leitung gibt die KI-Politik vor"
+      },
+      {
+        "von": "ki-politik",
+        "zu": "ki-ziele",
+        "label": "Politik ist Rahmen für messbare KI-Ziele"
+      },
+      {
+        "von": "ki-risiken",
+        "zu": "folgen",
+        "label": "KI-Risiken speisen die Folgenabschätzung"
+      },
+      {
+        "von": "folgen",
+        "zu": "ki-lebenszyklus",
+        "label": "Folgen bestimmen Anforderungen an den Lebenszyklus"
+      },
+      {
+        "von": "annex-datamodelle",
+        "zu": "ki-lebenszyklus",
+        "label": "Daten-/Modell-Kontrollen stützen den Lebenszyklus"
+      },
+      {
+        "von": "annex-sicherheit",
+        "zu": "ki-lebenszyklus",
+        "label": "KI-Sicherheit schützt Modelle und Daten"
+      },
+      {
+        "von": "ki-lebenszyklus",
+        "zu": "monitoring",
+        "label": "Der Betrieb wird überwacht (Drift, Bias)"
+      },
+      {
+        "von": "monitoring",
+        "zu": "bewertung",
+        "label": "Ergebnisse fließen in die Bewertung"
+      },
+      {
+        "von": "bewertung",
+        "zu": "kvp",
+        "label": "Beschlüsse münden in Verbesserung"
+      },
+      {
+        "von": "kvp",
+        "zu": "ki-risiken",
+        "label": "Erkenntnisse aktualisieren die Risikoarbeit"
+      }
+    ],
+    "routen": [
+      {
+        "id": "verantwortung",
+        "name": "Verantwortungsvolle KI",
+        "beschreibung": "Vom Kontext über Politik, Folgenabschätzung und Lebenszyklus bis zum Monitoring.",
+        "knoten": [
+          "kontext",
+          "ki-politik",
+          "ki-risiken",
+          "folgen",
+          "ki-lebenszyklus",
+          "monitoring"
+        ],
+        "paare": [
+          [
+            "kontext",
+            "ki-politik"
+          ],
+          [
+            "ki-politik",
+            "ki-risiken"
+          ],
+          [
+            "ki-risiken",
+            "folgen"
+          ],
+          [
+            "folgen",
+            "ki-lebenszyklus"
+          ],
+          [
+            "ki-lebenszyklus",
+            "monitoring"
+          ]
+        ]
+      }
+    ]
+  }
+}

@@ -167,6 +167,102 @@
       "zu": "iso27018",
       "farbe": "#7c3aed",
       "label": "27018 konkretisiert die PIMS-Anforderungen der 27701 für die Cloud-Rolle als Auftragsverarbeiter"
+    },
+    {
+      "von": "iso27001",
+      "zu": "iso27005",
+      "farbe": "#0e7490",
+      "label": "27005 ist die Risikomethodik zur 27001: konkretisiert 6.1.2/6.1.3 (Bewertung, Behandlung, SoA)"
+    },
+    {
+      "von": "iso31000",
+      "zu": "iso27005",
+      "farbe": "#b91c1c",
+      "label": "27005 wendet die Logik der 31000 auf die Informationssicherheit an"
+    },
+    {
+      "von": "iso27005",
+      "zu": "iso27002",
+      "farbe": "#0e7490",
+      "label": "Behandlungsplan und SoA verweisen auf die Kontrollen des Katalogs"
+    },
+    {
+      "von": "iso42001",
+      "zu": "iso27001",
+      "farbe": "#581c87",
+      "label": "42001 nutzt die HS der 27001: KI-Sicherheit (Annex A.9) verzahnt mit 27001-Kontrollen"
+    },
+    {
+      "von": "iso42001",
+      "zu": "iso27701",
+      "farbe": "#581c87",
+      "label": "KI-Systeme verarbeiten oft personenbezogene Daten: PIMS + AIMS gemeinsam managen"
+    },
+    {
+      "von": "iso42001",
+      "zu": "iso31000",
+      "farbe": "#581c87",
+      "label": "KI-Risiken (Bias, Erklärbarkeit) laufen über den Risikoprozess der 31000"
+    },
+    {
+      "von": "iso55001",
+      "zu": "iso14001",
+      "farbe": "#1e6091",
+      "label": "Anlagen haben Umweltaspekte: 55001-Portfolio speist die 14001-Bewertungen (Aspekte/Energie)"
+    },
+    {
+      "von": "iso55001",
+      "zu": "iso45001",
+      "farbe": "#1e6091",
+      "label": "Anlagen & Betriebssicherheit gehören zusammen: Instandhaltung trägt die 45001"
+    },
+    {
+      "von": "iso55001",
+      "zu": "iso27001",
+      "farbe": "#1e6091",
+      "label": "Digitale Assets: AMS und ISMS teilen Inventar und Lebenszyklus-Daten"
+    },
+    {
+      "von": "iso37001",
+      "zu": "iso26000",
+      "farbe": "#9f1239",
+      "label": "Faire Geschäftspraktiken (26000) werden durch das Anti-Bestechungs-MS konkretisiert"
+    },
+    {
+      "von": "iso37001",
+      "zu": "iso31000",
+      "farbe": "#9f1239",
+      "label": "Bestechungsrisiken folgen dem Risikoprozess der 31000"
+    },
+    {
+      "von": "iso19011",
+      "zu": "iso9001",
+      "farbe": "#a16207",
+      "label": "19011 konkretisiert die interne Audit-Anforderung (9.2) aller HS-Normen – ein integriertes Auditprogramm für alle"
+    },
+    {
+      "von": "iso19011",
+      "zu": "iso27001",
+      "farbe": "#a16207",
+      "label": "ISMS-Audits nach 19011-Methodik durchführen"
+    },
+    {
+      "von": "iso22320",
+      "zu": "iso22301",
+      "farbe": "#d97706",
+      "label": "22320 ergänzt das BCMS: operative Ereignis- und Einsatzführung, wenn der Störfall da ist"
+    },
+    {
+      "von": "iso22320",
+      "zu": "iso27031",
+      "farbe": "#d97706",
+      "label": "ICT-Ereignisse im Ernstfall mit Einsatzstruktur nach 22320 führen"
+    },
+    {
+      "von": "iso26000",
+      "zu": "iso14001",
+      "farbe": "#dc2626",
+      "label": "Kernthema Umwelt: die 14001 liefert das Managementsystem dazu"
     }
   ]
 }

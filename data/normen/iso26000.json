@@ -1,0 +1,510 @@
+{
+  "id": "iso26000",
+  "name": "ISO 26000",
+  "fassung": "2010 – Leitfaden zur gesellschaftlichen Verantwortung (nicht zertifizierbar)",
+  "farbe": "#dc2626",
+  "einleitung": "ISO 26000 ist der internationale Leitfaden zur gesellschaftlichen Verantwortung (Social Responsibility, SR): sieben Prinzipien (Rechenschaft, Transparenz, ethisches Verhalten, Achtung der Stakeholder-Interessen, Rechtsstaatlichkeit, Menschenrechte) und sieben Kernthemen – von organisationaler Governance über Menschenrechte und Arbeitspraktiken bis Umwelt, faire Geschäftspraktiken, Konsumententhemen und Einbindung in die Gemeinschaft. Sie ist ein Leitfaden ohne Zertifizierung und passt zur ESG-Berichterstattung.",
+  "kapitel": [
+    {
+      "id": "kapitel-4",
+      "ref": "4",
+      "titel": "Prinzipien der gesellschaftlichen Verantwortung",
+      "zone": "P",
+      "kernaussage": "Sieben Prinzipien: Rechenschaftspflicht, Transparenz, ethisches Verhalten, Achtung der Interessen der Stakeholder, Achtung der Rechtsstaatlichkeit, Achtung internationaler Verhaltensstandards, Achtung der Menschenrechte – der Kompass für alles Weitere.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflichten umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-5",
+      "ref": "5",
+      "titel": "Gesellschaftliche Verantwortung erkennen (Stakeholder)",
+      "zone": "P",
+      "kernaussage": "SR beginnt mit dem Verständnis der Stakeholder: Wer ist betroffen, was erwartet die Gesellschaft von der Organisation – Identifikation und Dialog.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflichten umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-6",
+      "ref": "6",
+      "titel": "Kernthemen der gesellschaftlichen Verantwortung",
+      "zone": "T",
+      "kernaussage": "Sieben Kernthemen mit jeweiligen Handlungsfeldern: 1) Governance, 2) Menschenrechte, 3) Arbeitspraktiken, 4) Umwelt, 5) faire Geschäftspraktiken, 6) Konsumentenfragen, 7) Einbindung/Entwicklung der Gemeinschaft.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflichten umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-6-1",
+      "ref": "6.1)",
+      "titel": "Governance der Organisation",
+      "zone": "T",
+      "kernaussage": "Verantwortungsvolle Entscheidungsprozesse: transparente Governance als übergreifendes Kernthema, das alle anderen durchdringt – Basis für Glaubwürdigkeit.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflichten umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-6-2",
+      "ref": "6.2)",
+      "titel": "Menschenrechte",
+      "zone": "T",
+      "kernaussage": "Achtung der Menschenrechte: due diligence, Vermeidung von Beteiligung an Missbrauch, Förderung bürgerlicher, politischer, wirtschaftlicher und sozialer Rechte – inkl. Lieferkette.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflichten umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-6-3",
+      "ref": "6.3)",
+      "titel": "Arbeitspraktiken",
+      "zone": "T",
+      "kernaussage": "Faire Arbeitsbedingungen: Beschäftigung und Entlohnung, Gesundheitssicherheit am Arbeitsplatz, Entwicklung, sozialer Dialog (Anbindung an ISO 45001).",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflichten umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-6-4",
+      "ref": "6.4)",
+      "titel": "Umwelt",
+      "zone": "T",
+      "kernaussage": "Umweltverantwortung: Prävention von Verschmutzung, nachhaltige Ressourcennutzung, Klimawandel mindern/anpassen, Biodiversität (Anbindung an ISO 14001 und Klimaanpassung 14090/14091).",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflichten umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-6-5",
+      "ref": "6.5)",
+      "titel": "Faire Geschäftspraktiken",
+      "zone": "T",
+      "kernaussage": "Anti-Korruption, fairen Wettbewerb, soziale Verantwortung in der Wertschöpfungskette, Schutz von Eigentum (Anbindung an ISO 37001).",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflichten umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-6-6",
+      "ref": "6.6)",
+      "titel": "Konsumententhemen",
+      "zone": "T",
+      "kernaussage": "Faire Marketing-/Informationspraktiken, Schutz von Gesundheit und Sicherheit, Datenschutz, Zugang zu Grundleistungen.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflichten umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-6-7",
+      "ref": "6.7)",
+      "titel": "Einbindung in die Gemeinschaft",
+      "zone": "T",
+      "kernaussage": "Beiträge zur Gemeinschaft: Bildung, Kultur, Beschäftigung, Technologiezugang, Wohlstand – ehrenamtliches und soziales Engagement.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflichten umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-7",
+      "ref": "7",
+      "titel": "Integration der SR in die Organisation",
+      "zone": "I",
+      "kernaussage": "SR in Governance, Strategie und Prozesse integrieren: Selbstbewertung (Reifegrad), Ziele, Kommunikation (inkl. Berichterstattung), Stakeholder-Dialog als kontinuierlicher Prozess.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflichten umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    }
+  ],
+  "karte": {
+    "zonen": [
+      {
+        "id": "P",
+        "name": "Prinzipien & Erkennen (4–5)",
+        "farbe": "#dc2626",
+        "fuellung": "#fee2e2",
+        "rect": [
+          20,
+          20,
+          460,
+          200
+        ]
+      },
+      {
+        "id": "T",
+        "name": "Kernthemen (6)",
+        "farbe": "#15803d",
+        "fuellung": "#dcfce7",
+        "rect": [
+          20,
+          240,
+          460,
+          340
+        ]
+      },
+      {
+        "id": "I",
+        "name": "Integration (7)",
+        "farbe": "#6d28d9",
+        "fuellung": "#ede9fe",
+        "rect": [
+          500,
+          20,
+          480,
+          180
+        ]
+      }
+    ],
+    "knoten": [
+      {
+        "id": "prinzipien",
+        "kapitelId": "kapitel-4",
+        "zone": "P"
+      },
+      {
+        "id": "stakeholder",
+        "kapitelId": "kapitel-5",
+        "zone": "P"
+      },
+      {
+        "id": "governance",
+        "kapitelId": "kapitel-6-1",
+        "zone": "T"
+      },
+      {
+        "id": "menschenrechte",
+        "kapitelId": "kapitel-6-2",
+        "zone": "T"
+      },
+      {
+        "id": "arbeit",
+        "kapitelId": "kapitel-6-3",
+        "zone": "T"
+      },
+      {
+        "id": "umwelt",
+        "kapitelId": "kapitel-6-4",
+        "zone": "T"
+      },
+      {
+        "id": "fair",
+        "kapitelId": "kapitel-6-5",
+        "zone": "T"
+      },
+      {
+        "id": "konsumenten",
+        "kapitelId": "kapitel-6-6",
+        "zone": "T"
+      },
+      {
+        "id": "gemeinschaft",
+        "kapitelId": "kapitel-6-7",
+        "zone": "T"
+      },
+      {
+        "id": "integration",
+        "kapitelId": "kapitel-7",
+        "zone": "I"
+      }
+    ],
+    "kanten": [
+      {
+        "von": "prinzipien",
+        "zu": "stakeholder",
+        "label": "Prinzipien lenken den Stakeholder-Blick"
+      },
+      {
+        "von": "stakeholder",
+        "zu": "governance",
+        "label": "Erwartungen prägen die Governance"
+      },
+      {
+        "von": "governance",
+        "zu": "fair",
+        "label": "Governance sichert faire Geschäftspraktiken"
+      },
+      {
+        "von": "governance",
+        "zu": "menschenrechte",
+        "label": "Governance wahrt Menschenrechte"
+      },
+      {
+        "von": "umwelt",
+        "zu": "integration",
+        "label": "Umweltbeiträge werden integriert und berichtet"
+      },
+      {
+        "von": "arbeit",
+        "zu": "integration",
+        "label": "Arbeitspraktiken fließen in SR-Bericht"
+      },
+      {
+        "von": "fair",
+        "zu": "integration",
+        "label": "Faire Praktiken fließen in SR-Bericht"
+      },
+      {
+        "von": "integration",
+        "zu": "stakeholder",
+        "label": "Der Dialog schließt zum Stakeholder"
+      }
+    ],
+    "routen": [
+      {
+        "id": "sr",
+        "name": "SR-Kernthemen-Reise",
+        "beschreibung": "Von Prinzipien über Governance zu den Themen und in die Integration.",
+        "knoten": [
+          "prinzipien",
+          "stakeholder",
+          "governance",
+          "fair",
+          "umwelt",
+          "integration"
+        ],
+        "paare": [
+          [
+            "prinzipien",
+            "stakeholder"
+          ],
+          [
+            "stakeholder",
+            "governance"
+          ],
+          [
+            "governance",
+            "fair"
+          ],
+          [
+            "fair",
+            "umwelt"
+          ],
+          [
+            "umwelt",
+            "integration"
+          ]
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,1022 @@
+{
+  "id": "iso55001",
+  "name": "ISO 55001",
+  "fassung": "2025 – Asset-Management (Managementsystem, Harmonized Structure; SAMP & AMP als Kern-Dokumente)",
+  "farbe": "#1e6091",
+  "einleitung": "ISO 55001 fordert ein Managementsystem für Anlagen (Asset Management System, AMS): Organisationen erzielen Wert aus ihren physischen und immateriellen Anlagen, indem sie Lebenszyklus, Zustand, Kosten und Risiko ganzheitlich steuern. Kernidee ist die Rollen-Trennung zwischen Anlagen-Eigentümer (Wert), Asset-Manager (Strategie) und Anlagen-Dienstleister (Umsetzung); zentrale Dokumente sind die SAMP (Strategischer Anlagen-Management-Plan) und je Anlage(nklasse) ein AMP.",
+  "kapitel": [
+    {
+      "id": "kapitel-4-1",
+      "ref": "4.1",
+      "titel": "Kontext der Organisation",
+      "zone": "E",
+      "kernaussage": "Interne und externe Themen bestimmen, die das Erreichen des Asset-Werts beeinflussen – inkl. Stakeholder-Erwartungen und gesetzlicher Rahmen.",
+      "anforderungen": [
+        "Umfeldthemen und Interessenskonflikte um Anlagen erfassen",
+        "Anlagenspezifische Anforderungen (Lebenszyklus, Wert) ableiten"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-4-2",
+      "ref": "4.2",
+      "titel": "Bedürfnisse und Erwartungen interessierter Parteien",
+      "zone": "E",
+      "kernaussage": "Relevante Parteien und deren Anforderungen an Anlagen (Nutzer, Eigentümer, Regulierer) bestimmen und in Pflichten überführen.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-4-3",
+      "ref": "4.3",
+      "titel": "Anwendungsbereich des Asset-Managements",
+      "zone": "E",
+      "kernaussage": "Grenzen und Anwendbarkeit festlegen: welche Anlagen, Standorte und Lebenszyklusphasen vom AMS umfasst sind.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-4-4",
+      "ref": "4.4",
+      "titel": "Asset-Managementsystem",
+      "zone": "E",
+      "kernaussage": "AMS als System mit Prozessen und Wechselwirkungen aufbauen, umsetzen, aufrechterhalten und verbessern.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-5-1",
+      "ref": "5.1",
+      "titel": "Führung und Verpflichtung",
+      "zone": "L",
+      "kernaussage": "Die Leitung weist Commitment nach: AMS mit der Strategie verbinden, Ressourcen bereitstellen, Wertbeitrag der Anlagen betonen.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-5-2",
+      "ref": "5.2",
+      "titel": "Asset-Management-Politik",
+      "zone": "L",
+      "kernaussage": "Politik mit Zielen und Rahmen für Anlagen festlegen – verbindlich, kommuniziert, passend zu den Organisationszielen.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-5-3",
+      "ref": "5.3",
+      "titel": "Rollen, Verantwortlichkeiten, Befugnisse",
+      "zone": "L",
+      "kernaussage": "Rollen für Anlagen-Eigentümer, Asset-Manager und Betreiber vergeben – die klassische Dreiteilung des 55001.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-6-1",
+      "ref": "6.1",
+      "titel": "Risiken und Chancen des AMS",
+      "zone": "P",
+      "kernaussage": "Risiken und Chancen für das AMS und die Anlagen bestimmen und Maßnahmen planen – typisch: Ausfallrisiken, Ersatzinvestitionen, Chancen der Digitalisierung.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-6-2",
+      "ref": "6.2",
+      "titel": "Asset-Management-Ziele",
+      "zone": "P",
+      "kernaussage": "Messbare Ziele ableiten (Verfügbarkeit, Lebenszykluskosten, Restwert) und mit der SAMP verzahnen.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-6-3",
+      "ref": "6.3",
+      "titel": "Planung von Änderungen",
+      "zone": "P",
+      "kernaussage": "Änderungen an Anlagen, Prozessen oder am AMS geplant durchführen (Instandhaltung, Ersatzbeschaffung, Stilllegung).",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-7-1",
+      "ref": "7.1",
+      "titel": "Ressourcen",
+      "zone": "U",
+      "kernaussage": "Ressourcen für das AMS bereitstellen: Personal, Werkstoffe, Werkzeuge, Daten und Finanzmittel über den Lebenszyklus.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-7-2",
+      "ref": "7.2",
+      "titel": "Kompetenz",
+      "zone": "U",
+      "kernaussage": "Kompetenzen für Asset-Manager, Planer und Instandhalter sicherstellen und nachweisen.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-7-3",
+      "ref": "7.3",
+      "titel": "Bewusstsein",
+      "zone": "U",
+      "kernaussage": "Mitarbeiter verstehen die Politik, ihre Beiträge zum Anlagenwert und die Folgen von Nichtkonformität.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-7-4",
+      "ref": "7.4",
+      "titel": "Kommunikation",
+      "zone": "U",
+      "kernaussage": "Was ist wann, an wen und wie über Anlagen, Zustände und Entscheidungen zu kommunizieren (intern/extern).",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-7-5",
+      "ref": "7.5",
+      "titel": "Dokumentierte Information",
+      "zone": "U",
+      "kernaussage": "Dokumente des AMS lenken – inkl. SAMP und Asset-Management-Plänen (AMP).",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "SAMP/AMP mit Versionierung",
+        "Dokumentenregister"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-8-1",
+      "ref": "8.1",
+      "titel": "Betriebliche Planung und Steuerung",
+      "zone": "B",
+      "kernaussage": "Anlagenbezogene Prozesse planen und steuern: Instandhaltung, Betrieb, Datenmanagement, Lifecycle-Koordination.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-8-2",
+      "ref": "8.2",
+      "titel": "Anlagen und Anlagenportfolios",
+      "zone": "B",
+      "kernaussage": "Anlagen erfassen, bewerten und priorisieren; Portfolioentscheidungen (Invest, Ersatz, Stilllegung) aus dem Wertbeitrag ableiten.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-8-3",
+      "ref": "8.3",
+      "titel": "Wartung und Instandsetzung",
+      "zone": "B",
+      "kernaussage": "Instandhaltungsstrategien (preventiv, korrektiv, prädiktiv) festlegen und Wirksamkeit messen.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "Verfügbarkeit > 98 %",
+        "MTBF/MTTR im Ziel"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-9-1",
+      "ref": "9.1",
+      "titel": "Überwachung und Messung",
+      "zone": "W",
+      "kernaussage": "Anlagenzustand und AMS-Leistung messen (Zustandsdaten, Kennzahlen der Lebenszykluskosten) und auswerten.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-9-2",
+      "ref": "9.2",
+      "titel": "Internes Audit",
+      "zone": "W",
+      "kernaussage": "Regelmäßige Audits prüfen AMS-Konformität und Wirksamkeit.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-9-3",
+      "ref": "9.3",
+      "titel": "Managementbewertung",
+      "zone": "W",
+      "kernaussage": "Die Leitung bewertet das AMS (inkl. SAMP-Angemessenheit) und beschließt Verbesserungen.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-10-1",
+      "ref": "10.1",
+      "titel": "Verbesserung",
+      "zone": "V",
+      "kernaussage": "Chancen zur Verbesserung des AMS und des Anlagenwerts nutzen.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-10-2",
+      "ref": "10.2",
+      "titel": "Nichtkonformität und Korrekturmaßnahme",
+      "zone": "V",
+      "kernaussage": "Abweichungen (Anlagenausfälle, Planverstöße) korrigieren und Ursachen beheben.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-10-3",
+      "ref": "10.3",
+      "titel": "Fortlaufende Verbesserung",
+      "zone": "V",
+      "kernaussage": "KVP des AMS: Reifegrad und Wertbeitrag der Anlagen kontinuierlich steigern.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    }
+  ],
+  "karte": {
+    "zonen": [
+      {
+        "id": "E",
+        "name": "Eingang & Kontext (4)",
+        "farbe": "#1e6091",
+        "fuellung": "#dbeafe",
+        "rect": [
+          20,
+          20,
+          460,
+          150
+        ]
+      },
+      {
+        "id": "L",
+        "name": "Leitung & Planung (5–6)",
+        "farbe": "#9d174d",
+        "fuellung": "#fce7f3",
+        "rect": [
+          20,
+          190,
+          460,
+          260
+        ]
+      },
+      {
+        "id": "U",
+        "name": "Unterstützung (7)",
+        "farbe": "#b45309",
+        "fuellung": "#fef3c7",
+        "rect": [
+          20,
+          470,
+          460,
+          160
+        ]
+      },
+      {
+        "id": "B",
+        "name": "Anlagen-Betrieb (8)",
+        "farbe": "#0891b2",
+        "fuellung": "#cffafe",
+        "rect": [
+          500,
+          20,
+          480,
+          240
+        ]
+      },
+      {
+        "id": "W",
+        "name": "Bewertung (9)",
+        "farbe": "#4d7c0f",
+        "fuellung": "#ecfccb",
+        "rect": [
+          500,
+          280,
+          480,
+          160
+        ]
+      },
+      {
+        "id": "V",
+        "name": "Verbesserung (10)",
+        "farbe": "#ea580c",
+        "fuellung": "#ffedd5",
+        "rect": [
+          500,
+          460,
+          480,
+          120
+        ]
+      }
+    ],
+    "knoten": [
+      {
+        "id": "kontext",
+        "kapitelId": "kapitel-4-1",
+        "zone": "E"
+      },
+      {
+        "id": "parteien",
+        "kapitelId": "kapitel-4-2",
+        "zone": "E"
+      },
+      {
+        "id": "umfang",
+        "kapitelId": "kapitel-4-3",
+        "zone": "E"
+      },
+      {
+        "id": "ams",
+        "kapitelId": "kapitel-4-4",
+        "zone": "E"
+      },
+      {
+        "id": "leitung",
+        "kapitelId": "kapitel-5-1",
+        "zone": "L"
+      },
+      {
+        "id": "politik",
+        "kapitelId": "kapitel-5-2",
+        "zone": "L"
+      },
+      {
+        "id": "rollen",
+        "kapitelId": "kapitel-5-3",
+        "zone": "L"
+      },
+      {
+        "id": "risiken",
+        "kapitelId": "kapitel-6-1",
+        "zone": "L"
+      },
+      {
+        "id": "ziele",
+        "kapitelId": "kapitel-6-2",
+        "zone": "L"
+      },
+      {
+        "id": "aenderung",
+        "kapitelId": "kapitel-6-3",
+        "zone": "L"
+      },
+      {
+        "id": "ressourcen",
+        "kapitelId": "kapitel-7-1",
+        "zone": "U"
+      },
+      {
+        "id": "kompetenz",
+        "kapitelId": "kapitel-7-2",
+        "zone": "U"
+      },
+      {
+        "id": "dokumente",
+        "kapitelId": "kapitel-7-5",
+        "zone": "U"
+      },
+      {
+        "id": "betrieb",
+        "kapitelId": "kapitel-8-1",
+        "zone": "B"
+      },
+      {
+        "id": "portfolio",
+        "kapitelId": "kapitel-8-2",
+        "zone": "B"
+      },
+      {
+        "id": "wartung",
+        "kapitelId": "kapitel-8-3",
+        "zone": "B"
+      },
+      {
+        "id": "messung",
+        "kapitelId": "kapitel-9-1",
+        "zone": "W"
+      },
+      {
+        "id": "audit",
+        "kapitelId": "kapitel-9-2",
+        "zone": "W"
+      },
+      {
+        "id": "bewertung",
+        "kapitelId": "kapitel-9-3",
+        "zone": "W"
+      },
+      {
+        "id": "kvp",
+        "kapitelId": "kapitel-10-3",
+        "zone": "V"
+      }
+    ],
+    "kanten": [
+      {
+        "von": "kontext",
+        "zu": "parteien",
+        "label": "Kontext bestimmt relevante Parteien"
+      },
+      {
+        "von": "parteien",
+        "zu": "umfang",
+        "label": "Anforderungen definieren den Anwendungsbereich"
+      },
+      {
+        "von": "leitung",
+        "zu": "politik",
+        "label": "Die Leitung gibt die Anlagen-Politik vor"
+      },
+      {
+        "von": "politik",
+        "zu": "ziele",
+        "label": "Politik ist Rahmen für messbare Anlagen-Ziele"
+      },
+      {
+        "von": "rollen",
+        "zu": "portfolio",
+        "label": "Eigentümer/Manager-Betrieb-Rollen steuern das Portfolio"
+      },
+      {
+        "von": "risiken",
+        "zu": "ziele",
+        "label": "Anlagen-Risiken adressieren die Ziele"
+      },
+      {
+        "von": "ziele",
+        "zu": "betrieb",
+        "label": "Ziele steuern den Anlagen-Betrieb"
+      },
+      {
+        "von": "betrieb",
+        "zu": "wartung",
+        "label": "Betrieb braucht Instandhaltungsstrategien"
+      },
+      {
+        "von": "messung",
+        "zu": "bewertung",
+        "label": "Zustandsdaten speisen die Bewertung"
+      },
+      {
+        "von": "bewertung",
+        "zu": "kvp",
+        "label": "Beschlüsse münden in Verbesserung"
+      },
+      {
+        "von": "kvp",
+        "zu": "risiken",
+        "label": "Erkenntnisse aktualisieren Risikoarbeit"
+      }
+    ],
+    "routen": [
+      {
+        "id": "wert",
+        "name": "Anlagenwert-Reise",
+        "beschreibung": "Vom Kontext über Rollen und Portfolio bis zur Bewertung des Anlagenwerts.",
+        "knoten": [
+          "kontext",
+          "politik",
+          "rollen",
+          "portfolio",
+          "bewertung"
+        ],
+        "paare": [
+          [
+            "kontext",
+            "politik"
+          ],
+          [
+            "politik",
+            "rollen"
+          ],
+          [
+            "rollen",
+            "portfolio"
+          ],
+          [
+            "portfolio",
+            "bewertung"
+          ]
+        ]
+      },
+      {
+        "id": "lifecycle",
+        "name": "Lebenszyklus & Instandhaltung",
+        "beschreibung": "Von den Zielen über Betrieb und Wartung bis zur Überwachung.",
+        "knoten": [
+          "ziele",
+          "betrieb",
+          "wartung",
+          "messung"
+        ],
+        "paare": [
+          [
+            "ziele",
+            "betrieb"
+          ],
+          [
+            "betrieb",
+            "wartung"
+          ],
+          [
+            "wartung",
+            "messung"
+          ]
+        ]
+      }
+    ]
+  }
+}

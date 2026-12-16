@@ -1,0 +1,417 @@
+{
+  "id": "iso22320",
+  "name": "ISO 22320",
+  "fassung": "2019 – Notfall- und Krisenmanagement (Leitfaden für die Reaktion auf Ereignisse)",
+  "farbe": "#d97706",
+  "einleitung": "ISO 22320 ist der Leitfaden für Notfall- und Krisenmanagement: Sie beschreibt, wie Organisationen auf Ereignisse strukturiert reagieren – mit Führungsstrukturen (Einsatzleitung, Befehls-/Unterstützungsstrukturen), Informationenmanagement, Kooperation und Kommunikation. Sie ergänzt ISO 22301 (Betriebskontinuität) um die operative Ebene des Ereignismanagements.",
+  "kapitel": [
+    {
+      "id": "kapitel-5",
+      "ref": "5",
+      "titel": "Rahmen für Ereignismanagement",
+      "zone": "R",
+      "kernaussage": "Der organisatorische Rahmen: Politik, Rollen und Verantwortlichkeiten, Ressourcen, Kompetenzen und Bewusstsein für den Ernstfall – Voraussetzung, dass Reaktion im Ereignisfall funktioniert.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflichten umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-6",
+      "ref": "6",
+      "titel": "Ereignismanagementsystem – Grundanforderungen",
+      "zone": "S",
+      "kernaussage": "Klare Strukturen für die Ereignisreaktion: gemeinsame Ziele, einheitliche Terminologie, Warn- und Meldeprozesse – Verhinderung von Improvisation im Einsatz.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflichten umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-6-1",
+      "ref": "6.1",
+      "titel": "Struktur der Führung (Einsatzleitung)",
+      "zone": "S",
+      "kernaussage": "Führungsstruktur festlegen: Einsatzleitung, Stabsfunktionen, Befehlswege, Delegation – klare Zuständigkeiten, bevor der Ernstfall beginnt.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflichten umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-6-2",
+      "ref": "6.2",
+      "titel": "Informationsmanagement",
+      "zone": "S",
+      "kernaussage": "Informationen erfassen, bewerten und verteilen: Lagebilder, Berichtswege, gemeinsame Datenbasis für Entscheidungen.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflichten umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-6-3",
+      "ref": "6.3",
+      "titel": "Kooperation und Koordination",
+      "zone": "S",
+      "kernaussage": "Zusammenarbeit mit anderen Organisationen (Behörden, Nachbarschaft, externe Helfer): gemeinsame Strukturen und Absprachen, damit alle am gleichen Lagebild arbeiten.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflichten umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-6-4",
+      "ref": "6.4",
+      "titel": "Kommunikation",
+      "zone": "S",
+      "kernaussage": "Interne und externe Kommunikation im Ereignisfall: Warnungen, Anweisungen, Medien- und Stakeholder-Kommunikation – einheitliche, verlässliche Kanäle.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflichten umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-7",
+      "ref": "7",
+      "titel": "Ereignis-Reaktion im Einsatz",
+      "zone": "E",
+      "kernaussage": "Der Ablauf: Ereignis erfassen und bewerten, Einsatzleitung einrichten, Maßnahmen koordinieren, reguläre und irreguläre Informationsflüsse managen, Beobachtung und Anpassung im Verlauf.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflichten umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-8",
+      "ref": "8",
+      "titel": "Fortlaufende Verbesserung",
+      "zone": "V",
+      "kernaussage": "Übungen, Auswertung von Ereignissen und Übungen, Lessons Learned und kontinuierliche Verbesserung der Reaktionsfähigkeit – Ereignismanagement als lernendes System.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflichten umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    }
+  ],
+  "karte": {
+    "zonen": [
+      {
+        "id": "R",
+        "name": "Rahmen (5)",
+        "farbe": "#d97706",
+        "fuellung": "#fef3c7",
+        "rect": [
+          20,
+          20,
+          460,
+          160
+        ]
+      },
+      {
+        "id": "S",
+        "name": "Strukturen (6)",
+        "farbe": "#b45309",
+        "fuellung": "#ffedd5",
+        "rect": [
+          20,
+          200,
+          460,
+          260
+        ]
+      },
+      {
+        "id": "E",
+        "name": "Einsatz (7)",
+        "farbe": "#9f1239",
+        "fuellung": "#ffe4e6",
+        "rect": [
+          500,
+          20,
+          480,
+          200
+        ]
+      },
+      {
+        "id": "V",
+        "name": "Verbesserung (8)",
+        "farbe": "#4d7c0f",
+        "fuellung": "#ecfccb",
+        "rect": [
+          500,
+          240,
+          480,
+          140
+        ]
+      }
+    ],
+    "knoten": [
+      {
+        "id": "rahmen",
+        "kapitelId": "kapitel-5",
+        "zone": "R"
+      },
+      {
+        "id": "grund",
+        "kapitelId": "kapitel-6",
+        "zone": "S"
+      },
+      {
+        "id": "fuehrung",
+        "kapitelId": "kapitel-6-1",
+        "zone": "S"
+      },
+      {
+        "id": "information",
+        "kapitelId": "kapitel-6-2",
+        "zone": "S"
+      },
+      {
+        "id": "kooperation",
+        "kapitelId": "kapitel-6-3",
+        "zone": "S"
+      },
+      {
+        "id": "kommunikation",
+        "kapitelId": "kapitel-6-4",
+        "zone": "S"
+      },
+      {
+        "id": "einsatz",
+        "kapitelId": "kapitel-7",
+        "zone": "E"
+      },
+      {
+        "id": "verbesserung",
+        "kapitelId": "kapitel-8",
+        "zone": "V"
+      }
+    ],
+    "kanten": [
+      {
+        "von": "rahmen",
+        "zu": "grund",
+        "label": "Der Rahmen trägt die Einsatzstrukturen"
+      },
+      {
+        "von": "grund",
+        "zu": "fuehrung",
+        "label": "Grundanforderungen begründen die Einsatzleitung"
+      },
+      {
+        "von": "fuehrung",
+        "zu": "information",
+        "label": "Die Führung braucht das Lagebild"
+      },
+      {
+        "von": "information",
+        "zu": "einsatz",
+        "label": "Informationen steuern den Einsatz"
+      },
+      {
+        "von": "kooperation",
+        "zu": "einsatz",
+        "label": "Koordination entlastet den Einsatz"
+      },
+      {
+        "von": "kommunikation",
+        "zu": "einsatz",
+        "label": "Kommunikation sichert Warnungen und Anweisungen"
+      },
+      {
+        "von": "einsatz",
+        "zu": "verbesserung",
+        "label": "Jeder Einsatz verbessert die Reaktion"
+      }
+    ],
+    "routen": [
+      {
+        "id": "einsatz",
+        "name": "Einsatz-Reise",
+        "beschreibung": "Rahmen → Struktur → Führung → Information → Einsatz → Verbesserung.",
+        "knoten": [
+          "rahmen",
+          "grund",
+          "fuehrung",
+          "information",
+          "einsatz",
+          "verbesserung"
+        ],
+        "paare": [
+          [
+            "rahmen",
+            "grund"
+          ],
+          [
+            "grund",
+            "fuehrung"
+          ],
+          [
+            "fuehrung",
+            "information"
+          ],
+          [
+            "information",
+            "einsatz"
+          ],
+          [
+            "einsatz",
+            "verbesserung"
+          ]
+        ]
+      }
+    ]
+  }
+}

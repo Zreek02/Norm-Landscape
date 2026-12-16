@@ -1,0 +1,1231 @@
+{
+  "id": "iso37001",
+  "name": "ISO 37001",
+  "fassung": "2016 – Anti-Bestechungs-Managementsystem (Harmonized Structure, zertifizierbar)",
+  "farbe": "#9f1239",
+  "einleitung": "ISO 37001 fordert ein Managementsystem gegen Bestechung und Korruption: Prävention, Aufdeckung und Reaktion – mit Bestechungsrisiko-Analyse, Due Diligence, finanziellen und nicht-finanziellen Kontrollen, geschützten Meldekanälen und unabhängiger Compliance-Funktion. Sie ist zertifizierbar, folgt der HS und verzahnt sich mit ISO 37001-typischen Themen wie 26000 (faire Geschäftspraktiken) und 31000 (Risikobewertung).",
+  "kapitel": [
+    {
+      "id": "kapitel-4-1",
+      "ref": "4.1",
+      "titel": "Kontext der Organisation",
+      "zone": "E",
+      "kernaussage": "Interne und externe Themen bestimmen, die Bestechungs- und Korruptionsrisiken beeinflussen (Branche, Länder, Geschenkkultur).",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-4-2",
+      "ref": "4.2",
+      "titel": "Bedürfnisse und Erwartungen interessierter Parteien",
+      "zone": "E",
+      "kernaussage": "Relevante Parteien (Behörden, Kunden, Mitarbeiter, Gesellschaft) und deren Anti-Korruptions-Erwartungen bestimmen.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-4-2-2",
+      "ref": "4.2-2",
+      "titel": "4.2.2: Rechtliche und behördliche Anforderungen",
+      "zone": "E",
+      "kernaussage": "Alle anwendbaren Anti-Korruptions-Gesetze identifizieren und in Anforderungen überführen – länderübergreifend.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-4-3",
+      "ref": "4.3",
+      "titel": "Anwendungsbereich des Anti-Bestechungs-MS",
+      "zone": "E",
+      "kernaussage": "Grenzen festlegen: Organisationseinheiten, Standorte und Geschäftspartner, die das System umfasst.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-4-4",
+      "ref": "4.4",
+      "titel": "Anti-Bestechungs-Managementsystem",
+      "zone": "E",
+      "kernaussage": "System mit Prozessen aufbauen, umsetzen und verbessern – kombiniert mit anderen MS möglich (IMS).",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-5-1",
+      "ref": "5.1",
+      "titel": "Führung und Verpflichtung",
+      "zone": "L",
+      "kernaussage": "Die Leitung bekämpft Bestechung aktiv: Null-Toleranz-Kultur, sichtbares Vorbild, Ressourcen, Nicht-Duldung.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-5-2",
+      "ref": "5.2",
+      "titel": "Anti-Bestechungs-Politik",
+      "zone": "L",
+      "kernaussage": "Politik gegen Bestechung und Korruption festlegen – klar, öffentlich, mit Verpflichtung zu Prävention, Aufdeckung und Reaktion.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-5-3",
+      "ref": "5.3",
+      "titel": "Rollen, Verantwortlichkeiten, Befugnisse",
+      "zone": "L",
+      "kernaussage": "Eine Compliance-Funktion mit Autonomie, direktem Zugang zur Leitung und Schutz vor Einflussnahme einrichten (whistleblowing-Schutz).",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-6-1",
+      "ref": "6.1",
+      "titel": "Risiken und Chancen: Bestechungsrisiko-Analyse",
+      "zone": "P",
+      "kernaussage": "Systematische Analyse von Bestechungsrisiken (Länder, Transaktionen, Geschenke, Vermittler) und Planung von Maßnahmen – mit Risikokriterien je Geschäftsvorfall.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-6-2",
+      "ref": "6.2",
+      "titel": "Ziele und Planung",
+      "zone": "P",
+      "kernaussage": "Messbare Ziele für Prävention und Aufdeckung ableiten und planen.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-6-3",
+      "ref": "6.3",
+      "titel": "Planung von Änderungen",
+      "zone": "P",
+      "kernaussage": "Änderungen am System geplant durchführen.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-7-1",
+      "ref": "7.1",
+      "titel": "Ressourcen",
+      "zone": "U",
+      "kernaussage": "Ressourcen für das Anti-Bestechungs-MS bereitstellen – inkl. unabhängiger Compliance-Funktion.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-7-2",
+      "ref": "7.2",
+      "titel": "Kompetenz",
+      "zone": "U",
+      "kernaussage": "Kompetenzen für Compliance-Verantwortliche sicherstellen; Schulungen zu Anti-Korruption je Rolle.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-7-3",
+      "ref": "7.3",
+      "titel": "Bewusstsein",
+      "zone": "U",
+      "kernaussage": "Mitarbeiter und Geschäftspartner kennen Politik, Meldeverfahren und Konsequenzen – Policy-Unterschrift.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-7-4",
+      "ref": "7.4",
+      "titel": "Kommunikation",
+      "zone": "U",
+      "kernaussage": "Kommunikation intern und extern (inkl. öffentlicher Politikerklärung gegenüber Geschäftspartnern).",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-7-5",
+      "ref": "7.5",
+      "titel": "Dokumentierte Information",
+      "zone": "U",
+      "kernaussage": "Dokumentation lenken: Politik, Risikoanalysen, Due-Diligence-Ergebnisse, Schulungsnachweise.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-8-1",
+      "ref": "8.1",
+      "titel": "Betriebliche Planung und Steuerung",
+      "zone": "B",
+      "kernaussage": "Anti-Bestechungs-Kontrollen im Betrieb etablieren und steuern.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-8-2",
+      "ref": "8.2",
+      "titel": "Bestechungsrisiko-Bewertung im Betrieb",
+      "zone": "B",
+      "kernaussage": "Fortlaufende Bewertung von Risiken und Wirksamkeit der Kontrollen, auch bei Änderungen.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-8-3",
+      "ref": "8.3",
+      "titel": "Sorgfaltspflicht (Due Diligence)",
+      "zone": "B",
+      "kernaussage": "Due Diligence gegenüber Personen und Organisationen durchführen (Mitarbeiter, Vermittler, Geschäftspartner) – proportional zum Risiko.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-8-4",
+      "ref": "8.4",
+      "titel": "Finanzielle Kontrollen",
+      "zone": "B",
+      "kernaussage": "Finanzielle Kontrollen gegen Bestechung: Zahlungswege, Spesen, Geschenke, Spenden, Buchhaltungstransparenz.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-8-5",
+      "ref": "8.5",
+      "titel": "Nicht-finanzielle Kontrollen",
+      "zone": "B",
+      "kernaussage": "Nicht-finanzielle Kontrollen: Vertragsgestaltung, Trennung von Aufgaben, Kontrollen der Geschäftsabläufe.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-8-6",
+      "ref": "8.6",
+      "titel": "Umsetzung der Kontrollen",
+      "zone": "B",
+      "kernaussage": "Geplante Kontrollen tatsächlich umsetzen und ihre Anwendung belegen.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-8-7",
+      "ref": "8.7",
+      "titel": "Kontrollen bei Geschäftspartnern",
+      "zone": "B",
+      "kernaussage": "Bestechungs-Kontrollen in der Lieferkette und bei Vermittlern: vertragliche Klauseln,Monitoring.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-8-8",
+      "ref": "8.8",
+      "titel": "Meldungen (Whistleblowing)",
+      "zone": "B",
+      "kernaussage": "Niedrigschwellige, geschützte Meldekanäle für Verdachtsfälle (auch anonym) und Prüfung der Meldungen.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-8-9",
+      "ref": "8.9",
+      "titel": "Untersuchungen",
+      "zone": "B",
+      "kernaussage": "Verfahren zur Untersuchung von Bestechungsfällen – disziplinarische und rechtliche Schritte, Korrekturmaßnahmen.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-9-1",
+      "ref": "9.1",
+      "titel": "Überwachung und Messung",
+      "zone": "W",
+      "kernaussage": "Fortschritt messen (Fälle, Meldungen, Schulungsquote, Due-Diligence-Deckung) und auswerten.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-9-2",
+      "ref": "9.2",
+      "titel": "Internes Audit",
+      "zone": "W",
+      "kernaussage": "Regelmäßige Audits des Anti-Bestechungs-MS.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-9-3",
+      "ref": "9.3",
+      "titel": "Managementbewertung",
+      "zone": "W",
+      "kernaussage": "Die Leitung bewertet das System und beschließt Ressourcen und Verbesserungen.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-10-1",
+      "ref": "10.1",
+      "titel": "Verbesserung",
+      "zone": "V",
+      "kernaussage": "Chancen zur Verbesserung nutzen (Erkenntnisse aus Fällen und Meldungen).",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-10-2",
+      "ref": "10.2",
+      "titel": "Nichtkonformität und Korrekturmaßnahme",
+      "zone": "V",
+      "kernaussage": "Fälle korrigieren, Ursachen analysieren und Wirksamkeit prüfen.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    },
+    {
+      "id": "kapitel-10-3",
+      "ref": "10.3",
+      "titel": "Fortlaufende Verbesserung",
+      "zone": "V",
+      "kernaussage": "KVP des Anti-Bestechungs-MS.",
+      "anforderungen": [
+        "Anforderung planen, umsetzen und dokumentieren",
+        "Wirksamkeit prüfen und nachweisen"
+      ],
+      "umsetzung": [
+        "Verantwortliche benennen und Termine setzen",
+        "Ergebnisse dokumentieren und regelmäßig prüfen"
+      ],
+      "nachweise": [
+        "Verfahren/Dokument",
+        "Prüf-/Wirksamkeitsnachweis"
+      ],
+      "auditfragen": [
+        "Wie stellen Sie die Umsetzung sicher?",
+        "Wo sind die Nachweise?"
+      ],
+      "kpis": [
+        "100 % der Pflegen umgesetzt"
+      ],
+      "fehler": [
+        "Dokumentiert, aber nicht gelebt",
+        "keine Wirksamkeitsprüfung"
+      ]
+    }
+  ],
+  "karte": {
+    "zonen": [
+      {
+        "id": "E",
+        "name": "Eingang & Kontext (4)",
+        "farbe": "#9f1239",
+        "fuellung": "#ffe4e6",
+        "rect": [
+          20,
+          20,
+          460,
+          180
+        ]
+      },
+      {
+        "id": "L",
+        "name": "Leitung & Planung (5–6)",
+        "farbe": "#6d28d9",
+        "fuellung": "#ede9fe",
+        "rect": [
+          20,
+          220,
+          460,
+          240
+        ]
+      },
+      {
+        "id": "U",
+        "name": "Unterstützung (7)",
+        "farbe": "#b45309",
+        "fuellung": "#fef3c7",
+        "rect": [
+          20,
+          480,
+          460,
+          150
+        ]
+      },
+      {
+        "id": "B",
+        "name": "Kontrollen & Betrieb (8)",
+        "farbe": "#0891b2",
+        "fuellung": "#cffafe",
+        "rect": [
+          500,
+          20,
+          480,
+          300
+        ]
+      },
+      {
+        "id": "W",
+        "name": "Bewertung (9)",
+        "farbe": "#4d7c0f",
+        "fuellung": "#ecfccb",
+        "rect": [
+          500,
+          340,
+          480,
+          140
+        ]
+      },
+      {
+        "id": "V",
+        "name": "Verbesserung (10)",
+        "farbe": "#ea580c",
+        "fuellung": "#ffedd5",
+        "rect": [
+          500,
+          500,
+          480,
+          120
+        ]
+      }
+    ],
+    "knoten": [
+      {
+        "id": "kontext",
+        "kapitelId": "kapitel-4-1",
+        "zone": "E"
+      },
+      {
+        "id": "recht",
+        "kapitelId": "kapitel-4-2-2",
+        "zone": "E"
+      },
+      {
+        "id": "umfang",
+        "kapitelId": "kapitel-4-3",
+        "zone": "E"
+      },
+      {
+        "id": "leitung",
+        "kapitelId": "kapitel-5-1",
+        "zone": "L"
+      },
+      {
+        "id": "politik",
+        "kapitelId": "kapitel-5-2",
+        "zone": "L"
+      },
+      {
+        "id": "compliance",
+        "kapitelId": "kapitel-5-3",
+        "zone": "L"
+      },
+      {
+        "id": "risiko",
+        "kapitelId": "kapitel-6-1",
+        "zone": "L"
+      },
+      {
+        "id": "bewusstsein",
+        "kapitelId": "kapitel-7-3",
+        "zone": "U"
+      },
+      {
+        "id": "kommunikation",
+        "kapitelId": "kapitel-7-4",
+        "zone": "U"
+      },
+      {
+        "id": "betrieb",
+        "kapitelId": "kapitel-8-1",
+        "zone": "B"
+      },
+      {
+        "id": "duediligence",
+        "kapitelId": "kapitel-8-3",
+        "zone": "B"
+      },
+      {
+        "id": "finanzen",
+        "kapitelId": "kapitel-8-4",
+        "zone": "B"
+      },
+      {
+        "id": "partner",
+        "kapitelId": "kapitel-8-7",
+        "zone": "B"
+      },
+      {
+        "id": "meldungen",
+        "kapitelId": "kapitel-8-8",
+        "zone": "B"
+      },
+      {
+        "id": "untersuchung",
+        "kapitelId": "kapitel-8-9",
+        "zone": "B"
+      },
+      {
+        "id": "messung",
+        "kapitelId": "kapitel-9-1",
+        "zone": "W"
+      },
+      {
+        "id": "bewertung",
+        "kapitelId": "kapitel-9-3",
+        "zone": "W"
+      },
+      {
+        "id": "kvp",
+        "kapitelId": "kapitel-10-3",
+        "zone": "V"
+      }
+    ],
+    "kanten": [
+      {
+        "von": "kontext",
+        "zu": "recht",
+        "label": "Länder-/Branchenkontext bestimmt Anti-Korruptions-Recht"
+      },
+      {
+        "von": "recht",
+        "zu": "politik",
+        "label": "Pflichten münden in die Anti-Bestechungs-Politik"
+      },
+      {
+        "von": "leitung",
+        "zu": "politik",
+        "label": "Die Leitung steht zur Null-Toleranz"
+      },
+      {
+        "von": "politik",
+        "zu": "bewusstsein",
+        "label": "Die Politik wird verpflichtend kommuniziert"
+      },
+      {
+        "von": "risiko",
+        "zu": "duediligence",
+        "label": "Die Risikoanalyse begründet Due-Diligence-Tiefe"
+      },
+      {
+        "von": "duediligence",
+        "zu": "partner",
+        "label": "Sorgfalt bei Vermittlern und Partnern"
+      },
+      {
+        "von": "finanzen",
+        "zu": "betrieb",
+        "label": "Finanzkontrollen sichern Zahlungen ab"
+      },
+      {
+        "von": "meldungen",
+        "zu": "untersuchung",
+        "label": "Verdachtsfälle werden geprüft"
+      },
+      {
+        "von": "untersuchung",
+        "zu": "messung",
+        "label": "Fälle fließen in die Überwachung"
+      },
+      {
+        "von": "messung",
+        "zu": "bewertung",
+        "label": "Ergebnisse zur Leitungsbewertung"
+      },
+      {
+        "von": "bewertung",
+        "zu": "kvp",
+        "label": "Beschlüsse münden in Verbesserung"
+      },
+      {
+        "von": "compliance",
+        "zu": "meldungen",
+        "label": "Die Compliance-Funktion betreut den Meldekanal"
+      }
+    ],
+    "routen": [
+      {
+        "id": "fall",
+        "name": "Vom Verdacht zum Fall",
+        "beschreibung": "Meldung, Prüfung, Untersuchung, Messung, Verbesserung.",
+        "knoten": [
+          "meldungen",
+          "untersuchung",
+          "messung",
+          "bewertung",
+          "kvp"
+        ],
+        "paare": [
+          [
+            "meldungen",
+            "untersuchung"
+          ],
+          [
+            "untersuchung",
+            "messung"
+          ],
+          [
+            "messung",
+            "bewertung"
+          ],
+          [
+            "bewertung",
+            "kvp"
+          ]
+        ]
+      },
+      {
+        "id": "praevention",
+        "name": "Präventions-Reise",
+        "beschreibung": "Kontext, Recht, Risiko, Due Diligence, Partner.",
+        "knoten": [
+          "kontext",
+          "recht",
+          "risiko",
+          "duediligence",
+          "partner"
+        ],
+        "paare": [
+          [
+            "kontext",
+            "recht"
+          ],
+          [
+            "recht",
+            "risiko"
+          ],
+          [
+            "risiko",
+            "duediligence"
+          ],
+          [
+            "duediligence",
+            "partner"
+          ]
+        ]
+      }
+    ]
+  }
+}

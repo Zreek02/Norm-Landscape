@@ -10,7 +10,7 @@
   };
   window.App = App;
 
-  App.VERSION = "2026-12-16 / Atlas 2.0: Sidebar-Layout, Uebersicht, Norm lesen, Vergleichs-Matrix, Deep-Links in die Dokument-Ansicht · Zoom-Pass, UX-Pass 2026, Zusammenschau, Grundbausteine, ISO-2700x-Familie & 31010, 22301:2012, 9001:2026";
+  App.VERSION = "2026-12-16b / Atlas 2.0 + 21 Normen: 55001, 42001, 37001, 19011, 27005, 26000, 22320 · ISO 27002 mit 93 Kontrollen · Sidebar-Layout, Norm lesen, Matrix, Dokumente";
 
 
   App.reduzierteBewegung = function () {
