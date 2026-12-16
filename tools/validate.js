@@ -190,6 +190,9 @@ function pruefeAlles() {
           if (a[p] === undefined) fehler.push("spiel.json " + r.id + ".aktionen[" + j + "] Pflichtfeld fehlt: " + p);
         });
         if (a.gibt && !gegenstaende[a.gibt]) fehler.push("spiel.json " + a.id + ": unbekannter Gegenstand " + a.gibt);
+        if (a.kosten === undefined || typeof a.kosten !== "number" || a.kosten < 0) {
+          fehler.push("spiel.json " + a.id + ": kosten fehlt oder ungueltig");
+        }
         (a.braucht || []).forEach(function (g) {
           if (!gegenstaende[g]) fehler.push("spiel.json " + a.id + ": unbekannter benoetigter Gegenstand " + g);
         });
@@ -210,6 +213,21 @@ function pruefeAlles() {
     if (!regeln.tage || !regeln.slotsProTag || regeln.auditSchwelle === undefined) {
       fehler.push("spiel.json: spielregeln unvollstaendig (tage/slotsProTag/auditSchwelle)");
     }
+    var oeko = sp.oekonomie || {};
+    ["startBudget", "betriebskostenProTag", "einnahmeJeSicherheitsPunkt", "sicherheitsVerfallProTag", "vorfallKosten", "insolvenzGrenze"].forEach(function (p) {
+      if (oeko[p] === undefined) fehler.push("spiel.json: oekonomie." + p + " fehlt");
+    });
+    (sp.markt || []).forEach(function (m, i) {
+      ["id", "name", "raum", "kosten", "laufend", "sicherheit", "beschreibung"].forEach(function (p) {
+        if (m[p] === undefined) fehler.push("spiel.json markt[" + i + "] Pflichtfeld fehlt: " + p);
+      });
+      var raumOk = (sp.raeume || []).some(function (r) { return r.id === m.raum; });
+      if (!raumOk) fehler.push("spiel.json markt[" + i + "]: unbekannter Raum " + m.raum);
+      Object.keys(m.normRefs || {}).forEach(function (id) {
+        if (!normen[id]) fehler.push("spiel.json markt " + m.id + ": unbekannte Norm " + id);
+      });
+    });
+    if ((sp.markt || []).length < 5) fehler.push("spiel.json: weniger als 5 Markt-Massnahmen");
   }
 
   if (fs.existsSync(path.join(ROOT, "data/rollen.json"))) {

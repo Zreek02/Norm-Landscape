@@ -8,7 +8,7 @@
      Tagende mit Zusammenfassung, Vorfaelle per Eilmeldung im Ticker.
      Audit am Tag 30 oder per GF-Review. Spielstand lokal gespeichert. */
 
-  var SPEICHER = "normen-atlas-spiel3";
+  var SPEICHER = "normen-atlas-spiel4";
   var CANVAS_W = 900;
   var HUD_H = 54;
   var ETAGEN_H = 86;
@@ -44,9 +44,10 @@
 
   function neuStand() {
     return {
-      version: 3, status: "laeuft", tag: 1, uhr: UHR_START,
+      version: 4, status: "laeuft", tag: 1, uhr: UHR_START,
       sicherheit: 35, raum: "halle", gegenstaende: [], erledigt: [],
-      vorfaelle: [], nachrichten: ["Tag 1: Du uebernimmst die Informationssicherheit. Viel Glueck!"]
+      vorfaelle: [], nachrichten: ["Tag 1: Du uebernimmst die Informationssicherheit. Viel Glueck!"],
+      budget: 50000, gekauft: []
     };
   }
 
@@ -55,7 +56,7 @@
       var roh = window.localStorage.getItem(SPEICHER);
       if (roh) {
         var s = JSON.parse(roh);
-        if (s && s.version === 3 && s.status === "laeuft") { stand = s; return; }
+        if (s && s.version === 4 && s.status === "laeuft") { stand = s; return; }
       }
     } catch (e) { /* ignore */ }
     stand = neuStand();
@@ -70,6 +71,19 @@
     return App.spiel.spielregeln || { tage: 30, schadenVorfall: 6, bonusVorfallBeheben: 6,
       sicherheitProAktion: 7, auditSchwelle: 70, vorfallWahrscheinlichkeit: 45 };
   }
+  function oeko() {
+    return App.spiel.oekonomie || { startBudget: 50000, betriebskostenProTag: 4000,
+      einnahmeJeSicherheitsPunkt: 260, sicherheitsVerfallProTag: 1,
+      vorfallKosten: 5000, insolvenzGrenze: -20000 };
+  }
+  function laufendeKosten() {
+    var summe = 0;
+    (App.spiel.markt || []).forEach(function (m) {
+      if (stand.gekauft.indexOf(m.id) !== -1) summe += m.laufend;
+    });
+    return summe;
+  }
+  function euro(n) { return (n < 0 ? "-" : "") + "\u20ac" + Math.abs(Math.round(n)).toLocaleString("de-DE"); }
   function raumById(id) {
     var t = App.spiel.raeume.filter(function (r) { return r.id === id; });
     return t[0] || App.spiel.raeume[0];
@@ -100,11 +114,29 @@
   }
 
   function tagEnde() {
+    var o = oeko();
     stand.uhr = UHR_START;
+    /* Sicherheits-Verfall (Entropie): Sicherheit sinkt, wenn nichts passiert */
+    sicherheitAendern(-o.sicherheitsVerfallProTag);
+    /* Tagesbilanz: Einnahmen folgen dem Sicherheits-Level (wie Quoten -> Werbegeld) */
+    var einnahmen = Math.round(stand.sicherheit * o.einnahmeJeSicherheitsPunkt);
+    var laufend = laufendeKosten();
+    stand.budget += einnahmen - o.betriebskostenProTag - laufend;
+    nachricht("Tagesbilanz: +" + euro(einnahmen) + " Einnahmen, -" + euro(o.betriebskostenProTag + laufend) +
+      " Kosten (Sicherheit " + stand.sicherheit + "%)");
+    if (stand.budget < o.insolvenzGrenze) {
+      stand.status = "verloren";
+      nachricht("INSOLVENZ: Das Budget ist auf " + euro(stand.budget) + " gefallen. Vorhang!");
+      speichern();
+      dialogSchliessen();
+      if (App.ansicht === "spiel") App.renderSpiel();
+      return;
+    }
     stand.tag += 1;
     tagBeginn();
     if (stand.tag > regeln().tage) { audit(); return; }
-    App.toast("Tag " + stand.tag + " beginnt. Sicherheit: " + stand.sicherheit + "%");
+    App.toast("Tag " + stand.tag + ": Budget " + euro(stand.budget) + " \u00b7 Sicherheit " + stand.sicherheit + "%");
+    speichern();
   }
 
   function tagBeginn() {
@@ -126,6 +158,7 @@
         var v = pool[Math.floor(Math.random() * pool.length)];
         stand.vorfaelle.push({ id: v.id, raum: v.raum, titel: v.titel, news: v.news, faelligTag: stand.tag + 2 });
         sicherheitAendern(-r.schadenVorfall);
+        stand.budget -= oeko().vorfallKosten;
         nachricht(v.news + " (-" + r.schadenVorfall + "%)");
         App.toast("EILMELDUNG: " + v.news);
       }
@@ -154,7 +187,13 @@
 
   function aktionAusfuehren(a) {
     if (stand.status !== "laeuft" || erledigt(a.id) || !aktionFrei(a)) return;
+    if (stand.budget < (a.kosten || 0)) {
+      meldung = "Budget reicht nicht: benoetigt " + euro(a.kosten || 0) + ", vorhanden " + euro(stand.budget) + ".";
+      if (App.ansicht === "spiel") App.renderSpiel();
+      return;
+    }
     var r = regeln();
+    stand.budget -= (a.kosten || 0);
     stand.erledigt.push(a.id);
     if (a.gibt && !hat(a.gibt)) stand.gegenstaende.push(a.gibt);
     var gewinn = a.istVorfall ? r.bonusVorfallBeheben : r.sicherheitProAktion;
@@ -165,6 +204,24 @@
     zeitVerbrauchen(AKTION_STUNDEN * 60);
     speichern();
     dialogSchliessen();
+    if (App.ansicht === "spiel") App.renderSpiel();
+  }
+
+  function massnahmeKaufen(m) {
+    if (stand.status !== "laeuft") return;
+    if (stand.gekauft.indexOf(m.id) !== -1) return;
+    if (stand.budget < m.kosten) {
+      meldung = "Zu teuer: " + m.name + " kostet " + euro(m.kosten) + ", vorhanden " + euro(stand.budget) + ".";
+      if (App.ansicht === "spiel") App.renderSpiel();
+      return;
+    }
+    stand.budget -= m.kosten;
+    stand.gekauft.push(m.id);
+    sicherheitAendern(m.sicherheit);
+    meldung = m.name + " eingefuehrt: +" + m.sicherheit + "% Sicherheit, einmalig " + euro(m.kosten) +
+      ", laufend " + euro(m.laufend) + "/Tag.";
+    nachricht("Massnahme gekauft: " + m.name + " (+" + m.sicherheit + "%)");
+    speichern();
     if (App.ansicht === "spiel") App.renderSpiel();
   }
 
@@ -190,9 +247,18 @@
     if (App.ansicht === "spiel") App.renderSpiel();
   }
 
+  /* Fuer Tests/Debug: Spielzeit um Stunden springen lassen (loest Tagesende aus) */
+  App.spielZeitSpringen = function (stunden) {
+    if (stand.status !== "laeuft") return;
+    stand.uhr += (stunden || 1) * 60;
+    if (stand.uhr >= UHR_ENDE) tagEnde();
+    else speichern();
+  };
+
   App.spielStatus = function () {
     return { status: stand.status, tag: stand.tag, uhr: stand.uhr, sicherheit: stand.sicherheit,
-      raum: stand.raum, gegenstaende: stand.gegenstaende.length, vorfaelle: stand.vorfaelle.length };
+      raum: stand.raum, gegenstaende: stand.gegenstaende.length, vorfaelle: stand.vorfaelle.length,
+      budget: stand.budget, gekauft: stand.gekauft.length };
   };
   App.spielDaten = function () { return App.spiel; };
 
@@ -272,6 +338,20 @@
     }, 12);
 
     var wahl = el("div", "spiel-dialog-wahl");
+    (App.spiel.markt || []).filter(function (m) { return m.raum === raum.id; }).forEach(function (m) {
+      var gekauft = stand.gekauft.indexOf(m.id) !== -1;
+      var b = el("button", "spiel-dialog-btn ist-kauf");
+      b.type = "button";
+      if (gekauft) {
+        b.disabled = true;
+        b.textContent = "\u2713 " + m.name + " (aktiv)";
+      } else {
+        b.textContent = "\ud83d\udcb0 " + m.name + " \u2013 " + euro(m.kosten) + " (+" + m.sicherheit + "%, laufend " + euro(m.laufend) + "/Tag)";
+        b.title = m.beschreibung;
+        b.addEventListener("click", function () { massnahmeKaufen(m); });
+      }
+      wahl.appendChild(b);
+    });
     dringend.forEach(function (v) {
       var b = el("button", "spiel-dialog-btn ist-dringend");
       b.type = "button";
@@ -554,9 +634,10 @@
     ctx.fillRect(260, 32, Math.round(260 * stand.sicherheit / 100), 11);
     ctx.fillStyle = "#94a3b8";
     ctx.font = "11px sans-serif";
-    ctx.fillText("Nachweise: " + stand.gegenstaende.length + " \u00b7 offene Vorfaelle: " + stand.vorfaelle.length +
-      " \u00b7 Steuerung: Pfeile/WASD laufen, E sprechen", 560, 22);
-    ctx.fillText("Ziel: " + r.auditSchwelle + "% bis Tag " + r.tage, 560, 40);
+    ctx.fillText("Budget: " + euro(stand.budget) + " (laufend " + euro(laufendeKosten()) + "/Tag) \u00b7 Nachweise: " +
+      stand.gegenstaende.length + " \u00b7 Vorfaelle: " + stand.vorfaelle.length, 560, 22);
+    ctx.fillText("Pfeile/WASD laufen \u00b7 E sprechen \u00b7 Massnahmen kaufen halten die Einnahmen hoch", 560, 40);
+    ctx.fillText("Ziel: " + r.auditSchwelle + "% bis Tag " + r.tage + " \u00b7 Einnahme: " + euro(oeko().einnahmeJeSicherheitsPunkt) + "/% Sicherheit", 14, 44);
 
     /* Ticker */
     ctx.fillStyle = "#111827";
@@ -593,6 +674,35 @@
   }
 
   function aktionenRendern(box, raum) {
+    (App.spiel.markt || []).filter(function (m) { return m.raum === raum.id; }).forEach(function (m) {
+      var gekauft = stand.gekauft.indexOf(m.id) !== -1;
+      var wrap = el("div", "spiel-aktion ist-kauf" + (gekauft ? " ist-erledigt" : ""));
+      var knopf = el("button", "spiel-aktion-btn");
+      knopf.type = "button";
+      knopf.disabled = gekauft || stand.budget < m.kosten;
+      knopf.textContent = gekauft ? "\u2713 " + m.name + " (aktiv, laufend " + euro(m.laufend) + "/Tag)"
+        : "\ud83d\udcb0 " + m.name + " \u2013 " + euro(m.kosten) + " (+" + m.sicherheit + "%, laufend " + euro(m.laufend) + "/Tag)";
+      knopf.title = m.beschreibung;
+      knopf.addEventListener("click", function () { massnahmeKaufen(m); });
+      wrap.appendChild(knopf);
+      wrap.appendChild(el("p", "spiel-aktion-hinweis", m.beschreibung));
+      var mz = el("div", "spiel-aktion-normen");
+      Object.keys(m.normRefs || {}).forEach(function (normId) {
+        var meta = App.normMeta[normId];
+        if (!meta) return;
+        var chip = el("button", "spiel-norm-chip");
+        chip.type = "button";
+        chip.style.setProperty("--norm-farbe", meta.farbe);
+        chip.textContent = meta.name.replace("ISO/IEC", "ISO") + " " + m.normRefs[normId];
+        chip.addEventListener("click", function () {
+          App.showNorm(normId, null, null);
+          App.ansichtWechseln("dok");
+        });
+        mz.appendChild(chip);
+      });
+      if (mz.children.length) wrap.appendChild(mz);
+      box.appendChild(wrap);
+    });
     stand.vorfaelle.filter(function (v) { return v.raum === raum.id; }).forEach(function (v) {
       var wrap = el("div", "spiel-aktion ist-dringend");
       var knopf = el("button", "spiel-aktion-btn");
@@ -652,7 +762,8 @@
       "Pfeiltasten/WASD: laufen \u00b7 im Aufzug hoch/runter \u00b7 E: sprechen \u00b7 oder Raeume anklicken. " +
       "Jede Aufgabe kostet " + AKTION_STUNDEN + " Stunden, Vorfaelle landen im Ticker. Audit bestanden ab " + regeln().auditSchwelle + "% Sicherheit."));
     kopf.appendChild(el("p", "spiel-status",
-      "Tag " + stand.tag + "/" + regeln().tage + " \u00b7 " + uhrText() + " \u00b7 Sicherheit " + stand.sicherheit + "% \u00b7 Nachweise " + stand.gegenstaende.length));
+      "Tag " + stand.tag + "/" + regeln().tage + " \u00b7 " + uhrText() + " \u00b7 Sicherheit " + stand.sicherheit + "%" +
+      " \u00b7 Budget " + euro(stand.budget) + " (laufend " + euro(laufendeKosten()) + "/Tag) \u00b7 Nachweise " + stand.gegenstaende.length));
     var neu = el("button", "ctrl-btn spiel-neu");
     neu.type = "button";
     neu.textContent = "Neu starten";
@@ -671,13 +782,17 @@
     if (stand.status !== "laeuft") {
       var ende = el("div", "spiel-sieg" + (stand.status === "verloren" ? " ist-verloren" : ""));
       if (stand.status === "gewonnen") {
+        var score = stand.sicherheit * 1000 + Math.round(Math.max(0, stand.budget) / 10);
         ende.appendChild(el("h3", "spiel-sieg-titel", "\u2b50 AUDIT BESTANDEN \u2013 ISMS zertifizierungsbereit!"));
         ende.appendChild(el("p", "spiel-sieg-text",
-          "Tag " + stand.tag + ", " + uhrText() + " Uhr, Sicherheit " + stand.sicherheit + "%: kompletter PDCA-Kreis mit allen Nachweisen praesentiert."));
+          "Tag " + stand.tag + " \u00b7 Sicherheit " + stand.sicherheit + "% \u00b7 Restbudget " + euro(stand.budget) +
+          " \u00b7 Massnahmen aktiv: " + stand.gekauft.length + " \u2192 Endwertung: " + score.toLocaleString("de-DE") + " Punkte."));
       } else {
-        ende.appendChild(el("h3", "spiel-sieg-titel", "AUDIT NICHT BESTANDEN"));
-        ende.appendChild(el("p", "spiel-sieg-text",
-          "Sicherheit " + stand.sicherheit + "% (Ziel " + regeln().auditSchwelle + "%) oder Kernnachweise fehlen. Analyse: [Risikoregister/Leitpolitik pruefen]. Neustart?"));
+        var grund = stand.budget < oeko().insolvenzGrenze
+          ? "Insolvenz: Die laufenden Kosten haben das Budget aufgefressen (" + euro(stand.budget) + ")."
+          : "Sicherheit " + stand.sicherheit + "% (Ziel " + regeln().auditSchwelle + "%) oder Kernnachweise fehlen. Analyse: [Risikoregister/Leitpolitik pruefen].";
+        ende.appendChild(el("h3", "spiel-sieg-titel", "VORHANG \u2013 nicht bestanden"));
+        ende.appendChild(el("p", "spiel-sieg-text", grund + " Neustart?"));
       }
       box.appendChild(ende);
     }

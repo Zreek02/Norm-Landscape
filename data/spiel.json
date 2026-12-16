@@ -26,7 +26,8 @@
           "normRefs": {
             "iso27002": "7.1-7.4",
             "iso27001": "A.7"
-          }
+          },
+          "kosten": 800
         }
       ],
       "etage": 0,
@@ -58,7 +59,8 @@
             "iso27001": "5.1-5.2",
             "iso9001": "5.1-5.2",
             "iso22301": "5.1-5.2"
-          }
+          },
+          "kosten": 2000
         },
         {
           "id": "a-gf-review",
@@ -78,7 +80,8 @@
             "iso27001": "9.2-9.3",
             "iso19011": "6.2",
             "iso9001": "9.3"
-          }
+          },
+          "kosten": 0
         }
       ],
       "etage": 3,
@@ -110,7 +113,8 @@
             "iso27001": "6.1.2",
             "iso27005": "6.1",
             "iso31010": "6"
-          }
+          },
+          "kosten": 1000
         },
         {
           "id": "a-it-kpi",
@@ -125,7 +129,8 @@
             "iso27001": "9.1",
             "iso27004": "5-9",
             "iso9001": "9.1.1"
-          }
+          },
+          "kosten": 1000
         },
         {
           "id": "a-it-backup",
@@ -139,7 +144,8 @@
           "normRefs": {
             "iso27002": "8.13",
             "iso27031": "7.2"
-          }
+          },
+          "kosten": 4000
         }
       ],
       "etage": 2,
@@ -173,7 +179,8 @@
             "iso27001": "5.1, A.5.1",
             "iso27002": "5.10, 6.3",
             "iso45001": "7.2-7.3"
-          }
+          },
+          "kosten": 3000
         },
         {
           "id": "a-per-screening",
@@ -184,7 +191,8 @@
           "gesperrtText": "",
           "normRefs": {
             "iso27002": "6.1-6.2"
-          }
+          },
+          "kosten": 1000
         }
       ],
       "etage": 2,
@@ -215,7 +223,8 @@
           "normRefs": {
             "iso27001": "6.1.2",
             "iso27002": "5.12, 8.24"
-          }
+          },
+          "kosten": 1000
         },
         {
           "id": "a-ver-notfall",
@@ -229,7 +238,8 @@
           "normRefs": {
             "iso22301": "8.4-8.5",
             "iso27031": "7-8"
-          }
+          },
+          "kosten": 8000
         }
       ],
       "etage": 3,
@@ -261,7 +271,8 @@
             "iso27001": "6.1.2",
             "iso27002": "5.19-5.22",
             "iso27031": "5.1-5.3"
-          }
+          },
+          "kosten": 1000
         },
         {
           "id": "a-ein-avv",
@@ -276,7 +287,8 @@
             "iso27002": "5.19-5.20",
             "iso27017": "9-12",
             "iso27018": "4-11"
-          }
+          },
+          "kosten": 2500
         }
       ],
       "etage": 1,
@@ -308,7 +320,8 @@
             "iso27701": "4-7",
             "iso27002": "5.31, 5.33-5.34",
             "iso27018": "4-11"
-          }
+          },
+          "kosten": 1500
         },
         {
           "id": "a-arc-register",
@@ -325,7 +338,8 @@
             "iso31000": "6.4-6.5",
             "iso27001": "6.1.2-6.1.3",
             "iso22301": "8.2.2"
-          }
+          },
+          "kosten": 2000
         }
       ],
       "etage": 1,
@@ -391,5 +405,113 @@
     "bonusVorfallBeheben": 6,
     "auditSchwelle": 70,
     "vorfallWahrscheinlichkeit": 45
-  }
+  },
+  "oekonomie": {
+    "startBudget": 50000,
+    "betriebskostenProTag": 4000,
+    "einnahmeJeSicherheitsPunkt": 260,
+    "sicherheitsVerfallProTag": 1,
+    "vorfallKosten": 5000,
+    "insolvenzGrenze": -20000
+  },
+  "markt": [
+    {
+      "id": "m-mfa",
+      "name": "Multi-Faktor-Authentifizierung (MFA)",
+      "raum": "it",
+      "kosten": 8000,
+      "laufend": 200,
+      "sicherheit": 6,
+      "beschreibung": "Zweiter Faktor fuer alle Zugriffe - der groesste Hebel gegen Credential-Theft.",
+      "normRefs": {
+        "iso27002": "8.5",
+        "iso27001": "A.8.5"
+      }
+    },
+    {
+      "id": "m-vers",
+      "name": "Verschluesselung rollout (A.8.24)",
+      "raum": "it",
+      "kosten": 10000,
+      "laufend": 150,
+      "sicherheit": 5,
+      "beschreibung": "Daten bei Uebertragung und Ablage verschluesseln.",
+      "normRefs": {
+        "iso27002": "8.24"
+      }
+    },
+    {
+      "id": "m-log",
+      "name": "Log-Monitoring / SIEM (A.8.16)",
+      "raum": "it",
+      "kosten": 12000,
+      "laufend": 300,
+      "sicherheit": 5,
+      "beschreibung": "Zentrale Protokollanalyse: Vorfaelle sichtbar machen.",
+      "normRefs": {
+        "iso27002": "8.15-8.16"
+      }
+    },
+    {
+      "id": "m-red",
+      "name": "Redundanz kritischer Systeme (A.8.14)",
+      "raum": "it",
+      "kosten": 15000,
+      "laufend": 250,
+      "sicherheit": 4,
+      "beschreibung": "Ausfallfaehige Komponenten doppelt auslegen.",
+      "normRefs": {
+        "iso27002": "8.14",
+        "iso27031": "7.2"
+      }
+    },
+    {
+      "id": "m-aware",
+      "name": "Awareness-E-Learning + Simulation",
+      "raum": "personal",
+      "kosten": 5000,
+      "laufend": 100,
+      "sicherheit": 4,
+      "beschreibung": "Jaehrliche Schulung inkl. Phishing-Simulation aller Mitarbeitenden.",
+      "normRefs": {
+        "iso27002": "6.3"
+      }
+    },
+    {
+      "id": "m-zutritt",
+      "name": "Elektronische Zutrittskontrolle (A.7.2)",
+      "raum": "halle",
+      "kosten": 6000,
+      "laufend": 100,
+      "sicherheit": 3,
+      "beschreibung": "Badge-System fuer Serverraum und Bueros.",
+      "normRefs": {
+        "iso27002": "7.2-7.4"
+      }
+    },
+    {
+      "id": "m-avv",
+      "name": "Vertragsklauseln Lieferanten (A.5.20)",
+      "raum": "einkauf",
+      "kosten": 3000,
+      "laufend": 50,
+      "sicherheit": 3,
+      "beschreibung": "Sicherheitsanforderungen in alle Lieferantenvertraege.",
+      "normRefs": {
+        "iso27002": "5.19-5.20"
+      }
+    },
+    {
+      "id": "m-loesch",
+      "name": "Loesch- & Bereinigungskonzept (A.8.10)",
+      "raum": "archiv",
+      "kosten": 4000,
+      "laufend": 50,
+      "sicherheit": 3,
+      "beschreibung": "Geordnete Loeschung und Entsorgung von Datentraegern.",
+      "normRefs": {
+        "iso27002": "8.10, 7.14"
+      }
+    }
+  ]
 }

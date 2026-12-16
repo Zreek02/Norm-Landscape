@@ -501,6 +501,7 @@ function assert(cond, msg) { if (!cond) { FEHLER.push("ASSERT: " + msg); console
   assert(raumBtns.length === 7, "Spiel: 7 Raum-Buttons (Etagen-Navigation), gefunden " + raumBtns.length);
   var st0 = App.spielStatus();
   assert(st0.tag === 1 && st0.uhr === 480 && st0.gegenstaende === 0, "Spiel: startet bei Tag 1, 08:00 Uhr, 0 Nachweise (uhr=" + st0.uhr + ")");
+  assert(st0.budget === 50000 && st0.gekauft === 0, "Spiel: Startbudget 50.000 Euro, 0 Massnahmen gekauft (budget=" + st0.budget + ")");
   assert(querySelectorAll("spiel-news-item").length >= 1, "Spiel: Ticker-Nachrichten vorhanden");
   assert(querySelectorAll("spiel-inventar-chip").length === 0, "Spiel: Inventar startet leer");
   /* In die Geschaeftsfuehrung gehen */
@@ -516,15 +517,36 @@ function assert(cond, msg) { if (!cond) { FEHLER.push("ASSERT: " + msg); console
   assert(st1.gegenstaende === 1, "Spiel: Leitpolitik gesammelt (" + st1.gegenstaende + " Nachweis)");
   assert(st1.sicherheit > st0.sicherheit, "Spiel: Sicherheits-Level gestiegen (" + st0.sicherheit + "% -> " + st1.sicherheit + "%)");
   assert(st1.uhr === 600, "Spiel: 2 Stunden verbraucht -> 10:00 Uhr (uhr=" + st1.uhr + ")");
+  assert(st1.budget === 48000, "Spiel: Aktion kostete 2.000 Euro (budget=" + st1.budget + ")");
   assert(querySelectorAll("spiel-aktion-hinweis").length >= 1, "Spiel: gesperrte Aktion zeigt Hinweis");
+  /* Markt: Massnahme MFA im IT-Raum kaufen */
+  var itBtn = raumBtns.filter(function (b) { return b.dataset.raumId === "it"; })[0];
+  itBtn.dispatchEvent({ type: "click", target: itBtn });
+  await warte(20);
+  var mfaBtn = querySelectorAll("spiel-aktion-btn").filter(function (b) {
+    return (b.textContent || "").indexOf("MFA") !== -1 && !b.disabled;
+  })[0];
+  assert(mfaBtn, "Spiel: MFA-Massnahme im Markt gefunden");
+  mfaBtn.dispatchEvent({ type: "click", target: mfaBtn });
+  await warte(20);
+  var st2 = App.spielStatus();
+  assert(st2.gekauft === 1, "Spiel: 1 Massnahme gekauft (gekauft=" + st2.gekauft + ")");
+  assert(st2.budget < st1.budget, "Spiel: Kauf hat Budget gesenkt (" + st1.budget + " -> " + st2.budget + ")");
+  assert(st2.sicherheit === st1.sicherheit + 6, "Spiel: MFA bringt +6% Sicherheit (" + st1.sicherheit + " -> " + st2.sicherheit + ")");
+
   /* Komplett-Durchlauf: Raeume abgehen, alle moeglichen Aktionen/Vorfaelle abarbeiten */
-  var maxRunden = 25;
+  var maxRunden = 30;
   for (var runde2 = 0; runde2 < maxRunden; runde2++) {
     var nochFrei = 0;
     for (var ri = 0; ri < raumBtns.length; ri++) {
       raumBtns[ri].dispatchEvent({ type: "click", target: raumBtns[ri] });
       await warte(5);
-      var btnsHier = querySelectorAll("spiel-aktion-btn").filter(function (b) { return !b.disabled; });
+      /* Markt-Kaeufe (ist-kauf) sparen wir uns: erst die Pflicht-Aktionen (MadTV-Prinzip: priorisieren) */
+      var btnsHier = querySelectorAll("spiel-aktion-btn").filter(function (b) {
+        if (b.disabled) return false;
+        var wrap = b.parentNode;
+        return !(wrap && wrap.classList && wrap.classList.contains("ist-kauf"));
+      });
       for (var bi = 0; bi < btnsHier.length; bi++) {
         btnsHier[bi].dispatchEvent({ type: "click", target: btnsHier[bi] });
         await warte(5);
@@ -532,7 +554,11 @@ function assert(cond, msg) { if (!cond) { FEHLER.push("ASSERT: " + msg); console
       }
     }
     if (App.spielStatus().status !== "laeuft") break;
-    if (!nochFrei) break;
+    if (!nochFrei) {
+      /* nichts mehr moeglich: Tagesende simulieren -> Einnahmen & neuer Tag */
+      App.spielZeitSpringen(10);
+      await warte(5);
+    }
   }
   assert(App.spielStatus().status === "gewonnen", "Spiel: Audit gewonnen (" + App.spielStatus().status + ", Sicherheit " + App.spielStatus().sicherheit + "%)");
   assert(querySelectorAll("spiel-sieg").length === 1, "Spiel: Sieg-Anzeige sichtbar");
