@@ -266,6 +266,9 @@ function pruefeAlles() {
     alleAktionen.forEach(function (aid) {
       if (phasenAktionen.indexOf(aid) === -1) fehler.push("spiel.json: Aktion " + aid + " gehoert zu keiner Phase");
     });
+    if (!fs.existsSync(path.join(ROOT, "img/spiel-gebaeude.png"))) {
+      fehler.push("img/spiel-gebaeude.png fehlt (Titel-Grafik des Spiels)");
+    }
   }
 
   if (fs.existsSync(path.join(ROOT, "data/rollen.json"))) {

@@ -957,6 +957,14 @@
 
     var kopf = el("header", "spiel-kopf");
     kopf.appendChild(el("h2", "spiel-titel", daten.titel));
+    /* Titel-Grafik (MS Designer, eigene Generierung) - laedt nur in der Spiel-Ansicht */
+    var bild = el("img", "spiel-titelbild");
+    bild.src = "img/spiel-gebaeude.png";
+    bild.alt = "Pixelart: Hochhaus im Querschnitt mit 4 Etagen - dein ISMS-Spielgebaeude";
+    bild.loading = "lazy";
+    bild.width = 420;
+    bild.height = 420;
+    kopf.appendChild(bild);
     kopf.appendChild(el("p", "spiel-einleitung",
       "Pfeiltasten/WASD: laufen \u00b7 im Aufzug hoch/runter \u00b7 E: sprechen \u00b7 oder Raeume anklicken. " +
       "Jede Aufgabe kostet " + AKTION_STUNDEN + " Stunden. Der Aufbau folgt der echten ISMS-Reihenfolge in 5 Phasen " +
