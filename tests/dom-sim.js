@@ -252,6 +252,16 @@ function assert(cond, msg) { if (!cond) { FEHLER.push("ASSERT: " + msg); console
   await App.ladeAlleNormen();
   await warte(50);
   assert(Object.keys(App.normen).length === 21, "nach ladeAlleNormen: 21 Normen geladen, gefunden " + Object.keys(App.normen).length);
+  /* ISO 27001 Annex A vollstaendig: alle 93 Kontrollen eingearbeitet */
+  var iso27001 = App.getNorm("iso27001");
+  var annexA = iso27001.kapitel.filter(function (k) { return /^A\./.test(k.ref); });
+  assert(annexA.length === 93, "ISO 27001: 93 Annex-A-Kontrollen, gefunden " + annexA.length);
+  assert(iso27001.kapitel.length === 114, "ISO 27001: 114 Kapitel (HS + Annex A), gefunden " + iso27001.kapitel.length);
+  var refs = {};
+  annexA.forEach(function (k) { refs[k.ref] = true; });
+  ["A.5.1","A.5.23","A.6.7","A.7.9","A.8.24","A.8.30"].forEach(function (r) {
+    assert(refs[r], "ISO 27001 Annex A enthaelt " + r);
+  });
 
   /* Atlas 2.0: Start-/Dokument-/Matrix-Ansicht */
   App.ansichtWechseln("start");
