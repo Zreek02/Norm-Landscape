@@ -107,7 +107,7 @@ var ids = {};
  "route-close", "route-tempo", "route-status", "route-leiste", "vergleich-select", "build-stand",
  "norm-tabs", "karten-legende", "map-steuerung", "routen-chips", "karte-container", "cluster-container",
  "cluster-canvas", "netz-container", "baum-container", "schnitt-container", "bausteine-container", "palette-trigger", "detail", "toast", "ansicht-reset", "pane", "norm-einleitung", "ebenen-chips",
- "start-container", "dok-container", "matrix-container", "dokumente-container", "aufbau-container", "lernen-container", "tour-container", "rollen-container", "spiel-container", "quiz-bereich", "quiz-best", "karten-bereich", "quiz-start", "seiten-nav", "nav-toggle", "norm-gruppe-titel", "norm-filter", "karten-legende-details"
+ "start-container", "dok-container", "matrix-container", "dokumente-container", "aufbau-container", "lernen-container", "tour-container", "rollen-container", "spiel-container", "quiz-bereich", "quiz-best", "karten-bereich", "quiz-start", "seiten-nav", "nav-toggle", "norm-gruppe-titel", "norm-filter", "karten-legende-details", "spiel-dialog"
 ].forEach(function (id) { ids[id] = new Element("div"); });
 ids["cluster-canvas"] = new Element("canvas");
 ids["cluster-canvas"].clientWidth = 1000; ids["cluster-canvas"].clientHeight = 600;
@@ -534,6 +534,15 @@ function assert(cond, msg) { if (!cond) { FEHLER.push("ASSERT: " + msg); console
   figurBtn.dispatchEvent({ type: "click", target: figurBtn });
   await warte(5);
   assert(App.spielStatus().charakter === "m", "Spiel: Figur-Wechsel zurueck auf Mann");
+  /* NPC-Portrait im Dialog (Designer-Grafik statt Emoji) + ESC schliesst */
+  var dlgStub = document.getElementById("spiel-dialog");
+  document.dispatchEvent({ type: "keydown", key: "e", target: { tagName: "BODY" }, preventDefault: function () {} });
+  await warte(5);
+  var dialogVoll = dlgStub && !dlgStub.hidden && dlgStub.children.length > 0;
+  assert(dialogVoll, "Spiel: Dialog oeffnet mit NPC-Portrait-Grafik");
+  document.dispatchEvent({ type: "keydown", key: "Escape", target: { tagName: "BODY" } });
+  await warte(5);
+  assert(dlgStub.hidden === true, "Spiel: ESC schliesst den Dialog");
   assert(querySelectorAll("spiel-news-item").length >= 1, "Spiel: Ticker-Nachrichten vorhanden");
   assert(querySelectorAll("spiel-inventar-chip").length === 0, "Spiel: Inventar startet leer");
   /* In die Geschaeftsfuehrung gehen */

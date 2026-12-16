@@ -266,10 +266,8 @@ function pruefeAlles() {
     alleAktionen.forEach(function (aid) {
       if (phasenAktionen.indexOf(aid) === -1) fehler.push("spiel.json: Aktion " + aid + " gehoert zu keiner Phase");
     });
-    if (!fs.existsSync(path.join(ROOT, "img/spiel-gebaeude.png"))) {
-      fehler.push("img/spiel-gebaeude.png fehlt (Titel-Grafik des Spiels)");
-    }
-    ["gebaeude-bg.png", "char-spieler.png", "char-spielerin.png", "char-beraterin.png", "icon-shield.png", "icon-lock.png", "icon-cloud.png", "char-experte.png"].forEach(function (f) {
+
+    ["gebaeude-bg.png", "char-spieler.png", "char-spielerin.png", "char-beraterin.png", "icon-shield.png", "icon-lock.png", "icon-cloud.png", "icon-mfa.png", "char-experte.png", "char-m-l1.png", "char-m-l2.png", "npc-gf.png", "npc-it.png", "npc-personal.png", "npc-vertrieb.png", "npc-einkauf.png", "npc-archiv.png", "npc-halle.png", "npc-auditor.png"].forEach(function (f) {
       if (!fs.existsSync(path.join(ROOT, "spiel-assets", f))) {
         fehler.push("spiel-assets/" + f + " fehlt (Spiel-Grafik)");
       }

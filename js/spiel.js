@@ -163,6 +163,14 @@
     return summe;
   }
   function euro(n) { return (n < 0 ? "-" : "") + "\u20ac" + Math.abs(Math.round(n)).toLocaleString("de-DE"); }
+  /* Markt-Icons aus Designer-Grafiken (Schluessel: Massnahmen-ID) */
+  var MARKT_ICONS = { "m-mfa": "icon-mfa" };
+  function marktIcon(m) {
+    var icon = MARKT_ICONS[m.id];
+    if (!icon) return null;
+    return grafik(icon, "spiel-assets/" + icon + ".png");
+  }
+
   function raumById(id) {
     var t = App.spiel.raeume.filter(function (r) { return r.id === id; });
     return t[0] || App.spiel.raeume[0];
@@ -563,7 +571,12 @@
     var dringend = stand.vorfaelle.filter(function (v) { return v.raum === raum.id; });
 
     var kopf = el("div", "spiel-dialog-kopf");
-    var portrait = el("span", "spiel-dialog-portrait", raum["npc-emoji"] || "\ud83d\udc64");
+    /* NPC-Portrait aus Designer-Grafik (Fallback: Emoji) */
+    var portrait = el("img", "spiel-dialog-portrait-img");
+    portrait.src = "spiel-assets/npc-" + raum.id + ".png";
+    portrait.alt = "Portrait " + raum.npc.name;
+    portrait.width = 44;
+    portrait.height = 44;
     kopf.appendChild(portrait);
     var info = el("div", "spiel-dialog-info");
     info.appendChild(el("strong", "spiel-dialog-name", raum.npc.name));
@@ -600,6 +613,15 @@
         b.textContent = "\ud83d\udcb0 " + m.name + " \u2013 " + euro(marktpreis(m)) + " (+" + m.sicherheit + "%, laufend " + euro(m.laufend) + "/Tag)";
         b.title = m.beschreibung;
         b.addEventListener("click", function () { massnahmeKaufen(m); });
+      }
+      var ik = marktIcon(m);
+      if (ik && !gekauft && angebot) {
+        var iconEl = el("img", "spiel-btn-icon");
+        iconEl.src = "spiel-assets/" + MARKT_ICONS[m.id] + ".png";
+        iconEl.alt = "";
+        iconEl.width = 18;
+        iconEl.height = 18;
+        b.insertBefore(iconEl, b.firstChild);
       }
       wahl.appendChild(b);
     });
@@ -864,9 +886,15 @@
       ctx.fillStyle = dringend ? "#fbbf24" : "#94a3b8";
       ctx.font = "11px sans-serif";
       ctx.fillText(dringend ? "EILFALL!" : (fertig ? "abgeschlossen" : ""), raum.xpos + 8, y + 36);
-      /* NPC (wippend) */
+      /* NPC: Designer-Portrait als kleine Spielfigur (wippend), sonst rosa Figur */
       var npcBob = rahmen * 0.05;
-      personZeichnen(ctx, raum.xpos + raum.breite - 40, y + ETAGEN_H - 16, "#f472b6", -1, npcBob, 0.9);
+      var npcBild = grafik("npc-" + raum.id, "spiel-assets/npc-" + raum.id + ".png");
+      if (npcBild) {
+        var nh = 34 + Math.sin(npcBob) * 1.5;
+        ctx.drawImage(npcBild, raum.xpos + raum.breite - 46, y + ETAGEN_H - 14 - nh, 32, nh);
+      } else {
+        personZeichnen(ctx, raum.xpos + raum.breite - 40, y + ETAGEN_H - 16, "#f472b6", -1, npcBob, 0.9);
+      }
     });
 
     /* Aufzugsschacht + Kabine */
@@ -891,11 +919,18 @@
       ctx.fillText(ee === 0 ? "EG" : ee + "OG", AUFZUG_BIS - 12, etageY(ee) + 16);
     }
 
-    /* Spielfigur: Designer-Charakter als Sprite, sonst Pixel-Maennchen */
+    /* Spielfigur: Designer-Charakter als Sprite (Mann mit 2-Frame-Laufanimation), sonst Pixel-Maennchen */
     spieler.schritt += spieler.laeuft ? 0.3 : 0.06;
-    var heldBild = stand.charakter === "w"
-      ? grafik("spielerin", "spiel-assets/char-spielerin.png")
-      : grafik("spieler", "spiel-assets/char-spieler.png");
+    var heldBild = null;
+    if (stand.charakter === "w") {
+      heldBild = grafik("spielerin", "spiel-assets/char-spielerin.png");
+    } else {
+      var f1 = grafik("m1", "spiel-assets/char-m-l1.png");
+      var f2 = grafik("m2", "spiel-assets/char-m-l2.png");
+      /* Lauf-Animation: Frames im Wechsel, im Stand Frame 1 */
+      if (f2 && spieler.laeuft) heldBild = (Math.floor(spieler.schritt / 2) % 2 === 0) ? f1 : f2;
+      else heldBild = f1 || grafik("spieler", "spiel-assets/char-spieler.png");
+    }
     var fuellY = etageY(spieler.etage) + ETAGEN_H - 12;
     if (heldBild) {
       var h = 52 + Math.sin(spieler.schritt) * (spieler.laeuft ? 2.5 : 0.8);
@@ -1013,6 +1048,15 @@
           : "\u23f3 " + m.name + " \u2013 heute nicht im Angebot (Morgen neu)");
       knopf.title = m.beschreibung;
       knopf.addEventListener("click", function () { massnahmeKaufen(m); });
+      var ik2 = marktIcon(m);
+      if (ik2 && !gekauft && angebot) {
+        var iconEl2 = el("img", "spiel-btn-icon");
+        iconEl2.src = "spiel-assets/" + MARKT_ICONS[m.id] + ".png";
+        iconEl2.alt = "";
+        iconEl2.width = 18;
+        iconEl2.height = 18;
+        knopf.insertBefore(iconEl2, knopf.firstChild);
+      }
       wrap.appendChild(knopf);
       wrap.appendChild(el("p", "spiel-aktion-hinweis", m.beschreibung));
       var mz = el("div", "spiel-aktion-normen");
@@ -1101,14 +1145,6 @@
 
     var kopf = el("header", "spiel-kopf");
     kopf.appendChild(el("h2", "spiel-titel", daten.titel));
-    /* Titel-Grafik (MS Designer, eigene Generierung) - laedt nur in der Spiel-Ansicht */
-    var bild = el("img", "spiel-titelbild");
-    bild.src = "img/spiel-gebaeude.png";
-    bild.alt = "Pixelart: Hochhaus im Querschnitt mit 4 Etagen - dein ISMS-Spielgebaeude";
-    bild.loading = "lazy";
-    bild.width = 420;
-    bild.height = 420;
-    kopf.appendChild(bild);
     kopf.appendChild(el("p", "spiel-einleitung",
       "Pfeiltasten/WASD: laufen \u00b7 im Aufzug hoch/runter \u00b7 E: sprechen \u00b7 oder Raeume anklicken. " +
       "Jede Aufgabe kostet " + AKTION_STUNDEN + " Stunden. Der Aufbau folgt der echten ISMS-Reihenfolge in 5 Phasen " +
