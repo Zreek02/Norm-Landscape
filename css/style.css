@@ -950,8 +950,15 @@ details.baum-zone > .baum-liste { animation: baum-auf 180ms ease-out; }
 .matrix-link { border: 0; background: none; text-align: left; cursor: pointer; color: var(--farbe-text); font-size: .82rem; padding: 0; line-height: 1.35; }
 .matrix-link:hover .matrix-zelle-titel { color: var(--norm-farbe, #4f46e5); text-decoration: underline; }
 
+/* --- Harmonisierte Menue-Breakpoints ---
+   > 1180px: Sidebar 300px | 1180-781px: Sidebar 250px (bleibt sichtbar)
+   <= 780px: Sidebar als Off-Canvas hinter dem Menue-Button */
+@media (max-width: 1180px) {
+  .app-shell { grid-template-columns: 250px minmax(0, 1fr); }
+}
+
 /* --- Mobil: Sidebar als Off-Canvas --- */
-@media (max-width: 900px) {
+@media (max-width: 780px) {
   .app-shell { grid-template-columns: minmax(0, 1fr); }
   .seiten-nav {
     position: fixed; left: 0; top: 0; bottom: 0; width: 290px; z-index: 60;
